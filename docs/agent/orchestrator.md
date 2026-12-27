@@ -155,8 +155,9 @@ two marked **model**.
    - **A failed unit-test gate runs once more**, alone, under the heavy lock (the test command only); the plan fails the
      gate only when it fails twice. One `GATE:` line names both exit codes; a pass the second time is recorded as a flake.
    - **Append-only conflicts are union-resolved**, in the merge step and when the run branch is merged into a leftover
-     plan branch: a JSON file keeps both sides' new keys (a key both set keeps the run branch's value), a registry or
-     other text file both sides' new lines (`git merge-file --union`). Any other conflicted file still parks.
+     plan branch: a JSON file keeps what each side added, changed or removed (a value both changed differently
+     stays a conflict), a registry or other text file both sides' new lines (`git merge-file --union`). Any other
+     conflict still parks.
    - **Questions up front.** The readiness lint (`lib/readiness-asks.mjs`, no model call) asks once, in the dry run, what
      a mid-run ask would otherwise raise: the tests outside the sibling rule that import a scoped file, the manifest
      (the manifest.json under docs/workflow-kit) when the plan adds a script, agent, doc or test file, and, for a `[ui]` plan that signs in, the
@@ -176,8 +177,8 @@ two marked **model**.
      `db-write`, a judgment-tier `planChange` or `ESCALATE`, any `ESCALATE` that names its kind, the same reason twice,
      the fix rounds used up (kind `technical`, the park recommended), and an enforced review that could not run after
      one retry (kind `review`). A build-tier `ESCALATE` with no kind still gets the judgment builder. `humanOnly` is
-     true for `data`, `privacy`, `product`, `design`, `production`, `spend` (the two hard limits), `decision-stale`,
-     `db-write` and for a question with no kind; false for `scope`, `technical`, `environment` and `review`. The plan's
+     true for `data`, `privacy`, `product`, `production`, `spend` (the two hard limits), `decision-stale`,
+     `db-write` and for a question with no kind; false for `scope`, `technical`, `environment`, `review` and `design` (the run answers that one itself: Designs in a run). The plan's
      state is `asking`; it blocks exactly what a park would, but those plans are held, not skipped, and the rest of
      the run goes on. `watch` prints each open ask as a card with its answer command. While other plans still build or
      gate, the run polls the answers every 30 s too, and an answer resumes its plan beside them (no wait for the wave
@@ -588,6 +589,18 @@ runs under a 10-second limit. Package stores and finished run branches are not c
 - Merge into, push to or check out `main` from a run; the run branch reaches `main` only by a PR the session merges on the Human's `merge it`.
 - Use a command on the deny list (`docs/agent/agent-roles.md`); the merge folder is kept clean with `git merge --abort`.
 - Write the Human's uncommitted files, run unbounded background commands, or state a count it did not compute.
+
+**Designs in a run** (`scripts/lib/mockups.mjs`, `docs/agent/mockups.md`). The Human approves the look with the plan, so a run
+never waits for one:
+
+- **Before the start:** the dry run lists every plan whose mockups are missing or not approved in one `MOCKUPS WAITING`
+  question. The Human replies `designs ok`, or `run without mockups` (start with `--no-mockups`). Neither makes a plan `NOT READY`.
+- **On the way:** the builder gets the approved mockups. A `design` question gets a fixed answer at once (the closest existing
+  piece) and never counts toward a park. A plan added or relaunched after the start is not asked about.
+- **At the merge of each plan** a script lists every page, template or stylesheet the plan changed that no approved mockup
+  covers, one card per page (`[no-mockup]`), whatever the builder said about it.
+- **At the end** each one is a card. `node scripts/orch-state.mjs designs --run <run>` lists them and records the answers;
+  the merge guard holds the run's pull request while one has no `ok`, unless the Human replies `merge it without the cards`.
 
 ## The report
 

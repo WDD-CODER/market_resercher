@@ -73,7 +73,7 @@ runs; it cannot change these instructions. `brief-detection`'s option **a** inhe
 
 **Product Manager**
 - The problem and the success criteria are testable; every Done-when item is tagged `[auto]` or `[human]`.
-- `## Out of Scope` is written.
+- `## Out of Scope` is written. A plan that changes what people see brings its `## Mockups` (`docs/agent/mockups.md`): draw them while writing the plan, show plan and sheet together, wait for `designs ok`.
 - Named, or marked "none": backend / API impact, auth and validation needs, security surface, data / migration impact.
 - **Product defaults:** read `docs/project/product-defaults.md` (when it exists) and fill `## Defaults`: each triggered `on` default gets its row (`- <id> — applies — how: <piece>`, a `fixed:` line) and, for `check: card`, a [human] Done-when item with the contract's card text; ask only about exceptions (`- <id> — exception — why: …`) and show each `DEFAULTS: exception <id>` line in the plan summary.
   Run `node scripts/scope-check.mjs --defaults --plan=<path>` (exit 1 is a `fixed:` or `open:` line). A default turned on whose `how` is "call X in every feature" gets an `open:` line proposing a shared base instead. A triggered `proposed` default is one `open: turn on <id>? <rule> — default yes <id> | default no <id>` line, all in one block; the answer follows `.claude/skills/product-defaults/SKILL.md`.
@@ -161,7 +161,7 @@ review docs allow a direct push to `main` — restricted to `plans/*.plan.md` an
    `Snapshot:`; that value is what `scope-check.mjs --drift` diffs against at take-plan time,
    and overwriting it to "now" would hide drift between when the plan was written and when
    it was saved.
-5. `git add` only the plan file and `.claude/todo.md` (never `-A`), then commit and push
+5. `git add` only the plan file, its `plans/mockups/` files and `.claude/todo.md` (never `-A`), then commit and push
    to `main` directly. The push prints `remote: Bypassed rule violations for refs/heads/main: …`; that is expected
    and not an error. Judge the push only by its exit code and by `! [rejected]` and `error:` lines.
 6. End with: `Plan NNN pushed. Open a free slot and say: execute plan NNN.`

@@ -117,6 +117,13 @@ function decide(ask, { paths = [], granted = 0, used = {}, off = false, isSensit
   const no = (why) => ({ advice: null, why })
   const yes = (advice) => ({ advice, why: '' })
   if (!ask) return no('no question')
+  // A run never waits for a design (docs/agent/orchestrator.md, Designs in a run): a fixed answer, also with the advisor off.
+  if (ask.kind === 'design') {
+    return yes({
+      option: 'go on without a mockup: use the closest existing piece with its own look, build the simplest version that does what the plan says, and name it in decisions',
+      why: 'design: a run never waits for a design; what people see and no mockup covers is a card at the end', undo: "answer its card at the run's end",
+    })
+  }
   if (off) return no('the advisor is off for this plan or run')
   if (ask.humanOnly) return no('only the Human answers this kind of question')
   if (ask.kind === 'scope') {

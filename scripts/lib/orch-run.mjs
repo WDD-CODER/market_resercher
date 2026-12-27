@@ -190,9 +190,9 @@ export function planLines(status, { nowMs, calls = '' }) {
 
 // ---- asks: one question of one plan, one file (docs/agent/orchestrator.md "Asks") -------------------------------
 /** Kinds only the Human answers; the two hard limits are `spend` and `production`. */
-export const HUMAN_ONLY_KINDS = ['data', 'privacy', 'product', 'design', 'production', 'spend', 'decision-stale', 'db-write']
+export const HUMAN_ONLY_KINDS = ['data', 'privacy', 'product', 'production', 'spend', 'decision-stale', 'db-write']
 /** Kinds the Human or, later, the advisor answers. */
-export const OPEN_KINDS = ['scope', 'technical', 'environment', 'review']
+export const OPEN_KINDS = ['scope', 'technical', 'environment', 'review', 'design']
 export const ASK_KINDS = [...HUMAN_ONLY_KINDS, ...OPEN_KINDS]
 /** An ask id: `<NNN>-<n>` (the plan and its n-th ask in the run). */
 export const ASK_ID_RE = /^\d{3,4}-\d{1,3}$/
@@ -270,7 +270,7 @@ const shotCell = (c) => ((c.screenshots ?? []).length
  * - PLAN-DRIFT in its own section (the plan says X, the app has Y — no severity, not a bug);
  * - the `[ui]` cards no one checked and the plans' `[human]` items, which name no page, per plan.
  */
-export function validationList(mergedPlans, removals = []) {
+export function validationList(mergedPlans, removals = [], designs = []) {
   const pages = new Map()
   const drift = []
   const unchecked = []
@@ -287,12 +287,17 @@ export function validationList(mergedPlans, removals = []) {
     }
   }
   const human = mergedPlans.filter((p) => (p.humanItems ?? []).length)
-  if (!pages.size && !drift.length && !unchecked.length && !human.length && !removals.length) return ['- nothing to validate', '']
+  if (!pages.size && !drift.length && !unchecked.length && !human.length && !removals.length && !designs.length) return ['- nothing to validate', '']
   let n = 0
   const out = []
   if (removals.length) {
     out.push('### Removed behaviour — check before merging the PR', '')
     for (const r of removals) out.push(`${++n}. ${r.plan}: ${r.id} ${cell(r.text)} — open the screen; accept: decisions: ok · keep it: ${r.id} ✗ restore`)
+    out.push('')
+  }
+  if (designs.length) {
+    out.push('### New, not seen before — no approved mockup; the merge waits for your answer', '')
+    for (const d of designs) out.push(`${++n}. ${d.plan}: ${d.id} ${cell(String(d.what).slice(NO_MOCKUP.length + 1))} — ${cell(d.why)}${d.seen ? ` (${d.seen.answer}${d.seen.note ? `: ${cell(d.seen.note)}` : ''})` : ''}`)
     out.push('')
   }
   for (const [page, cards] of pages) {
@@ -627,7 +632,7 @@ export function formatReport({ status, merged, mainShaNow, finishedAt, runBranch
     '',
     '## What only the Human can do',
     '',
-    ...validationList(plans.filter((p) => mergedSet.has(p.nnn)), removalsOf(decisions ?? status.decisions, mergedSet)),
+    ...validationList(plans.filter((p) => mergedSet.has(p.nnn)), removalsOf(decisions ?? status.decisions, mergedSet), designCardsOf(status)),
     ...parked.map((p) => `- Decide on ${p.nnn}: ${p.reason ?? p.state}`),
     `- Review and merge the run branch (PowerShell, one line each):`,
     '',
@@ -799,6 +804,13 @@ export function lessonFacts(status) {
  * Gives every self-decided entry an id `S<n>` in place (entries that have one keep it; the others are numbered on
  * from the highest, in order), so the exception list can name it and the Human can grade it. Returns the list.
  */
+/** Marks the entry of a visible change no approved mockup covers: the Human answers it before the run's merge. */
+export const NO_MOCKUP = '[no-mockup]'
+/** The run's design cards: [{ id, plan, what, why, seen? }]; `open` ones have no `ok` yet (a failed one is open until it is fixed). */
+export function designCardsOf(status, { open = false } = {}) {
+  const list = (Array.isArray(status?.selfDecided) ? status.selfDecided : []).filter((d) => d?.kind === 'design' && String(d.what).startsWith(NO_MOCKUP))
+  return open ? list.filter((d) => d.seen?.answer !== 'ok') : list
+}
 export function numberSelfDecided(list) {
   if (!Array.isArray(list)) return []
   let next = Math.max(0, ...list.map((d) => Number(/^S(\d+)$/.exec(String(d?.id ?? ''))?.[1] ?? 0))) + 1

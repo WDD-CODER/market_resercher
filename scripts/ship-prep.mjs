@@ -312,21 +312,24 @@ export async function recordShipGatePasses({ root = repoRoot, gate, extra = [] }
 // ---- Phase 2 end: the job's minutes line (--score) — written by code, never by the model ---------------------------
 const GATE_SECONDS_PATH = join(repoRoot, '.claude', 'sessions', '.ship-gate-seconds')
 
-/** Token total of a session transcript (.jsonl, one JSON entry per line): input + output of every usage entry. '?' when unreadable. */
+/** Token total of a session transcript (.jsonl, one JSON entry per line): input (cached input
+ * included) + output of every message, each message once — a message is written on one line per content block. '?' when
+ * unreadable. */
 export function transcriptTokens(path) {
   try {
     if (!path || path === true) return '?'
-    let total = 0
-    let seen = false
+    const messages = new Map()
     for (const line of readFileSync(path, 'utf8').split(/\r?\n/)) {
       if (!line.trim()) continue
-      let u
-      try { const e = JSON.parse(line); u = e?.message?.usage ?? e?.usage } catch { continue }
+      let e
+      try { e = JSON.parse(line) } catch { continue }
+      const u = e?.message?.usage ?? e?.usage
       if (!u || typeof u !== 'object') continue
-      const n = (Number(u.input_tokens) || 0) + (Number(u.output_tokens) || 0)
-      if (n > 0) { total += n; seen = true }
+      const n = ['input_tokens', 'cache_creation_input_tokens', 'cache_read_input_tokens', 'output_tokens'].reduce((sum, k) => sum + (Number(u[k]) || 0), 0)
+      const id = e.message?.id ?? e.uuid ?? messages.size
+      if (n > 0) messages.set(id, Math.max(n, messages.get(id) ?? 0))
     }
-    return seen ? total : '?'
+    return messages.size ? [...messages.values()].reduce((a, b) => a + b, 0) : '?'
   } catch {
     return '?'
   }
