@@ -59,6 +59,7 @@
  *                                          not consumed yet); the run resumes the plan
  *   node scripts/orch-state.mjs disk       [--min <gb>]                     free disk vs orchestrator.minFreeDiskGb
  *   node scripts/orch-state.mjs clean      --run <name>                     the merge folder has no uncommitted file
+ *   node scripts/orch-state.mjs designs    --run <name> [--ok <S3,S4|all>] [--failed <S5> --note <text>]   the run's design cards
  *   node scripts/orch-state.mjs merge-main --run <name>                     after the run: main merged into the run branch and
  *                                          pushed; plan files and append-only files resolve themselves, any other
  *                                          conflict aborts and names the files
@@ -94,7 +95,7 @@ import { runProcesses, stopRunProcesses } from './lib/run-procs.mjs'
 import { heavyLockUse } from './lib/heavy-lock.mjs'
 import { agreementStats, stripLegacy, lessonParts, ruleLines, LESSON_ROLES } from './decision-log.mjs'
 import { isLegacy } from './lib/lesson-rules.mjs'
-import { failingLines, planWithoutNotes, triageForce, triageView, decisionsInView, mergePlanFile, decisionType, runNameProblem, PLAN_STATES, planBranch, planBranchProblem, startTier, humanItems, freeGb, formatReport, addedCodeFiles, uiCardProblem, watchLine, planLines, logQueryArgs, runLogRow, updateRunLog, parseRunLog, parseDecisionRows, trendOf, contextBudget, INJECTED_ROLES, askCard, ASK_ID_RE, scorecard, numberSelfDecided } from './lib/orch-run.mjs'
+import { failingLines, planWithoutNotes, triageForce, triageView, decisionsInView, mergePlanFile, decisionType, designCardsOf, runNameProblem, PLAN_STATES, planBranch, planBranchProblem, startTier, humanItems, freeGb, formatReport, addedCodeFiles, uiCardProblem, watchLine, planLines, logQueryArgs, runLogRow, updateRunLog, parseRunLog, parseDecisionRows, trendOf, contextBudget, INJECTED_ROLES, askCard, ASK_ID_RE, scorecard, numberSelfDecided } from './lib/orch-run.mjs'
 import { selfDecidedSection } from './lib/ask-advisor.mjs'
 import { measureRun, measureLines } from './lib/run-measure.mjs'
 import { isAppendOnlyFile, resolveAppendOnly, mergeMainIntoRun } from './lib/plan-merge.mjs'
@@ -162,7 +163,9 @@ const FLAGS = new Set(['from', 'run', 'started', 'plans', 'plan', 'state', 'roun
   // the plan-file change record (plan-changed) and the park branch a resumed plan is cut from (worktree, plan-info)
   'commit', 'author', 'subject', 'diff-b64', 'warning-b64', 'from-branch',
   // `answer`: the option number the Human picked (or --text)
-  'choice'])
+  'choice',
+  // `designs`: the cards the Human confirmed (with --failed and --note for the others)
+  'ok'])
 const SWITCHES = new Set(['no-notes', 'reset-base', 'replace', 'keep-processes'])
 function parseArgs(argv) {
   const out = { _: [] }
@@ -1759,6 +1762,27 @@ const commands = {
     numberSelfDecided(status.selfDecided)
     writeStatus(run, status)
     emit({ ok: true, count: items.length, selfDecided: status.selfDecided.length })
+  },
+  // The design cards of a run (what people see that no approved mockup covers), and the Human's answers to them:
+  //   node scripts/orch-state.mjs designs --run <name> [--ok S3,S4 | --ok all] [--failed S5 --note "<what the Human wants>"]
+  // The merge guard holds the run's pull request while one has no ok; after a fix, the Human's ok closes a failed one.
+  designs() {
+    const run = runName()
+    const status = needStatus(run)
+    const cards = designCardsOf(status)
+    const ids = (v) => (v === undefined || v === true ? [] : String(v).toLowerCase() === 'all' ? cards.map((c) => c.id) : String(v).split(',').map((x) => x.trim().toUpperCase()).filter(Boolean))
+    const ok = ids(args.ok)
+    const failed = ids(args.failed)
+    const unknown = [...ok, ...failed].filter((id) => !cards.some((c) => c.id === id))
+    if (unknown.length) fail(`run ${run} has no design card ${unknown.join(', ')}`)
+    if (failed.length && (args.note === undefined || args.note === true)) fail('--failed needs --note "<what the Human wants instead>"')
+    for (const c of cards) {
+      if (failed.includes(c.id)) c.seen = { answer: 'failed', note: String(args.note).slice(0, 400), at: new Date().toISOString() }
+      else if (ok.includes(c.id)) c.seen = { answer: 'ok', at: new Date().toISOString() }
+    }
+    if (ok.length || failed.length) writeStatus(run, status)
+    const open = designCardsOf(status, { open: true })
+    emit({ ok: true, cards: cards.length, open: open.length }, cards.length ? cards.map((c) => `${c.id} plan ${c.plan} · ${c.seen?.answer ?? 'open'} · ${c.what}`) : ['no design cards'])
   },
   // Every decision (and repeat marker) of a run in one call: --b64 is the base64 of a JSON list; each item holds the
   // flags of one `decision` call as keys (plan, id, text, verdict, kind, confidence, rec, why — or plan, dup-of, text,

@@ -68,8 +68,9 @@ import { review, blocking, problemLine } from './lib/plan-review.mjs'
 import { mergePlan, orchState } from './lib/plan-merge.mjs'
 import { runOrder, unitsOf, afterPark, blockedBy, depGate } from './lib/run-order.mjs'
 import { createPool, measureRoom, roomProblem, ROOM_POLL_MS } from './lib/pc-room.mjs'
-import { mergePlanFile, planBranch, planBranchProblem, runNameProblem, startTier,humanOnlyAsk, ASK_KINDS, askCard, ASK_ID_RE, failingLines, NO_PLAN_FILE_NOTE, parseCalls } from './lib/orch-run.mjs'
+import { mergePlanFile, planBranch, planBranchProblem, runNameProblem, startTier, NO_MOCKUP, humanOnlyAsk, ASK_KINDS, askCard, ASK_ID_RE, failingLines, NO_PLAN_FILE_NOTE, parseCalls } from './lib/orch-run.mjs'
 import { readinessAsks } from './lib/readiness-asks.mjs'
+import { mockupState, uncovered } from './lib/mockups.mjs'
 import { splitBuilderChecks, DEFAULT_LIMITS, limitCheck, readState as readBuilderState, writeState as writeBuilderState } from './lib/builder-tests.mjs'
 import { ensureEnv, failingTree, depFolders, retryGit, dropScopeCommitsOnRef, repairWorktree, sleepSync } from './lib/orch-folders.mjs'
 
@@ -556,6 +557,7 @@ function parseArgs(argv) {
     else if (k === '--dry-run') o.dryRun = true
     else if (k === '--approve-asks') o.approveAsks = true
     else if (k === '--no-advisor') o.noAdvisor = true
+    else if (k === '--no-mockups') o.noMockups = true
     else if (k === '--lite') o.lite = true
     else if (k === '--concurrency') o.concurrency = Number(val())
     else if (k === '--db') o.db = val()
@@ -603,6 +605,10 @@ function lintPlan(nnn, path, runBranch, { statuses = null, opts = null, runPlans
   // Shown, not a refusal: the seed's starter defaults are all `proposed`, and a proposed default changes no check.
   const unanswered = unansweredProposed(text, readContract(ROOT))
   lines.push(`defaults: ${unanswered.length ? unanswered.join(' · ') : 'ok'}`)
+  // The look (docs/agent/mockups.md): never a problem of the plan; a waiting one is part of the run's one question.
+  const mock = mockupState(ROOT, text)
+  const mockWaits = ['missing', 'bad', 'waiting', 'changed'].includes(mock.state)
+  lines.push(`mockups: ${mock.state}${mock.state === 'none' ? ` — ${mock.none}` : mock.problems.length ? ` — ${mock.problems.join('; ')}` : ''}`)
   for (const mode of ['deps', 'arch', 'tags']) {
     const r = node('scope-check.mjs', [`--${mode}`, `--plan=${path}`])
     const line = lastLine(r.out) || `exit ${r.status}`
@@ -694,7 +700,7 @@ function lintPlan(nnn, path, runBranch, { statuses = null, opts = null, runPlans
     always = liteChecks(always, { drop, mirror: mirrorLines, related })
     lines.push(`lane: lite${liteWhy.length ? ` — ${liteWhy.length} lite limit problem(s)` : ''} · gate: ${checks.join(' · ')} · ${LITE_FIX_ROUNDS} fix round, then ${PROMOTE}`)
   }
-  return { nnn, path, asks: executionAsks(text), lite, askedPaths: approved ? ra.paths : [], readinessByAdvisor: advisorYes, mirror: lite ? [] : mirror, always, own, title: (/^#\s+(.*)$/m.exec(text)?.[1] ?? '').trim(), branch, lines, problems, notes, dropped, checks, scope: extractScopeGlobs(text.replace(/\r\n/g, '\n')) ?? [], start: startTier(text), reviewerMode: opt.reviewerMode, ready: problems.length === 0 }
+  return { nnn, path, mockups: { state: mock.state, waits: mockWaits, rows: mock.rows, covers: mock.covers }, asks: executionAsks(text), lite, askedPaths: approved ? ra.paths : [], readinessByAdvisor: advisorYes, mirror: lite ? [] : mirror, always, own, title: (/^#\s+(.*)$/m.exec(text)?.[1] ?? '').trim(), branch, lines, problems, notes, dropped, checks, scope: extractScopeGlobs(text.replace(/\r\n/g, '\n')) ?? [], start: startTier(text), reviewerMode: opt.reviewerMode, ready: problems.length === 0 }
 }
 
 /**
@@ -796,6 +802,20 @@ export function writeAsk(runDir, { nnn, kind, humanOnly, question, options, reco
   return ask
 }
 /** The ask ids of one plan in a run's folder. */
+function askKindOf(runDir, id) {
+  try { return JSON.parse(readFileSync(join(runDir, 'asks', `${id}.json`), 'utf8')).kind } catch { return '' }
+}
+/**
+ * The cards of a merged plan: what people see that it changed and no approved mockup covers, one per page, found from the
+ * merge itself and not from the builder's word. `mockups` is lintPlan's (the approval as it was when the run started).
+ */
+export function designCards({ nnn, files, mockups, settings }) {
+  return uncovered(files, mockups?.covers ?? [], settings).map(({ where, files: list }) => ({
+    plan: nnn, kind: 'design', what: `${NO_MOCKUP} ${where} — changed: ${list.join(', ')}`.slice(0, 580),
+    why: mockups?.state === 'approved' ? 'no approved mockup of the plan covers it' : mockups?.state === 'none' ? 'the plan says it needs no mockup' : 'the plan had no approved mockup when the run started',
+    undo: `git checkout origin/${MAIN} -- ${list.join(' ')} on the run branch`.slice(0, 380),
+  }))
+}
 function asksOf(runDir, nnn) {
   const dir = join(runDir, 'asks')
   return existsSync(dir) ? readdirSync(dir).map((f) => f.replace(/\.json$/, '')).filter((id) => ASK_ID_RE.test(id) && id.startsWith(`${nnn}-`)) : []
@@ -1016,7 +1036,16 @@ async function main() {
   const preJson = orchJson(pre.out) ?? { ok: pre.status === 0, problems: [lastLine(pre.out)] }
   for (const line of pre.out.split(/\r?\n/).filter((l) => /^(OK|FAIL|SKIP|WARN|PARK)\b/.test(l.trim()))) say(`PREFLIGHT ${line.trim()}`)
   const notReady = all.filter((n) => !lint[n].ready)
-  const refusal = !all.length && !finalOnly ? null : finalOnly ? (preJson.ok !== true ? `preflight: ${(preJson.problems ?? []).join('; ')}` : null) : unguarded ? unguarded : notReady.length ? `plan(s) not ready: ${notReady.join(', ')}` : preJson.ok !== true ? `preflight: ${(preJson.problems ?? []).join('; ')}` : null
+  // Mockups still waiting are one question, asked before the run starts. Once it has started (a relaunch, a plan added on
+  // the way) nothing waits for a design: what no approved mockup covers is a card at the end.
+  const lookWaits = all.filter((n) => lint[n].mockups.waits)
+  const askLook = lookWaits.length > 0 && !o.noMockups && prevRun === null
+  if (askLook) {
+    say(`MOCKUPS WAITING: ${lookWaits.map((n) => `${n} (${lint[n].mockups.state})`).join(', ')}`)
+    say(`  show them: node scripts/mockups.mjs show --plan ${lookWaits.map((n) => lint[n].path).join(',')}`)
+    say('  the Human replies: designs ok | run without mockups (then start with --no-mockups: they are cards at the end)')
+  } else if (lookWaits.length) say(`MOCKUPS: ${lookWaits.join(', ')} build without an approved mockup — each change people see is a card at the end`)
+  const refusal = !all.length && !finalOnly ? null : finalOnly ? (preJson.ok !== true ? `preflight: ${(preJson.problems ?? []).join('; ')}` : null) : unguarded ? unguarded : notReady.length ? `plan(s) not ready: ${notReady.join(', ')}` : preJson.ok !== true ? `preflight: ${(preJson.problems ?? []).join('; ')}` : askLook ? `mockups wait for the Human: ${lookWaits.join(', ')}` : null
   if (o.dryRun) {
     // A plan that would park (not ready, or a preflight park): what that park would skip, and what still runs.
     const early = preJson.parkPlans && typeof preJson.parkPlans === 'object' ? preJson.parkPlans : {}
@@ -1369,7 +1398,10 @@ async function main() {
      * run's own { kind, question, options? }.
      */
     const ask = (reason, q, extra = {}) => {
-      if (asksOf(runDir, nnn).length >= ASK_MAX) return park(`${reason} (asked ${ASK_MAX} times in this run)`)
+      // A design never parks a plan: its questions, which the run answers itself, do not count here. A builder that only
+      // repeats one is stuck, and that is a technical stop.
+      const kinds = asksOf(runDir, nnn).map((id) => askKindOf(runDir, id))
+      if (kinds.filter((k) => k !== 'design').length >= ASK_MAX || kinds.length >= 2 * ASK_MAX) return park(`${reason} (asked ${ASK_MAX} times in this run)`)
       const files = info?.branch ? git(ROOT, 'diff', '--name-only', `origin/${RUN_BRANCH}...${info.branch}`).out.split('\n').filter(Boolean).slice(0, 30) : []
       park(reason, { quiet: true })
       const stated = q.stated !== false
@@ -1732,6 +1764,10 @@ async function main() {
             if (w) decided({ plan: nnn, kind: 'test changed — fewer checks?', what: `${f}: ${w.before} → ${w.after} checks${w.added ? `, ${w.added} skip/only/todo added` : ''}`, why: 'an existing test the plan changed now checks less; it may be right (an old check removed on purpose) or a test bent to pass', undo: `read the diff: git diff ${m.sha.slice(0, 8)}^1 ${m.sha.slice(0, 8)} -- ${f}` })
           }
           showDesigns(nnn, ctx, mergeFolder)
+          // -z: a name with letters outside ASCII comes as it is, not quoted.
+          const changed = git(mergeFolder, 'diff', '--name-only', '--no-renames', '-z', `${m.sha}^1`, m.sha)
+          if (changed.status === 0) for (const card of designCards({ nnn, files: changed.out.split('\0').filter(Boolean), mockups: l.mockups })) decided(card)
+          else if (l.mockups.state !== 'off') decided({ plan: nnn, kind: 'design', what: `${NO_MOCKUP} the files plan ${nnn} changed could not be listed — look at its pages`, why: 'git diff failed', undo: '' })
           return { nnn, state: 'merged', sha: m.sha, round: ctx.round, tier: ctx.tier }
         }
         if (m.pin) return park(m.why)
@@ -1874,6 +1910,7 @@ async function main() {
     }
     writeFileSync(join(runDir, 'asks', `${ask.id}.answer.json`), `${JSON.stringify({ by: 'advisor', option: advice.option, at: nowIso() }, null, 2)}\n`)
     if (ask.kind === 'scope') use.granted += paths.length
+    else if (ask.kind === 'design') { /* never counted: a design does not use up the plan's answers */ }
     else use[ask.kind] = (use[ask.kind] ?? 0) + 1
     advisorUse.set(nnn, use)
     const undo = /^park:/i.test(advice.option) ? `${advice.undo} — the work is kept on park/${RUN}-${nnn}` : /^retry:/i.test(advice.option) ? `${advice.undo}; the first attempt is kept on park/${RUN}-${nnn}` : advice.undo
@@ -2852,6 +2889,8 @@ export function builderPrompt({ RUN, RUN_BRANCH, ctx, l, LESSONS, builderTests =
       LAYOUT: layout.length ? layout : undefined,
       // The project's look (reuse.designDoc) and the plan's page recipes with their pieces and states (reuse.pageRecipesDoc).
       DESIGN: design.DESIGN, PAGE_RECIPE: design.PAGE_RECIPE,
+      // The approved mockups (docs/agent/mockups.md), read from the main folder: this one may not hold them.
+      MOCKUPS: l.mockups?.state === 'approved' ? l.mockups.rows.map((r) => ({ page: r.page, file: join(ROOT, r.file).replace(/\\/g, '/'), covers: r.covers, does: r.does })) : undefined,
     }),
     ctx.answer ? `Your plan's question ${ctx.answer.id} was answered by the ${ctx.answer.by}: follow ANSWER.answer. It settles the stop that raised the question; the plan, its scope and the hard limits still hold.` : '',
     split.suites.length ? 'Never run a GATE_SUITES command (a whole test suite, lint): the shell hook refuses it and the gate runs it whole after you. Run only the tests of your own change (FOCUSED_TESTS lists them); list each GATE_SUITES entry in checksRun as not-run. A command that failed the same way three times is not run a fourth: return status "blocked" with its output.' : '',
@@ -2859,6 +2898,8 @@ export function builderPrompt({ RUN, RUN_BRANCH, ctx, l, LESSONS, builderTests =
     layout.length ? 'Follow every LAYOUT line: it says how that family must look at that breakpoint (phone, tablet, desktop …); a UI that breaks one is a failed check, not a style choice.' : '',
     design.DESIGN ? `Before you style anything, read DESIGN (${design.DESIGN}): its surfaces, engine classes and dialog rules are the look; where a later section of it overrides an earlier one, the later one holds.` : '',
     design.PAGE_RECIPE ? 'Build each page or panel the plan adds from its PAGE_RECIPE line: use the pieces it lists under "built from" (header, panels with their title row and actions, empty state) and give it every state it lists. A container with no title, content or actions is not a finished piece.' : '',
+    l.mockups?.state === 'approved' ? 'MOCKUPS are what the Human approved: open each file and build that look and what its controls do, from the project\'s own pieces and tokens, never by pasting its markup. A shared piece it draws differently from the app stays as the app has it.' : '',
+    l.mockups && l.mockups.state !== 'off' ? 'Never stop or ask for a design. When something people see has no approved mockup, or cannot be built as drawn, use the closest existing piece, go on, and say in decisions what you added and why (`behaviour: [design] …`): the Human sees it as a card at the end.' : '',
     ui ? uiSpecTask({ nnn: ctx.nnn, branch: ctx.info.branch, specCommand: UI_SPEC, seedCommand: UI_SEED, ...ui }) : '',
     `HARD LIMITS (the Human's; an open choice that would break one is a blocker, not a default): ${HARD_LIMITS.join(' ')}`,
     `Push with git push -u origin ${ctx.info.branch} — never a bare git push (the branch tracks its own remote branch, never the run branch).`,

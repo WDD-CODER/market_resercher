@@ -58,8 +58,8 @@
 import { existsSync, readFileSync, readdirSync, statfsSync } from 'fs'
 import { spawnSync } from 'child_process'
 import { resolve, dirname, join, isAbsolute } from 'path'
-import { fileURLToPath, pathToFileURL } from 'url'
-import { planGuardHits, guardParkReason } from './lib/plan-guard-scan.mjs'
+import { fileURLToPath } from 'url'
+import { commitGuards, planGuardHits, guardParkReason } from './lib/plan-guard-scan.mjs'
 import net from 'net'
 import { freeGb, runNameProblem, serverProblem, loginProblem, crossOriginProblem, watchModeProblem } from './lib/orch-run.mjs'
 import { findOpenPlan } from './lib/plan-paths.mjs'
@@ -342,24 +342,12 @@ const park = (nnn, why) => {
   results.push({ name: `plan ${nnn}`, status: 'PARK', why })
 }
 
-// The project's commit guards (scripts/pre-commit-*.mjs that export scanGuardText), run over the code each plan
-// prescribes: a plan that asks for a line a guard refuses is parked with the guard's rule and line.
-async function commitGuards() {
-  const dir = join(root, 'scripts')
-  const names = existsSync(dir) ? readdirSync(dir).filter((f) => /^pre-commit-[\w-]+\.mjs$/.test(f)).sort() : []
-  const guards = []
-  for (const name of names) {
-    try {
-      const mod = await import(pathToFileURL(join(dir, name)).href)
-      if (typeof mod.scanGuardText === 'function') guards.push({ name, scan: mod.scanGuardText })
-    } catch { /* a guard that cannot be loaded is the commit hook's business */ }
-  }
-  return guards
-}
+// The project's commit guards, run over the code each plan prescribes: a plan that asks for a line a guard refuses is
+// parked with the guard's rule and line.
 async function planGuards() {
   const plans = planNumbers()
   if (!plans.length) return
-  const guards = await commitGuards()
+  const guards = (await commitGuards(join(root, 'scripts'))).map(({ name, mod }) => ({ name, scan: mod.scanGuardText }))
   if (!guards.length) return skip('plan guards', 'no commit guard exports scanGuardText')
   let parked = 0
   for (const nnn of plans) {

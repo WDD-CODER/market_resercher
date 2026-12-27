@@ -2,9 +2,8 @@
   "kit": {
     "version": "3.14.0"
   },
-  "source": "github:WDD-CODER/ai-workflow-kit",
-  "ref": "v3.14.0",
-  "commit": "0c6e02d779880697d3caf93debb0263147e044e3",
+  "source": "local:../../Cursor/kit-latest",
+  "commit": "ae7669a5a8a9bfaa23ea6a1829aaa5e1145430e2",
   "packs": [
     "angular",
     "node-express"
@@ -79,7 +78,7 @@
       "source": "core/.claude/commands/cleanup.md"
     },
     ".claude/commands/commands.md": {
-      "sha256": "18fee39fe29e8a7c528fe2377a33faaabb41eedc9a1d4c88c2a787543fccef2d",
+      "sha256": "0ff78953c1c62043ed24312265f791d181a47cc90aff95321f2bc9f92e6ab1e2",
       "kind": "managed",
       "source": "core/.claude/commands/commands.md"
     },
@@ -123,18 +122,23 @@
       "kind": "managed",
       "source": "core/.claude/commands/kit-feedback.md"
     },
+    ".claude/commands/map.md": {
+      "sha256": "ea36eb7f4b862a01874bda721df4f85e70bb17a85081af9b2ac57a0ad2a8040d",
+      "kind": "managed",
+      "source": "core/.claude/commands/map.md"
+    },
     ".claude/commands/orchestrate-lite.md": {
       "sha256": "76cb01c6fa59fa073c3f41661552655548d633ef1ec9d5039c59ff2897724494",
       "kind": "managed",
       "source": "core/.claude/commands/orchestrate-lite.md"
     },
     ".claude/commands/orchestrate.md": {
-      "sha256": "aff853e93601da5da9d316050bbcff4bdaf17126b4f761e50b138b9e436cb208",
+      "sha256": "e8bf12105bf32ecb62d39f541687681e1b86b1464bcbf9f9a36c044a7615052d",
       "kind": "managed",
       "source": "core/.claude/commands/orchestrate.md"
     },
     ".claude/commands/plan.md": {
-      "sha256": "31abfb93e98c757919ef5f7af0cad41fb741d7c931d5c9e78d67edc535a86f68",
+      "sha256": "d471f0bdda60434de622e467128dd94a708fb0322dd4b9d139331649184accdb",
       "kind": "managed",
       "source": "core/.claude/commands/plan.md"
     },
@@ -193,11 +197,6 @@
       "kind": "managed",
       "source": "core/.claude/commands/workflow-report.md"
     },
-    ".claude/instructions/validation-checklist.md": {
-      "sha256": "14f936625beee4d1c362809d706bb6e53ca6caca1be502bd589d859479ab2341",
-      "kind": "managed",
-      "source": "core/.claude/instructions/validation-checklist.md"
-    },
     ".claude/prompts/deploy-angular-github.md": {
       "sha256": "9a827caf2741f333da58b2697acc7bc8a7626a739f316a8f66d4a40ad7d3aa3d",
       "kind": "managed",
@@ -214,7 +213,7 @@
       "source": "core/.claude/references/lite-plan-template.md"
     },
     ".claude/references/prd-template.md": {
-      "sha256": "0bba6d116cb0a5d8256a91894d27d911a6878459bf9d41926195a814f84e06ae",
+      "sha256": "be8fc230cc24f063820195ee4a78acf7b23c5b204e533be73faa8cac167b18f0",
       "kind": "managed",
       "source": "core/.claude/references/prd-template.md"
     },
@@ -274,7 +273,7 @@
       "source": "core/.claude/skills/product-defaults/SKILL.md"
     },
     ".claude/skills/save-plan/SKILL.md": {
-      "sha256": "2c92d79ab2764adbf72d86017fc0ccf4d04ecc27a14e1fe3cefabee194a1d5e5",
+      "sha256": "306ddd8017bf77ecb2a1409c7e23382c1a5c59e9cb430aff36c5dd30d5ef2dd2",
       "kind": "managed",
       "source": "core/.claude/skills/save-plan/SKILL.md"
     },
@@ -509,7 +508,7 @@
       "source": "core/.husky/pre-commit"
     },
     ".husky/pre-push": {
-      "sha256": "c41259b28dbe967ba29ee9f44ff8898698489171751ba7e54816e3011b29ddf1",
+      "sha256": "88c7e9b04318cd43b3397b85ee8e50e44611de8deedcc4011449ab5cb5ba159e",
       "kind": "managed",
       "source": "core/.husky/pre-push"
     },
@@ -668,13 +667,18 @@
       "kind": "managed",
       "source": "core/docs/agent/local-ci.md"
     },
+    "docs/agent/mockups.md": {
+      "sha256": "c886acf89a14f39e1a4ea05573817373e00612ae0462b0c29682342c0443524a",
+      "kind": "managed",
+      "source": "core/docs/agent/mockups.md"
+    },
     "docs/agent/model-routing.md": {
       "sha256": "409e4b4b5f8eba609d1fc8ccdaf83d8b4ede178ce5f54ab15f3120aa4751d87a",
       "kind": "managed",
       "source": "core/docs/agent/model-routing.md"
     },
     "docs/agent/orchestrator.md": {
-      "sha256": "baf6102a28b7d6146cb1be099a9ec565d4e5a00ce50e8beda47a34799942ea8c",
+      "sha256": "18fa9214fc1c5e9f8c9ea17b4f17c6274e1a0520680775ad4a970b9422faeb36",
       "kind": "managed",
       "source": "core/docs/agent/orchestrator.md"
     },
@@ -724,7 +728,7 @@
       "source": "core/docs/agent/styleqa.md"
     },
     "docs/agent/workflow-map.md": {
-      "sha256": "1ee20434b2ce796bec4836cdcde10220a92394177e4b333ba60d02192613d137",
+      "sha256": "b6b06a8be18876254a1cafa6edebcb7cfedee23dc6f4d2544448e351aad836f2",
       "kind": "managed",
       "source": "core/docs/agent/workflow-map.md"
     },
@@ -1089,7 +1093,7 @@
       "source": "core/scripts/lib/affected-tests.mjs"
     },
     "scripts/lib/ask-advisor.mjs": {
-      "sha256": "8a8fb44dd1825f342b20bd1b1cde18f5c920cca2f96b47641619065a9aed0405",
+      "sha256": "3231a6c977c141882b0910724220af1d8b3c0f252fcacafe7ca8cf87cdc11eba",
       "kind": "managed",
       "source": "core/scripts/lib/ask-advisor.mjs"
     },
@@ -1189,7 +1193,7 @@
       "source": "core/scripts/lib/gate-select.mjs"
     },
     "scripts/lib/guard.mjs": {
-      "sha256": "7ed6902795d31ac82709fd6417d37e58729a74ab2310bc2f3689072bce359d7b",
+      "sha256": "df23cbd1175ed3ba0ad43dbe6d393a19fe58248c80e7817d7187053390052131",
       "kind": "managed",
       "source": "core/scripts/lib/guard.mjs"
     },
@@ -1219,9 +1223,14 @@
       "source": "core/scripts/lib/local-ci.mjs"
     },
     "scripts/lib/merge-guard.mjs": {
-      "sha256": "a3eadb3828afede20fe2436869f5d76529dba44cc331520576a3550433e93f41",
+      "sha256": "715ce9eb224035c958aed80d044978609deeeb67019f1cfddbfcf5981bd1d1fe",
       "kind": "managed",
       "source": "core/scripts/lib/merge-guard.mjs"
+    },
+    "scripts/lib/mockups.mjs": {
+      "sha256": "1e5f5251fcc34a01f59d3407c6b7d121c59169024a647c74d532e001d90c6961",
+      "kind": "managed",
+      "source": "core/scripts/lib/mockups.mjs"
     },
     "scripts/lib/new-design-notice.mjs": {
       "sha256": "9afef6814d526b09b9d23673716e41cdd95759cba983d592ba24526511f48710",
@@ -1239,7 +1248,7 @@
       "source": "core/scripts/lib/orch-folders.mjs"
     },
     "scripts/lib/orch-run.mjs": {
-      "sha256": "5de3d9487cb75b45007aaed9a905aac4e55eb56ac0389808eeed16cfd960e21d",
+      "sha256": "e9b3383b3b77f47ca0df195c8362a0fb205aec7cd44568baa19a4a8d2b84194a",
       "kind": "managed",
       "source": "core/scripts/lib/orch-run.mjs"
     },
@@ -1274,17 +1283,17 @@
       "source": "core/scripts/lib/plan-graph.mjs"
     },
     "scripts/lib/plan-guard-scan.mjs": {
-      "sha256": "7debb42700ed89756e47fa4b94a3e737b99e016174c134e7c0be874162d094b9",
+      "sha256": "65b2c51414480c04a2628a5cd41b1087fc370da6b7965c25d99fde0e27e78a15",
       "kind": "managed",
       "source": "core/scripts/lib/plan-guard-scan.mjs"
     },
     "scripts/lib/plan-merge.mjs": {
-      "sha256": "d81876bfcbaa22f3e6bde8d3a41690283f301e803db053948012b5a4b06b779b",
+      "sha256": "5363309329b95b11cc99ce77925098fe5d978d5230863d29cfb1a5cd89855ec8",
       "kind": "managed",
       "source": "core/scripts/lib/plan-merge.mjs"
     },
     "scripts/lib/plan-paths.mjs": {
-      "sha256": "97e2bac7abbd31fdc9431b18166bcb17b6a3505e69594bb738ad2a8bd4bb9eeb",
+      "sha256": "3340d5cdfa582a6fd1ecdba28015424a476c3379ce71241c434419e7e758973f",
       "kind": "managed",
       "source": "core/scripts/lib/plan-paths.mjs"
     },
@@ -1439,9 +1448,14 @@
       "source": "core/scripts/local-ci.mjs"
     },
     "scripts/local-excludes.mjs": {
-      "sha256": "5673ee0e29cd7a0fab583e21e9577aed319cd726605cada9401ac76ef89ded22",
+      "sha256": "bbe68d6147e8984f936d1fa6a813d06a909d450bf674d74a43c331442130c0f3",
       "kind": "managed",
       "source": "core/scripts/local-excludes.mjs"
+    },
+    "scripts/mockups.mjs": {
+      "sha256": "d8b7928585ffcf6600b76431ce83f9a4f80c1bd32bbd2af4fe6fb52e7f842d3b",
+      "kind": "managed",
+      "source": "core/scripts/mockups.mjs"
     },
     "scripts/next-plan-number.mjs": {
       "sha256": "755f1ca9a2c733f4706d72c3844a96d7122fecd840704ec3201e50483f81bf20",
@@ -1449,12 +1463,12 @@
       "source": "core/scripts/next-plan-number.mjs"
     },
     "scripts/orch-preflight.mjs": {
-      "sha256": "7c2ffc0741fade380db78ae4e100abf61f87dd771c078d1f6c1216efb0b664ef",
+      "sha256": "43cbfd76e7c4f3dca86e86ac8100d9ed06f0eed35de878ebed50a1d2c43ccdbc",
       "kind": "managed",
       "source": "core/scripts/orch-preflight.mjs"
     },
     "scripts/orch-state.mjs": {
-      "sha256": "b88fcc46a6ee3e04ca3116c9e49a2189eedc3d84979380ef99eb827877524f98",
+      "sha256": "35f1d6a884824414519a8b9c193802475847af30496d7fcf0f2fc7069bd9939b",
       "kind": "managed",
       "source": "core/scripts/orch-state.mjs"
     },
@@ -1514,7 +1528,7 @@
       "source": "core/scripts/pre-commit-secret-scan.mjs"
     },
     "scripts/pre-commit-security-grep.mjs": {
-      "sha256": "c36eb001a4facd1dadd336b963bdb9dd533e2f853f8904d119c5bd8d5365f2d1",
+      "sha256": "32194741fe9ebedbdf657a7128b5c4d90aa377f091576d239d7529c85fcfdf2f",
       "kind": "managed",
       "source": "packs/angular/scripts/pre-commit-security-grep.mjs"
     },
@@ -1554,19 +1568,14 @@
       "source": "core/scripts/reuse-scan.mjs"
     },
     "scripts/run-asks-hook.mjs": {
-      "sha256": "d1a092fd88844215d5c4f608ffcfc63f2403b1ebbf949fe1266ccf42115df70d",
+      "sha256": "92205981a3bd992f83e8e78a50571d99d0e7d7f230c3d7f79cd74a9150abdfb6",
       "kind": "managed",
       "source": "core/scripts/run-asks-hook.mjs"
     },
     "scripts/run-plans.mjs": {
-      "sha256": "65a26b477523a9d4b0f2d7daa9cea5d7194aac5b719d134e757e852d3ac36f88",
+      "sha256": "237140946194b1ff199883f018b4fbf2950fafbad8a779e3aecbccb143ea403e",
       "kind": "managed",
       "source": "core/scripts/run-plans.mjs"
-    },
-    "scripts/run-python.sh": {
-      "sha256": "b89ab7652bde31489a733fe8a1cd309f423726877f0ea32ed7949ace9a5417cd",
-      "kind": "managed",
-      "source": "core/scripts/run-python.sh"
     },
     "scripts/run-restarter-schedule.ps1": {
       "sha256": "f18d6af6b8bf5cae11224da6c3a86c7cebd061323962d6232d03dcb7643d85e4",
@@ -1584,7 +1593,7 @@
       "source": "core/scripts/run-supervisor.mjs"
     },
     "scripts/scope-check.mjs": {
-      "sha256": "98b71231944e9b9025f9b8e98abd668ffb22d2c8660d9b36ecc3edede879dd97",
+      "sha256": "c1e1d73896e9142ce47e3198a78c60607441ab4fd97988e97f5d24bc913f059e",
       "kind": "managed",
       "source": "core/scripts/scope-check.mjs"
     },
@@ -1609,14 +1618,9 @@
       "source": "core/scripts/scout/render.mjs"
     },
     "scripts/session-lock.sh": {
-      "sha256": "cdb12ee087929b92bbdb7f2151a99c1d4f1697de62cdcbf5d373934db9478d0d",
+      "sha256": "89d079a4f96c99044c10e2d299fbe36e39d4a34d4b320af23a9849fe37da67af",
       "kind": "managed",
       "source": "core/scripts/session-lock.sh"
-    },
-    "scripts/session-manifest-hook.py": {
-      "sha256": "a7165d3eb4bc55dba5f74b564113632bf14898a1792731276941f00e0955ad4f",
-      "kind": "managed",
-      "source": "core/scripts/session-manifest-hook.py"
     },
     "scripts/session-manifest-ship.py": {
       "sha256": "142bae278c84bf8ff3400d59dba2dfe1649b4352adbf83cf27481294b97e266a",
@@ -1629,7 +1633,7 @@
       "source": "core/scripts/session-startup.sh"
     },
     "scripts/ship-prep.mjs": {
-      "sha256": "de21edf61033763863479ffcf01672ef14e81bbab145b6d1a07838e894de93bf",
+      "sha256": "672d22705b4263a1c63ac740484d5d9e972c5b0f604895b8d3b47606f847a90e",
       "kind": "managed",
       "source": "core/scripts/ship-prep.mjs"
     },
@@ -1737,6 +1741,16 @@
       "sha256": "534d2c26b8011e650daeb57d478de4de744131c80a37537d054b8a7d71d3ea3f",
       "kind": "managed",
       "source": "core/scripts/todo-query.mjs"
+    },
+    "scripts/workflow-map/build.mjs": {
+      "sha256": "1c46e1b2b8a4861100e823cbbd0b0dd5d355186296277c94d6acd19d13c910ef",
+      "kind": "managed",
+      "source": "core/scripts/workflow-map/build.mjs"
+    },
+    "scripts/workflow-map/page-template.html": {
+      "sha256": "3cd1e546c11d47124a5af151ab54b094afd1cb39ac7e71f7ab6dd216d5a56d02",
+      "kind": "managed",
+      "source": "core/scripts/workflow-map/page-template.html"
     },
     "scripts/worktree-clean.mjs": {
       "sha256": "3accf65448ce280252f316ec0364b28460da219e6198cbc5dbd25daf6604dbd3",
