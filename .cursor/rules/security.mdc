@@ -1,0 +1,5 @@
+---
+globs: "{src/app/core/guards/**,src/app/core/interceptors/**,server/middleware/**,server/routes/auth.js}"
+alwaysApply: false
+---
+Follow `docs/agent/standards-security.md`.

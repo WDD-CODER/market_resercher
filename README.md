@@ -12,7 +12,6 @@ Angular frontend at the repo root, Express API in `server/`. Workflow: `README_W
 Install dependencies once, from the repo root:
 
 ```powershell
-cd "C:\coding projects\ag\market_resercher"
 pnpm install
 pnpm --dir server install
 ```

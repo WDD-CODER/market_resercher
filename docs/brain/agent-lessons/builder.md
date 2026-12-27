@@ -1,0 +1,2 @@
+# Lessons — builder
+Lessons for the builder role in this project, one per line (`- L<n>: <lesson> — role — scope — signal — source — added — why`), proposed from counts — the same cause 3 times in 2 runs, or one ✗ grade — never from one event, and added with `node scripts/decision-log.mjs lessons --add`. Scope `-` is read in every plan (at most 1,600 characters); a scoped line only by plans whose files it meets.
