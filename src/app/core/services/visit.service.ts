@@ -257,7 +257,7 @@ export class VisitService {
       this.failures = 0
       this.accept(entry, sending.mutationId, saved.revision, saved.updatedAt)
     } catch (error) {
-      this.reject(entry, error as HttpErrorResponse)
+      this.reject(entry, sending.mutationId, error as HttpErrorResponse)
     }
     this.busy = false
     this.publish()
@@ -277,7 +277,7 @@ export class VisitService {
     if (entry.copy.sent && entry.id !== this.openId) this.forget(entry.id, entry.known)
   }
 
-  private reject(entry: Entry, error: HttpErrorResponse): void {
+  private reject(entry: Entry, mutationId: string, error: HttpErrorResponse): void {
     if (this.entries.get(entry.id) !== entry) return
 
     if (error.status === 0 || error.status >= 500) {
@@ -310,7 +310,10 @@ export class VisitService {
       this.deletedElsewhere_.set(true)
       void this.router.navigateByUrl('/')
     } else {
-      entry.refused = true
+      // The refused content is never sent again; an answer given since then is.
+      entry.copy = { ...entry.copy, sending: undefined }
+      entry.refused = entry.copy.mutationId === mutationId
+      this.writeIfMine(entry)
     }
   }
 }

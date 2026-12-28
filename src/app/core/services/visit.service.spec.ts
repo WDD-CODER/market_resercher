@@ -211,6 +211,36 @@ describe('VisitService', () => {
     expect(puts().length).toBe(0)
   })
 
+  it('a refused save is not sent again; the next change is', async () => {
+    await open()
+    answer('too long')
+    await wait(400)
+    const first = onePut()
+    await refused(first, 400)
+    expect(service.saveState()).toBe('offline')
+    await wait(60000)
+    expect(puts().length).toBe(0)
+
+    answer('short')
+    await wait(400)
+    const next = onePut()
+    expect(body(next).visit.business.name).toBe('short')
+    expect(body(next).mutationId).not.toBe(body(first).mutationId)
+    await saved(next, 2)
+    expect(service.saveState()).toBe('saved')
+  })
+
+  it('a change made while a refused save was on its way is sent', async () => {
+    await open()
+    answer('too long')
+    await wait(400)
+    const first = onePut()
+    answer('short')
+    await refused(first, 413)
+    await wait(400)
+    expect(body(onePut()).visit.business.name).toBe('short')
+  })
+
   it('the copy is removed after close when all is sent, and kept when not', async () => {
     await open()
     answer('a')
