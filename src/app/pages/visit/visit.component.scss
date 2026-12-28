@@ -1,0 +1,23 @@
+:host {
+  display: flex;
+  flex-direction: column;
+
+  min-block-size: 100vh;
+}
+
+.later {
+  display: grid;
+  justify-items: center;
+  gap: var(--space-l);
+
+  text-align: center;
+
+  padding: var(--space-xl);
+}
+
+.loading {
+  color: var(--color-mute);
+  text-align: center;
+
+  padding: var(--space-xl);
+}

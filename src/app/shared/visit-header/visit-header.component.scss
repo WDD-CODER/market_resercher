@@ -16,24 +16,6 @@ strong {
   overflow-wrap: anywhere;
 }
 
-.dots {
-  display: flex;
-  gap: var(--space-xs);
-}
-
-i {
-  inline-size: clamp(0.875rem, 4vw, 1.625rem);
-  block-size: 0.4375rem;
-
-  background: var(--color-line);
-
-  border-radius: var(--radius-pill);
-
-  &.done {
-    background: var(--color-done);
-  }
-}
-
 .saved {
   text-align: end;
 }

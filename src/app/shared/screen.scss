@@ -1,0 +1,13 @@
+/* The button row under a screen and the look of a button that cannot be pressed; add to a component's `styleUrls`. */
+.nav {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: var(--space-s);
+}
+
+button:disabled {
+  opacity: 0.5;
+  cursor: default;
+}

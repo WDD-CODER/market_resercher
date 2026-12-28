@@ -1,0 +1,18 @@
+<app-drawing id="wait" [size]="110" />
+<h1>{{ 'app.title' | t }}?</h1>
+<form (submit)="signIn($event)">
+  <label for="passcode">{{ 'login.passcode' | t }}</label>
+  <input
+    id="passcode"
+    type="password"
+    autocomplete="current-password"
+    [value]="passcode()"
+    (input)="onInput($event)"
+  />
+  <button type="submit" class="c-button c-button--primary" [disabled]="busy()">
+    {{ 'login.enter' | t }}
+  </button>
+</form>
+@if (error(); as key) {
+  <p class="error" role="alert">{{ key | t }}</p>
+}
