@@ -94,6 +94,7 @@ One heading per family, then bullet fields:
 - when: an action that asks first, such as deleting; call `ask(textKey)`
 - classes: .c-button
 - files: src/app/shared/confirm-dialog/confirm-dialog.component.ts
+- also: conflict-dialog (app-conflict-dialog) shares its stylesheet, for a choice between two named answers
 
 ### translate — All interface text
 
@@ -125,3 +126,16 @@ One heading per family, then bullet fields:
 - selector: VisitService
 - when: creating, opening, changing or closing a visit; answers stay on the tablet until the server has them
 - files: src/app/core/services/visit.service.ts, src/app/core/services/visit-copies.ts
+
+### visit-pages — login, visits, visit, business, hunt, choose
+
+- selector: app-visit
+- when: signing in, the list of visits and the first half of a visit; a later stage is a new page inside the visit shell
+- files: src/app/pages/visit/visit.component.ts, src/app/pages/login/login.component.ts, src/app/pages/visits/visits.component.ts, src/app/pages/visit/business/business.component.ts, src/app/pages/visit/hunt/hunt.component.ts, src/app/pages/visit/choose/choose.component.ts
+
+### screen-styles — screen, progress-dots, field
+
+- selector: .nav
+- when: the bottom buttons of a screen, its progress dots and a labelled field, shared by two or more screens
+- classes: .nav, .dots, .done
+- files: src/app/shared/screen.scss, src/app/shared/progress-dots.scss, src/app/shared/field.scss
