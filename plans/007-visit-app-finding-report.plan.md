@@ -63,7 +63,13 @@ A file outside the scope: STOP, name the file, the change and why, offer `approv
 - Dan edited the text and then changes a score: his text is not replaced without asking
 
 ## Reuse Check
-- none — built from the shared pieces of plan 002 — uses: .c-tile, .c-button, .c-band
+- review (.sheets, .card, .first, .points, .scores, .choice, .tapped) — family: visit-pages — rung: 3 — why: Dan's correction page inside the visit shell — uses: .c-button, .c-band, .nav
+- finding (.figures, .after, .how, .meeting) — family: visit-pages — rung: 3 — why: the customer's view inside the visit shell — uses: .c-button, .c-band, .nav
+- tasks (.columns) — family: visit-pages — rung: 3 — why: the sorted list inside the visit shell — uses: .c-button, .nav
+- report (.bar, .note) — family: visit-pages — rung: 3 — why: the printable page inside the visit shell — uses: .c-button, .c-band, .nav
+- calculation-table — family: visit-pages — rung: 3 — why: one table for the report and the finding's calculation dialog — uses: --color-line, --color-mute
+- .pick — family: process-path — rung: 3 — why: a step of the path can be tapped on the review — uses: --radius-l
+- .mute — family: screen-styles — rung: 3 — why: the quiet word of the finding and the report, written once — uses: --color-mute
 
 ## Adopt Check
 - none — why: the browser prints and copies by itself
@@ -75,11 +81,11 @@ A file outside the scope: STOP, name the file, the change and why, offer `approv
 
 ## Atomic Sub-tasks
 
-- [ ] T1: Dan can correct wording, scores and order before the customer looks — src/app/pages/visit/review/
-- [ ] T2: The customer sees one clear finding with an honest estimate — src/app/pages/visit/finding/
-- [ ] T3: Every task checked is sorted with a reason — src/app/pages/visit/tasks/
-- [ ] T4: A clean report can be saved as PDF or copied — src/app/pages/report/
-- [ ] T5: The two screen checks are written as short browser tests — e2e/finding.spec.ts
+- [x] T1: Dan can correct wording, scores and order before the customer looks — src/app/pages/visit/review/
+- [x] T2: The customer sees one clear finding with an honest estimate — src/app/pages/visit/finding/
+- [x] T3: Every task checked is sorted with a reason — src/app/pages/visit/tasks/
+- [x] T4: A clean report can be saved as PDF or copied — src/app/pages/report/
+- [x] T5: The two screen checks are written as short browser tests — e2e/finding.spec.ts
 
 ## Build details
 
@@ -115,3 +121,6 @@ Everything the other parts of the visit app own (`plans/001-visit-app.plan.md`, 
 ## Execution Notes
 
 - Human 2026-12-28: screens approved (`designs ok`). After the full plan and its seven packages were listed for approval, Dan asked to orchestrate and execute it overnight. The Planner split it into plans 001 to 009 so each part is checked and merged on its own.
+- Builder: the new specs were run before their code and failed (`Cannot find module './review.component'`). After the code, each touched spec file run alone: exit 0. `pnpm run build`: exit 0. `eslint` on the changed folders: exit 0.
+- Builder: `e2e/finding.spec.ts` (007-1, 007-2) is written, not run: no running app in this folder.
+- Builder: ESCALATE, scope. `kit-checks.mjs`: exit 1, seven findings, all `reuse-registry-missing-piece`: the rung 3 rows of `## Reuse Check` need lines in `docs/brain/component-families.md` (under `### visit-pages`: review, finding, tasks, report, calculation-table; under `### process-path`: `.pick`; under `### screen-styles`: `.mute`). Then `node scripts/inventory.mjs`. Offer: `approved: docs/brain/component-families.md, docs/brain/inventory.md`.

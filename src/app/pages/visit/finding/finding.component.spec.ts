@@ -1,0 +1,82 @@
+import { signal } from '@angular/core'
+import { TestBed } from '@angular/core/testing'
+import { templateFinding } from '@domain/finding'
+import { rank } from '@domain/rank'
+import { aBusiness, aVisit, anAnswer, theWorkedExample } from '@domain/test-data'
+import { Business, Problem, Visit } from '@models/visit.model'
+import { VisitService } from '@services/visit.service'
+import { FindingComponent } from './finding.component'
+
+describe('FindingComponent', () => {
+  async function render(business: Partial<Business> = {}, problem: Partial<Problem> = {}) {
+    const base = aVisit({
+      business: aBusiness(business),
+      problems: [theWorkedExample(problem)],
+      hunt: [anAnswer({ promptId: 'slow-reply' })],
+    })
+    const current = signal<Visit>({
+      ...base,
+      finding: templateFinding(rank(base.problems, base.business)),
+    })
+    TestBed.configureTestingModule({
+      providers: [
+        {
+          provide: VisitService,
+          useValue: { update: (change: (v: Visit) => Visit) => current.update(change) },
+        },
+      ],
+    })
+    const fixture = TestBed.createComponent(FindingComponent)
+    fixture.componentRef.setInput('visit', current())
+    await fixture.whenStable()
+    const page = fixture.nativeElement as HTMLElement
+    return { current, page, text: () => page.textContent!.replace(/\s+/g, ' ') }
+  }
+
+  it('shows the estimate, the money at stake and the runner-up not checked', async () => {
+    const { text } = await render()
+
+    expect(text()).toContain('הערכה')
+    expect(text()).toContain('11.5 עד 18 שעות')
+    expect(text()).toContain('1,400 עד 2,150 שקלים')
+    expect(text()).toContain('3,600 שקלים')
+    expect(text()).toContain('לקוחות שמחכים לתשובה (עוד לא נבדק)')
+  })
+
+  it('leaves out money without an hourly cost, and shows customers without a sale', async () => {
+    const { text } = await render({ hourlyCost: null, averageSale: null })
+
+    expect(text()).not.toContain('שקלים')
+    expect(text()).toContain('2 לקוחות')
+  })
+
+  it('leaves out the boxes without losses and without numbers', async () => {
+    const { page, text } = await render({}, { lossesLastMonth: null, casesPerMonth: null })
+
+    expect(text()).not.toContain('על הכף')
+    expect(text()).not.toContain('אפשר לחסוך')
+    expect(page.querySelectorAll('.figures article').length).toBe(1)
+  })
+
+  it('opens the calculation in a dialog', async () => {
+    const { page } = await render()
+
+    page.querySelector<HTMLButtonElement>('[data-action="how"]')!.click()
+
+    const dialog = page.querySelector('dialog')!
+    expect(dialog.open).toBeTrue()
+    expect(dialog.querySelector('tfoot')!.textContent).toContain('11.5 עד 18')
+    dialog.close()
+  })
+
+  it('stores the agreed date without counting it as an edit', async () => {
+    const { current, page } = await render()
+    const field = page.querySelector<HTMLInputElement>('[name="meeting"]')!
+
+    field.value = '2027-01-03T11:00'
+    field.dispatchEvent(new Event('change'))
+
+    expect(current().finding?.nextMeeting).toBe('2027-01-03T11:00')
+    expect(current().finding?.edited).toBeFalse()
+  })
+})

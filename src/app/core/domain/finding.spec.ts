@@ -1,6 +1,13 @@
-import { templateFinding } from './finding'
+import { Finding, Problem } from '@models/visit.model'
+import {
+  findingAt,
+  findingParts,
+  openedFinding,
+  rewrittenFinding,
+  templateFinding,
+} from './finding'
 import { rank } from './rank'
-import { aBusiness, aProblem, aStep, theWorkedExample } from './test-data'
+import { aBusiness, aProblem, aStep, aVisit, theWorkedExample } from './test-data'
 
 const findingOf = (...problems: ReturnType<typeof aProblem>[]) =>
   templateFinding(rank(problems, aBusiness()))
@@ -48,5 +55,54 @@ describe('templateFinding', () => {
 
   it('is null when the first problem has no step', () => {
     expect(findingOf(aProblem({ steps: [] }))).toBeNull()
+  })
+})
+
+describe('the finding of a visit', () => {
+  const visitOf = (over: Partial<Finding> = {}, ...problems: Problem[]) => {
+    const visit = aVisit({ problems: problems.length ? problems : [theWorkedExample()] })
+    const made = templateFinding(rank(visit.problems, visit.business))!
+    return { ...visit, finding: { ...made, ...over } }
+  }
+
+  it('keeps the step Dan tapped and the meeting while the text is not his', () => {
+    const visit = visitOf({ stepId: 'retype', nextMeeting: '2027-01-03T11:00' })
+
+    const finding = rewrittenFinding(visit)!
+
+    expect(finding.stepId).toBe('retype')
+    expect(finding.before).toBe('כתיבת ההצעה')
+    expect(finding.nextMeeting).toBe('2027-01-03T11:00')
+  })
+
+  it('leaves text Dan edited as it is when the visit is opened again', () => {
+    const visit = visitOf({ headline: 'שלי', edited: true })
+
+    expect(openedFinding(visit)).toEqual(visit.finding)
+  })
+
+  it('keeps his text and moves to a step that exists when his step is gone', () => {
+    const visit = visitOf({ headline: 'שלי', edited: true, stepId: 'gone' })
+
+    expect(openedFinding(visit)).toEqual(
+      jasmine.objectContaining({ headline: 'שלי', edited: true, stepId: 'lookup' }),
+    )
+  })
+
+  it('words a tapped step, or only moves the mark when the text is edited', () => {
+    expect(findingAt(visitOf(), 'chase')?.before).toBe('שליחה ומעקב')
+    expect(findingAt(visitOf({ headline: 'שלי', edited: true }), 'chase')).toEqual(
+      jasmine.objectContaining({ headline: 'שלי', stepId: 'chase', sources: ['chase'] }),
+    )
+  })
+
+  it('never lists the problem of the finding among the runners-up', () => {
+    const other = theWorkedExample({ id: 'other', title: 'אחרת', ease: 3, info: 3 })
+    const visit = visitOf({ problemId: 'problem' }, theWorkedExample(), other)
+
+    const parts = findingParts(visit)!
+
+    expect(parts.problem.id).toBe('problem')
+    expect(parts.later.map((entry) => entry.title)).toEqual(['אחרת'])
   })
 })

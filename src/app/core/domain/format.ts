@@ -13,6 +13,15 @@ export function formatMoney(n: number): string {
   return (Math.round(n / 50) * 50).toLocaleString('en-US')
 }
 
+/** The agreed date of the next meeting, from a date and time field: the day and the hour. */
+export function formatMeeting(local: string): string {
+  return new Date(local).toLocaleString('he-IL', {
+    weekday: 'long',
+    hour: '2-digit',
+    minute: '2-digit',
+  })
+}
+
 export function formatWait(minutes: number): string {
   if (minutes >= DAY_MINUTES) {
     const days = Math.round(minutes / DAY_MINUTES)

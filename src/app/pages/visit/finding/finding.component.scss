@@ -1,0 +1,125 @@
+:host {
+  display: grid;
+  flex: 1;
+  grid-template-columns: minmax(0, 1fr);
+  align-content: space-between;
+  gap: var(--space-m);
+}
+
+h1 {
+  justify-self: center;
+
+  max-inline-size: 20em;
+
+  text-align: center;
+  overflow-wrap: anywhere;
+
+  padding-inline: var(--space-m);
+}
+
+.figures {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr));
+  gap: var(--space-m);
+
+  padding-inline: var(--space-m);
+}
+
+article {
+  display: grid;
+  justify-items: start;
+  align-content: start;
+  gap: var(--space-xs);
+
+  background: var(--color-soft);
+  font-variant-numeric: tabular-nums;
+
+  padding: var(--space-l);
+  border-radius: var(--radius-l);
+}
+
+h2 {
+  color: var(--color-mute);
+  font-size: var(--fs-m);
+  font-weight: var(--fw-medium);
+}
+
+strong {
+  font-size: var(--fs-xl);
+  font-weight: var(--fw-bold);
+  line-height: 1.2;
+}
+
+.after {
+  font-size: var(--fs-l);
+  font-weight: var(--fw-medium);
+}
+
+.how {
+  min-block-size: var(--size-touch);
+
+  background: transparent;
+  text-decoration: underline;
+  text-underline-offset: 0.25em;
+
+  padding: 0;
+  border: 0;
+
+  cursor: pointer;
+}
+
+footer {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--space-m);
+
+  padding-block-end: var(--space-l);
+  padding-inline: var(--space-m);
+}
+
+.meeting {
+  position: relative;
+}
+
+/* the field only opens the tablet's picker; the button shows the date */
+input[type='datetime-local'] {
+  position: absolute;
+  inset-block-end: 0;
+  inset-inline-start: 0;
+
+  inline-size: 1px;
+  block-size: 1px;
+
+  padding: 0;
+  border: 0;
+
+  opacity: 0;
+}
+
+dialog {
+  overflow-y: auto;
+
+  inline-size: min(36rem, 100% - 2 * var(--space-m));
+  max-block-size: calc(100% - 2 * var(--space-m));
+
+  color: var(--color-ink);
+  background: var(--color-bg);
+
+  padding: var(--space-l);
+  border: 0;
+  border-radius: var(--radius-l);
+
+  box-shadow: var(--shadow-tile);
+
+  &::backdrop {
+    background: color-mix(in srgb, var(--color-ink) 40%, transparent);
+  }
+
+  app-calculation-table {
+    display: block;
+
+    margin-block-end: var(--space-m);
+  }
+}

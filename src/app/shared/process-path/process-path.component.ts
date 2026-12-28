@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, computed, inject, input } from '@angular/core'
+import { ChangeDetectionStrategy, Component, computed, inject, input, output } from '@angular/core'
 import { DrawingId, ProcessStep, StepKind, ToolId } from '@models/visit.model'
 import { TranslatePipe } from '../../core/pipes/translate.pipe'
 import { TranslationService } from '@services/translation.service'
@@ -54,6 +54,10 @@ export class ProcessPathComponent {
   highlightId = input<string | null>(null)
   /** The process is still being told: the path ends with "what happened next?". */
   open = input(false)
+  /** Each step can be tapped. */
+  selectable = input(false)
+
+  picked = output<string>()
 
   readonly items = computed<PathStep[]>(() => {
     const steps = this.steps()

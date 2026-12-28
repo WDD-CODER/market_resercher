@@ -1,0 +1,40 @@
+<h1>{{ 'tasks.title' | t }}</h1>
+
+<div class="columns">
+  @for (group of groups(); track group.id) {
+    <section [attr.data-group]="group.id" [attr.aria-label]="group.label | t">
+      <header>
+        <app-drawing [id]="group.drawing" [size]="48" />
+        <h2>{{ group.label | t }}</h2>
+      </header>
+      @for (task of group.tasks; track task.id) {
+        <article>
+          <h3>{{ task.name }}</h3>
+          <p>{{ task.reasonKey | t }}</p>
+          @if (task.hours; as hours) {
+            <strong>{{ 'tasks.hoursRange' | t: hours }}</strong>
+          }
+        </article>
+      } @empty {
+        <p>{{ 'tasks.none' | t }}</p>
+      }
+      @if (group.more) {
+        <p>{{ 'tasks.more' | t: { n: group.more } }}</p>
+      }
+    </section>
+  }
+</div>
+
+<div class="nav">
+  <button type="button" class="c-button" data-action="back" (click)="back.emit()">
+    {{ 'nav.back' | t }}
+  </button>
+  <button
+    type="button"
+    class="c-button c-button--primary"
+    data-action="report"
+    (click)="report.emit()"
+  >
+    {{ 'tasks.report' | t }}
+  </button>
+</div>
