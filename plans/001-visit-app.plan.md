@@ -223,6 +223,7 @@ question library, proposals, file upload, voice recording, several users.
 - Builder: a start of `server/src/index.js` without settings printed the two development lines and `GET /api/v1/health` → 200; `pnpm install --frozen-lockfile` in `server/` → done; `pnpm audit --prod` in `server/` → no known vulnerabilities.
 - Builder: `mongodb` is held at `^7` (8.0.0 needs Node 22.24, `server/package.json` allows 22.9). The Mongo stores have not run against a database: `MONGODB_TEST_URI` was not set.
 - Builder: ESCALATE, scope. `kit-checks.mjs` → exit 1: each of `session-store`, `visit-store`, `entity-types`, `passcode`, `validate-visit` (rung 4 in `## Reuse Check`) needs a new family heading in `docs/brain/component-families.md`, which the scope does not list. Offer: `approved: docs/brain/component-families.md, docs/brain/inventory.md`.
+- Builder (resume): question 001-1 answered `approved` by the advisor. Added the five family headings and ran `node scripts/inventory.mjs`. `kit-checks.mjs` → exit 0, `KIT_CHECKS: ok (9 checks)`.
 
 ## Design (approved by Dan on 2026-12-28)
 
