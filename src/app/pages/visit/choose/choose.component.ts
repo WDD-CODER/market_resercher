@@ -106,7 +106,7 @@ export class ChooseComponent {
     if (!picked.length) return
     this.visits.update((visit) => ({
       ...visit,
-      cursor: { ...visit.cursor, problem: 0, step: 0 },
+      cursor: { ...visit.cursor, problem: 0, step: 0, question: 'trigger' },
       problems: picked.flatMap((id) => {
         const kept = visit.problems.find((problem) => problem.promptId === id)
         const prompt = visit.prompts.find((entry) => entry.id === id)

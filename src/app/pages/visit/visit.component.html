@@ -16,6 +16,11 @@
     @case ('choose') {
       <app-choose [visit]="open" (back)="go('hunt')" (chosen)="go('dig')" />
     }
+    @case ('dig') {
+      @if (open.problems.length) {
+        <app-dig [visit]="open" (back)="go('choose')" (finished)="go('review')" />
+      }
+    }
     @default {
       <section class="later">
         <h1>{{ 'visit.notBuilt' | t }}</h1>
