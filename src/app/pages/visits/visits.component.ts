@@ -1,6 +1,7 @@
 import {
   ChangeDetectionStrategy,
   Component,
+  DestroyRef,
   computed,
   inject,
   signal,
@@ -16,6 +17,7 @@ import { VisitService } from '@services/visit.service'
 import { ConfirmDialogComponent } from '@shared/confirm-dialog/confirm-dialog.component'
 import { TranslatePipe } from '../../core/pipes/translate.pipe'
 import { STAGE_PROGRESS } from '../visit/stage-progress'
+import { AppUpdateService } from './app-update.service'
 
 interface Row {
   id: string
@@ -79,7 +81,17 @@ export class VisitsComponent {
     const passed = this.router.currentNavigation()?.extras.state?.['notice'] as TextKey | undefined
     if (passed) this.notice_.set(passed)
     else if (this.visits.deletedElsewhere()) this.notice_.set('visit.deletedElsewhere')
-    void this.load()
+    this.applyUpdateAfter(this.load())
+  }
+
+  /** A newer version of the app is applied here, unless the list was left or a visit is on its way. */
+  private applyUpdateAfter(loaded: Promise<void>) {
+    const updates = inject(AppUpdateService)
+    let left = false
+    inject(DestroyRef).onDestroy(() => (left = true))
+    void loaded.then(() =>
+      updates.apply(() => !left && !this.creating() && !this.router.currentNavigation()),
+    )
   }
 
   async load() {

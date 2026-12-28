@@ -3,6 +3,7 @@ import { Router, provideRouter } from '@angular/router'
 import { AuthService } from '@services/auth.service'
 import type { VisitSummary } from '@services/visit-api.service'
 import { VisitService } from '@services/visit.service'
+import { AppUpdateService } from './app-update.service'
 import { VisitsComponent } from './visits.component'
 
 const SUMMARY: VisitSummary = {
@@ -44,6 +45,19 @@ describe('VisitsComponent', () => {
     }
     return { page, press }
   }
+
+  it('applies a new version of the app when the list opens, and not after it was left', async () => {
+    const apply = spyOn(TestBed.inject(AppUpdateService), 'apply').and.resolveTo()
+
+    const fixture = TestBed.createComponent(VisitsComponent)
+    await fixture.whenStable()
+
+    expect(apply).toHaveBeenCalledTimes(1)
+    const stillOnList = apply.calls.mostRecent().args[0]
+    expect(stillOnList()).toBeTrue()
+    fixture.destroy()
+    expect(stillOnList()).toBeFalse()
+  })
 
   it('says when there are no visits', async () => {
     visits.list.and.resolveTo([])

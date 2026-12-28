@@ -1,0 +1,10 @@
+{
+  "name": "איפה העסק מאבד זמן",
+  "short_name": "איפה הזמן",
+  "lang": "he",
+  "dir": "rtl",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#ffffff"
+}
