@@ -135,8 +135,8 @@ Mockups-approved: Human 2026-12-28 — a463bf3413260995
 
 ## Atomic Sub-tasks
 
-- [ ] T1: Only Dan can open the app, and his tablet stays signed in — passcode, tokens, lockout — server/
-- [ ] T2: Visits are stored safely, even when a reply gets lost on the way — store and API — server/
+- [x] T1: Only Dan can open the app, and his tablet stays signed in — passcode, tokens, lockout — server/
+- [x] T2: Visits are stored safely, even when a reply gets lost on the way — store and API — server/
 
 Write the named tests first and see them fail. The `Visit` type is described in `plans/002-visit-app-look.plan.md`.
 
@@ -213,6 +213,9 @@ question library, proposals, file upload, voice recording, several users.
 ## Execution Notes
 
 - Human 2026-12-28: screens approved (`designs ok`). After the full plan and its seven packages were listed for approval, Dan asked to orchestrate and execute it overnight. The Planner split it into plans 001 to 009 so each part is checked and merged on its own.
+- Builder: both test files were run before their code and failed. `node --test server/test/visits.test.js server/test/auth.test.js server/test/health.test.js` → exit 0, pass 30, fail 0.
+- Builder: a start of `server/src/index.js` without settings printed the two development lines and `GET /api/v1/health` → 200; `pnpm install --frozen-lockfile` in `server/` → done; `pnpm audit --prod` in `server/` → no known vulnerabilities.
+- Builder: `mongodb` is held at `^7` (8.0.0 needs Node 22.24, `server/package.json` allows 22.9). The Mongo stores have not run against a database: `MONGODB_TEST_URI` was not set.
 
 ## Design (approved by Dan on 2026-12-28)
 
