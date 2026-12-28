@@ -95,7 +95,11 @@ Each line has its test in the plan named.
 6. Eight steps with long Hebrew names: the path scrolls inside its own band, the page does not (plan 002)
 
 ## Reuse Check
-- none — this part only changes server code — uses: none (no styling)
+- session-store — family: none — rung: 4 — why: signed-in devices need their own storage and no server piece existed — uses: none (no styling)
+- visit-store — family: none — rung: 4 — why: the saving rules for visits, in memory and Mongo — uses: none (no styling)
+- entity-types — family: none — rung: 4 — why: the one list of collection names the backend standard asks for — uses: none (no styling)
+- passcode — family: none — rung: 4 — why: shared by the server settings, sign-in and the hash command — uses: none (no styling)
+- validate-visit — family: none — rung: 4 — why: every visit write is checked against one shape — uses: none (no styling)
 
 ## Adopt Check
 - Database driver — candidate: mongodb — considered: mongoose — verdict: adopt — license: Apache-2.0 — why: one collection of whole documents needs no model layer
