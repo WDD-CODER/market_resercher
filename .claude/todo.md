@@ -28,7 +28,7 @@
 - [ ] T1: Dan signs in and sees his visits — login, list, delete with a question first — src/app/pages/login/, src/app/pages/visits/
 - [ ] T2: A new visit starts with the business details — visit shell, conflict dialog, business page — src/app/pages/visit/
 - [ ] T3: The ten questions collect problems and the owner picks what to check — hunt, choose — src/app/pages/visit/hunt/, src/app/pages/visit/choose/
-- [ ] T4: The three screen checks are written as short browser tests — e2e/start.spec.ts
+- [ ] T4: The two screen checks are written as short browser tests — e2e/start.spec.ts
 
 ### Plan 006 — Deep check of one real case with the live process drawing
 

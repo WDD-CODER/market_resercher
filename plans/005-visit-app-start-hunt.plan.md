@@ -17,11 +17,10 @@ Types, routes and function names come from the earlier parts as merged; use them
 
 **Primary:** Dan can sign in, start a visit, ask the ten questions and choose up to three problems.
 
-- [ui] `/login`: enter a wrong passcode, press "כניסה": "הקוד לא נכון" is shown and the page stays
 - [ui] `/`: with no visits, the page shows "עוד אין ביקורים"
 - [ui] `/visit/:id/hunt`: pick "יום" on question 1, set 6 times and the middle face, press "הבא": the band under "מה מצאנו עד עכשיו" shows "לקוחות שמחכים לתשובה"
 - [human] `/`: press "מחיקה", then "ביטול": a question appears and the visit is still in the list
-- [auto] `pnpm run test` exits 0
+- [auto] `pnpm run test` exits 0, including the component spec "a wrong passcode shows הקוד לא נכון and stays on the page"
 - [auto] `pnpm run lint` exits 0
 - [auto] `pnpm run build` exits 0
 
@@ -74,7 +73,7 @@ A file outside the scope: STOP, name the file, the change and why, offer `approv
 - [ ] T1: Dan signs in and sees his visits — login, list, delete with a question first — src/app/pages/login/, src/app/pages/visits/
 - [ ] T2: A new visit starts with the business details — visit shell, conflict dialog, business page — src/app/pages/visit/
 - [ ] T3: The ten questions collect problems and the owner picks what to check — hunt, choose — src/app/pages/visit/hunt/, src/app/pages/visit/choose/
-- [ ] T4: The three screen checks are written as short browser tests — e2e/start.spec.ts
+- [ ] T4: The two screen checks are written as short browser tests — e2e/start.spec.ts
 
 ## Build details
 
@@ -92,7 +91,7 @@ Write the named tests first and see them fail; the tests named here are requeste
 - Hunt reads `visit.prompts`. A choice marked `isProblem: false` hides the count and faces and is stored as no problem. In the general set those are "כמה דקות", "כן, באותו שבוע", "אין חובות" and "לא עלה כלום". The count starts at 1, the face at the middle.
 - After the last question: choose. No problems found: show "לא מצאנו משהו שמציק מספיק" with "חזרה לשאלות". Cards beyond the third cannot be switched on until another is off. Changing the choice later keeps the steps already entered for a problem that stays.
 
-- e2e for the login, empty list and hunt criteria above; each saves a screenshot to `e2e/screens/`
+- e2e for the empty list and hunt criteria above. Every e2e of the visit app opens the app with the development passcode `246810` of plan 001, through one helper in `e2e/`; it needs no test account and no `.env`. Each saves a screenshot to `e2e/screens/`
 - Implement, commit `feat: add the first half of the visit`
 
 ## Backend Impact — None
@@ -110,4 +109,5 @@ Everything the other parts of the visit app own (`plans/001-visit-app.plan.md`, 
 
 ## Execution Notes
 
+- Planner 2026-12-28: the wrong-passcode check moved from a browser card to a component spec, because the run asks for a test account in `.env` and this app has none.
 - Human 2026-12-28: screens approved (`designs ok`). After the full plan and its seven packages were listed for approval, Dan asked to orchestrate and execute it overnight. The Planner split it into plans 001 to 009 so each part is checked and merged on its own.
