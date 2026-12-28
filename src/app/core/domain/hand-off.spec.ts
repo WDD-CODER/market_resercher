@@ -1,0 +1,66 @@
+import { handOff } from './hand-off'
+import { aProblem, aStep, aVisit, theWorkedExample } from './test-data'
+
+describe('handOff', () => {
+  const problem = theWorkedExample({
+    trigger: 'לקוח שולח הודעה',
+    exception: 'מתקשרים לספק',
+    exceptionsLastMonth: 3,
+  })
+  problem.steps[1] = { ...problem.steps[1], tool: 'phone', lookedFor: 'מחיר מזגן' }
+  problem.steps[2] = { ...problem.steps[2], tool: 'excel', decision: 'לפי גודל החדר' }
+
+  it('lists the process, inputs, outputs, tools, decisions, exceptions and privacy', () => {
+    const text = handOff(aVisit({ problems: [problem] }))
+
+    for (const part of [
+      'התהליך',
+      'בירור מחיר',
+      'קלט',
+      'לקוח שולח הודעה',
+      'מחיר מזגן',
+      'פלט',
+      'כלים',
+      'טלפון, אקסל',
+      'החלטות',
+      'לפי גודל החדר',
+      'חריגים',
+      'מתקשרים לספק',
+      'פרטיות',
+    ]) {
+      expect(text).toContain(part)
+    }
+  })
+
+  it('leaves out the contact name and phone', () => {
+    const visit = aVisit({ problems: [problem] })
+    const text = handOff(visit)
+
+    expect(text).not.toContain(visit.business.contact)
+    expect(text).not.toContain(visit.business.phone)
+  })
+
+  it('describes the problem of the finding', () => {
+    const chosen = aProblem({ id: 'chosen', title: 'הנבחרת', steps: [aStep()] })
+    const visit = aVisit({
+      problems: [problem, chosen],
+      finding: {
+        problemId: 'chosen',
+        stepId: 'step',
+        headline: '',
+        before: '',
+        after: '',
+        sources: [],
+        edited: true,
+        nextMeeting: null,
+      },
+    })
+
+    expect(handOff(visit)).toContain('הנבחרת')
+    expect(handOff(visit)).not.toContain('בירור מחיר')
+  })
+
+  it('is empty without problems', () => {
+    expect(handOff(aVisit())).toBe('')
+  })
+})
