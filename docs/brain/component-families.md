@@ -138,6 +138,8 @@ One heading per family, then bullet fields:
 - also: tasks (app-tasks), the sorted task list: src/app/pages/visit/tasks/tasks.component.ts
 - also: report (app-report), the printable page: src/app/pages/report/report.component.ts
 - also: calculation-table (app-calculation-table), the calculation of the report and the finding's dialog: src/app/pages/report/calculation-table/calculation-table.component.ts
+- also: settings (app-settings, .row .test .ok), Dan's page of keys and models beside the visits list: src/app/pages/settings/settings.component.ts
+- also: ai-wait (app-ai-wait), the waiting screen of two stages of a visit: src/app/pages/visit/ai-wait/ai-wait.component.ts
 
 ### screen-styles — screen, progress-dots, field
 
@@ -146,3 +148,40 @@ One heading per family, then bullet fields:
 - classes: .nav, .dots, .done
 - files: src/app/shared/screen.scss, src/app/shared/progress-dots.scss, src/app/shared/field.scss
 - also: .mute, the quiet word beside the text (finding, report): src/app/shared/screen.scss
+- also: error (.error), the warning line of sign-in and settings; add to a component's `styleUrls`: src/app/shared/error.scss
+
+### claude — Calls to the AI service
+
+- selector: askClaude
+- when: calling the AI service on the server, with its time limit and strict answer shape; nothing else imports the client
+- files: `server/services/claude.js`
+
+### ai-gate — Active key, model and daily limit
+
+- selector: createAiGate
+- when: a server route that calls the AI: which key and model are active and whether a call is left today
+- files: `server/services/ai-gate.js`
+
+### adapt-prompts — Questions fitted to a business
+
+- selector: adaptPrompts
+- when: rewording the ten questions for a kind of business and checking them, with the general version per subject
+- files: `server/services/adapt-prompts.js`
+
+### write-finding — AI wording of the finding
+
+- selector: writeFinding
+- when: wording the finding by AI and rejecting a claim without a source
+- files: `server/services/write-finding.js`
+
+### settings-store — AI choice and daily call count
+
+- selector: createMemorySettingsStore
+- when: reading or saving the AI choice and the daily count on the server, in memory or Mongo
+- files: `server/services/settings-store.js`
+
+### ai — AI and settings routes client
+
+- selector: AiService
+- when: calling the server's AI and settings routes from the app
+- files: src/app/core/services/ai.service.ts
