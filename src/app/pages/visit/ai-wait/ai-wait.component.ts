@@ -15,20 +15,7 @@ import { TranslatePipe } from '../../../core/pipes/translate.pipe'
       {{ skipText() | t }}
     </button>
   `,
-  styles: `
-    :host {
-      display: grid
-      flex: 1
-      justify-items: center
-      align-content: center
-      gap: var(--space-l)
-
-      text-align: center
-
-      padding-block: var(--space-xl)
-      padding-inline: var(--space-m)
-    }
-  `,
+  styleUrl: './ai-wait.component.scss',
 })
 export class AiWaitComponent {
   text = input.required<TextKey>()
