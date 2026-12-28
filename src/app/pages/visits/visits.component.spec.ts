@@ -1,5 +1,6 @@
 import { TestBed } from '@angular/core/testing'
 import { Router, provideRouter } from '@angular/router'
+import { SwUpdate } from '@angular/service-worker'
 import { AuthService } from '@services/auth.service'
 import type { VisitSummary } from '@services/visit-api.service'
 import { VisitService } from '@services/visit.service'
@@ -92,5 +93,57 @@ describe('VisitsComponent', () => {
     await press('[data-action="open"]')
 
     expect(navigate).toHaveBeenCalledOnceWith(['/visit', 'a', 'dig'])
+  })
+
+  describe('a newer version of the app', () => {
+    let updates: jasmine.SpyObj<SwUpdate>
+    let reload: jasmine.Spy
+
+    beforeEach(() => {
+      updates = jasmine.createSpyObj<SwUpdate>('SwUpdate', ['checkForUpdate', 'activateUpdate'], {
+        isEnabled: true,
+      })
+      updates.checkForUpdate.and.resolveTo(false)
+      updates.activateUpdate.and.resolveTo(true)
+      TestBed.overrideProvider(SwUpdate, { useValue: updates })
+      reload = spyOn(VisitsComponent.prototype, 'reload')
+      spyOnProperty(navigator.serviceWorker, 'controller').and.returnValue({} as ServiceWorker)
+    })
+
+    const settle = () => new Promise((resolve) => setTimeout(resolve))
+
+    async function open() {
+      const fixture = TestBed.createComponent(VisitsComponent)
+      await fixture.whenStable()
+      await settle()
+      return fixture
+    }
+
+    it('is applied when the list opens', async () => {
+      await open()
+
+      expect(reload).toHaveBeenCalledTimes(1)
+    })
+
+    it('leaves the page alone when it is the newest', async () => {
+      updates.activateUpdate.and.resolveTo(false)
+
+      await open()
+
+      expect(reload).not.toHaveBeenCalled()
+    })
+
+    it('never reloads once the list was left', async () => {
+      let found!: (value: boolean) => void
+      updates.checkForUpdate.and.returnValue(new Promise((resolve) => (found = resolve)))
+      const fixture = await open()
+
+      fixture.destroy()
+      found(true)
+      await settle()
+
+      expect(updates.activateUpdate).not.toHaveBeenCalled()
+      expect(reload).not.toHaveBeenCalled()
+    })
   })
 })

@@ -1,12 +1,14 @@
 import {
   ChangeDetectionStrategy,
   Component,
+  DestroyRef,
   computed,
   inject,
   signal,
   viewChild,
 } from '@angular/core'
 import { Router } from '@angular/router'
+import { SwUpdate } from '@angular/service-worker'
 import { TextKey } from '@content/he'
 import { Stage } from '@models/visit.model'
 import { AuthService } from '@services/auth.service'
@@ -48,6 +50,8 @@ export class VisitsComponent {
   private readonly auth = inject(AuthService)
   private readonly router = inject(Router)
   private readonly translation = inject(TranslationService)
+  private readonly updates = inject(SwUpdate, { optional: true })
+  private left = false
 
   private readonly confirm = viewChild.required(ConfirmDialogComponent)
 
@@ -79,7 +83,26 @@ export class VisitsComponent {
     const passed = this.router.currentNavigation()?.extras.state?.['notice'] as TextKey | undefined
     if (passed) this.notice_.set(passed)
     else if (this.visits.deletedElsewhere()) this.notice_.set('visit.deletedElsewhere')
-    void this.load()
+    inject(DestroyRef).onDestroy(() => (this.left = true))
+    void this.load().then(() => this.applyNewVersion())
+  }
+
+  reload() {
+    location.reload()
+  }
+
+  /** A newer version of the app is applied here and only here: never during a visit. */
+  private async applyNewVersion() {
+    // A page no worker controls came straight from the server: it is the newest already.
+    if (!this.updates?.isEnabled || !navigator.serviceWorker.controller) return
+    await this.updates.checkForUpdate().catch(() => false)
+    if (!this.stillOnList()) return
+    const behind = await this.updates.activateUpdate().catch(() => false)
+    if (behind && this.stillOnList()) this.reload()
+  }
+
+  private stillOnList(): boolean {
+    return !this.left && !this.creating() && !this.router.currentNavigation()
   }
 
   async load() {

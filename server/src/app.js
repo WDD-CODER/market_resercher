@@ -1,3 +1,4 @@
+import { fileURLToPath } from 'node:url'
 import express from 'express'
 import helmet from 'helmet'
 import { readConfig } from '../config.js'
@@ -6,6 +7,27 @@ import { createAuthRouter } from '../routes/auth.js'
 import { createVisitsRouter } from '../routes/visits.js'
 import { createMemorySessionStore } from '../services/session-store.js'
 import { createMemoryVisitStore } from '../services/visit-store.js'
+
+const BUILT_APP = fileURLToPath(new URL('../../dist/market_resercher/browser', import.meta.url))
+// The files that say which version of the app is current; a kept copy of them would hide a new one.
+const ALWAYS_ASKED_AGAIN = /[\\/](index\.html|ngsw\.json)$/
+
+/** The built app: its files, and the page itself for every other address. */
+function serveApp(appDir) {
+  const router = express.Router()
+  router.use(express.static(appDir, {
+    redirect: false,
+    setHeaders: (res, path) => {
+      if (ALWAYS_ASKED_AGAIN.test(path)) res.set('Cache-Control', 'no-cache')
+    }
+  }))
+  router.use((req, res, next) => {
+    if (req.method !== 'GET' && req.method !== 'HEAD') return next()
+    res.set('Cache-Control', 'no-cache')
+    res.sendFile('index.html', { root: appDir, cacheControl: false })
+  })
+  return router
+}
 
 function logRequests(log) {
   return (req, res, next) => {
@@ -39,7 +61,8 @@ export function createApp({
   now = Date.now,
   visits = createMemoryVisitStore({ now }),
   sessions = createMemorySessionStore(),
-  log = () => {}
+  log = () => {},
+  appDir = config.isProduction ? BUILT_APP : null
 } = {}) {
   const app = express()
   app.set('trust proxy', 1)
@@ -54,6 +77,10 @@ export function createApp({
   })
   app.use('/api/v1/auth', createAuthRouter({ config, sessions, now }))
   app.use('/api/v1/visits', requireAuth(config), createVisitsRouter({ visits }))
+  app.use('/api', (_req, res) => {
+    res.status(404).json({ error: 'not_found' })
+  })
+  if (appDir) app.use(serveApp(appDir))
 
   // Only the kind of error is logged: its message can quote the request body.
   app.use((err, _req, res, next) => {
