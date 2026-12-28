@@ -41,6 +41,8 @@ src/app/shared/**/*.spec.ts
 src/app/app.routes.ts
 e2e/**
 src/app/app.spec.ts
+docs/brain/component-families.md
+docs/brain/inventory.md
 ```
 
 ## Read Scope
