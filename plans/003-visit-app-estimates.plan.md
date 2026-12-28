@@ -64,9 +64,9 @@ A file outside the scope: STOP, name the file, the change and why, offer `approv
 
 ## Atomic Sub-tasks
 
-- [ ] T1: Hours, money and money at stake follow the agreed sums — shares, estimate, formats — src/app/core/domain/
-- [ ] T2: Problems are ranked and tasks sorted into three groups with a reason — rank, groups, preselection — src/app/core/domain/
-- [ ] T3: A finding and the hand-off text exist without any AI — templates, hand-off — src/app/core/domain/, src/app/core/content/he.ts
+- [x] T1: Hours, money and money at stake follow the agreed sums — shares, estimate, formats — src/app/core/domain/
+- [x] T2: Problems are ranked and tasks sorted into three groups with a reason — rank, groups, preselection — src/app/core/domain/
+- [x] T3: A finding and the hand-off text exist without any AI — templates, hand-off — src/app/core/domain/, src/app/core/content/he.ts
 
 ## Build details
 
@@ -134,3 +134,5 @@ Everything the other parts of the visit app own (`plans/001-visit-app.plan.md`, 
 ## Execution Notes
 
 - Human 2026-12-28: screens approved (`designs ok`). After the full plan and its seven packages were listed for approval, Dan asked to orchestrate and execute it overnight. The Planner split it into plans 001 to 009 so each part is checked and merged on its own.
+- Builder: the specs were run before their code and failed (`ng test --include=.../estimate.spec.ts` → exit 1, modules not found). After the code: `ng test --include="src/app/core/domain/**/*.spec.ts"` → exit 0, 40 SUCCESS; `node --test server/test/visits.test.js` → exit 0, pass 12; `pnpm run build` → exit 0; `override-check.mjs` → exit 0; `scope-check.mjs --diff` → exit 0, `SCOPE: ok`.
+- Builder: ESCALATE, scope. `kit-checks.mjs` → exit 1, `inventory-stale docs/brain/inventory.md`. The file is already stale on `orch/visit-app` (only the family order differs, from the merge of plans 001 and 002); this branch changes no family. Offer: `approved: docs/brain/inventory.md`, then `node scripts/inventory.mjs`.
