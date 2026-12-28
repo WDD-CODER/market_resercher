@@ -59,12 +59,14 @@ A file outside the scope: STOP, name the file, the change and why, offer `approv
 - An unknown picture id draws the "anything else" picture, never an empty space
 
 ## Reuse Check
-- Answer tiles — family: none — rung: 4 — why: no shared piece exists yet — uses: .c-tile, --color-ink, --radius-l
-- Process path — family: none — rung: 4 — why: the drawn process is the core of this product — uses: .c-band, --color-sky, --color-wait
-- Visit header with progress and save state — family: none — rung: 4 — why: shared by every stage — uses: --color-done, --space-m
-- Number stepper — family: none — rung: 4 — why: tapping a count without the keyboard — uses: .c-round-button
-- Confirm dialog — family: none — rung: 4 — why: deletion asks first; built on the native dialog element — uses: .c-button
-- Drawings — family: none — rung: 4 — why: one component holds all inline drawings from the mock-ups — uses: none (inline svg)
+- Answer tiles (answer-tiles, .c-tile, .small) — family: none — rung: 4 — why: no shared piece exists yet — uses: .c-tile, --color-ink, --radius-l
+- Process path (process-path, .c-band, .scroller, .highlight, .big, .next) — family: none — rung: 4 — why: the drawn process is the core of this product — uses: .c-band, --color-sky, --color-wait
+- Visit header with progress and save state (visit-header, .dots, .done, .saved) — family: none — rung: 4 — why: shared by every stage — uses: --color-done, --space-m
+- Number stepper (number-stepper, .c-round-button) — family: none — rung: 4 — why: tapping a count without the keyboard — uses: .c-round-button
+- Confirm dialog (confirm-dialog, .actions) — family: none — rung: 4 — why: deletion asks first; built on the native dialog element — uses: .c-button
+- Drawings (drawing) — family: none — rung: 4 — why: one component holds all inline drawings from the mock-ups — uses: none (inline svg)
+- Text lookup and pipe (translation, translate) — family: none — rung: 4 — why: all interface text comes from one file — uses: none (no styling)
+- Look tokens and buttons (.c-button, .c-button--primary, --color-bg, --color-ink, --color-mute, --color-soft, --color-sky, --color-line, --color-done, --color-wait, --color-warning-text, --font-family, --fs-s, --fs-m, --fs-l, --fs-xl, --fs-title, --fw-medium, --fw-bold, --space-xs, --space-s, --space-m, --space-l, --space-xl, --radius-s, --radius-l, --radius-xl, --radius-pill, --size-touch, --size-button, --shadow-tile, --ease-smooth) — family: none — rung: 4 — why: the look is set in one place — uses: .c-button, --color-ink
 
 ## Adopt Check
 - Hebrew font served by the app — candidate: @fontsource-variable/rubik — verdict: adopt — license: OFL-1.1 — why: works offline, no request to an outside font service

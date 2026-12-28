@@ -65,3 +65,16 @@ One heading per family, then bullet fields:
 - when: an action that asks first, such as deleting; call `ask(textKey)`
 - classes: .c-button
 - files: src/app/shared/confirm-dialog/confirm-dialog.component.ts
+
+### translate — All interface text
+
+- selector: the `t` pipe
+- when: any text a person reads; add the key to `he.ts`, never write it in a template
+- files: src/app/core/pipes/translate.pipe.ts, src/app/core/services/translation.service.ts, src/app/core/content/he.ts
+
+### look — Tokens and pill buttons
+
+- selector: .c-button
+- when: any button with words, and every colour, space, radius and shadow (tokens)
+- classes: .c-button, .c-button--primary
+- files: src/styles.scss
