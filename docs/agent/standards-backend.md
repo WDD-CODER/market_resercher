@@ -36,6 +36,8 @@ The code-level list is `server/utils/entity-types.js`; each key is also the coll
 |---|---|---|
 | `VISIT` | Visits | One whole visit per document, with `revision` and `lastMutationId` for safe saving |
 | `AUTH_SESSION` | Sign-in | Signed-in devices: the SHA-256 hash of the refresh token and its expiry |
+| `SETTINGS` | AI | One document: the chosen key name and model, never a key |
+| `AI_USAGE` | AI | One document per day (UTC): how many AI calls were made |
 
 ---
 
@@ -81,6 +83,11 @@ State for every route whether it requires auth, allows optional auth, or is publ
 | `GET` | `/api/v1/visits/:id` | required | One visit |
 | `PUT` | `/api/v1/visits/:id` | required | `{ visit, baseRevision, mutationId }`: create (`baseRevision` 0) or replace; `409` with the current visit when out of date |
 | `DELETE` | `/api/v1/visits/:id` | required | Remove one, also when already gone |
+| `POST` | `/api/v1/ai/prompts` | required | `{ kind, people, tools }` → the ten questions for this business, or `503 { reason }` |
+| `POST` | `/api/v1/ai/finding` | required | `{ problems, hunt, kind }` → the wording and proposed scores of the finding, or `503 { reason }` |
+| `GET` | `/api/v1/settings` | required | Key names, active key, model, today's calls and the daily limit; never a key |
+| `PUT` | `/api/v1/settings` | required | `{ activeKey, model }`; `activeKey: null` switches the AI off; `400` for an unknown name |
+| `POST` | `/api/v1/settings/test` | required | One small counted call → `{ ok, reason }` |
 
 There is no generic data router: each entity type is reachable only through its own routes.
 
