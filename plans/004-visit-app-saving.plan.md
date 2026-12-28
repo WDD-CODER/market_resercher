@@ -37,6 +37,8 @@ src/app/core/interceptors/**
 src/app/core/interceptors/**/*.spec.ts
 src/app/core/content/he.ts
 src/app/app.config.ts
+docs/brain/component-families.md
+docs/brain/inventory.md
 ```
 
 The conflict dialog itself is shown by the visit shell in plan 005; this part exposes `conflict()`.
