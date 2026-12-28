@@ -1,0 +1,33 @@
+@if (visit(); as open) {
+  <app-visit-header
+    [name]="open.business.name || ('visits.new' | t)"
+    [done]="done()"
+    [saveState]="visits.saveState()"
+  />
+  @switch (stage()) {
+    @case ('business') {
+      <app-business [visit]="open" (back)="toList()" (start)="go('hunt')" />
+    }
+    @case ('hunt') {
+      @if (open.prompts.length) {
+        <app-hunt [visit]="open" (back)="go('business')" (finished)="go('choose')" />
+      }
+    }
+    @case ('choose') {
+      <app-choose [visit]="open" (back)="go('hunt')" (chosen)="go('dig')" />
+    }
+    @default {
+      <section class="later">
+        <h1>{{ 'visit.notBuilt' | t }}</h1>
+        <button type="button" class="c-button" (click)="toList()">
+          {{ 'visit.toList' | t }}
+        </button>
+      </section>
+    }
+  }
+  @if (visits.conflict()) {
+    <app-conflict-dialog (keepMine)="visits.keepMine()" (takeTheirs)="visits.takeTheirs()" />
+  }
+} @else {
+  <p class="loading" role="status">{{ 'visits.loading' | t }}</p>
+}

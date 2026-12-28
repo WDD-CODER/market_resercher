@@ -1,0 +1,39 @@
+@if (cards().length) {
+  <h1>{{ 'choose.title' | t }}</h1>
+  <p class="context">{{ 'choose.context' | t }}</p>
+  <div class="cards">
+    @for (card of cards(); track card.id) {
+      <button
+        type="button"
+        class="c-tile"
+        [attr.data-card]="card.id"
+        [attr.aria-pressed]="picked().includes(card.id)"
+        [disabled]="full() && !picked().includes(card.id)"
+        (click)="toggle(card.id)"
+      >
+        <app-drawing [id]="card.drawing" [size]="72" />
+        <h2>{{ card.title }}</h2>
+        <p>{{ card.detail }}</p>
+      </button>
+    }
+  </div>
+  <div class="nav">
+    <button type="button" class="c-button" (click)="back.emit()">{{ 'nav.back' | t }}</button>
+    <button
+      type="button"
+      class="c-button c-button--primary"
+      data-action="confirm"
+      [disabled]="!picked().length"
+      (click)="confirm()"
+    >
+      {{ 'choose.check' | t: { n: picked().length } }}
+    </button>
+  </div>
+} @else {
+  <h1>{{ 'choose.none' | t }}</h1>
+  <div class="nav">
+    <button type="button" class="c-button c-button--primary" (click)="back.emit()">
+      {{ 'choose.backToQuestions' | t }}
+    </button>
+  </div>
+}

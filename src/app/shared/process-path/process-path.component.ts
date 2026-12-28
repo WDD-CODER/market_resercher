@@ -4,7 +4,7 @@ import { TranslatePipe } from '../../core/pipes/translate.pipe'
 import { TranslationService } from '@services/translation.service'
 import { DrawingComponent } from '@shared/drawing/drawing.component'
 
-const TOOL_DRAWINGS: Record<ToolId, DrawingId> = {
+export const TOOL_DRAWINGS: Record<ToolId, DrawingId> = {
   whatsapp: 'message',
   phone: 'phone',
   email: 'email',

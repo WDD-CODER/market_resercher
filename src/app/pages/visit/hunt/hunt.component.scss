@@ -1,0 +1,84 @@
+:host {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+}
+
+.ask {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  justify-items: center;
+  gap: var(--space-l);
+
+  text-align: center;
+
+  padding-block-end: var(--space-l);
+  padding-inline: var(--space-m);
+}
+
+h1 {
+  max-inline-size: 60rem;
+}
+
+app-answer-tiles {
+  justify-self: stretch;
+}
+
+textarea {
+  max-inline-size: 40rem;
+}
+
+.more {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--space-xl);
+
+  font-weight: var(--fw-medium);
+
+  p {
+    margin-block-end: var(--space-xs);
+  }
+}
+
+.moods {
+  display: flex;
+  justify-content: center;
+  gap: var(--space-xs);
+
+  button {
+    background: transparent;
+
+    padding: var(--space-xs);
+    border: 3px solid transparent;
+    border-radius: 50%;
+
+    cursor: pointer;
+
+    &[aria-pressed='true'] {
+      border-color: var(--color-ink);
+    }
+  }
+}
+
+.found {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-s);
+
+  margin-block-start: auto;
+}
+
+h2 {
+  font-size: var(--fs-l);
+}
+
+article {
+  background: var(--color-bg);
+  font-weight: var(--fw-bold);
+
+  padding-block: var(--space-s);
+  padding-inline: var(--space-m);
+  border-radius: var(--radius-s);
+}

@@ -4,7 +4,7 @@ import { Router } from '@angular/router'
 import { Visit } from '@models/visit.model'
 import type { SaveState } from '../../shared/visit-header/visit-header.component'
 import { AuthService } from './auth.service'
-import { VisitApiService } from './visit-api.service'
+import { VisitApiService, VisitSummary } from './visit-api.service'
 import { VisitCopy, copyIds, readCopy, removeCopy, writeCopy } from './visit-copies'
 
 /** A visit this service still answers for: the open one, or one with changes the server does not have. */
@@ -85,6 +85,18 @@ export class VisitService {
     } catch {
       return null
     }
+  }
+
+  list(): Promise<VisitSummary[]> {
+    return this.api.list()
+  }
+
+  /** Removes the visit from the server and from this tablet; fails without a connection. */
+  async remove(id: string): Promise<void> {
+    await this.api.remove(id)
+    if (this.openId === id) this.openId = null
+    this.forget(id)
+    this.publish()
   }
 
   /** Unsent changes on the tablet come first, then the server; without a connection any copy will do. */

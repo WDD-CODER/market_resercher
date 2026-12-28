@@ -15,7 +15,7 @@ const SAVE_TEXTS: Record<SaveState, TextKey> = {
   changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [TranslatePipe],
   templateUrl: './visit-header.component.html',
-  styleUrl: './visit-header.component.scss',
+  styleUrls: ['../progress-dots.scss', './visit-header.component.scss'],
 })
 export class VisitHeaderComponent {
   name = input.required<string>()

@@ -1,0 +1,24 @@
+/* Text fields of the visit screens; add to a component's `styleUrls`. */
+input:not([type='checkbox']),
+textarea {
+  inline-size: 100%;
+  min-block-size: var(--size-button);
+
+  background: var(--color-soft);
+
+  padding-block: var(--space-s);
+  padding-inline: var(--space-m);
+  border: 0;
+  border-radius: var(--radius-s);
+}
+
+textarea {
+  display: block;
+
+  resize: vertical;
+}
+
+input::placeholder,
+textarea::placeholder {
+  color: var(--color-mute);
+}
