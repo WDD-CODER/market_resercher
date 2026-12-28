@@ -80,9 +80,9 @@ A file outside the scope: STOP, name the file, the change and why, offer `approv
 
 ## Atomic Sub-tasks
 
-- [ ] T1: The app files are kept on the tablet so a visit reopens without a connection — ngsw-config.json, angular.json, src/app/app.config.ts
-- [ ] T2: One service delivers both the app and its data — server/src/app.js
-- [ ] T3: The hosting description and the short setup list are ready for Dan — render.yaml, docs/project/tech-stack.md
+- [x] T1: The app files are kept on the tablet so a visit reopens without a connection — ngsw-config.json, angular.json, src/app/app.config.ts
+- [x] T2: One service delivers both the app and its data — server/src/app.js
+- [x] T3: The hosting description and the short setup list are ready for Dan — render.yaml, docs/project/tech-stack.md
 
 ## Build details
 
@@ -119,3 +119,11 @@ Everything the other parts of the visit app own (`plans/001-visit-app.plan.md`, 
 ## Execution Notes
 
 - Human 2026-12-28: screens approved (`designs ok`). After the full plan and its seven packages were listed for approval, Dan asked to orchestrate and execute it overnight. The Planner split it into plans 001 to 009 so each part is checked and merged on its own.
+- Builder: `node --test` in server -> exit 0, 33 pass (the three new tests in `server/test/static.test.js` failed before the change)
+- Builder: `pnpm run build` -> exit 0; `ngsw.json`, `ngsw-worker.js` and the manifest are in `dist/market_resercher/browser`
+- Builder: each spec file printed by `builder-tests.mjs`, one at a time -> all SUCCESS
+- Builder: `pnpm exec playwright test e2e/offline.spec.ts` -> 1 passed (production build, server closed and browser offline, the question is still shown)
+- `@angular/service-worker` added (Adopt Check), `~22.3.4` to match the installed Angular
+- `render.yaml`: `--prod=false` on the first install (with `NODE_ENV=production` the build tools would be left out) and `NODE_VERSION` 24
+- `inlineCritical` is off in the production build: the server's content security policy blocks the inline handler it relies on, which would leave the app unstyled
+- `node scripts/inventory.mjs` -> no change. `src/app/pages/breadcrumbs.md` is outside the scope and left as it is
