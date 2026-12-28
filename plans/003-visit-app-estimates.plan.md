@@ -32,6 +32,7 @@ Types, routes and function names come from the earlier parts as merged; use them
 src/app/core/domain/**
 src/app/core/domain/**/*.spec.ts
 src/app/core/content/he.ts
+docs/brain/inventory.md
 ```
 
 ## Read Scope
