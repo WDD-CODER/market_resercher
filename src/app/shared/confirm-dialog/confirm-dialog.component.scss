@@ -1,0 +1,33 @@
+dialog {
+  overflow-y: auto;
+
+  inline-size: min(28rem, 100% - 2 * var(--space-m));
+  max-block-size: calc(100% - 2 * var(--space-m));
+
+  color: var(--color-ink);
+  background: var(--color-bg);
+  text-align: center;
+
+  padding: var(--space-xl);
+  border: 0;
+  border-radius: var(--radius-l);
+
+  box-shadow: var(--shadow-tile);
+
+  &::backdrop {
+    background: color-mix(in srgb, var(--color-ink) 40%, transparent);
+  }
+}
+
+h2 {
+  font-size: var(--fs-xl);
+  overflow-wrap: anywhere;
+}
+
+.actions {
+  display: flex;
+  justify-content: center;
+  gap: var(--space-s);
+
+  margin-block-start: var(--space-l);
+}

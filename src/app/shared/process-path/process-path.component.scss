@@ -1,0 +1,65 @@
+:host {
+  display: block;
+
+  min-inline-size: 0;
+  max-inline-size: 100%;
+}
+
+.scroller {
+  overflow-x: auto;
+}
+
+ol {
+  display: flex;
+  align-items: flex-end;
+  gap: var(--space-s);
+
+  list-style: none;
+
+  margin: 0;
+  padding: 0;
+}
+
+/* five items fill the band; more of them scroll inside it */
+li {
+  display: grid;
+  flex: 1 0 calc((100% - 4 * var(--space-s)) / 5);
+  justify-items: center;
+
+  min-inline-size: 8rem;
+
+  text-align: center;
+  overflow-wrap: anywhere;
+
+  padding: var(--space-xs);
+  border: 3px solid transparent;
+  border-radius: var(--radius-l);
+}
+
+h2 {
+  font-size: var(--fs-l);
+
+  margin-block-start: var(--space-s);
+}
+
+p {
+  color: var(--color-mute);
+  font-size: var(--fs-s);
+}
+
+.highlight {
+  background: var(--color-bg);
+  border-color: var(--color-ink);
+}
+
+.big h2 {
+  color: var(--color-warning-text);
+  font-size: var(--fs-xl);
+  line-height: 1.1;
+}
+
+.next svg {
+  fill: none;
+  stroke: var(--color-mute);
+  stroke-linecap: round;
+}

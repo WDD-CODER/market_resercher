@@ -25,3 +25,43 @@ One heading per family, then bullet fields:
 ## Families
 
 <!-- Add one `### <family-id> — <title>` block per family below. -->
+
+### drawing — One picture of the fixed set of 30
+
+- selector: app-drawing
+- when: any picture of an answer, step, tool or mood; pick a `DrawingId`, never draw a new picture
+- files: src/app/shared/drawing/drawing.component.ts
+
+### answer-tiles — Large picture answers, one chosen
+
+- selector: app-answer-tiles
+- when: the user picks one answer from a few, each with a picture
+- classes: .c-tile
+- files: src/app/shared/answer-tiles/answer-tiles.component.ts
+
+### process-path — The owner's process as a drawn band
+
+- selector: app-process-path
+- when: showing the steps of a problem with their waits
+- classes: .c-band
+- files: src/app/shared/process-path/process-path.component.ts
+
+### visit-header — Business name, progress and save state
+
+- selector: app-visit-header
+- when: the top of every stage of a visit
+- files: src/app/shared/visit-header/visit-header.component.ts
+
+### number-stepper — Tapping a count without the keyboard
+
+- selector: app-number-stepper
+- when: a small whole number from 0, changed by one
+- classes: .c-round-button
+- files: src/app/shared/number-stepper/number-stepper.component.ts
+
+### confirm-dialog — Yes or no before an action
+
+- selector: app-confirm-dialog
+- when: an action that asks first, such as deleting; call `ask(textKey)`
+- classes: .c-button
+- files: src/app/shared/confirm-dialog/confirm-dialog.component.ts
