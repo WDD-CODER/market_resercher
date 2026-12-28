@@ -21,7 +21,7 @@ const REASONS: Record<string, TextKey> = {
   changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [RouterLink, TranslatePipe],
   templateUrl: './settings.component.html',
-  styleUrls: ['../../shared/screen.scss', './settings.component.scss'],
+  styleUrls: ['../../shared/screen.scss', '../../shared/error.scss', './settings.component.scss'],
 })
 export class SettingsComponent {
   private readonly ai = inject(AiService)

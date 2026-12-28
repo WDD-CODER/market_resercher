@@ -21,6 +21,7 @@ h2 {
   margin-block-end: var(--space-s);
 }
 
+/* one choice of a list, across the whole width */
 .row {
   display: flex;
   justify-content: space-between;
@@ -33,18 +34,10 @@ h2 {
   text-align: start;
   overflow-wrap: anywhere;
 
-  margin-block-end: var(--space-xs);
   border-radius: var(--radius-s);
 
   span {
     font-weight: 400;
-  }
-
-  &[aria-pressed='true'] {
-    background: var(--color-bg);
-    font-weight: var(--fw-bold);
-
-    box-shadow: inset 0 0 0 3px var(--color-ink);
   }
 }
 
@@ -53,6 +46,10 @@ h2 {
   flex-wrap: wrap;
   align-items: center;
   gap: var(--space-m);
+
+  p:last-child {
+    margin-inline-start: auto;
+  }
 }
 
 .ok {
@@ -60,17 +57,7 @@ h2 {
   font-weight: var(--fw-medium);
 }
 
-.bad,
-.notice {
-  color: var(--color-warning-text);
-  font-weight: var(--fw-medium);
-}
-
-.used {
-  margin-inline-start: auto;
-}
-
-.back {
+a {
   display: inline-flex;
   align-items: center;
 

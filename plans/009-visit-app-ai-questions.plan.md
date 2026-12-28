@@ -62,7 +62,15 @@ A file outside the scope: STOP, name the file, the change and why, offer `approv
 - An answer holds text that looks like instructions: it is treated as data
 
 ## Reuse Check
-- none — built from the shared pieces of plan 002 — uses: .c-tile, .c-button, .c-band
+- settings (.row .test .ok) — family: visit-pages — rung: 3 — why: Dan's page of keys and models beside the visits list — uses: .c-button, .nav
+- ai-wait — family: visit-pages — rung: 3 — why: the waiting screen of two stages of a visit — uses: .c-button
+- error (.error) — family: screen-styles — rung: 3 — why: the warning line of sign-in and settings, written once — uses: --color-warning-text
+- claude — family: none — rung: 4 — why: the one place that calls the AI service — uses: none (no styling)
+- ai-gate — family: none — rung: 4 — why: which key and model are active and whether a call is left — uses: none (no styling)
+- adapt-prompts — family: none — rung: 4 — why: rewording and checking the ten questions — uses: none (no styling)
+- write-finding — family: none — rung: 4 — why: wording and checking the finding — uses: none (no styling)
+- settings-store — family: none — rung: 4 — why: the AI choice and the daily count, in memory and Mongo — uses: none (no styling)
+- ai — family: none — rung: 4 — why: the app's one client of the AI and settings routes — uses: none (no styling)
 
 ## Adopt Check
 - Calls to Claude — candidate: @anthropic-ai/sdk — verdict: wrap — license: Apache-2.0 — why: the official client; only `server/services/claude.js` imports it
@@ -74,11 +82,11 @@ A file outside the scope: STOP, name the file, the change and why, offer `approv
 
 ## Atomic Sub-tasks
 
-- [ ] T1: Calls to Claude have a time limit, a daily limit and strict checks — server/services/claude.js, server/routes/ai.js
-- [ ] T2: The ten questions are reworded for the business, with a safe fallback per question — server/services/adapt-prompts.js
-- [ ] T3: The finding is worded by AI only when every claim has a source — server/services/write-finding.js
-- [ ] T4: Dan switches the key and the model without ever showing a key — server/routes/settings.js, src/app/pages/settings/
-- [ ] T5: The visit uses the adapted questions and never waits against Dan's will — src/app/core/services/ai.service.ts, src/app/pages/visit/
+- [x] T1: Calls to Claude have a time limit, a daily limit and strict checks — server/services/claude.js, server/routes/ai.js
+- [x] T2: The ten questions are reworded for the business, with a safe fallback per question — server/services/adapt-prompts.js
+- [x] T3: The finding is worded by AI only when every claim has a source — server/services/write-finding.js
+- [x] T4: Dan switches the key and the model without ever showing a key — server/routes/settings.js, src/app/pages/settings/
+- [x] T5: The visit uses the adapted questions and never waits against Dan's will — src/app/core/services/ai.service.ts, src/app/pages/visit/
 
 ## Build details
 
@@ -129,3 +137,8 @@ Everything the other parts of the visit app own (`plans/001-visit-app.plan.md`, 
 ## Execution Notes
 
 - Human 2026-12-28: screens approved (`designs ok`). After the full plan and its seven packages were listed for approval, Dan asked to orchestrate and execute it overnight. The Planner split it into plans 001 to 009 so each part is checked and merged on its own.
+- Builder: the two server test files were run before their code and failed (`ERR_MODULE_NOT_FOUND`). `node --test` on the six server test files → pass 53, fail 0, skipped 1 (Mongo: `MONGODB_TEST_URI` not set).
+- Builder: `ng test` on the 14 changed or related spec files → `TOTAL: 68 SUCCESS`. `pnpm run build` → complete. `scope-check.mjs --diff` → `SCOPE: ok`. `override-check.mjs` → ok.
+- Builder: `e2e/settings.spec.ts` written, not run (no running app here). No call to the real AI service was made and no key was used.
+- Builder: the commit hook removes the semicolons of CSS written inline in a component (`semi: false`); component styles belong in `.scss` files.
+- Builder: ESCALATE, scope. `kit-checks.mjs` → exit 1, 9 findings, all `reuse-registry-missing-piece docs/brain/component-families.md`: six new families (`claude`, `ai-gate`, `adapt-prompts`, `write-finding`, `settings-store`, `ai`) and one line each under `visit-pages` (settings, ai-wait) and `screen-styles` (`error`). Offer: `approved: docs/brain/component-families.md`, then add them and run `node scripts/inventory.mjs`.
