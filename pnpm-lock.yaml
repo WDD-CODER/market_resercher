@@ -26,6 +26,9 @@ importers:
       '@angular/router':
         specifier: ^22.2.0
         version: 22.3.4(@angular/common@22.3.4(@angular/core@22.3.4(@angular/compiler@22.3.4)(rxjs@7.8.2))(rxjs@7.8.2))(@angular/core@22.3.4(@angular/compiler@22.3.4)(rxjs@7.8.2))(@angular/platform-browser@22.3.4(@angular/common@22.3.4(@angular/core@22.3.4(@angular/compiler@22.3.4)(rxjs@7.8.2))(rxjs@7.8.2))(@angular/core@22.3.4(@angular/compiler@22.3.4)(rxjs@7.8.2)))(rxjs@7.8.2)
+      '@fontsource-variable/rubik':
+        specifier: ^6.0.0
+        version: 6.0.0
       rxjs:
         specifier: ~7.8.0
         version: 7.8.2
@@ -670,6 +673,9 @@ packages:
   '@eslint/plugin-kit@0.7.3':
     resolution: {integrity: sha512-IkO+/KEUvwbVpiURZg+P7zF74z5Jxe0UgJxVni+RtoHQ6IZieXaO02kmadomap/q+l6bc/jdPGGqTjhuZnuz1Q==}
     engines: {node: ^20.19.0 || ^22.13.0 || >=24}
+
+  '@fontsource-variable/rubik@6.0.0':
+    resolution: {integrity: sha512-qw1Pky8ivv3Gj7Uf3XXAyboB9T10JE6oG7SmRKGv9ry1TJsEjzOqAf/ZX0t+rCp85Gqav1WvhhPtHtLXGSxwNA==}
 
   '@harperfast/extended-iterable@1.0.7':
     resolution: {integrity: sha512-e2q9txmNwrRWx1Ftatl5HJrayT/EmMISTHVN2kYnNjvc3Yg8ckl+bW5Y5gKTUGTmL6lzVQ2z/jKwXB0E2ZYNnw==}
@@ -4064,6 +4070,8 @@ snapshots:
     dependencies:
       '@eslint/core': 1.2.1
       levn: 0.4.1
+
+  '@fontsource-variable/rubik@6.0.0': {}
 
   '@harperfast/extended-iterable@1.0.7':
     optional: true

@@ -41,6 +41,7 @@
               }
             ],
             "styles": [
+              "node_modules/@fontsource-variable/rubik/wght.css",
               "src/styles.scss"
             ]
           },

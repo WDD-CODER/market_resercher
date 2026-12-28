@@ -1,1 +1,163 @@
-/* You can add global styles to this file, and also import other style files */
+/* The look of the visit app (mock-ups `e-*`). Colours, font, space, radii and shadows are set here only. */
+
+/* Designated global tokens */
+:root {
+  --color-bg: #fff;
+  --color-ink: #1c2333;
+  --color-mute: #666e80;
+  --color-soft: #f4f5f8;
+  --color-sky: #eef6ff;
+  --color-line: #dfe3eb;
+  --color-done: #18b877;
+  --color-wait: #ff5d4d;
+  --color-warning-text: #d23a2a;
+
+  --font-family: 'Rubik Variable', Arial, sans-serif;
+  --fs-s: 1rem;
+  --fs-m: 1.0625rem;
+  --fs-l: 1.1875rem;
+  --fs-xl: 1.75rem;
+  --fs-title: clamp(1.75rem, 4.6vw, 2.75rem);
+  --fw-medium: 500;
+  --fw-bold: 600;
+
+  --space-xs: 0.375rem;
+  --space-s: 0.75rem;
+  --space-m: 1rem;
+  --space-l: 1.625rem;
+  --space-xl: 2rem;
+
+  --radius-s: 1.125rem;
+  --radius-l: 1.625rem;
+  --radius-xl: 2.75rem;
+  --radius-pill: 99rem;
+
+  --size-touch: 2.75rem;
+  --size-button: 3.25rem;
+
+  --shadow-tile: 0 14px 30px #1c233324;
+  --ease-smooth: 160ms ease;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  min-block-size: 100vh;
+
+  color: var(--color-ink);
+  background: var(--color-bg);
+  font-family: var(--font-family);
+  font-size: var(--fs-m);
+  line-height: 1.4;
+
+  margin: 0;
+}
+
+h1,
+h2,
+h3 {
+  font-weight: var(--fw-bold);
+
+  margin: 0;
+}
+
+h1 {
+  font-size: var(--fs-title);
+  line-height: 1.15;
+}
+
+p {
+  margin: 0;
+}
+
+button,
+input,
+textarea {
+  font: inherit;
+  color: inherit;
+}
+
+svg {
+  display: block;
+}
+
+/* Answer tile: a large picture answer */
+.c-tile {
+  display: grid;
+  justify-items: center;
+  align-content: start;
+  gap: var(--space-s);
+
+  min-inline-size: var(--size-touch);
+  min-block-size: var(--size-touch);
+
+  background: var(--color-soft);
+  font-size: var(--fs-l);
+  font-weight: var(--fw-medium);
+
+  padding-block: var(--space-l) var(--space-m);
+  padding-inline: var(--space-xs);
+  border: 3px solid transparent;
+  border-radius: var(--radius-l);
+
+  cursor: pointer;
+  transition: box-shadow var(--ease-smooth);
+
+  &[aria-checked='true'],
+  &[aria-pressed='true'] {
+    background: var(--color-bg);
+    font-weight: var(--fw-bold);
+    border-color: var(--color-ink);
+
+    box-shadow: var(--shadow-tile);
+  }
+}
+
+/* Sky band: the owner's process at the bottom of a screen */
+.c-band {
+  background: var(--color-sky);
+
+  padding-block: var(--space-l);
+  padding-inline: var(--space-xl);
+  border-radius: var(--radius-xl) var(--radius-xl) 0 0;
+}
+
+.c-button {
+  min-inline-size: var(--size-touch);
+  min-block-size: var(--size-button);
+
+  background: var(--color-soft);
+  font-weight: var(--fw-medium);
+
+  padding-inline: var(--space-l);
+  border: 0;
+  border-radius: var(--radius-pill);
+
+  cursor: pointer;
+
+  &.c-button--primary {
+    color: var(--color-bg);
+    background: var(--color-ink);
+  }
+}
+
+.c-round-button {
+  display: grid;
+  place-items: center;
+
+  inline-size: var(--size-button);
+  block-size: var(--size-button);
+
+  background: var(--color-soft);
+  font-size: var(--fs-xl);
+
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+
+  cursor: pointer;
+}

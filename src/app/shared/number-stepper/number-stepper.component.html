@@ -1,0 +1,17 @@
+<button
+  type="button"
+  class="c-round-button"
+  [attr.aria-label]="'stepper.less' | t"
+  (click)="change(-1)"
+>
+  −
+</button>
+<output>{{ value() }}</output>
+<button
+  type="button"
+  class="c-round-button"
+  [attr.aria-label]="'stepper.more' | t"
+  (click)="change(1)"
+>
+  +
+</button>

@@ -1,0 +1,7 @@
+<strong>{{ name() }}</strong>
+<span class="dots" role="img" [attr.aria-label]="'header.progress' | t: { n: done() }">
+  @for (stage of stages; track stage) {
+    <i [class.done]="stage <= done()"></i>
+  }
+</span>
+<span class="saved" role="status">{{ saveText() | t }}</span>
