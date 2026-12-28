@@ -40,6 +40,7 @@ src/app/shared/**
 src/app/shared/**/*.spec.ts
 src/app/app.routes.ts
 e2e/**
+src/app/app.spec.ts
 ```
 
 ## Read Scope
