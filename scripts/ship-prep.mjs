@@ -40,7 +40,7 @@ function sensitiveTests() {
 }
 const SENSITIVE_TESTS = sensitiveTests()
 const isSensitive = (f) => SENSITIVE_TESTS.some((re) => re.test(f))
-// Exported: scripts/run-plans.mjs reviews a sensitive diff as gate with this same check.
+// Exported: scripts/run-plans.mjs has a plan with a sensitive diff tested before its merge, by this same check.
 export { isSensitive }
 // Build and CI files take the REGULAR lane whatever security.sensitivePaths says: a project regex replaces the default
 // list above, and one that left these out once sent a 22-file package-manager move down the FAST lane.
@@ -555,15 +555,6 @@ if (!isMain) {
     mkdirSync(dirname(GATE_SECONDS_PATH), { recursive: true })
     writeFileSync(GATE_SECONDS_PATH, String(Math.round((Date.now() - gateStart) / 1000)))
   } catch { /* the score line says "?" */ }
-  // The receipt for the single reviewer (review.ship = reviewer): what the checks printed, in this checkout's git
-  // folder, written atomically and bound to HEAD + the tree, so a stale or foreign receipt is never read as this one.
-  const { writeShipGateReceipt } = await import('./lib/plan-review.mjs')
-  try {
-    const receiptPath = writeShipGateReceipt(repoRoot, { lane, at: new Date().toISOString(), results: gate.results })
-    console.log(`GATE_RECEIPT: ${receiptPath}`)
-  } catch (e) {
-    console.log(`GATE_RECEIPT: not written (${e.message})`)
-  }
   // Local CI on the PR does not run these again when the pushed commit has exactly this tree.
   let branchNow = ''
   try { branchNow = execFileSync('git', ['branch', '--show-current'], { cwd: repoRoot, encoding: 'utf8' }).trim() } catch { /* detached */ }

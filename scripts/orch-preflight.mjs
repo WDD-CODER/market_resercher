@@ -22,7 +22,7 @@
  *                <main folder>`); `SKIP git longpaths: not Windows` elsewhere (ORCH_PLATFORM replaces the platform, tests only)
  *   remote       origin/<main branch> is known (a fetch has run)
  *   main folder  on the main branch with no uncommitted tracked file (a run never writes it; plans are committed first)
- *   settings     the /orchestrate command, run-plans.mjs, the builder and reviewer agents and the state script are installed
+ *   settings     the /orchestrate command, run-plans.mjs, the builder and tester agents and the state script are installed
  *   run          --run <name>: no run of that name is live (status.json phase running, updated in the last 2 hours);
  *                with --plans, no live run holds one of these plans or a plan whose scope overlaps one of them
  *   plan guards  each --plans plan's prescribed code (fenced blocks and inline code) run through the project's commit
@@ -317,7 +317,7 @@ function mainFolder() {
 
 function settings() {
   const need = ['.claude/commands/orchestrate.md', 'scripts/run-plans.mjs', 'scripts/orch-state.mjs', 'scripts/plan-order.mjs',
-    '.claude/agents/orch-builder.md', '.claude/agents/plan-reviewer.md']
+    '.claude/agents/orch-builder.md', '.claude/agents/run-tester.md']
   const missing = need.filter((f) => !existsSync(join(root, f)))
   if (missing.length) return bad('settings', `not installed: ${missing.join(', ')} — run the kit sync`)
   ok('settings')

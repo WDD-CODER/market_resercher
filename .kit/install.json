@@ -1,9 +1,9 @@
 {
   "kit": {
-    "version": "3.14.0"
+    "version": "3.15.0"
   },
   "source": "local:../../Cursor/kit-latest",
-  "commit": "ae7669a5a8a9bfaa23ea6a1829aaa5e1145430e2",
+  "commit": "3ffe19b179289b8ba94aa3ee01d5add2c3329d5f",
   "packs": [
     "angular",
     "node-express"
@@ -18,107 +18,62 @@
       "source": "core/.claude/agents/git-agent.md"
     },
     ".claude/agents/orch-builder.md": {
-      "sha256": "0303ec81a846c8ed572670240ab0f12ee1879724f3ec1db37717e9524ab0ad4a",
+      "sha256": "4e0e3dd5643899afcfb791ecdcfaf6eab17d85ae7b7383e63e0f692be48e8160",
       "kind": "managed",
       "source": "core/.claude/agents/orch-builder.md"
     },
     ".claude/agents/orch-check-bugs.md": {
-      "sha256": "e0b86b07d59b39c3f7e712b7189865f46b66654ec9940850fe33cd91b4bfa307",
+      "sha256": "3a520ddcc2fbf778f2d1962e500d4d6b03c75e06eec27a16065f96d5fae6bd82",
       "kind": "managed",
       "source": "core/.claude/agents/orch-check-bugs.md"
     },
     ".claude/agents/orch-check-plan.md": {
-      "sha256": "3114374e40285271167183107102664144f61e5f15e14cbdf123399fcc0b44a8",
+      "sha256": "90e253df004a11dbfd5a466cc75018a232179b27698dae0663e45abc3bbf170f",
       "kind": "managed",
       "source": "core/.claude/agents/orch-check-plan.md"
     },
     ".claude/agents/orch-check-rules.md": {
-      "sha256": "bae2076ce2088994ad9960529ad7f99a72878709e9aef2a68f79d7ce5903746b",
+      "sha256": "4c9c7b379ec243dd1bb33739be9e8457be37620fab166e238b2604fb0f043a69",
       "kind": "managed",
       "source": "core/.claude/agents/orch-check-rules.md"
     },
     ".claude/agents/orch-security.md": {
-      "sha256": "fc7616236fc6382116ada620efd9e13910550ebd10d2bc864013da06fc241fdd",
+      "sha256": "9d0e0b6a47aefe45e6d54a3c1aa0b29b1758fddf437f3d7feae71dfc4244c6cb",
       "kind": "managed",
       "source": "core/.claude/agents/orch-security.md"
     },
     ".claude/agents/orch-ui.md": {
-      "sha256": "363c17d334e2ccdb55b8b51e4014cfa58a8b09bef2bb551eddb9e47758794680",
+      "sha256": "75ba710aeecdf750f33f2847b317869a3a1ec23fa6cf8567fa3896d0659c8e93",
       "kind": "managed",
       "source": "core/.claude/agents/orch-ui.md"
     },
     ".claude/agents/orch-verify.md": {
-      "sha256": "6f45f168aea26a20e15bf3c5d83069a017724ea86ee74f21ef1f2ad400716c21",
+      "sha256": "149548a7eb5765dfdcae335d2c85ba860b9b68455a5c5ef522140f07090f878a",
       "kind": "managed",
       "source": "core/.claude/agents/orch-verify.md"
     },
-    ".claude/agents/plan-reviewer.md": {
-      "sha256": "b3cac36731735f0461dd12962e0bcc7bbfbb7c60577d653813bab81dea1aaa0f",
+    ".claude/agents/run-tester.md": {
+      "sha256": "abbae95c1c19c1d95ecd0ea927bb52c4932d1c2c853982ee60f8e9f3eb37f429",
       "kind": "managed",
-      "source": "core/.claude/agents/plan-reviewer.md"
-    },
-    ".claude/agents/skill-judge.md": {
-      "sha256": "130fb5fa2f3043a3546fee6bed18dc95d759b71a81a88140614f50bb33e86d1b",
-      "kind": "managed",
-      "source": "core/.claude/agents/skill-judge.md"
+      "source": "core/.claude/agents/run-tester.md"
     },
     ".claude/agents/styleqa-reviewer.md": {
       "sha256": "efc8470701cd38449d3243fb1e7ad94fe965cb882de12c8bb46fb8fcf33e7098",
       "kind": "managed",
       "source": "core/.claude/agents/styleqa-reviewer.md"
     },
-    ".claude/commands/brief.md": {
-      "sha256": "55a830a0aee50eba0660085d550ed0c1b7af2b12bc8c39882aa8eaf0dc2b0383",
-      "kind": "managed",
-      "source": "core/.claude/commands/brief.md"
-    },
-    ".claude/commands/cleanup.md": {
-      "sha256": "021ab53f8c47e250f6fe2af8ff3f1140666a9c1c5a1a415d7833033cef3267cb",
-      "kind": "managed",
-      "source": "core/.claude/commands/cleanup.md"
-    },
-    ".claude/commands/commands.md": {
-      "sha256": "0ff78953c1c62043ed24312265f791d181a47cc90aff95321f2bc9f92e6ab1e2",
-      "kind": "managed",
-      "source": "core/.claude/commands/commands.md"
-    },
-    ".claude/commands/docs-refresh.md": {
-      "sha256": "17e2ca21eb4a62dded8be710610e1110fb7ddcbe3a64b86b56d0488709361228",
-      "kind": "managed",
-      "source": "core/.claude/commands/docs-refresh.md"
-    },
     ".claude/commands/done.md": {
-      "sha256": "cfca86b2f94660adf16954d2e4eedb3c864ccdd12277d1ce77557a06e6540348",
+      "sha256": "790a2840c64e64238f4cbbf87023d1c8d9c6ed87463a99d52738798522807f85",
       "kind": "managed",
       "source": "core/.claude/commands/done.md"
-    },
-    ".claude/commands/end-session.md": {
-      "sha256": "ed1dd14a72d0ce2153a610ffa9cdde9b6c7a53509eec6bdf7e7851e028e814ef",
-      "kind": "managed",
-      "source": "core/.claude/commands/end-session.md"
-    },
-    ".claude/commands/feat.md": {
-      "sha256": "122e9f8640b37e3ea8fe97ee3d725a3069a363e2468021ebeb3e92ef773a3fb4",
-      "kind": "managed",
-      "source": "core/.claude/commands/feat.md"
     },
     ".claude/commands/fix-pr-checks.md": {
       "sha256": "fb315946b839c2d346354e33ca6a31898369e4113a3c40a4851fe8ad17462831",
       "kind": "managed",
       "source": "core/.claude/commands/fix-pr-checks.md"
     },
-    ".claude/commands/fix.md": {
-      "sha256": "a20e15ac8cb9840148ba18d5fdf860981d76b28c6c0b57501bc4760987769b3c",
-      "kind": "managed",
-      "source": "core/.claude/commands/fix.md"
-    },
-    ".claude/commands/improve-skill.md": {
-      "sha256": "817f36bc78102b66fa985abb4d91ceb8734c50c9c78b411bf4839120fd62579c",
-      "kind": "managed",
-      "source": "core/.claude/commands/improve-skill.md"
-    },
     ".claude/commands/kit-feedback.md": {
-      "sha256": "e3caa30bbca281dea3d63af307959769062d37d8d0b909c298100fd7476105b9",
+      "sha256": "b8be60bbb0222c3594db2528ded817ac77cedaa1b9de610e91f7c4994b808761",
       "kind": "managed",
       "source": "core/.claude/commands/kit-feedback.md"
     },
@@ -127,70 +82,30 @@
       "kind": "managed",
       "source": "core/.claude/commands/map.md"
     },
-    ".claude/commands/orchestrate-lite.md": {
-      "sha256": "76cb01c6fa59fa073c3f41661552655548d633ef1ec9d5039c59ff2897724494",
-      "kind": "managed",
-      "source": "core/.claude/commands/orchestrate-lite.md"
-    },
     ".claude/commands/orchestrate.md": {
-      "sha256": "e8bf12105bf32ecb62d39f541687681e1b86b1464bcbf9f9a36c044a7615052d",
+      "sha256": "c4c0ea4b6262c84ac593497a6a0deafd4d22a82711aeb35c9726fdbf17ae3c4f",
       "kind": "managed",
       "source": "core/.claude/commands/orchestrate.md"
     },
     ".claude/commands/plan.md": {
-      "sha256": "d471f0bdda60434de622e467128dd94a708fb0322dd4b9d139331649184accdb",
+      "sha256": "db8a032c79f5b329b6c727d46239977bdc81949d0d3b4a79179cfe814c276522",
       "kind": "managed",
       "source": "core/.claude/commands/plan.md"
     },
-    ".claude/commands/refactor.md": {
-      "sha256": "4db91eca28541f09c7a4656c5dd6fda2b1ad3ad5637f114cb54792f623109a38",
-      "kind": "managed",
-      "source": "core/.claude/commands/refactor.md"
-    },
     ".claude/commands/review-it.md": {
-      "sha256": "d1c899838727375abb0de689f1881c78efea5abec36079ff27e50b3471ee0f0c",
+      "sha256": "640662233f4615832833563480e54111c28cb394cfc598a221217a8181809730",
       "kind": "managed",
       "source": "core/.claude/commands/review-it.md"
     },
-    ".claude/commands/review.md": {
-      "sha256": "fc9d39d9ed356eb799754634e83c6a94c94209f1970a9a1d5b684e548e397a73",
-      "kind": "managed",
-      "source": "core/.claude/commands/review.md"
-    },
-    ".claude/commands/scout.md": {
-      "sha256": "1b14c6ace4ba6db132a56391183a9c6a6e2a7da64f33df6518c96bd125500828",
-      "kind": "managed",
-      "source": "core/.claude/commands/scout.md"
-    },
-    ".claude/commands/security.md": {
-      "sha256": "d7d950ed024003eaf83151a760b79271024cb55b427865717110f37fd7e42206",
-      "kind": "managed",
-      "source": "core/.claude/commands/security.md"
-    },
     ".claude/commands/ship.md": {
-      "sha256": "e4b032f5f2d17b70a85f11715e175856f7942b357a66c94f7ac73ff841121872",
+      "sha256": "54bdfece7b34b4d8a9cb619cfb70e078a3117b703935f7b076480ab6fe58edfe",
       "kind": "managed",
       "source": "core/.claude/commands/ship.md"
     },
-    ".claude/commands/skills.md": {
-      "sha256": "44200aceca2f07b5f82f7d9893138e0df93e78a1564d4989a412c9080a64a497",
-      "kind": "managed",
-      "source": "core/.claude/commands/skills.md"
-    },
-    ".claude/commands/sweep-stale-todos.md": {
-      "sha256": "645d566a8d368f27566246f79fe63e8e036f12a972a03905ca2104b2c56aa8ac",
-      "kind": "managed",
-      "source": "core/.claude/commands/sweep-stale-todos.md"
-    },
     ".claude/commands/take-plan.md": {
-      "sha256": "155faa2768fe4857940576d4ba5adc8a52af8b17d4e51d0e8f6215e53a7d82b0",
+      "sha256": "4240c3c90f0bd9f3155f2a158fcb4dcab5f7d762d6b0b38614c49cdb83212a15",
       "kind": "managed",
       "source": "core/.claude/commands/take-plan.md"
-    },
-    ".claude/commands/tune-workflow.md": {
-      "sha256": "9a3dcc2d505683766f3744eb19555da3ee5cf5cdd26dd9a915248824de9f3bd6",
-      "kind": "managed",
-      "source": "core/.claude/commands/tune-workflow.md"
     },
     ".claude/commands/workflow-report.md": {
       "sha256": "dcc9a89c5bdd676f1ac620999ab648c8945c4eaa8185c8647221b878e6bf7e87",
@@ -227,23 +142,18 @@
       "kind": "managed",
       "source": "packs/angular/.claude/skills/angularComponentStructure/SKILL.md"
     },
-    ".claude/skills/angularComponentStructure/evals/evals.json": {
-      "sha256": "89d99840e8f006aefbb5ccc54712092354c0d6700218db370696edb42e4e71dd",
-      "kind": "managed",
-      "source": "packs/angular/.claude/skills/angularComponentStructure/evals/evals.json"
-    },
     ".claude/skills/auth-and-logging/SKILL.md": {
       "sha256": "467dfe0147112e8900c48cfb971887f9690386b3a8b1abaae9fdb50d399d37db",
       "kind": "managed",
       "source": "packs/angular/.claude/skills/auth-and-logging/SKILL.md"
     },
     ".claude/skills/breadcrumbs/SKILL.md": {
-      "sha256": "d090c3bf3272d1ece888451ff468aba105cddec1081bbf6639d5d41203ed1015",
+      "sha256": "fa641aad12acac1c18e14028ef2300dd086995f60956e1aad86e3f028a06b2b8",
       "kind": "managed",
       "source": "packs/angular/.claude/skills/breadcrumbs/SKILL.md"
     },
     ".claude/skills/brief-detection/SKILL.md": {
-      "sha256": "d200ce0c445e8f946ac539835d0d75923ca2fd413057b57d9b25b5f2129ffa0c",
+      "sha256": "394425e92fe0b093deb06ee4665869f9284f5817651453b4e722181fec54fab2",
       "kind": "managed",
       "source": "core/.claude/skills/brief-detection/SKILL.md"
     },
@@ -252,13 +162,8 @@
       "kind": "managed",
       "source": "packs/angular/.claude/skills/cssLayer/SKILL.md"
     },
-    ".claude/skills/cssLayer/evals/evals.json": {
-      "sha256": "c72d4c47341b07343d0980cb7fba669142de5e5f21ee7171a05891ba32431350",
-      "kind": "managed",
-      "source": "packs/angular/.claude/skills/cssLayer/evals/evals.json"
-    },
     ".claude/skills/github-sync/SKILL.md": {
-      "sha256": "b548e5b0f6726537b2c98c34086fc4996ea499e30a514d0efd35a5188926d7d2",
+      "sha256": "b883d27d9bf12c6c38b0f1fdc78283efaec568b3eecb65db38e20722e2fad44a",
       "kind": "managed",
       "source": "core/.claude/skills/github-sync/SKILL.md"
     },
@@ -293,7 +198,7 @@
       "source": "core/.claude/skills/styleqa/SKILL.md"
     },
     ".claude/skills/techdebt/SKILL.md": {
-      "sha256": "30e3849b8767166f841b8a0f31ef3f4373873293f11849fc857e84bcb0f22448",
+      "sha256": "1bc09f7bc8405c3217959c8d94d9a2e168aa3cc52e10304524c5ee1c7408bd96",
       "kind": "managed",
       "source": "core/.claude/skills/techdebt/SKILL.md"
     },
@@ -307,85 +212,35 @@
       "kind": "managed",
       "source": "packs/angular/.claude/workflows/deploy.yml"
     },
-    ".cursor/commands/brief.md": {
-      "sha256": "d5706171bddd4ed432422d4953ac58cdc507d457900f00b00bd9e7cce5cb3923",
-      "kind": "managed",
-      "source": "layers/cursor/.cursor/commands/brief.md"
-    },
-    ".cursor/commands/cleanup.md": {
-      "sha256": "7192913edae642f9f1b7b1d57d30824c020101e7ca4a6ae200624b21e4884c1b",
-      "kind": "managed",
-      "source": "layers/cursor/.cursor/commands/cleanup.md"
-    },
     ".cursor/commands/commit-github.md": {
       "sha256": "d9d19e5665218157d0caca3c9d655bc32a2928c268a7cf036bd688bed2f5245b",
       "kind": "managed",
       "source": "layers/cursor/.cursor/commands/commit-github.md"
-    },
-    ".cursor/commands/docs-refresh.md": {
-      "sha256": "915758c407609b83ad3b44d45ae668970453a2f007dabeb415dadac754799681",
-      "kind": "managed",
-      "source": "layers/cursor/.cursor/commands/docs-refresh.md"
     },
     ".cursor/commands/done.md": {
       "sha256": "21cb7dc1f81e571d87c8dd1d376f644bfebc872cb0e4f9a8a8698cf9d8ce6a10",
       "kind": "managed",
       "source": "layers/cursor/.cursor/commands/done.md"
     },
-    ".cursor/commands/feat.md": {
-      "sha256": "bf09748cc2535f66ea37870e80de1d2e6f559d5f052596cc75398cf851746b62",
-      "kind": "managed",
-      "source": "layers/cursor/.cursor/commands/feat.md"
-    },
     ".cursor/commands/fix-pr-checks.md": {
       "sha256": "b1ea17a4fde69c7ecbb8d1a2dacbf153618f459f5db719cfbc368a471e529511",
       "kind": "managed",
       "source": "layers/cursor/.cursor/commands/fix-pr-checks.md"
-    },
-    ".cursor/commands/fix.md": {
-      "sha256": "d2ccbd663a3c05bf7fcb1555619fc0fd231c8c60922b855d89c7ebd1ffe26f4c",
-      "kind": "managed",
-      "source": "layers/cursor/.cursor/commands/fix.md"
-    },
-    ".cursor/commands/git.md": {
-      "sha256": "e3afb09c9a8814628cff1835db9ec1bc8775fa90077fbf66e11f03fe77b7b855",
-      "kind": "managed",
-      "source": "layers/cursor/.cursor/commands/git.md"
     },
     ".cursor/commands/plan.md": {
       "sha256": "60730173bdb89a6c4f467049a748778421e6211482a42a18989ec005036d85a9",
       "kind": "managed",
       "source": "layers/cursor/.cursor/commands/plan.md"
     },
-    ".cursor/commands/refactor.md": {
-      "sha256": "50a7995462459af63e29df1ba17995c95f3f22ae35ce58b005444e523070b00d",
-      "kind": "managed",
-      "source": "layers/cursor/.cursor/commands/refactor.md"
-    },
     ".cursor/commands/review-it.md": {
       "sha256": "3ad7dd5ffdb6eaaf900419d4f7bdec6fabd2f6448c1c8bb3ab5e65cfbd0ac129",
       "kind": "managed",
       "source": "layers/cursor/.cursor/commands/review-it.md"
     },
-    ".cursor/commands/review.md": {
-      "sha256": "5f3e25c742a8b2307548ebe5b6a12bd1e6411e81a88bc46a8bd7f6732f38523f",
-      "kind": "managed",
-      "source": "layers/cursor/.cursor/commands/review.md"
-    },
-    ".cursor/commands/security.md": {
-      "sha256": "f7feb8d16e35746070f5632e387359ddedfaf3d045a8a0a81b4ccbca258f50e6",
-      "kind": "managed",
-      "source": "layers/cursor/.cursor/commands/security.md"
-    },
     ".cursor/commands/ship.md": {
       "sha256": "e1da4d042b8309b827f79b517bb365c0bc0fd7ac84f54bd93acfc6c8007cb826",
       "kind": "managed",
       "source": "layers/cursor/.cursor/commands/ship.md"
-    },
-    ".cursor/commands/sweep-stale-todos.md": {
-      "sha256": "fd9cdd3d0f47e7927b5cac40d30e0ed39a97f2484d1bba1c024742d1536a2762",
-      "kind": "managed",
-      "source": "layers/cursor/.cursor/commands/sweep-stale-todos.md"
     },
     ".cursor/mcp.json": {
       "sha256": "3460e1e08defbfa585bed6eef567ed1e62a3673a772274f5f9ecc255665796d7",
@@ -413,7 +268,7 @@
       "source": "packs/angular/.cursor/rules/breadcrumbs-must-use-skill.mdc"
     },
     ".cursor/rules/brief-detection-must-use-skill.mdc": {
-      "sha256": "7dc612308eb880afb3197c2251e686133d6da38c9d876da648d22686bb318f70",
+      "sha256": "82982b30379ca04494efdfa711a5fe66ea836ee3cbb17c015ca6eebff64ae8ed",
       "kind": "managed",
       "source": "layers/cursor/.cursor/rules/brief-detection-must-use-skill.mdc"
     },
@@ -433,7 +288,7 @@
       "source": "layers/cursor/.cursor/rules/git-commit-must-use-skill.mdc"
     },
     ".cursor/rules/github-sync-must-use-skill.mdc": {
-      "sha256": "00af03279c8909501e89d78ac2b5dbfb1d23696597f7c9000d379c26454e0650",
+      "sha256": "9e6230e862db11aa770f6b619d64a289fe3bcb2e1187db895bda0e62da4b1b43",
       "kind": "managed",
       "source": "layers/cursor/.cursor/rules/github-sync-must-use-skill.mdc"
     },
@@ -553,7 +408,7 @@
       "source": "templates/CLAUDE.md"
     },
     "README_WORKFLOW.md": {
-      "sha256": "dd997f592c44ee49ac454cfaa0771c0a52d0ae87f9ff3abb60f967926284533e",
+      "sha256": "530f07f3e17fe6072ad5c185c7f51e7f9059fe2bd176ed1c3cee08a07239062e",
       "kind": "managed",
       "source": "core/README_WORKFLOW.md"
     },
@@ -563,12 +418,12 @@
       "source": "core/docs/agent/adopt-check.md"
     },
     "docs/agent/agent-evals.md": {
-      "sha256": "0bc5cb3406f8a289e0930adeda09b78f4e8b7dd004d71c24523575a246e253a1",
+      "sha256": "0280781b8a8e96068cbccb4df49f9ff1e7133b9367c46644cae8c3eef766f57e",
       "kind": "managed",
       "source": "core/docs/agent/agent-evals.md"
     },
     "docs/agent/agent-roles.md": {
-      "sha256": "72ba4565a27caf16547d3f68fbe431acfbf5df7643e3fb232183770554addc28",
+      "sha256": "8093c55f3a3dc761d7fd9396de67cd59ea581bceaf5a99811ad2f9dcd5e93696",
       "kind": "managed",
       "source": "core/docs/agent/agent-roles.md"
     },
@@ -583,72 +438,67 @@
       "source": "packs/angular/docs/agent/conventions.md"
     },
     "docs/agent/decision-review.md": {
-      "sha256": "9e097c95eaafe6127e883eb86c3d0490f3d7266c904d94014756a17217ded5de",
+      "sha256": "488ce2ba84a1e291b486a9fe1dd2cc8416e5b4b0a1e278482eee246ef138e03c",
       "kind": "managed",
       "source": "core/docs/agent/decision-review.md"
     },
     "docs/agent/job-validation.md": {
-      "sha256": "0b04f7adf3b3e35130595412914701993869bb21362808e90a4bd1de126a3bef",
+      "sha256": "79c81b47f7d3269d5c35ccc5dadb1e235db24c2474600cee69b6b3096b906b6e",
       "kind": "managed",
       "source": "core/docs/agent/job-validation.md"
     },
     "docs/agent/kit-brain.md": {
-      "sha256": "ab7658bda4fa9d155edb34e3aeddfe1e5bf7a353300a32e7dd070bfa6f0c6a5d",
+      "sha256": "85c32665e0f902e581b28bfc8805e45fab4759276f0f7d57b981037a7692ce53",
       "kind": "managed",
       "source": "core/docs/agent/kit-brain.md"
     },
     "docs/agent/kit-lessons/builder.md": {
-      "sha256": "fa2d27200ed367f1f9b25a424e2ddfd4bfb6732e8ea670ea389002307b589dc5",
+      "sha256": "01578363c1cd974ba6b1bb8b6b94c0a965235a15a173d8cf4819b6a432bb941f",
       "kind": "managed",
       "source": "core/docs/agent/kit-lessons/builder.md"
     },
     "docs/agent/kit-lessons/check-bugs.md": {
-      "sha256": "bcdbecdcaed099dc53930d725690e7615ca758882a71e4472ea7b89620a920a7",
+      "sha256": "2441fb1563e05392314f50d64dffb3154bf4140d19a74547a41e0da8d358f9c0",
       "kind": "managed",
       "source": "core/docs/agent/kit-lessons/check-bugs.md"
     },
     "docs/agent/kit-lessons/check-plan.md": {
-      "sha256": "d170c66bbbbe65940de237d44474207ed72723ca27b8b0de843ef82c5548dedd",
+      "sha256": "b0cbbb411fb865fd93f868e482f618b37a9ddbdaec4c0b08fa5158578d1eac92",
       "kind": "managed",
       "source": "core/docs/agent/kit-lessons/check-plan.md"
     },
     "docs/agent/kit-lessons/check-rules.md": {
-      "sha256": "b5fd9a87f96cddeadb10f8d5b031dbec2739e5bcee91f7621b0b332646cb095f",
+      "sha256": "3d9fa1ba5e5df7db8d3289b34995694fa0e77e2599df6ec7746c3e09cb49b535",
       "kind": "managed",
       "source": "core/docs/agent/kit-lessons/check-rules.md"
     },
     "docs/agent/kit-lessons/gate.md": {
-      "sha256": "d5cd3e3832895d4d28bb55c6407e1f2b9695ecacaee94988e763c3f4862b38ae",
+      "sha256": "907edcbbf204e4c15e3b09c05421f1070518dab293f5dfb6823f4e8fc365e74f",
       "kind": "managed",
       "source": "core/docs/agent/kit-lessons/gate.md"
     },
     "docs/agent/kit-lessons/planner.md": {
-      "sha256": "38d72b97fcf9ad362d9837a91b33b7275313505ac912e6c3306f081c4b626441",
+      "sha256": "c9119ecd78ee782a6c04740bbc5ca60e3a6c9964a5fc7ca3bcbb6203480adb81",
       "kind": "managed",
       "source": "core/docs/agent/kit-lessons/planner.md"
     },
     "docs/agent/kit-lessons/readiness.md": {
-      "sha256": "6c6ec931489d981a1612bfdccefc846697e415f5220660df44d37bb9ff55e5e9",
+      "sha256": "5a2cd69f6a3492465e9fac7cc79fa98c6d9f1b94224afd8939bafc4585793615",
       "kind": "managed",
       "source": "core/docs/agent/kit-lessons/readiness.md"
     },
     "docs/agent/kit-lessons/security.md": {
-      "sha256": "abf59087321edb5813a825dee821203cdd339aa6f50d909815d668f4cffe960b",
+      "sha256": "248baf9c6074a8942963b1a3b045a8828b9061a5d2c6d60d419c2c58bcdeeeb2",
       "kind": "managed",
       "source": "core/docs/agent/kit-lessons/security.md"
     },
-    "docs/agent/kit-lessons/triage-calibration.md": {
-      "sha256": "0edcd788260767bf9765818c2b7be3bc6cec5dda7f9620b6b9c401919834c1f0",
-      "kind": "managed",
-      "source": "core/docs/agent/kit-lessons/triage-calibration.md"
-    },
     "docs/agent/kit-lessons/ui.md": {
-      "sha256": "55df15de2b99b8633926533d3a22f1a7e9cb0805481f33b6273b0b23001f6916",
+      "sha256": "03efffe7fd7161e32ae0a4836e8d876f81bcab092c05e608d225dc619c06f785",
       "kind": "managed",
       "source": "core/docs/agent/kit-lessons/ui.md"
     },
     "docs/agent/kit-lessons/verify.md": {
-      "sha256": "fa4a786b887c511569d13c0e75c69621c36e8aee9a0ac895063689d306a38f56",
+      "sha256": "06cd75dea9f7a7708f5aed0ecbd8d482a29fca88db4819eb4eb2ed0d84c013e8",
       "kind": "managed",
       "source": "core/docs/agent/kit-lessons/verify.md"
     },
@@ -673,12 +523,12 @@
       "source": "core/docs/agent/mockups.md"
     },
     "docs/agent/model-routing.md": {
-      "sha256": "409e4b4b5f8eba609d1fc8ccdaf83d8b4ede178ce5f54ab15f3120aa4751d87a",
+      "sha256": "f363d90ec4067dd8a3acf9f7cbb80b8394fd6fe0d774cda040e31b9d24957f43",
       "kind": "managed",
       "source": "core/docs/agent/model-routing.md"
     },
     "docs/agent/orchestrator.md": {
-      "sha256": "18fa9214fc1c5e9f8c9ea17b4f17c6274e1a0520680775ad4a970b9422faeb36",
+      "sha256": "bf8b6ddb5210a0f5a745a29c952bd804d5f2952c4f918ba61b0bb0c76fa0fa8e",
       "kind": "managed",
       "source": "core/docs/agent/orchestrator.md"
     },
@@ -703,17 +553,17 @@
       "source": "packs/node-express/docs/agent/standards-backend.md"
     },
     "docs/agent/standards-git.md": {
-      "sha256": "0a2052c974eb4d5900fa819f2d01867bdbcd5fefcc2c0195d68ce02bb17a88fa",
+      "sha256": "c1260e3b64b1e4769baf78363efc2645047a70593071f6404c5e888671e45a39",
       "kind": "managed",
       "source": "core/docs/agent/standards-git.md"
     },
     "docs/agent/standards-reuse.md": {
-      "sha256": "78e7f87e7be2a8f18b8e6cf0405325083f4585d51e7947b72446cd6f33ed197e",
+      "sha256": "53a1c6214d718c65f7fd4034e909bfb0f842404f0ddff12f6360c5514bdab842",
       "kind": "managed",
       "source": "core/docs/agent/standards-reuse.md"
     },
     "docs/agent/standards-security.md": {
-      "sha256": "f6a30973cba89b40ab16e2542e2a0147a2f382223f9a84ebb13182dcfc33ffb2",
+      "sha256": "b4b45fba2d431ca5ff8b88170de19e4a81e75e496cbe67503f81c05e6432c549",
       "kind": "managed",
       "source": "core/docs/agent/standards-security.md"
     },
@@ -727,75 +577,10 @@
       "kind": "managed",
       "source": "core/docs/agent/styleqa.md"
     },
-    "docs/agent/workflow-map.md": {
-      "sha256": "b6b06a8be18876254a1cafa6edebcb7cfedee23dc6f4d2544448e351aad836f2",
-      "kind": "managed",
-      "source": "core/docs/agent/workflow-map.md"
-    },
-    "docs/brain/agent-lessons/builder.md": {
-      "sha256": "393dd1534907a85b7d4f5628c7e751953caf441d34a97465792a6ed90d04d397",
-      "kind": "seed",
-      "source": "templates/docs/brain/agent-lessons/builder.md"
-    },
-    "docs/brain/agent-lessons/check-bugs.md": {
-      "sha256": "19db82e092957ae56b715487f7bfc69f9d0dd18f88e9c50bef318b18bd2f78a3",
-      "kind": "seed",
-      "source": "templates/docs/brain/agent-lessons/check-bugs.md"
-    },
-    "docs/brain/agent-lessons/check-plan.md": {
-      "sha256": "d900136b7f78c50c488079c9b3a08e5a6d5af5ceaeda7b6c8d701ef458e51894",
-      "kind": "seed",
-      "source": "templates/docs/brain/agent-lessons/check-plan.md"
-    },
-    "docs/brain/agent-lessons/check-rules.md": {
-      "sha256": "250ee39400956c56e070c688142298438fd4c7733e28fd67160709440dfd0327",
-      "kind": "seed",
-      "source": "templates/docs/brain/agent-lessons/check-rules.md"
-    },
-    "docs/brain/agent-lessons/gate.md": {
-      "sha256": "565d877a60d74a0e4f2ef48056e27ca18cba0c524b631786613f564d4438b0fe",
-      "kind": "seed",
-      "source": "templates/docs/brain/agent-lessons/gate.md"
-    },
-    "docs/brain/agent-lessons/planner.md": {
-      "sha256": "39032e417df24e1cd03edb0235e8d98b6f3e08e9c0df09a75abc52bdf39f4148",
-      "kind": "seed",
-      "source": "templates/docs/brain/agent-lessons/planner.md"
-    },
-    "docs/brain/agent-lessons/readiness.md": {
-      "sha256": "c53e7b829d05f2cd4f5093f36f9dddb9c57223271b0595c303d6c72363490d6d",
-      "kind": "seed",
-      "source": "templates/docs/brain/agent-lessons/readiness.md"
-    },
-    "docs/brain/agent-lessons/security.md": {
-      "sha256": "d7830927998f0beb736e634e4a782a23e319f84a53e3f54bf4203db3d70b9fab",
-      "kind": "seed",
-      "source": "templates/docs/brain/agent-lessons/security.md"
-    },
-    "docs/brain/agent-lessons/ui.md": {
-      "sha256": "6b0b4a2349fe96b6af75425f3d098c63bc6a5a084962c59b17307e58028de17b",
-      "kind": "seed",
-      "source": "templates/docs/brain/agent-lessons/ui.md"
-    },
-    "docs/brain/agent-lessons/verify.md": {
-      "sha256": "0a61187290f85988eccf48125ad5c6add66ccae9e9b5ea6ba737eca29db99571",
-      "kind": "seed",
-      "source": "templates/docs/brain/agent-lessons/verify.md"
-    },
-    "docs/brain/agent-rules.md": {
-      "sha256": "eb3d2492962b23bb201ba97aa5900d001ce78e20bf2c0af88558772788e6c762",
-      "kind": "seed",
-      "source": "templates/docs/brain/agent-rules.md"
-    },
     "docs/brain/component-families.md": {
       "sha256": "9df7dd68a9c8ac5e1d09d035045d9a3ef57ab61b4805d17ec9a3f3219017c0e3",
       "kind": "seed",
       "source": "templates/docs/brain/component-families.md"
-    },
-    "docs/brain/decision-log.md": {
-      "sha256": "f899bf422310edfdb1d53ef505c84f410e8888e23baf9156a659af3c763a528a",
-      "kind": "seed",
-      "source": "templates/docs/brain/decision-log.md"
     },
     "docs/brain/decisions/0001-lean-native-workflow.md": {
       "sha256": "695a92713a6a5d6ea54eb11cefedc360233e29887d577f9b1cd8ea0394d24294",
@@ -851,11 +636,6 @@
       "sha256": "217597f37f906cbed9b4d798a752900c3a08d3ab77f0c6608a057f73073a64aa",
       "kind": "seed",
       "source": "core/docs/brain/decisions/_TEMPLATE.md"
-    },
-    "docs/brain/follow-ups.md": {
-      "sha256": "642cf3547c996af1362df370aa991540b455e4dd1f58b7dd05d0c4599fe5c4d8",
-      "kind": "seed",
-      "source": "templates/docs/brain/follow-ups.md"
     },
     "docs/brain/glossary.md": {
       "sha256": "a83a6c9907463a7bd9ae6780e1b14f9af2093ce26604f05c7c3526f5ca35cb68",
@@ -987,11 +767,6 @@
       "kind": "seed",
       "source": "templates/docs/qa/styleqa-theme.md"
     },
-    "docs/scout/sources.json": {
-      "sha256": "5230547b992d3d5c0576123aa226bdecfb52240eedba8b7d15b072a714ea801e",
-      "kind": "seed",
-      "source": "templates/docs/scout/sources.json"
-    },
     "eslint.config.mjs": {
       "sha256": "8beda61914aa6c7a8850d597e9ea9239192cd10e2d862752f30b25e2d5908a96",
       "kind": "managed",
@@ -1018,7 +793,7 @@
       "source": "core/scripts/brain-review-check.mjs"
     },
     "scripts/brain.mjs": {
-      "sha256": "950316e415631f4af00c36044ef9257aed5078123f213a7dc70d59d90c1195fe",
+      "sha256": "f471faea0ed9b0b184e06f0b2f3ce8af3204566ab9c5f0a80bcc845662400a38",
       "kind": "managed",
       "source": "core/scripts/brain.mjs"
     },
@@ -1043,7 +818,7 @@
       "source": "core/scripts/debt-baseline.mjs"
     },
     "scripts/decision-log.mjs": {
-      "sha256": "3c0b4ed5b560f1275633b82b285be049890266d5bac5de8c15b1a0083f553c1f",
+      "sha256": "ec59bce8959e77c89bb101ec7cc396d8cde65e8032fad31d05bca74804d6fb07",
       "kind": "managed",
       "source": "core/scripts/decision-log.mjs"
     },
@@ -1073,12 +848,12 @@
       "source": "core/scripts/kit-checks.mjs"
     },
     "scripts/kit-feedback.mjs": {
-      "sha256": "a5a739288f4b4fbf30420ad0420a564758448f6c8bcb214410d24e230d2a25d7",
+      "sha256": "59f7c2653144830df76113d17e008d61a2e4927b65021f9a26b74eb89c10adbb",
       "kind": "managed",
       "source": "core/scripts/kit-feedback.mjs"
     },
     "scripts/kit-manifest-check.mjs": {
-      "sha256": "bc435a17e4030483a0fdabcc810ab5c66343e2458170cd319320d9d1d3144a4e",
+      "sha256": "6f2be1edb2dd6133cef977e8b6ddbaadab78e4e4ff8024a77b67ecc993f028bf",
       "kind": "managed",
       "source": "core/scripts/kit-manifest-check.mjs"
     },
@@ -1093,12 +868,12 @@
       "source": "core/scripts/lib/affected-tests.mjs"
     },
     "scripts/lib/ask-advisor.mjs": {
-      "sha256": "3231a6c977c141882b0910724220af1d8b3c0f252fcacafe7ca8cf87cdc11eba",
+      "sha256": "9e8046d5f840e74e566d8c943f51e5ec8e158abf0f24ed376fcc0b8134c28ed2",
       "kind": "managed",
       "source": "core/scripts/lib/ask-advisor.mjs"
     },
     "scripts/lib/brain-doc.mjs": {
-      "sha256": "beeceabc7f8741eac35f231a35b52e2289eba13a8a1225be481c95e9717835da",
+      "sha256": "d49b81958af4e52ab9c3deaf0806a82d9abe9e8e40bf1db90c48a43753b0e033",
       "kind": "managed",
       "source": "core/scripts/lib/brain-doc.mjs"
     },
@@ -1108,7 +883,7 @@
       "source": "core/scripts/lib/builder-tests.mjs"
     },
     "scripts/lib/caused-by.mjs": {
-      "sha256": "c0176f8d1a637b5967372055fbfb30e1dcdb216e5314273c77755aea9982bfb5",
+      "sha256": "8a56bc928435f39323620e6da36c1205f9e3c06acd0c765f5ea7d32c5f400d1e",
       "kind": "managed",
       "source": "core/scripts/lib/caused-by.mjs"
     },
@@ -1153,7 +928,7 @@
       "source": "core/scripts/lib/checks/style-raw-values.mjs"
     },
     "scripts/lib/claude-run.mjs": {
-      "sha256": "d462bc4e2a6ee15a31b04156b98ce74455679605eee46ddc934149d16b5d477e",
+      "sha256": "dddcfa62430a451149c649a03a7066ecd98af169f9977fac3803853ba95c0f09",
       "kind": "managed",
       "source": "core/scripts/lib/claude-run.mjs"
     },
@@ -1167,6 +942,11 @@
       "kind": "managed",
       "source": "core/scripts/lib/debt-baseline.mjs"
     },
+    "scripts/lib/decision-type.mjs": {
+      "sha256": "8e5a3f47aa4d3fae45ca71ac4f7063b717a01fae9509ef48caa11b2cf4fba179",
+      "kind": "managed",
+      "source": "core/scripts/lib/decision-type.mjs"
+    },
     "scripts/lib/diff-items.mjs": {
       "sha256": "4a27cdc47c531a509132264bd1c39e69ae85d72bd7f1e6f9cde803b89b13705f",
       "kind": "managed",
@@ -1178,7 +958,7 @@
       "source": "core/scripts/lib/diff-rules.mjs"
     },
     "scripts/lib/done-when.mjs": {
-      "sha256": "8bedbcbbfa5db9edc9f3b13d73e66043f2cdc2b0c958fa80f8d14ec24f75a4d2",
+      "sha256": "c4a4a2e0dc898b81e9a111a7986355c73fdefdb2154ec9b3c70db55a8bb4c072",
       "kind": "managed",
       "source": "core/scripts/lib/done-when.mjs"
     },
@@ -1208,12 +988,12 @@
       "source": "core/scripts/lib/invariants.mjs"
     },
     "scripts/lib/lesson-rules.mjs": {
-      "sha256": "295dc3b63cd6767a1d81f1b27a3d4a8e0c41f39f5d7d0186cb41330839148e1f",
+      "sha256": "31368e57b8a0fb7df1b13d16214f421860b0ecbaf5eeeccaf0c214e391a4b075",
       "kind": "managed",
       "source": "core/scripts/lib/lesson-rules.mjs"
     },
     "scripts/lib/lite-lane.mjs": {
-      "sha256": "f726a911d2f76ed134bee613a4f1660ef16eb3453436e260d0f66aa4fca24d93",
+      "sha256": "48955375a99a89197f743509d2e490ecdca07647a017870763b1223935f786a7",
       "kind": "managed",
       "source": "core/scripts/lib/lite-lane.mjs"
     },
@@ -1233,7 +1013,7 @@
       "source": "core/scripts/lib/mockups.mjs"
     },
     "scripts/lib/new-design-notice.mjs": {
-      "sha256": "9afef6814d526b09b9d23673716e41cdd95759cba983d592ba24526511f48710",
+      "sha256": "c649f546a28c17ab4a6a6b128893bfad603f978e3ab049cd58d2f346a4341b58",
       "kind": "managed",
       "source": "core/scripts/lib/new-design-notice.mjs"
     },
@@ -1248,7 +1028,7 @@
       "source": "core/scripts/lib/orch-folders.mjs"
     },
     "scripts/lib/orch-run.mjs": {
-      "sha256": "e9b3383b3b77f47ca0df195c8362a0fb205aec7cd44568baa19a4a8d2b84194a",
+      "sha256": "d178af57eef47520e61111c61e197dfebefa24ba06b4d10e4fd56b55bb31025e",
       "kind": "managed",
       "source": "core/scripts/lib/orch-run.mjs"
     },
@@ -1297,13 +1077,8 @@
       "kind": "managed",
       "source": "core/scripts/lib/plan-paths.mjs"
     },
-    "scripts/lib/plan-review.mjs": {
-      "sha256": "5410daabc0ed11d4be5c3b1118ce9bc41721f194f648c8c4e0f20dd7ee0e50df",
-      "kind": "managed",
-      "source": "core/scripts/lib/plan-review.mjs"
-    },
     "scripts/lib/plan-scope.mjs": {
-      "sha256": "b4f97ec46df809ce8286b6e6a16697d5f4ae210ae3e9e7f2bb0693dcb2bdee59",
+      "sha256": "8c016ed107f59868df01eb149db3a824b20fbad05d1fbc40fb5b0206ba62a0d2",
       "kind": "managed",
       "source": "core/scripts/lib/plan-scope.mjs"
     },
@@ -1333,7 +1108,7 @@
       "source": "core/scripts/lib/readiness-asks.mjs"
     },
     "scripts/lib/redact.mjs": {
-      "sha256": "ebbde39de060ebf84644a5e0d6a95f27525d6b84774b37f22ecff6778b4dbc4b",
+      "sha256": "d07af036e3487510c327b3c7285621975a0b6ce6ce510a734de982549a6a0d0d",
       "kind": "managed",
       "source": "core/scripts/lib/redact.mjs"
     },
@@ -1358,7 +1133,7 @@
       "source": "core/scripts/lib/run-live.mjs"
     },
     "scripts/lib/run-measure.mjs": {
-      "sha256": "8b86594ec7d425429b63e3574d3712c93b34d90cf48ba4d3acd6e3f389827969",
+      "sha256": "9e259fbf6e8361ff0fd7427d55a711fc8dcf391c44b814accde1bc37207c99b4",
       "kind": "managed",
       "source": "core/scripts/lib/run-measure.mjs"
     },
@@ -1368,9 +1143,14 @@
       "source": "core/scripts/lib/run-order.mjs"
     },
     "scripts/lib/run-procs.mjs": {
-      "sha256": "a64d263f1cc96e57cb7cef65931e912e488006b088e9c3454b532136c26be412",
+      "sha256": "a7c94fee461841b3e5c36e1dafabfdadc3a32ef28fa1fad89b3007a47d7dfa44",
       "kind": "managed",
       "source": "core/scripts/lib/run-procs.mjs"
+    },
+    "scripts/lib/run-test.mjs": {
+      "sha256": "22fc19335ba7529cd3123645adb639bf5ec1b41aa94729ef61ba94413c44fbd9",
+      "kind": "managed",
+      "source": "core/scripts/lib/run-test.mjs"
     },
     "scripts/lib/scope-tests-lint.mjs": {
       "sha256": "8fa63c4094581cfae84e0609a6a04b50d36a7567598840124e5e8d630c90d7df",
@@ -1418,7 +1198,7 @@
       "source": "core/scripts/lib/temp-sweep.mjs"
     },
     "scripts/lib/test-pool.mjs": {
-      "sha256": "e0a9299a7f70de7f66d17e6f87bcaa02940ee8e091b86bc27f64fc59e36cdc45",
+      "sha256": "1254d3591cf86a7e786712979a37fa3bdda7b4dace509f57e875a54f23896752",
       "kind": "managed",
       "source": "core/scripts/lib/test-pool.mjs"
     },
@@ -1438,7 +1218,7 @@
       "source": "core/scripts/lib/ui-spec-lint.mjs"
     },
     "scripts/lib/visual-check.mjs": {
-      "sha256": "ed0b7c7887904104f6da0cca0179ac752b613f8939756b0f941ddf52a4afb007",
+      "sha256": "7ecb0302e17fa76d8e23eb34a8bdd02ea02b4f3c9dd8c0ce77868200d2a9972a",
       "kind": "managed",
       "source": "core/scripts/lib/visual-check.mjs"
     },
@@ -1463,12 +1243,12 @@
       "source": "core/scripts/next-plan-number.mjs"
     },
     "scripts/orch-preflight.mjs": {
-      "sha256": "43cbfd76e7c4f3dca86e86ac8100d9ed06f0eed35de878ebed50a1d2c43ccdbc",
+      "sha256": "ef23c72c4d7209ab440e52b0b3cba76d38f01f83c0cd55c4f83b9cbe7883bc75",
       "kind": "managed",
       "source": "core/scripts/orch-preflight.mjs"
     },
     "scripts/orch-state.mjs": {
-      "sha256": "35f1d6a884824414519a8b9c193802475847af30496d7fcf0f2fc7069bd9939b",
+      "sha256": "10796f83975a2524748cc7f3cc378642336d5d387a97c8c2425ba4f1932a66e9",
       "kind": "managed",
       "source": "core/scripts/orch-state.mjs"
     },
@@ -1493,7 +1273,7 @@
       "source": "core/scripts/plan-close.mjs"
     },
     "scripts/plan-ledger-check.mjs": {
-      "sha256": "e01d8964d737e258e7fda2d1379ad906e875b1dfdf63e0794f2265453d5b7e98",
+      "sha256": "38556b1b701dd6e8120224fc88a22b2315dc0d776a1db6405ac5c4c4c1f76602",
       "kind": "managed",
       "source": "core/scripts/plan-ledger-check.mjs"
     },
@@ -1573,7 +1353,7 @@
       "source": "core/scripts/run-asks-hook.mjs"
     },
     "scripts/run-plans.mjs": {
-      "sha256": "237140946194b1ff199883f018b4fbf2950fafbad8a779e3aecbccb143ea403e",
+      "sha256": "685133c29e6130f3521562d403d97afdd9c2bb5e27a15a5d2393f25d1b4ddd1c",
       "kind": "managed",
       "source": "core/scripts/run-plans.mjs"
     },
@@ -1593,7 +1373,7 @@
       "source": "core/scripts/run-supervisor.mjs"
     },
     "scripts/scope-check.mjs": {
-      "sha256": "c1e1d73896e9142ce47e3198a78c60607441ab4fd97988e97f5d24bc913f059e",
+      "sha256": "204ec4d4cfb43a1aec554531bff3d8864d55a520eecb9f08aec5625f7e0cabba",
       "kind": "managed",
       "source": "core/scripts/scope-check.mjs"
     },
@@ -1601,21 +1381,6 @@
       "sha256": "ecdca657fb30fb49e8f18fac8e0df3f276bfcc8a8e7de8543607014bb8ab566d",
       "kind": "managed",
       "source": "core/scripts/scope-guard.sh"
-    },
-    "scripts/scout/page-template.html": {
-      "sha256": "3af382e4209868e3933a1d256dd070d12f2b507b99ffc32a8376c3acf8d95a6c",
-      "kind": "managed",
-      "source": "core/scripts/scout/page-template.html"
-    },
-    "scripts/scout/pr.mjs": {
-      "sha256": "34ff0260aabe90a989f726e0de34e8df5c4f44e949b0c7fe06986c56e1a51736",
-      "kind": "managed",
-      "source": "core/scripts/scout/pr.mjs"
-    },
-    "scripts/scout/render.mjs": {
-      "sha256": "8cdd9333e4c0eed8d7ed1c5d2c2352b5e8b66971e7c5354443e707f0a4b9911a",
-      "kind": "managed",
-      "source": "core/scripts/scout/render.mjs"
     },
     "scripts/session-lock.sh": {
       "sha256": "89d079a4f96c99044c10e2d299fbe36e39d4a34d4b320af23a9849fe37da67af",
@@ -1633,7 +1398,7 @@
       "source": "core/scripts/session-startup.sh"
     },
     "scripts/ship-prep.mjs": {
-      "sha256": "672d22705b4263a1c63ac740484d5d9e972c5b0f604895b8d3b47606f847a90e",
+      "sha256": "490485ebbfc6ea39d4ea72f00d9b246f8808f796380a057b8aebe83d464879fe",
       "kind": "managed",
       "source": "core/scripts/ship-prep.mjs"
     },
@@ -1738,12 +1503,12 @@
       "source": "core/scripts/todo-archive.mjs"
     },
     "scripts/todo-query.mjs": {
-      "sha256": "534d2c26b8011e650daeb57d478de4de744131c80a37537d054b8a7d71d3ea3f",
+      "sha256": "2b16a1ba91afd52cd6e7a9a0b6312f64fad33e668ae348c8618ce2fc1c37f1d2",
       "kind": "managed",
       "source": "core/scripts/todo-query.mjs"
     },
     "scripts/workflow-map/build.mjs": {
-      "sha256": "1c46e1b2b8a4861100e823cbbd0b0dd5d355186296277c94d6acd19d13c910ef",
+      "sha256": "d81e8f5d0648d8a24e4fb558f8a8112bd815ee8c9b0c13c843edf419319d9c31",
       "kind": "managed",
       "source": "core/scripts/workflow-map/build.mjs"
     },
@@ -1753,7 +1518,7 @@
       "source": "core/scripts/workflow-map/page-template.html"
     },
     "scripts/worktree-clean.mjs": {
-      "sha256": "3accf65448ce280252f316ec0364b28460da219e6198cbc5dbd25daf6604dbd3",
+      "sha256": "770ecab562a351cf67abf13857322d542c2c517f9820047055ea35c5ed31c4fd",
       "kind": "managed",
       "source": "core/scripts/worktree-clean.mjs"
     }
@@ -1772,5 +1537,14 @@
       "npm audit (workflow scripts, report only)",
       "Semgrep OWASP Top Ten"
     ]
+  },
+  "kitCopies": {
+    "AGENTS.md": {
+      "sha256": "70116abaa6fc185437689c3ba1d235022aa6e8903904e9b6ea9b6c067c19368b",
+      "base": ".kit/base/AGENTS.md.base"
+    },
+    "docs/brain/gotchas/agent-workflow.md": "2a88278a34740ca3034cbc11192443697402c5b42ca3e34a13641471a07032c9",
+    "docs/brain/index.md": "3e4926aee23e6840c4ec1bc3f6a7f0ede8895f5e77c8617a5892b52eb787bd9c",
+    "docs/brain/run-log.md": "afd1a37c670c795a1e763a24aca5e823aff47f02ee4fee34c00c3246f4137cc3"
   }
 }
