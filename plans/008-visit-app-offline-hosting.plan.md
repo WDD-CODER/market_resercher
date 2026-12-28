@@ -122,7 +122,8 @@ Everything the other parts of the visit app own (`plans/001-visit-app.plan.md`, 
 - Builder: `node --test` in server -> exit 0, 33 pass (the three new tests in `server/test/static.test.js` failed before the change)
 - Builder: `pnpm run build` -> exit 0; `ngsw.json`, `ngsw-worker.js` and the manifest are in `dist/market_resercher/browser`
 - Builder: each spec file printed by `builder-tests.mjs`, one at a time -> all SUCCESS
-- Builder: `pnpm exec playwright test e2e/offline.spec.ts` -> 1 passed (production build, server closed and browser offline, the question is still shown)
+- Builder: `pnpm exec playwright test e2e/offline.spec.ts` -> 2 passed on the production build: a version shipped during a visit waits for the visits list; with the server closed and the browser offline the question is still shown
+- The new version is handled inside the visits page (`SwUpdate.activateUpdate`): no new shared piece
 - `@angular/service-worker` added (Adopt Check), `~22.3.4` to match the installed Angular
 - `render.yaml`: `--prod=false` on the first install (with `NODE_ENV=production` the build tools would be left out) and `NODE_VERSION` 24
 - `inlineCritical` is off in the production build: the server's content security policy blocks the inline handler it relies on, which would leave the app unstyled
