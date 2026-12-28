@@ -82,10 +82,10 @@ A file outside the scope: STOP, name the file, the change and why, offer `approv
 
 ## Atomic Sub-tasks
 
-- [ ] T1: Colours, font and direction are set in one place so every screen matches — tokens, Rubik, Hebrew page — src/styles.scss, src/index.html, angular.json
-- [ ] T2: All wording and the ten questions live in one checked file — types, texts, translate pipe — src/app/core/
-- [ ] T3: One fixed set of 30 pictures serves every question — drawings by meaning — src/app/shared/drawing/
-- [ ] T4: Tiles, process path, header, stepper and dialog are ready to reuse — shared components, family entries — src/app/shared/, docs/brain/component-families.md
+- [x] T1: Colours, font and direction are set in one place so every screen matches — tokens, Rubik, Hebrew page — src/styles.scss, src/index.html, angular.json
+- [x] T2: All wording and the ten questions live in one checked file — types, texts, translate pipe — src/app/core/
+- [x] T3: One fixed set of 30 pictures serves every question — drawings by meaning — src/app/shared/drawing/
+- [x] T4: Tiles, process path, header, stepper and dialog are ready to reuse — shared components, family entries — src/app/shared/, docs/brain/component-families.md
 
 ## Build details
 
@@ -141,3 +141,6 @@ Everything the other parts of the visit app own (`plans/001-visit-app.plan.md`, 
 ## Execution Notes
 
 - Human 2026-12-28: screens approved (`designs ok`). After the full plan and its seven packages were listed for approval, Dan asked to orchestrate and execute it overnight. The Planner split it into plans 001 to 009 so each part is checked and merged on its own.
+- Build 002: the named specs were written first; the pipe spec run failed with "Cannot find module" before the code existed. After the code: `pnpm exec ng test --include=<the 8 focused specs>` -> 16 of 16 SUCCESS; `pnpm run build` -> exit 0, initial total 197.50 kB.
+- Build 002: `pnpm add` fails when the folder is typed as `.../ag/...`; run it from `.../AG/...` (the real letter case).
+- Build 002: the path words its own waits (`wait.*` in `he.ts`). Plan 003's `formatWait` can replace `waitLabel` in `process-path.component.ts` once both are merged.
