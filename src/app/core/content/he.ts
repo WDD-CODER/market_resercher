@@ -60,6 +60,11 @@ export const HE = {
   'handOff.privacy': 'פרטיות',
   'handOff.privacyNote': 'בתיאור עשויים להופיע פרטים של לקוחות. אין להעביר אותם הלאה בלי צורך.',
   'handOff.none': 'לא נרשם',
+  'auth.unsentChanges': 'יש תשובות שעוד לא נשמרו. חכו לחיבור.',
+  'visit.conflictTitle': 'הביקור השתנה במקום אחר',
+  'visit.keepMine': 'להשאיר את מה שכאן',
+  'visit.takeTheirs': 'לקחת את השני',
+  'visit.deletedElsewhere': 'הביקור נמחק במקום אחר',
 } as const
 
 export type TextKey = keyof typeof HE

@@ -107,3 +107,21 @@ One heading per family, then bullet fields:
 - when: any button with words, and every colour, space, radius and shadow (tokens)
 - classes: .c-button, .c-button--primary
 - files: src/styles.scss
+
+### auth — Sign-in and the access token
+
+- selector: AuthService
+- when: signing in or out, restoring the session or reading the access token
+- files: src/app/core/services/auth.service.ts
+
+### visit-api — Visit routes client
+
+- selector: VisitApiService
+- when: calling the server's visit routes; screens go through `visit`, not this client
+- files: src/app/core/services/visit-api.service.ts
+
+### visit — The open visit and its saving
+
+- selector: VisitService
+- when: creating, opening, changing or closing a visit; answers stay on the tablet until the server has them
+- files: src/app/core/services/visit.service.ts, src/app/core/services/visit-copies.ts
