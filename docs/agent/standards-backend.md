@@ -30,9 +30,12 @@ Fill the versions your project actually runs; check them before debugging runtim
 
 Keep one registry of persisted entity types in code and mirror it as a table here. The code-level list is the source of truth; this table must stay in sync with it.
 
+The code-level list is `server/utils/entity-types.js`; each key is also the collection name.
+
 | `entityType` key | Domain | Purpose |
 |---|---|---|
-| | | |
+| `VISIT` | Visits | One whole visit per document, with `revision` and `lastMutationId` for safe saving |
+| `AUTH_SESSION` | Sign-in | Signed-in devices: the SHA-256 hash of the refresh token and its expiry |
 
 ---
 
@@ -70,14 +73,16 @@ State for every route whether it requires auth, allows optional auth, or is publ
 
 | Method | Path | Auth | Description |
 |---|---|---|---|
-| `GET` | `/api/v1/data/:type` | per project | List all |
-| `GET` | `/api/v1/data/:type/:id` | per project | Get one |
-| `POST` | `/api/v1/data/:type` | required | Create |
-| `PUT` | `/api/v1/data/:type/:id` | required | Replace one |
-| `PUT` | `/api/v1/data/:type` | required | Replace all (requires an explicit confirmation header) |
-| `DELETE` | `/api/v1/data/:type/:id` | required | Remove one |
+| `GET` | `/api/v1/health` | public | Server is up |
+| `POST` | `/api/v1/auth/login` | public, rate-limited, locks after 5 wrong passcodes | `{ passcode }` → access token and refresh cookie |
+| `POST` | `/api/v1/auth/refresh` | refresh cookie | New access token, extends the session |
+| `POST` | `/api/v1/auth/logout` | refresh cookie | Removes the session |
+| `GET` | `/api/v1/visits` | required | Visit summaries, newest first |
+| `GET` | `/api/v1/visits/:id` | required | One visit |
+| `PUT` | `/api/v1/visits/:id` | required | `{ visit, baseRevision, mutationId }`: create (`baseRevision` 0) or replace; `409` with the current visit when out of date |
+| `DELETE` | `/api/v1/visits/:id` | required | Remove one, also when already gone |
 
-> Allowlist guard: only types in the server's entity-type allowlist are reachable through the generic router; everything else returns `403`. A new entity type means adding it to the allowlist first.
+There is no generic data router: each entity type is reachable only through its own routes.
 
 ---
 

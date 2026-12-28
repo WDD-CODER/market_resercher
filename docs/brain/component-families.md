@@ -25,3 +25,33 @@ One heading per family, then bullet fields:
 ## Families
 
 <!-- Add one `### <family-id> — <title>` block per family below. -->
+
+### session-store — Signed-in devices
+
+- selector: createMemorySessionStore
+- when: storing, extending or removing a signed-in device on the server
+- files: `server/services/session-store.js`
+
+### visit-store — Visit storage
+
+- selector: createMemoryVisitStore
+- when: listing, reading, saving or deleting a visit on the server, in memory or Mongo
+- files: `server/services/visit-store.js`
+
+### entity-types — Collection names
+
+- selector: ENTITY_TYPES
+- when: naming a database collection on the server
+- files: `server/utils/entity-types.js`
+
+### passcode — Passcode hashing
+
+- selector: hashPasscode
+- when: hashing or checking the passcode on the server
+- files: `server/utils/passcode.js`
+
+### validate-visit — Visit shape check
+
+- selector: validateVisit
+- when: checking a visit before the server writes it
+- files: `server/utils/validate-visit.js`
