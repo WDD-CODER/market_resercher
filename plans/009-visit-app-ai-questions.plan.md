@@ -40,6 +40,7 @@ e2e/**
 render.yaml
 docs/agent/standards-backend.md
 docs/brain/inventory.md
+docs/brain/component-families.md
 ```
 
 No test and no builder calls the real AI service or needs a key.
