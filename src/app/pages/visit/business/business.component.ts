@@ -1,6 +1,7 @@
 import {
   ChangeDetectionStrategy,
   Component,
+  DestroyRef,
   computed,
   inject,
   input,
@@ -8,11 +9,13 @@ import {
   signal,
 } from '@angular/core'
 import { HUNT_PROMPTS } from '@content/hunt-prompts'
-import { Business, ToolId, Visit } from '@models/visit.model'
+import { Business, HuntPrompt, ToolId, Visit } from '@models/visit.model'
+import { AiService } from '@services/ai.service'
 import { VisitService } from '@services/visit.service'
 import { DrawingComponent } from '@shared/drawing/drawing.component'
 import { TOOL_DRAWINGS } from '@shared/process-path/process-path.component'
 import { TranslatePipe } from '../../../core/pipes/translate.pipe'
+import { AiWaitComponent } from '../ai-wait/ai-wait.component'
 
 export type NumberField = 'people' | 'averageSale' | 'hourlyCost'
 export type TextField = 'name' | 'contact' | 'phone' | 'kind'
@@ -25,7 +28,7 @@ const toNumber = (text: string): number | null => {
 @Component({
   selector: 'app-business',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [DrawingComponent, TranslatePipe],
+  imports: [AiWaitComponent, DrawingComponent, TranslatePipe],
   templateUrl: './business.component.html',
   styleUrls: [
     '../../../shared/field.scss',
@@ -35,11 +38,21 @@ const toNumber = (text: string): number | null => {
 })
 export class BusinessComponent {
   private readonly visits = inject(VisitService)
+  private readonly ai = inject(AiService)
 
   visit = input.required<Visit>()
 
   back = output()
   start = output()
+
+  private readonly waiting_ = signal(false)
+  readonly waiting = this.waiting_.asReadonly()
+  private attempt = 0
+
+  constructor() {
+    // An answer that arrives after the page was left changes nothing.
+    inject(DestroyRef).onDestroy(() => this.attempt++)
+  }
 
   /** What was typed in a number field, kept so that commas do not move while typing. */
   private readonly typed_ = signal<Partial<Record<NumberField, string>>>({})
@@ -89,12 +102,26 @@ export class BusinessComponent {
     this.change({ aiConsent: (event.target as HTMLInputElement).checked })
   }
 
-  begin(event: Event) {
+  async begin(event: Event) {
     event.preventDefault()
     if (!this.ready()) return
-    if (!this.visit().prompts.length) {
-      this.visits.update((visit) => ({ ...visit, prompts: HUNT_PROMPTS }))
-    }
+    if (this.visit().prompts.length) return this.start.emit()
+    if (!this.business().aiConsent) return this.startWith(HUNT_PROMPTS)
+
+    this.waiting_.set(true)
+    const attempt = ++this.attempt
+    const prompts = await this.ai.prompts(this.business())
+    if (attempt === this.attempt) this.startWith(prompts ?? HUNT_PROMPTS)
+  }
+
+  /** The general questions now; the answer that is still on its way is ignored. */
+  startWithoutWaiting() {
+    this.attempt++
+    this.startWith(HUNT_PROMPTS)
+  }
+
+  private startWith(prompts: HuntPrompt[]) {
+    this.visits.update((visit) => ({ ...visit, prompts }))
     this.start.emit()
   }
 

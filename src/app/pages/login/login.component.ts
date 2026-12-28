@@ -16,7 +16,7 @@ const ERRORS: Record<Exclude<LoginResult, 'ok'>, TextKey> = {
   changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [DrawingComponent, TranslatePipe],
   templateUrl: './login.component.html',
-  styleUrls: ['../../shared/field.scss', './login.component.scss'],
+  styleUrls: ['../../shared/field.scss', '../../shared/error.scss', './login.component.scss'],
 })
 export class LoginComponent {
   private readonly auth = inject(AuthService)

@@ -52,6 +52,11 @@
     <button type="button" class="c-button" data-action="note" (click)="noteOpened.set(true)">
       {{ 'hunt.addNote' | t }}
     </button>
+    @if (general()) {
+      <button type="button" class="c-button" data-action="general" (click)="useGeneral()">
+        {{ 'hunt.general' | t }}
+      </button>
+    }
     <button type="button" class="c-button" data-action="none" (click)="notAProblem()">
       {{ 'hunt.notProblem' | t }}
     </button>

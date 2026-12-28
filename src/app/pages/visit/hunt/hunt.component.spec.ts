@@ -74,4 +74,20 @@ describe('HuntComponent', () => {
     expect(current().hunt[0].isProblem).toBeFalse()
     expect(current().cursor.prompt).toBe(1)
   })
+
+  it('swaps an adapted question to the general one until it is answered', async () => {
+    const { current, page, press } = await render()
+    expect(page.querySelector('[data-action="general"]')).toBeNull()
+
+    current.update((visit) => ({
+      ...visit,
+      prompts: visit.prompts.map((prompt) => ({ ...prompt, question: 'שאלה של מוסך?' })),
+    }))
+    await press('[data-action="note"]')
+    await press('[data-action="general"]')
+
+    expect(current().prompts[0]).toEqual(HUNT_PROMPTS[0])
+    expect(current().prompts[1].question).toBe('שאלה של מוסך?')
+    expect(page.querySelector('[data-action="general"]')).toBeNull()
+  })
 })

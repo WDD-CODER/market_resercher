@@ -113,6 +113,8 @@ export interface Finding {
   sources: string[]
   edited: boolean
   nextMeeting: string | null
+  /** A mark of the facts the AI wording was written from; fixed wording has none. */
+  basis?: string
 }
 export interface Cursor {
   stage: Stage

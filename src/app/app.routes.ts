@@ -27,5 +27,11 @@ export const routes: Routes = [
     loadComponent: visitShell,
   },
   { path: 'visit/:id/:stage', canActivate: [authGuard], loadComponent: visitShell },
+  {
+    path: 'settings',
+    canActivate: [authGuard],
+    loadComponent: () =>
+      import('./pages/settings/settings.component').then((m) => m.SettingsComponent),
+  },
   { path: '**', redirectTo: '' },
 ]

@@ -1,93 +1,101 @@
-<form (submit)="begin($event)">
-  <h1>{{ 'business.title' | t }}</h1>
+@if (waiting()) {
+  <app-ai-wait
+    text="ai.preparingQuestions"
+    skipText="ai.skipStart"
+    (skip)="startWithoutWaiting()"
+  />
+} @else {
+  <form (submit)="begin($event)">
+    <h1>{{ 'business.title' | t }}</h1>
 
-  <label class="third">
-    {{ 'business.name' | t }}
-    <input name="name" [value]="business().name" (input)="setText('name', $event)" />
-  </label>
-  <label class="third">
-    {{ 'business.contact' | t }}
-    <input
-      name="contact"
-      [placeholder]="'business.optional' | t"
-      [value]="business().contact"
-      (input)="setText('contact', $event)"
-    />
-  </label>
-  <label class="third">
-    {{ 'business.phone' | t }}
-    <input
-      name="phone"
-      type="tel"
-      [placeholder]="'business.optional' | t"
-      [value]="business().phone"
-      (input)="setText('phone', $event)"
-    />
-  </label>
-
-  <div class="wide">
-    <label>
-      {{ 'business.kind' | t }}
-      <input name="kind" [value]="business().kind" (input)="setText('kind', $event)" />
+    <label class="third">
+      {{ 'business.name' | t }}
+      <input name="name" [value]="business().name" (input)="setText('name', $event)" />
     </label>
-    <p class="hint">{{ 'business.noNames' | t }}</p>
-  </div>
+    <label class="third">
+      {{ 'business.contact' | t }}
+      <input
+        name="contact"
+        [placeholder]="'business.optional' | t"
+        [value]="business().contact"
+        (input)="setText('contact', $event)"
+      />
+    </label>
+    <label class="third">
+      {{ 'business.phone' | t }}
+      <input
+        name="phone"
+        type="tel"
+        [placeholder]="'business.optional' | t"
+        [value]="business().phone"
+        (input)="setText('phone', $event)"
+      />
+    </label>
 
-  <fieldset class="wide">
-    <legend>{{ 'business.tools' | t }}</legend>
-    <div class="tools">
-      @for (tool of tools; track tool.id) {
-        <button
-          type="button"
-          class="c-tile"
-          [attr.data-tool]="tool.id"
-          [attr.aria-pressed]="business().tools.includes(tool.id)"
-          (click)="toggleTool(tool.id)"
-        >
-          <app-drawing [id]="tool.drawing" [size]="54" />
-          <span>{{ tool.key | t }}</span>
-        </button>
-      }
+    <div class="wide">
+      <label>
+        {{ 'business.kind' | t }}
+        <input name="kind" [value]="business().kind" (input)="setText('kind', $event)" />
+      </label>
+      <p class="hint">{{ 'business.noNames' | t }}</p>
     </div>
-  </fieldset>
 
-  <label class="third">
-    {{ 'business.people' | t }}
-    <input
-      name="people"
-      inputmode="numeric"
-      [value]="numbers().people"
-      (input)="setNumber('people', $event)"
-    />
-  </label>
-  <label class="third">
-    {{ 'business.averageSale' | t }}
-    <input
-      name="averageSale"
-      inputmode="numeric"
-      [value]="numbers().averageSale"
-      (input)="setNumber('averageSale', $event)"
-    />
-  </label>
-  <label class="third">
-    {{ 'business.hourlyCost' | t }}
-    <input
-      name="hourlyCost"
-      inputmode="numeric"
-      [value]="numbers().hourlyCost"
-      (input)="setNumber('hourlyCost', $event)"
-    />
-  </label>
+    <fieldset class="wide">
+      <legend>{{ 'business.tools' | t }}</legend>
+      <div class="tools">
+        @for (tool of tools; track tool.id) {
+          <button
+            type="button"
+            class="c-tile"
+            [attr.data-tool]="tool.id"
+            [attr.aria-pressed]="business().tools.includes(tool.id)"
+            (click)="toggleTool(tool.id)"
+          >
+            <app-drawing [id]="tool.drawing" [size]="54" />
+            <span>{{ tool.key | t }}</span>
+          </button>
+        }
+      </div>
+    </fieldset>
 
-  <label class="wide agree">
-    <input type="checkbox" [checked]="business().aiConsent" (change)="setConsent($event)" />
-    <span>{{ 'business.consent' | t }}</span>
-  </label>
+    <label class="third">
+      {{ 'business.people' | t }}
+      <input
+        name="people"
+        inputmode="numeric"
+        [value]="numbers().people"
+        (input)="setNumber('people', $event)"
+      />
+    </label>
+    <label class="third">
+      {{ 'business.averageSale' | t }}
+      <input
+        name="averageSale"
+        inputmode="numeric"
+        [value]="numbers().averageSale"
+        (input)="setNumber('averageSale', $event)"
+      />
+    </label>
+    <label class="third">
+      {{ 'business.hourlyCost' | t }}
+      <input
+        name="hourlyCost"
+        inputmode="numeric"
+        [value]="numbers().hourlyCost"
+        (input)="setNumber('hourlyCost', $event)"
+      />
+    </label>
 
-  <div class="wide nav">
-    <button type="button" class="c-button" (click)="back.emit()">{{ 'nav.back' | t }}</button>
-    <button type="submit" class="c-button c-button--primary" [disabled]="!ready()">
-      {{ 'business.start' | t }}
-    </button>
-  </div>
-</form>
+    <label class="wide agree">
+      <input type="checkbox" [checked]="business().aiConsent" (change)="setConsent($event)" />
+      <span>{{ 'business.consent' | t }}</span>
+    </label>
+
+    <div class="wide nav">
+      <button type="button" class="c-button" (click)="back.emit()">{{ 'nav.back' | t }}</button>
+      <button type="submit" class="c-button c-button--primary" [disabled]="!ready()">
+        {{ 'business.start' | t }}
+      </button>
+    </div>
+  </form>
+}
