@@ -74,6 +74,7 @@ One heading per family, then bullet fields:
 - when: showing the steps of a problem with their waits
 - classes: .c-band
 - files: src/app/shared/process-path/process-path.component.ts
+- also: .pick, a step of the path that can be tapped (review): src/app/shared/process-path/process-path.component.scss
 
 ### visit-header — Business name, progress and save state
 
@@ -132,6 +133,11 @@ One heading per family, then bullet fields:
 - selector: app-visit
 - when: signing in, the list of visits and the first half of a visit; a later stage is a new page inside the visit shell
 - files: src/app/pages/visit/visit.component.ts, src/app/pages/login/login.component.ts, src/app/pages/visits/visits.component.ts, src/app/pages/visit/business/business.component.ts, src/app/pages/visit/hunt/hunt.component.ts, src/app/pages/visit/choose/choose.component.ts, src/app/pages/visit/dig/dig.component.ts
+- also: review (app-review), Dan's correction of wording, scores and order: src/app/pages/visit/review/review.component.ts
+- also: finding (app-finding), the one finding the customer sees: src/app/pages/visit/finding/finding.component.ts
+- also: tasks (app-tasks), the sorted task list: src/app/pages/visit/tasks/tasks.component.ts
+- also: report (app-report), the printable page: src/app/pages/report/report.component.ts
+- also: calculation-table (app-calculation-table), the calculation of the report and the finding's dialog: src/app/pages/report/calculation-table/calculation-table.component.ts
 
 ### screen-styles — screen, progress-dots, field
 
@@ -139,3 +145,4 @@ One heading per family, then bullet fields:
 - when: the bottom buttons of a screen, its progress dots and a labelled field, shared by two or more screens
 - classes: .nav, .dots, .done
 - files: src/app/shared/screen.scss, src/app/shared/progress-dots.scss, src/app/shared/field.scss
+- also: .mute, the quiet word beside the text (finding, report): src/app/shared/screen.scss

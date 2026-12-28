@@ -1,0 +1,69 @@
+<div class="nav bar">
+  <button type="button" class="c-button c-button--primary" data-action="print" (click)="print()">
+    {{ 'report.pdf' | t }}
+  </button>
+  <button type="button" class="c-button" data-action="copy" (click)="copyHandOff()">
+    {{ 'report.copy' | t }}
+  </button>
+  <button type="button" class="c-button" data-action="back" (click)="back.emit()">
+    {{ 'nav.back' | t }}
+  </button>
+  <span role="status">
+    @if (copyState() === 'copied') {
+      {{ 'report.copied' | t }}
+    } @else if (copyState() === 'refused') {
+      {{ 'report.manualCopy' | t }}
+    }
+  </span>
+  @if (copyState() === 'refused') {
+    <textarea
+      #fallback
+      readonly
+      rows="10"
+      [attr.aria-label]="'report.copy' | t"
+      [value]="handOffText()"
+    ></textarea>
+  }
+</div>
+
+@if (visit().finding; as finding) {
+  @if (parts(); as about) {
+    <main>
+      <p class="mute">{{ heading() }}</p>
+      <h1>{{ finding.headline }}</h1>
+
+      <app-process-path [steps]="about.problem.steps" [highlightId]="finding.stepId" />
+
+      @if (finding.before) {
+        <h2>{{ 'review.before' | t }}</h2>
+        <p>{{ finding.before }}</p>
+      }
+      @if (finding.after) {
+        <h2>{{ 'review.after' | t }}</h2>
+        <p>{{ finding.after }}</p>
+      }
+
+      @if (about.figures.saved) {
+        <h2>{{ 'report.how' | t }}</h2>
+        <app-calculation-table [problem]="about.problem" [figures]="about.figures" />
+        <p class="mute note">{{ 'report.note' | t }}</p>
+      }
+
+      <h2>{{ 'report.sorted' | t }}</h2>
+      @for (group of groups(); track group.id) {
+        <p>
+          <strong>{{ group.label | t }}:</strong>
+          {{ group.names || ('tasks.none' | t) }}
+        </p>
+      }
+
+      <h2>{{ 'report.next' | t }}</h2>
+      <p>{{ meeting() }}</p>
+
+      @if (later()) {
+        <h2>{{ 'report.later' | t }}</h2>
+        <p>{{ later() }}</p>
+      }
+    </main>
+  }
+}

@@ -1,0 +1,105 @@
+<div class="sheets">
+  <section class="card">
+    <h1>{{ 'review.title' | t }}</h1>
+    @if (visit().finding; as finding) {
+      @for (field of textFields; track field) {
+        <label>
+          {{ labels[field] | t }}
+          <textarea
+            rows="2"
+            maxlength="2000"
+            [name]="field"
+            [value]="finding[field]"
+            (input)="setText(field, $event)"
+          ></textarea>
+        </label>
+      }
+    } @else {
+      <p role="status">{{ 'review.noFinding' | t }}</p>
+    }
+    <div class="nav">
+      <button
+        type="button"
+        class="c-button c-button--primary"
+        data-action="show"
+        [disabled]="!visit().finding"
+        (click)="shown.emit()"
+      >
+        {{ 'review.show' | t }}
+      </button>
+      <button type="button" class="c-button" data-action="back" (click)="back.emit()">
+        {{ 'nav.back' | t }}
+      </button>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>{{ 'review.order' | t }}</h2>
+    @for (entry of ranked(); track entry.problem.id; let index = $index) {
+      <article [class.first]="index === 0" [attr.data-problem]="entry.problem.id">
+        <h3>
+          <span>{{ index + 1 }}. {{ entry.problem.title }}</span>
+          <span class="points">{{ 'review.points' | t: { n: entry.total } }}</span>
+        </h3>
+        <div class="scores">
+          @for (field of scoreFields; track field) {
+            <div role="group" [attr.data-score]="field" [attr.aria-label]="labels[field] | t">
+              <p>{{ labels[field] | t }}</p>
+              <span class="choice">
+                @for (score of scores; track score) {
+                  <button
+                    type="button"
+                    class="c-button"
+                    [class.c-button--primary]="entry.problem[field] === score"
+                    [attr.data-value]="score"
+                    [attr.aria-pressed]="entry.problem[field] === score"
+                    (click)="setScore(entry.problem.id, field, score)"
+                  >
+                    {{ score }}
+                  </button>
+                }
+              </span>
+            </div>
+          }
+        </div>
+      </article>
+    }
+  </section>
+</div>
+
+@if (problem(); as about) {
+  <app-process-path
+    [steps]="about.steps"
+    [highlightId]="visit().finding?.stepId ?? null"
+    [selectable]="true"
+    (picked)="tap($event)"
+  />
+  @if (tapped(); as step) {
+    <div class="nav tapped" role="group" [attr.aria-label]="step.text">
+      <strong>{{ step.text }}</strong>
+      <button
+        type="button"
+        class="c-button"
+        data-action="problem-step"
+        [attr.aria-pressed]="visit().finding?.stepId === step.id"
+        (click)="setProblemStep(step.id)"
+      >
+        {{ 'review.problemStep' | t }}
+      </button>
+      <span>{{ 'review.group' | t }}</span>
+      @for (group of groups; track group) {
+        <button
+          type="button"
+          class="c-button"
+          [attr.data-group]="group"
+          [attr.aria-pressed]="tappedGroup() === group"
+          (click)="setGroup(step.id, group)"
+        >
+          {{ groupLabels[group] | t }}
+        </button>
+      }
+    </div>
+  }
+}
+
+<app-confirm-dialog />

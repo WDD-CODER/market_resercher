@@ -1,0 +1,61 @@
+import { TestBed } from '@angular/core/testing'
+import { templateFinding } from '@domain/finding'
+import { handOff } from '@domain/hand-off'
+import { rank } from '@domain/rank'
+import { aVisit, theWorkedExample } from '@domain/test-data'
+import { Problem } from '@models/visit.model'
+import { ReportComponent } from './report.component'
+
+describe('ReportComponent', () => {
+  async function render(problem: Partial<Problem> = {}) {
+    const base = aVisit({ problems: [theWorkedExample(problem)] })
+    const visit = { ...base, finding: templateFinding(rank(base.problems, base.business)) }
+    const fixture = TestBed.createComponent(ReportComponent)
+    fixture.componentRef.setInput('visit', visit)
+    await fixture.whenStable()
+    const page = fixture.nativeElement as HTMLElement
+    const copy = async () => {
+      page.querySelector<HTMLButtonElement>('[data-action="copy"]')!.click()
+      await new Promise((resolve) => setTimeout(resolve))
+      await fixture.whenStable()
+    }
+    return { visit, page, copy, text: () => page.textContent!.replace(/\s+/g, ' ') }
+  }
+
+  it('shows rounded rows and a total rounded from the exact sum', async () => {
+    const { page, text } = await render()
+
+    const total = page.querySelector('tfoot')!.textContent!.replace(/\s+/g, ' ')
+    expect(total).toContain('21')
+    expect(total).toContain('11.5 עד 18')
+    expect(text()).toContain('המספרים מעוגלים')
+  })
+
+  it('leaves the calculation out without numbers', async () => {
+    const { page, text } = await render({ casesPerMonth: null })
+
+    expect(page.querySelector('table')).toBeNull()
+    expect(text()).not.toContain('איך חישבנו')
+  })
+
+  it('copies the hand-off text and says so', async () => {
+    const write = spyOn(navigator.clipboard, 'writeText').and.resolveTo()
+    const { visit, copy, text } = await render()
+
+    await copy()
+
+    expect(write).toHaveBeenCalledOnceWith(handOff(visit))
+    expect(text()).toContain('הועתק')
+  })
+
+  it('shows the text selected when the clipboard is refused', async () => {
+    spyOn(navigator.clipboard, 'writeText').and.rejectWith(new Error('refused'))
+    const { visit, page, copy } = await render()
+
+    await copy()
+
+    const field = page.querySelector('textarea')!
+    expect(field.value).toBe(handOff(visit))
+    expect(field.selectionEnd - field.selectionStart).toBe(field.value.length)
+  })
+})

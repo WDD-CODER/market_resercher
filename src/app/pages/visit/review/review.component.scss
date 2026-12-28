@@ -1,0 +1,98 @@
+/* Two cards for Dan, the process of the finding under them. */
+:host {
+  display: grid;
+  flex: 1;
+  grid-template-columns: minmax(0, 1fr);
+  align-content: start;
+  gap: var(--space-m);
+
+  background: var(--color-soft);
+}
+
+.sheets {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 26rem), 1fr));
+  gap: var(--space-m);
+
+  padding-inline: var(--space-m);
+}
+
+.card {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-content: start;
+  gap: var(--space-s);
+
+  background: var(--color-bg);
+
+  padding: var(--space-l);
+  border-radius: var(--radius-l);
+}
+
+h1,
+h2 {
+  font-size: var(--fs-xl);
+}
+
+label {
+  display: grid;
+  gap: var(--space-xs);
+
+  font-weight: var(--fw-medium);
+}
+
+article {
+  display: grid;
+  gap: var(--space-s);
+
+  background: var(--color-soft);
+
+  padding: var(--space-m);
+  border-radius: var(--radius-s);
+
+  &.first {
+    background: var(--color-bg);
+
+    box-shadow: inset 0 0 0 3px var(--color-ink);
+  }
+}
+
+h3 {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--space-s);
+
+  font-size: var(--fs-l);
+  overflow-wrap: anywhere;
+
+  margin: 0;
+}
+
+.points {
+  color: var(--color-mute);
+  white-space: nowrap;
+}
+
+/* three buttons of 44 px each: narrower groups go under each other */
+.scores {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr));
+  gap: var(--space-xs);
+}
+
+.choice {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-xs);
+}
+
+.choice button {
+  min-block-size: var(--size-touch);
+
+  padding: 0;
+}
+
+.tapped {
+  padding-block-end: var(--space-m);
+  padding-inline: var(--space-m);
+}

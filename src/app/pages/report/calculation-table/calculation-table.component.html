@@ -1,0 +1,35 @@
+<table>
+  <thead>
+    <tr>
+      <th scope="col">{{ 'report.step' | t }}</th>
+      <th scope="col">{{ 'report.hours' | t }}</th>
+      <th scope="col">{{ 'report.saving' | t }}</th>
+    </tr>
+  </thead>
+  <tbody>
+    @for (row of rows(); track row.id) {
+      <tr>
+        <td>{{ row.text }}</td>
+        <td>{{ row.hours ?? ('handOff.none' | t) }}</td>
+        <td>
+          @if (row.saving; as saving) {
+            {{ 'report.range' | t: saving }}
+          } @else {
+            {{ 'handOff.none' | t }}
+          }
+        </td>
+      </tr>
+    }
+  </tbody>
+  <tfoot>
+    <tr>
+      <td>{{ 'report.total' | t: { n: problem().casesPerMonth ?? 0 } }}</td>
+      <td>{{ total().hours }}</td>
+      <td>
+        @if (total().saving; as saving) {
+          {{ 'report.range' | t: saving }}
+        }
+      </td>
+    </tr>
+  </tfoot>
+</table>

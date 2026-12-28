@@ -7,6 +7,15 @@
           [class.highlight]="item.id === highlightId()"
           [attr.aria-current]="item.id === highlightId() ? 'step' : null"
         >
+          @if (selectable()) {
+            <button
+              type="button"
+              class="pick"
+              [attr.data-step]="item.id"
+              [attr.aria-label]="item.text"
+              (click)="picked.emit(item.id)"
+            ></button>
+          }
           <app-drawing [id]="item.drawing" [size]="92" />
           <h2>{{ item.text }}</h2>
           @if (item.minutes !== null) {
