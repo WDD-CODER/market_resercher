@@ -129,6 +129,10 @@ export class VisitsComponent {
     else this.notice_.set('visits.needsConnection')
   }
 
+  openSettings() {
+    void this.router.navigateByUrl('/settings')
+  }
+
   open(row: Row) {
     void this.router.navigate(['/visit', row.id, row.ready ? 'report' : row.stage])
   }

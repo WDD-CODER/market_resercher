@@ -1,9 +1,20 @@
-import { Finding, Problem, ProcessStep, Visit } from '@models/visit.model'
+import { Finding, Problem, ProcessStep, StepKind, Visit } from '@models/visit.model'
+import type { AiWording } from '@services/ai.service'
 import { stepHours } from './estimate'
 import { formatHours, formatWait, text } from './format'
 import { Ranked, problemStep, rank, runnersUp } from './rank'
 
 const DAY_MINUTES = 1440
+const STEP_KINDS: StepKind[] = [
+  'retype',
+  'chase',
+  'message',
+  'schedule',
+  'lookup',
+  'decide',
+  'human',
+]
+const fixedAfter = () => STEP_KINDS.map((kind) => text.t(`finding.after.${kind}`))
 
 function headlineOf(problem: Problem, step: ProcessStep): string {
   const values = { title: problem.title, step: step.text }
@@ -66,10 +77,55 @@ export function rewrittenFinding(visit: Visit): Finding | null {
   return made && { ...made, nextMeeting: old?.nextMeeting ?? null }
 }
 
+/* Wording that is not the fixed one came from the AI, and stays while it is still about the same things. */
+export function keptFinding(visit: Visit): Finding | null {
+  const old = visit.finding
+  const first = rank(visit.problems, visit.business).at(0)?.problem
+  if (old && first?.id === old.problemId && !fixedAfter().includes(old.after)) {
+    const known = [
+      ...visit.problems.flatMap((problem) => problem.steps.map((step) => step.id)),
+      ...visit.hunt.map((answer) => answer.promptId),
+    ]
+    const stepStands = first.steps.some((step) => step.id === old.stepId)
+    if (stepStands && old.sources.every((source) => known.includes(source))) return old
+  }
+  return rewrittenFinding(visit)
+}
+
+/**
+ * The visit with the AI's wording about the problem that ranks first. The proposed scores are taken only
+ * when `propose` is set and Dan has not scored the problem. When they move another problem to the front,
+ * that one gets the fixed wording.
+ */
+export function wordedVisit(visit: Visit, wording: AiWording, propose: boolean): Visit {
+  const base = rewrittenFinding(visit)
+  if (!base) return visit
+
+  const problems = visit.problems.map((problem) => {
+    if (problem.id !== base.problemId) return problem
+    const unscored = [problem.ease, problem.info, problem.safety].every((score) => score === 2)
+    return {
+      ...problem,
+      title: wording.problemTitle,
+      ...(propose && unscored ? wording.scores : {}),
+    }
+  })
+  const next = { ...visit, problems }
+  const ranked = rank(problems, visit.business)
+  if (ranked[0].problem.id !== base.problemId) return { ...next, finding: rewrittenFinding(next) }
+
+  const collectFirst = ranked.every(({ problem }) => problem.info === 1)
+  const headline = collectFirst
+    ? `${wording.headline} ${text.t('finding.collectFirst')}`
+    : wording.headline
+  const { before, after, sources } = wording
+  return { ...next, finding: { ...base, headline, before, after, sources } }
+}
+
 /** The finding as the review opens: Dan's own text is never replaced. */
 export function openedFinding(visit: Visit): Finding | null {
   const old = visit.finding
-  if (!old?.edited) return rewrittenFinding(visit)
+  if (!old?.edited) return keptFinding(visit)
   const stands = visit.problems.some(
     (problem) =>
       problem.id === old.problemId && problem.steps.some((step) => step.id === old.stepId),

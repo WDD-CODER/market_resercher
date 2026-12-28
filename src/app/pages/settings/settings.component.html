@@ -1,0 +1,88 @@
+<h1>{{ 'settings.title' | t }}</h1>
+
+@if (failed()) {
+  <p class="notice" role="alert">{{ 'settings.error' | t }}</p>
+  <div>
+    <button type="button" class="c-button" data-action="retry" (click)="load()">
+      {{ 'visits.retry' | t }}
+    </button>
+  </div>
+} @else if (settings(); as current) {
+  @if (notice(); as key) {
+    <p class="notice" role="alert">{{ key | t }}</p>
+  }
+
+  <section>
+    <h2>{{ 'settings.key' | t }}</h2>
+    @for (name of current.keyNames; track name) {
+      <button
+        type="button"
+        class="c-button row"
+        [attr.data-key]="name"
+        [attr.aria-pressed]="current.activeKey === name"
+        (click)="choose(name, current.model)"
+      >
+        {{ name }}
+        @if (current.activeKey === name) {
+          <span>{{ 'settings.active' | t }}</span>
+        }
+      </button>
+    }
+    <button
+      type="button"
+      class="c-button row"
+      data-key=""
+      [attr.aria-pressed]="current.activeKey === null"
+      (click)="choose(null, current.model)"
+    >
+      {{ 'settings.noAi' | t }}
+      <span class="mute">{{ 'settings.noAiNote' | t }}</span>
+    </button>
+  </section>
+
+  <section>
+    <h2>{{ 'settings.model' | t }}</h2>
+    @for (model of current.models; track model) {
+      <button
+        type="button"
+        class="c-button row"
+        [attr.data-model]="model"
+        [attr.aria-pressed]="current.model === model"
+        (click)="choose(current.activeKey, model)"
+      >
+        @if (modelTexts[model]; as texts) {
+          {{ texts.name | t }}
+          <span class="mute">{{ texts.note | t }}</span>
+        } @else {
+          {{ model }}
+        }
+      </button>
+    }
+  </section>
+
+  <section class="test">
+    <button
+      type="button"
+      class="c-button c-button--primary"
+      data-action="test"
+      [disabled]="busy()"
+      (click)="test()"
+    >
+      {{ 'settings.test' | t }}
+    </button>
+    <p role="status">
+      @if (result(); as outcome) {
+        <span [class.ok]="outcome.ok" [class.bad]="!outcome.ok">{{ outcome.key | t }}</span>
+      }
+    </p>
+    <p class="mute used">
+      {{ 'settings.used' | t: { n: current.usedToday, limit: current.dailyLimit } }}
+    </p>
+  </section>
+} @else {
+  <p class="mute" role="status">{{ 'visits.loading' | t }}</p>
+}
+
+<div>
+  <a class="c-button back" routerLink="/" data-action="back">{{ 'settings.back' | t }}</a>
+</div>

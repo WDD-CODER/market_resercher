@@ -8,6 +8,7 @@ import {
   output,
 } from '@angular/core'
 import { TextKey } from '@content/he'
+import { HUNT_PROMPTS } from '@content/hunt-prompts'
 import { HuntAnswer, Score, Visit } from '@models/visit.model'
 import { VisitService } from '@services/visit.service'
 import { AnswerTilesComponent } from '@shared/answer-tiles/answer-tiles.component'
@@ -62,6 +63,23 @@ export class HuntComponent {
         hunt.some((answer) => answer.promptId === prompt.id && answer.isProblem),
     )
   })
+
+  /** The general version of an adapted question, offered until an answer is picked. */
+  readonly general = computed(() => {
+    const prompt = this.prompt()
+    const general = HUNT_PROMPTS.find((entry) => entry.id === prompt.id)
+    const same = JSON.stringify(general) === JSON.stringify(prompt)
+    return general && !same && !this.answer().choice ? general : null
+  })
+
+  useGeneral() {
+    const general = this.general()
+    if (!general) return
+    this.visits.update((visit) => ({
+      ...visit,
+      prompts: visit.prompts.map((prompt) => (prompt.id === general.id ? general : prompt)),
+    }))
+  }
 
   pick(choiceId: string | null) {
     const choice = this.prompt().choices.find((entry) => entry.id === choiceId)

@@ -1,22 +1,33 @@
 import {
   ChangeDetectionStrategy,
   Component,
+  DestroyRef,
   OnInit,
   computed,
   inject,
   input,
   linkedSignal,
   output,
+  signal,
   viewChild,
 } from '@angular/core'
 import { TextKey } from '@content/he'
-import { findingAt, findingParts, openedFinding, rewrittenFinding } from '@domain/finding'
+import {
+  findingAt,
+  findingParts,
+  keptFinding,
+  openedFinding,
+  rewrittenFinding,
+  wordedVisit,
+} from '@domain/finding'
 import { groupOf, rank } from '@domain/rank'
 import { Finding, ProcessStep, Score, TaskGroup, Visit } from '@models/visit.model'
+import { AiService } from '@services/ai.service'
 import { VisitService } from '@services/visit.service'
 import { ConfirmDialogComponent } from '@shared/confirm-dialog/confirm-dialog.component'
 import { ProcessPathComponent } from '@shared/process-path/process-path.component'
 import { TranslatePipe } from '../../../core/pipes/translate.pipe'
+import { AiWaitComponent } from '../ai-wait/ai-wait.component'
 
 type ScoreField = 'ease' | 'info' | 'safety'
 type TextField = 'headline' | 'before' | 'after'
@@ -40,7 +51,7 @@ const GROUP_LABELS: Record<TaskGroup, TextKey> = {
 @Component({
   selector: 'app-review',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [ConfirmDialogComponent, ProcessPathComponent, TranslatePipe],
+  imports: [AiWaitComponent, ConfirmDialogComponent, ProcessPathComponent, TranslatePipe],
   templateUrl: './review.component.html',
   styleUrls: [
     '../../../shared/field.scss',
@@ -50,6 +61,7 @@ const GROUP_LABELS: Record<TaskGroup, TextKey> = {
 })
 export class ReviewComponent implements OnInit {
   private readonly visits = inject(VisitService)
+  private readonly ai = inject(AiService)
 
   private readonly confirm = viewChild.required(ConfirmDialogComponent)
 
@@ -57,6 +69,18 @@ export class ReviewComponent implements OnInit {
 
   back = output()
   shown = output()
+
+  private readonly waiting_ = signal(false)
+  private readonly aiOn_ = signal(false)
+  readonly waiting = this.waiting_.asReadonly()
+  /** False without consent and when the AI is switched off: then there is nothing to reword with. */
+  readonly aiOn = this.aiOn_.asReadonly()
+  private attempt = 0
+
+  constructor() {
+    // An answer that arrives after the page was left changes nothing.
+    inject(DestroyRef).onDestroy(() => this.attempt++)
+  }
 
   readonly textFields: TextField[] = ['headline', 'before', 'after']
   readonly labels = LABELS
@@ -85,8 +109,37 @@ export class ReviewComponent implements OnInit {
 
   ngOnInit() {
     const finding = openedFinding(this.visit())
+    const { aiConsent } = this.visit().business
+    if (aiConsent) void this.ai.isOn().then((on) => this.aiOn_.set(on))
+    // The first wording of a visit with consent comes from the AI.
+    if (aiConsent && finding && !this.visit().finding) void this.word(true)
     // Nothing is saved when the finding stays as it was.
-    if (JSON.stringify(finding) !== JSON.stringify(this.visit().finding)) this.setFinding(finding)
+    else if (JSON.stringify(finding) !== JSON.stringify(this.visit().finding)) {
+      this.setFinding(finding)
+    }
+  }
+
+  /** New wording from the AI; text Dan edited is replaced only when he says so. */
+  async reword() {
+    if (this.visit().finding?.edited && !(await this.confirm().ask('review.replaceWording'))) return
+    await this.word(false)
+  }
+
+  continueWithoutWaiting() {
+    this.attempt++
+    this.waiting_.set(false)
+    if (!this.visit().finding) this.setFinding(openedFinding(this.visit()))
+  }
+
+  /** `first` also takes the proposed scores, and falls back to the fixed wording. */
+  private async word(first: boolean) {
+    const attempt = ++this.attempt
+    this.waiting_.set(true)
+    const wording = await this.ai.finding(this.visit())
+    if (attempt !== this.attempt) return
+    this.waiting_.set(false)
+    if (wording) this.visits.update((visit) => wordedVisit(visit, wording, first))
+    else if (first) this.setFinding(openedFinding(this.visit()))
   }
 
   async setScore(id: string, field: ScoreField, score: Score) {
@@ -99,7 +152,7 @@ export class ReviewComponent implements OnInit {
           problem.id === id ? { ...problem, [field]: score } : problem,
         ),
       }
-      return edited ? next : { ...next, finding: rewrittenFinding(next) }
+      return edited ? next : { ...next, finding: keptFinding(next) }
     })
     if (!edited || !(await this.confirm().ask('review.updateWording'))) return
     this.visits.update((visit) => ({ ...visit, finding: rewrittenFinding(visit) }))
