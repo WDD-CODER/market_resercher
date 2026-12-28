@@ -2,9 +2,11 @@ import { Finding, Problem } from '@models/visit.model'
 import {
   findingAt,
   findingParts,
+  keptFinding,
   openedFinding,
   rewrittenFinding,
   templateFinding,
+  wordedVisit,
 } from './finding'
 import { rank } from './rank'
 import { aBusiness, aProblem, aStep, aVisit, theWorkedExample } from './test-data'
@@ -104,5 +106,43 @@ describe('the finding of a visit', () => {
 
     expect(parts.problem.id).toBe('problem')
     expect(parts.later.map((entry) => entry.title)).toEqual(['אחרת'])
+  })
+})
+
+describe('keptFinding', () => {
+  const wording = {
+    headline: 'מחיר שמחכה יומיים',
+    before: 'מחפשים מחיר',
+    after: 'המחיר מופיע מיד',
+    sources: ['lookup'],
+    scores: { ease: 2, info: 2, safety: 2 } as const,
+    problemTitle: 'מחירים שמחכים',
+  }
+  const worded = () => wordedVisit(aVisit({ problems: [theWorkedExample()] }), wording, true)
+  const withInfo = (visit: ReturnType<typeof worded>, info: 1 | 2) => ({
+    ...visit,
+    problems: visit.problems.map((problem) => ({ ...problem, info })),
+  })
+
+  it('adds and drops what to collect first as the information score changes', () => {
+    const low = withInfo(worded(), 1)
+    const finding = keptFinding(low)!
+
+    expect(finding.headline).toBe('מחיר שמחכה יומיים קודם צריך לאסוף את המידע במקום אחד.')
+    expect(keptFinding(withInfo({ ...low, finding }, 2))?.headline).toBe(wording.headline)
+  })
+
+  it('drops AI wording when the facts it was written from change', () => {
+    const visit = worded()
+    expect(keptFinding(visit)).toEqual(visit.finding)
+
+    const problems = visit.problems.map((problem) => ({
+      ...problem,
+      steps: problem.steps.map((step) =>
+        step.id === 'lookup' ? { ...step, waitMinutes: 60 } : step,
+      ),
+    }))
+
+    expect(keptFinding({ ...visit, problems })?.headline).not.toBe(wording.headline)
   })
 })

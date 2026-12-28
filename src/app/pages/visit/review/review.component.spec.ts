@@ -1,5 +1,6 @@
 import { signal } from '@angular/core'
 import { TestBed } from '@angular/core/testing'
+import { wordedVisit } from '@domain/finding'
 import { aBusiness, aVisit, theWorkedExample } from '@domain/test-data'
 import { Problem, Visit } from '@models/visit.model'
 import { AiService, AiWording } from '@services/ai.service'
@@ -123,7 +124,10 @@ describe('ReviewComponent', () => {
         nextMeeting: null,
       }
 
-      const { ai, current } = await open({ finding })
+      const visit = aVisit({ problems: [theWorkedExample()] })
+      const worded = wordedVisit(visit, { ...wording, ...finding }, false)
+
+      const { ai, current } = await open({ finding: worded.finding })
 
       expect(ai.finding).not.toHaveBeenCalled()
       expect(current().finding?.headline).toBe('ניסוח קודם')

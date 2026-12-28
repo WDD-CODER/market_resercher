@@ -285,3 +285,9 @@ test('a value that is not a visit is refused', () => {
   for (const value of [undefined, null, 'visit', []]) assert.deepEqual(validateVisit(value), ['visit'])
   assert.deepEqual(validateVisit(JSON.parse('{"__proto__":1}')).includes('__proto__'), true)
 })
+
+test('a finding may carry the mark of its AI wording', () => {
+  const visit = makeVisit()
+  visit.finding.basis = 'k3f9'
+  assert.deepEqual(validateVisit(visit), [])
+})

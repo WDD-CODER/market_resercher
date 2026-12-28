@@ -27,7 +27,11 @@ const list = (item, max = Infinity) => (value, path, errors) => {
   value.forEach((entry, index) => item(entry, `${path}[${index}]`, errors))
 }
 
-/* Known fields only, and every one of them present. */
+const optional = check => (value, path, errors) => {
+  if (value !== undefined) check(value, path, errors)
+}
+
+/* Known fields only, and every one of them present unless optional. */
 const object = shape => (value, path, errors) => {
   if (value === null || typeof value !== 'object' || Array.isArray(value)) return errors.push(path || 'visit')
   const at = key => (path ? `${path}.${key}` : key)
@@ -110,7 +114,8 @@ const finding = object({
   after: text,
   sources: list(text),
   edited: flag,
-  nextMeeting: nullable(text)
+  nextMeeting: nullable(text),
+  basis: optional(text)
 })
 
 const visit = object({
