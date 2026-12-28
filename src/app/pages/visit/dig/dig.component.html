@@ -1,11 +1,10 @@
-<section class="ask">
-  <p class="context">{{ problem().title }}</p>
+<section>
+  <p>{{ problem().title }}</p>
 
   @switch (question()) {
     @case ('trigger') {
       <h1>{{ 'dig.trigger' | t }}</h1>
       <textarea
-        class="text"
         name="trigger"
         rows="2"
         maxlength="2000"
@@ -20,14 +19,13 @@
         <p role="status">{{ 'dig.full' | t }}</p>
       } @else {
         <input
-          class="text"
           name="what"
           maxlength="2000"
           [attr.aria-label]="'dig.what' | t"
           [value]="step()?.text ?? ''"
           (input)="setText($event)"
         />
-        <p class="label">{{ 'dig.kind' | t }}</p>
+        <p>{{ 'dig.kind' | t }}</p>
         <app-answer-tiles
           [options]="kindOptions"
           [small]="true"
@@ -44,7 +42,7 @@
     }
     @case ('step-work') {
       <h1>{{ 'dig.work' | t }}</h1>
-      <p class="label">{{ 'dig.who' | t }}</p>
+      <p>{{ 'dig.who' | t }}</p>
       <app-answer-tiles
         [options]="whoOptions"
         [small]="true"
@@ -52,7 +50,7 @@
         [value]="step()?.who || null"
         (valueChange)="setWho($event)"
       />
-      <p class="label">{{ 'dig.tool' | t }}</p>
+      <p>{{ 'dig.tool' | t }}</p>
       <app-answer-tiles
         [options]="toolOptions"
         [small]="true"
@@ -60,8 +58,8 @@
         [value]="step()?.tool ?? null"
         (valueChange)="setTool($event)"
       />
-      <p class="label">{{ 'dig.minutes' | t }}</p>
-      <div class="choices" role="group" [attr.aria-label]="'dig.minutes' | t">
+      <p>{{ 'dig.minutes' | t }}</p>
+      <div class="nav" role="group" [attr.aria-label]="'dig.minutes' | t">
         @for (minutes of minuteOptions; track minutes) {
           <button
             type="button"
@@ -74,7 +72,6 @@
           </button>
         }
         <input
-          class="number"
           name="minutes"
           inputmode="numeric"
           [attr.aria-label]="'dig.otherMinutes' | t"
@@ -93,9 +90,8 @@
         (valueChange)="pickWait($event)"
       />
       @if (otherWait()) {
-        <div class="choices">
+        <div class="nav">
           <input
-            class="number"
             name="wait"
             inputmode="decimal"
             [attr.aria-label]="'dig.otherTime' | t"
@@ -123,8 +119,8 @@
         </div>
       }
       @if (asksCustomer()) {
-        <div class="choices" role="group" [attr.aria-label]="'dig.customer' | t">
-          <p class="label">{{ 'dig.customer' | t }}</p>
+        <div class="nav" role="group" [attr.aria-label]="'dig.customer' | t">
+          <p>{{ 'dig.customer' | t }}</p>
           <button
             type="button"
             class="c-button"
@@ -148,11 +144,11 @@
     }
     @case ('marks') {
       <h1>{{ 'dig.marks' | t }}</h1>
-      <ol class="marks">
+      <ol>
         @for (item of problem().steps; track item.id) {
           <li>
             <h2>{{ item.text }}</h2>
-            <div class="choices" role="group" [attr.aria-label]="item.text">
+            <div class="nav" role="group" [attr.aria-label]="item.text">
               <button
                 type="button"
                 class="c-button"
@@ -183,7 +179,6 @@
             </div>
             @if (isOn(item, 'lookedFor')) {
               <input
-                class="text"
                 [name]="'lookedFor-' + item.id"
                 maxlength="2000"
                 [attr.aria-label]="'dig.lookedForWhat' | t"
@@ -194,7 +189,6 @@
             }
             @if (isOn(item, 'decision')) {
               <input
-                class="text"
                 [name]="'decision-' + item.id"
                 maxlength="2000"
                 [attr.aria-label]="'dig.decisionHow' | t"
@@ -210,7 +204,6 @@
     @case ('exception') {
       <h1>{{ 'dig.exception' | t }}</h1>
       <textarea
-        class="text"
         name="exception"
         rows="2"
         maxlength="2000"
@@ -218,10 +211,9 @@
         [value]="problem().exception"
         (input)="setException($event)"
       ></textarea>
-      <label class="count">
+      <label>
         {{ 'dig.exceptionCount' | t }}
         <input
-          class="number"
           name="exceptions"
           inputmode="numeric"
           [value]="problem().exceptionsLastMonth ?? ''"
@@ -231,9 +223,8 @@
     }
     @case ('loss') {
       <h1>{{ 'dig.loss' | t }}</h1>
-      <div class="choices">
+      <div class="nav">
         <input
-          class="number"
           name="losses"
           inputmode="numeric"
           [attr.aria-label]="'dig.loss' | t"
@@ -254,7 +245,6 @@
     @case ('cases') {
       <h1>{{ 'dig.cases' | t }}</h1>
       <input
-        class="number"
         name="cases"
         inputmode="numeric"
         [attr.aria-label]="'dig.cases' | t"
@@ -298,4 +288,4 @@
   </div>
 </section>
 
-<app-process-path class="path" [steps]="problem().steps" [open]="telling()" />
+<app-process-path [steps]="problem().steps" [open]="telling()" />

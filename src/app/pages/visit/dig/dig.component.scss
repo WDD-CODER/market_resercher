@@ -1,12 +1,15 @@
+/* The question in the middle of the screen, the process band at its end. Elements only: no class of its own. */
 :host {
-  display: flex;
+  display: grid;
   flex: 1;
-  flex-direction: column;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: 1fr auto;
 }
 
-.ask {
+section {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
+  align-content: center;
   justify-items: center;
   gap: var(--space-m);
 
@@ -16,8 +19,7 @@
   padding-inline: var(--space-m);
 }
 
-.context,
-.label {
+p {
   color: var(--color-mute);
 }
 
@@ -34,32 +36,25 @@ app-answer-tiles {
   justify-self: stretch;
 }
 
-.text {
+input,
+textarea {
   max-inline-size: 45rem;
 }
 
-.number {
+input[inputmode] {
   max-inline-size: 14rem;
 
   text-align: center;
 }
 
-.choices {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  align-items: center;
-  gap: var(--space-s);
-}
-
-.choices button[aria-pressed='true'] {
+button[aria-pressed='true'] {
   background: var(--color-bg);
   font-weight: var(--fw-bold);
 
   box-shadow: inset 0 0 0 3px var(--color-ink);
 }
 
-.count {
+label {
   display: grid;
   justify-items: center;
   gap: var(--space-xs);
@@ -67,7 +62,7 @@ app-answer-tiles {
   font-weight: var(--fw-medium);
 }
 
-.marks {
+ol {
   display: grid;
   gap: var(--space-l);
 
@@ -78,15 +73,11 @@ app-answer-tiles {
 
   margin: 0;
   padding: 0;
-
-  li {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr);
-    justify-items: center;
-    gap: var(--space-s);
-  }
 }
 
-.path {
-  margin-block-start: auto;
+li {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  justify-items: center;
+  gap: var(--space-s);
 }

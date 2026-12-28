@@ -61,7 +61,7 @@ A file outside the scope: STOP, name the file, the change and why, offer `approv
 - Twenty steps: adding stops politely, nothing breaks
 
 ## Reuse Check
-- none — built from the shared pieces of plan 002 — uses: .c-tile, .c-button, .c-band
+- dig — family: visit-pages — rung: 3 — why: the deep-check page inside the visit shell, built from the shared tiles, path and button row — uses: .c-tile, .c-button, .c-band, .nav
 
 ## Adopt Check
 - none — why: no new package
@@ -73,9 +73,9 @@ A file outside the scope: STOP, name the file, the change and why, offer `approv
 
 ## Atomic Sub-tasks
 
-- [ ] T1: The order of the questions is a tested rule, forward and back — src/app/core/domain/dig-flow.ts
-- [ ] T2: The owner describes a real case and sees it drawn at once — dig screens — src/app/pages/visit/dig/
-- [ ] T3: The two screen checks are written as short browser tests — e2e/dig.spec.ts
+- [x] T1: The order of the questions is a tested rule, forward and back — src/app/core/domain/dig-flow.ts
+- [x] T2: The owner describes a real case and sees it drawn at once — dig screens — src/app/pages/visit/dig/
+- [x] T3: The two screen checks are written as short browser tests — e2e/dig.spec.ts
 
 ## Build details
 
@@ -120,3 +120,6 @@ Everything the other parts of the visit app own (`plans/001-visit-app.plan.md`, 
 ## Execution Notes
 
 - Human 2026-12-28: screens approved (`designs ok`). After the full plan and its seven packages were listed for approval, Dan asked to orchestrate and execute it overnight. The Planner split it into plans 001 to 009 so each part is checked and merged on its own.
+- Builder: the dig component spec was run before the page and failed to compile. The flow rule was written together with its spec, so that spec was not seen failing first; its full-process case failed once and the rule was fixed.
+- Builder: `ng test --include`, one file at a time: dig component 13 SUCCESS, dig flow 7, choose 3, visit 2. `pnpm run build`: exit 0. `scope-check.mjs`: `SCOPE: ok`. `override-check.mjs`: `OVERRIDE_CHECK: ok`. e2e `e2e/dig.spec.ts`: written, not run (no running app).
+- Builder: ESCALATE, scope. `kit-checks.mjs`: exit 1, one finding, `reuse-undeclared ... the new component dig`. The row is now in `## Reuse Check` (rung 3), which needs a line naming `dig` under `### visit-pages` in `docs/brain/component-families.md`. Offer: `approved: docs/brain/component-families.md, docs/brain/inventory.md`; then `node scripts/inventory.mjs` and the kit checks.
