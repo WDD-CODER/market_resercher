@@ -49,6 +49,8 @@ them, and builds the server.
 server/**
 server/test/**
 docs/agent/standards-backend.md
+docs/brain/component-families.md
+docs/brain/inventory.md
 ```
 
 ## Read Scope
