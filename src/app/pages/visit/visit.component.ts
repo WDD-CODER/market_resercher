@@ -17,6 +17,7 @@ import { TranslatePipe } from '../../core/pipes/translate.pipe'
 import { BusinessComponent } from './business/business.component'
 import { ChooseComponent } from './choose/choose.component'
 import { ConflictDialogComponent } from './conflict-dialog/conflict-dialog.component'
+import { DigComponent } from './dig/dig.component'
 import { HuntComponent } from './hunt/hunt.component'
 import { STAGE_PROGRESS } from './stage-progress'
 
@@ -28,6 +29,7 @@ import { STAGE_PROGRESS } from './stage-progress'
     BusinessComponent,
     ChooseComponent,
     ConflictDialogComponent,
+    DigComponent,
     HuntComponent,
     TranslatePipe,
     VisitHeaderComponent,
@@ -71,8 +73,10 @@ export class VisitComponent {
       const known = stage === 'tasks' || Object.hasOwn(STAGE_PROGRESS, stage)
       // The questions are set when the business page is left; before that there is nothing to ask.
       const early = (stage === 'hunt' || stage === 'choose') && !visit.prompts.length
-      if (known && !early) return
-      const to = early ? 'business' : visit.cursor.stage
+      // The deep check needs the chosen problems.
+      const unchosen = stage === 'dig' && !visit.problems.length
+      if (known && !early && !unchosen) return
+      const to = early ? 'business' : unchosen ? 'choose' : visit.cursor.stage
       untracked(() => void this.router.navigate(['/visit', visit.id, to], { replaceUrl: true }))
     })
     inject(DestroyRef).onDestroy(() => {
