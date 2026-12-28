@@ -1,8 +1,11 @@
 import express from 'express'
 import helmet from 'helmet'
 import { readConfig } from '../config.js'
+import { requireAuth } from '../middleware/require-auth.js'
 import { createAuthRouter } from '../routes/auth.js'
+import { createVisitsRouter } from '../routes/visits.js'
 import { createMemorySessionStore } from '../services/session-store.js'
+import { createMemoryVisitStore } from '../services/visit-store.js'
 
 function logRequests(log) {
   return (req, res, next) => {
@@ -33,8 +36,9 @@ function allowOrigins(origins) {
 
 export function createApp({
   config = readConfig({}),
-  sessions = createMemorySessionStore(),
   now = Date.now,
+  visits = createMemoryVisitStore({ now }),
+  sessions = createMemorySessionStore(),
   log = () => {}
 } = {}) {
   const app = express()
@@ -49,6 +53,7 @@ export function createApp({
     res.json({ status: 'ok' })
   })
   app.use('/api/v1/auth', createAuthRouter({ config, sessions, now }))
+  app.use('/api/v1/visits', requireAuth(config), createVisitsRouter({ visits }))
 
   // Only the kind of error is logged: its message can quote the request body.
   app.use((err, _req, res, next) => {
