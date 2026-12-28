@@ -36,6 +36,7 @@ src/app/**
 src/app/**/*.spec.ts
 e2e/**
 docs/brain/inventory.md
+docs/brain/component-families.md
 ```
 
 `src/app/app.routes.ts` is normally append-only. This part replaces its one placeholder route and deletes `src/app/pages/placeholder/`.
