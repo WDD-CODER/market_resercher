@@ -1,6 +1,7 @@
-import { TextKey } from '@content/he'
+import { HE, TextKey } from '@content/he'
 import { Problem, ProcessStep, Visit } from '@models/visit.model'
 import { formatWait, text } from './format'
+import { probeAnswer } from './probes'
 import { rank } from './rank'
 
 function section(heading: TextKey, lines: string[]): string {
@@ -35,7 +36,18 @@ export function handOff(visit: Visit): string {
 
   const { steps, trigger, exception, exceptionsLastMonth } = problem
   const tools = new Set(steps.flatMap((step) => (step.tool ? [text.t(`tool.${step.tool}`)] : [])))
-  const inputs = [trigger, ...steps.map((step) => step.lookedFor)].filter(Boolean)
+  // The fixed questions have their own places; the answer about exceptions is in `exception`.
+  const fixed: string[] = [HE['dig.exception'], HE['dig.lookedForWhat']]
+  const probes = (problem.probes ?? []).filter((probe) => probeAnswer(probe))
+  const searched = probes.filter((probe) => probe.question === HE['dig.lookedForWhat'])
+  const asked = probes
+    .filter((probe) => !fixed.includes(probe.question))
+    .map((probe) => `${probe.question} ${probeAnswer(probe)}`)
+  const inputs = [
+    trigger,
+    ...steps.map((step) => step.lookedFor),
+    ...searched.map(probeAnswer),
+  ].filter(Boolean)
   const exceptions = exception ? [exception] : []
   if (exceptionsLastMonth !== null) {
     exceptions.push(text.t('handOff.exceptionCount', { n: exceptionsLastMonth }))
@@ -58,6 +70,7 @@ export function handOff(visit: Visit): string {
       steps.filter((step) => step.decision).map((step) => `${step.text}: ${step.decision}`),
     ),
     section('handOff.exceptions', exceptions),
+    ...(asked.length > 0 ? [section('handOff.probes', asked)] : []),
     section('handOff.privacy', [text.t('handOff.privacyNote')]),
   ].join('\n\n')
 }

@@ -16,8 +16,44 @@ strong {
   overflow-wrap: anywhere;
 }
 
-.saved {
-  text-align: end;
+[data-who] {
+  display: grid;
+}
+
+[data-action='stop'] {
+  justify-self: end;
+  grid-column: 3;
+}
+
+@media (max-width: 40rem) {
+  :host {
+    grid-template-columns: minmax(0, 1fr) auto;
+    padding-inline: var(--space-m);
+  }
+
+  [data-action='stop'] {
+    grid-column: 2;
+    grid-row: 1;
+  }
+
+  .count {
+    grid-column: 1 / -1;
+  }
+}
+
+[data-note] {
+  color: var(--color-mute);
+  font-size: var(--fs-s);
+  font-weight: 400;
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+
+/* a low sideways tablet keeps the whole question on the screen */
+@media (orientation: landscape) and (max-height: 850px) {
+  :host {
+    padding-block: var(--space-s);
+  }
 }
 
 .count {

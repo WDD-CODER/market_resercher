@@ -3,9 +3,11 @@
   @if (stage() !== 'report') {
     <app-visit-header
       [name]="open.business.name || ('visits.new' | t)"
-      [done]="done()"
       [progress]="progress()"
+      [note]="note()"
       [saveState]="visits.saveState()"
+      [canStop]="canStop()"
+      (stop)="stop()"
     />
   }
   @switch (stage()) {
@@ -29,21 +31,34 @@
       }
     }
     @case ('choose') {
-      <app-choose [visit]="open" (back)="go('hunt')" (chosen)="go('dig')" />
+      <app-choose
+        [visit]="open"
+        (back)="go(open.finding ? 'finding' : 'hunt')"
+        (chosen)="go('dig')"
+      />
     }
     @case ('dig') {
       @if (open.problems.length) {
-        <app-dig [visit]="open" (back)="go('choose')" (finished)="go('review')" />
+        <app-dig [visit]="open" (back)="go('choose')" (finished)="go('finding')" />
       }
     }
     @case ('review') {
       @if (open.problems.length) {
-        <app-review [visit]="open" (back)="go('dig')" (shown)="go('finding')" />
+        <app-review [visit]="open" (back)="go('finding')" (shown)="go('finding')" />
       }
     }
     @case ('finding') {
-      @if (open.finding) {
-        <app-finding [visit]="open" (tasks)="toTasks()" />
+      @if (open.stoppedAt) {
+        <app-early-finding [visit]="open" (more)="more()" (report)="go('report')" />
+      } @else if (open.problems.length) {
+        <app-finding
+          [visit]="open"
+          (tasks)="toTasks()"
+          (another)="go('choose')"
+          (edit)="go('review')"
+          (report)="go('report')"
+          (list)="toList()"
+        />
       }
     }
     @case ('tasks') {
@@ -52,11 +67,12 @@
       }
     }
     @case ('report') {
-      @if (open.finding) {
+      @if (open.finding || open.stoppedAt) {
         <app-report [visit]="open" (back)="go('finding')" />
       }
     }
   }
+  <app-confirm-dialog />
   @if (visits.conflict()) {
     <app-conflict-dialog (keepMine)="visits.keepMine()" (takeTheirs)="visits.takeTheirs()" />
   }

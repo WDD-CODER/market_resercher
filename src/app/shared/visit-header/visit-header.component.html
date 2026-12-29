@@ -1,18 +1,26 @@
-<strong>{{ name() }}</strong>
+<span data-who>
+  <strong>{{ name() }}</strong>
+  <span class="saved" role="status">{{ saveText() | t }}</span>
+</span>
 @if (progress(); as part) {
   <span class="count">
-    <span>{{
-      'header.count' | t: { label: (part.label | t), n: part.now, total: part.total }
-    }}</span>
-    <span class="track" aria-hidden="true">
-      <span [style.inline-size.%]="(part.now / part.total) * 100"></span>
-    </span>
-  </span>
-} @else {
-  <span class="dots" role="img" [attr.aria-label]="'header.progress' | t: { n: done() }">
-    @for (stage of stages; track stage) {
-      <i [class.done]="stage <= done()"></i>
+    @if (part.part === 'done') {
+      <span>{{ 'progress.done' | t }}</span>
+    } @else {
+      <span>{{
+        'header.count' | t: { label: (labels[part.part] | t), n: part.now, total: part.total }
+      }}</span>
+      <span class="track" aria-hidden="true">
+        <span [style.inline-size.%]="(part.now / part.total) * 100"></span>
+      </span>
+      @if (note()) {
+        <span data-note>{{ note() }}</span>
+      }
     }
   </span>
 }
-<span class="saved" role="status">{{ saveText() | t }}</span>
+@if (canStop()) {
+  <button type="button" class="c-button" data-action="stop" (click)="stop.emit()">
+    {{ 'stop.button' | t }}
+  </button>
+}

@@ -1,291 +1,331 @@
-<section>
-  <p>{{ problem().title }}</p>
-
-  @switch (question()) {
-    @case ('trigger') {
-      <h1>{{ 'dig.trigger' | t }}</h1>
-      <textarea
-        name="trigger"
-        rows="2"
-        maxlength="2000"
-        [attr.aria-label]="'dig.trigger' | t"
-        [value]="problem().trigger"
-        (input)="setTrigger($event)"
-      ></textarea>
-    }
-    @case ('step-what') {
-      <h1>{{ (stepIndex() === 0 ? 'dig.whatFirst' : 'dig.whatNext') | t }}</h1>
-      @if (full()) {
-        <p role="status">{{ 'dig.full' | t }}</p>
-      } @else {
-        <input
-          name="what"
+@if (waiting()) {
+  <app-ai-wait
+    [text]="waiting() === 'steps' ? 'ai.preparingSteps' : 'ai.preparingProbes'"
+    skipText="ai.skipContinue"
+    (skip)="skip()"
+  />
+} @else {
+  <section class="ask">
+    @switch (screen()) {
+      @case ('tell') {
+        <h1>{{ 'dig.tell' | t }}</h1>
+        <p>{{ 'dig.tellHint' | t }}</p>
+        <textarea
+          name="told"
+          rows="5"
           maxlength="2000"
-          [attr.aria-label]="'dig.what' | t"
-          [value]="step()?.text ?? ''"
-          (input)="setText($event)"
-        />
-        <p>{{ 'dig.kind' | t }}</p>
-        <app-answer-tiles
-          [options]="kindOptions"
-          [small]="true"
-          [label]="'dig.kind' | t"
-          [value]="step()?.kind ?? 'human'"
-          (valueChange)="setKind($event)"
-        />
-        @if (step()) {
-          <button type="button" class="c-button" data-action="delete" (click)="deleteStep()">
-            {{ 'dig.delete' | t }}
-          </button>
-        }
+          [attr.aria-label]="'dig.tell' | t"
+          [value]="told()"
+          (input)="setTold($event)"
+        ></textarea>
+        <p>{{ 'business.noNames' | t }}</p>
       }
-    }
-    @case ('step-work') {
-      <h1>{{ 'dig.work' | t }}</h1>
-      <p>{{ 'dig.who' | t }}</p>
-      <app-answer-tiles
-        [options]="whoOptions"
-        [small]="true"
-        [label]="'dig.who' | t"
-        [value]="step()?.who || null"
-        (valueChange)="setWho($event)"
-      />
-      <p>{{ 'dig.tool' | t }}</p>
-      <app-answer-tiles
-        [options]="toolOptions"
-        [small]="true"
-        [label]="'dig.tool' | t"
-        [value]="step()?.tool ?? null"
-        (valueChange)="setTool($event)"
-      />
-      <p>{{ 'dig.minutes' | t }}</p>
-      <div class="nav" role="group" [attr.aria-label]="'dig.minutes' | t">
-        @for (minutes of minuteOptions; track minutes) {
-          <button
-            type="button"
-            class="c-button"
-            [attr.data-minutes]="minutes"
-            [attr.aria-pressed]="step()?.activeMinutes === minutes"
-            (click)="setMinutes(minutes)"
-          >
-            {{ minutes }}
-          </button>
-        }
-        <input
-          name="minutes"
-          inputmode="numeric"
-          [attr.aria-label]="'dig.otherMinutes' | t"
-          [placeholder]="'dig.otherMinutes' | t"
-          [value]="step()?.activeMinutes ?? ''"
-          (input)="typeMinutes($event)"
-        />
-      </div>
-    }
-    @case ('step-wait') {
-      <h1>{{ 'dig.wait' | t }}</h1>
-      <app-answer-tiles
-        [options]="waitOptions"
-        [label]="'dig.wait' | t"
-        [value]="'' + (step()?.waitMinutes ?? 0)"
-        (valueChange)="pickWait($event)"
-      />
-      @if (otherWait()) {
-        <div class="nav">
-          <input
-            name="wait"
-            inputmode="decimal"
-            [attr.aria-label]="'dig.otherTime' | t"
-            [value]="waitAmount()"
-            (input)="typeWait($event)"
-          />
-          <button
-            type="button"
-            class="c-button"
-            data-unit="hours"
-            [attr.aria-pressed]="unit() === 'hours'"
-            (click)="setUnit('hours')"
-          >
-            {{ 'dig.hours' | t }}
-          </button>
-          <button
-            type="button"
-            class="c-button"
-            data-unit="days"
-            [attr.aria-pressed]="unit() === 'days'"
-            (click)="setUnit('days')"
-          >
-            {{ 'dig.days' | t }}
-          </button>
-        </div>
-      }
-      @if (asksCustomer()) {
-        <div class="nav" role="group" [attr.aria-label]="'dig.customer' | t">
-          <p>{{ 'dig.customer' | t }}</p>
-          <button
-            type="button"
-            class="c-button"
-            data-customer="yes"
-            [attr.aria-pressed]="step()?.customerWaiting === true"
-            (click)="setCustomer(true)"
-          >
-            {{ 'dig.yes' | t }}
-          </button>
-          <button
-            type="button"
-            class="c-button"
-            data-customer="no"
-            [attr.aria-pressed]="step()?.customerWaiting === false"
-            (click)="setCustomer(false)"
-          >
-            {{ 'dig.no' | t }}
-          </button>
-        </div>
-      }
-    }
-    @case ('marks') {
-      <h1>{{ 'dig.marks' | t }}</h1>
-      <ol>
-        @for (item of problem().steps; track item.id) {
-          <li>
-            <h2>{{ item.text }}</h2>
-            <div class="nav" role="group" [attr.aria-label]="item.text">
-              <button
-                type="button"
-                class="c-button"
-                data-mark="lookedFor"
-                [attr.aria-pressed]="isOn(item, 'lookedFor')"
-                (click)="toggleMark(item, 'lookedFor')"
-              >
-                {{ 'dig.lookedFor' | t }}
-              </button>
-              <button
-                type="button"
-                class="c-button"
-                data-mark="typedTwice"
-                [attr.aria-pressed]="item.typedTwice"
-                (click)="toggleMark(item, 'typedTwice')"
-              >
-                {{ 'dig.typedTwice' | t }}
-              </button>
-              <button
-                type="button"
-                class="c-button"
-                data-mark="decision"
-                [attr.aria-pressed]="isOn(item, 'decision')"
-                (click)="toggleMark(item, 'decision')"
-              >
-                {{ 'dig.decision' | t }}
-              </button>
-            </div>
-            @if (isOn(item, 'lookedFor')) {
-              <input
-                [name]="'lookedFor-' + item.id"
-                maxlength="2000"
-                [attr.aria-label]="'dig.lookedForWhat' | t"
-                [placeholder]="'dig.lookedForWhat' | t"
-                [value]="item.lookedFor"
-                (input)="setMarkText(item, 'lookedFor', $event)"
-              />
-            }
-            @if (isOn(item, 'decision')) {
-              <input
-                [name]="'decision-' + item.id"
-                maxlength="2000"
-                [attr.aria-label]="'dig.decisionHow' | t"
-                [placeholder]="'dig.decisionHow' | t"
-                [value]="item.decision"
-                (input)="setMarkText(item, 'decision', $event)"
-              />
-            }
+      @case ('steps') {
+        <h1>{{ 'dig.steps' | t }}</h1>
+        <p>{{ 'dig.stepsHint' | t }}</p>
+        <ol>
+          <li data-head aria-hidden="true">
+            <span>{{ 'dig.what' | t }}</span>
+            <span>{{ 'dig.who' | t }}</span>
+            <span>{{ 'dig.minutesHead' | t }}</span>
+            <span>{{ 'dig.waitHead' | t }}</span>
           </li>
+          @for (item of problem().steps; track item.id) {
+            <li [attr.data-step]="item.id">
+              <button
+                type="button"
+                class="c-button"
+                data-cell="text"
+                [attr.aria-expanded]="open()?.id === item.id && open()?.cell === 'text'"
+                (click)="toggle(item.id, 'text')"
+              >
+                {{ item.text || ('dig.newStep' | t) }}
+                <small data-kind>{{ kindName(item.kind) }}</small>
+              </button>
+              <button
+                type="button"
+                class="c-button"
+                data-cell="who"
+                [attr.aria-label]="'dig.who' | t"
+                [attr.aria-expanded]="open()?.id === item.id && open()?.cell === 'who'"
+                (click)="toggle(item.id, 'who')"
+              >
+                {{ item.who || ('dig.notSaid' | t) }}
+              </button>
+              <button
+                type="button"
+                class="c-button"
+                data-cell="minutes"
+                [attr.aria-label]="'dig.minutesHead' | t"
+                [attr.aria-expanded]="open()?.id === item.id && open()?.cell === 'minutes'"
+                (click)="toggle(item.id, 'minutes')"
+              >
+                @if (item.activeMinutes === null) {
+                  {{ 'dig.notSaid' | t }}
+                } @else {
+                  {{ 'path.minutes' | t: { n: item.activeMinutes } }}
+                }
+              </button>
+              <button
+                type="button"
+                class="c-button"
+                data-cell="wait"
+                [attr.aria-label]="'dig.waitHead' | t"
+                [attr.aria-expanded]="open()?.id === item.id && open()?.cell === 'wait'"
+                (click)="toggle(item.id, 'wait')"
+              >
+                {{ wait(item.waitMinutes) }}
+              </button>
+              <button
+                type="button"
+                class="c-button"
+                data-action="delete"
+                [attr.aria-label]="'dig.delete' | t"
+                (click)="deleteStep(item)"
+              >
+                ×
+              </button>
+
+              @if (open()?.id === item.id) {
+                <div data-choices>
+                  @switch (open()?.cell) {
+                    @case ('text') {
+                      <input
+                        name="what"
+                        maxlength="2000"
+                        [attr.aria-label]="'dig.what' | t"
+                        [value]="item.text"
+                        (input)="setText($event)"
+                      />
+                      <p>{{ 'dig.kind' | t }}</p>
+                      <app-answer-tiles
+                        [options]="kindOptions"
+                        [small]="true"
+                        [label]="'dig.kind' | t"
+                        [value]="item.kind"
+                        (valueChange)="setKind($event)"
+                      />
+                    }
+                    @case ('who') {
+                      <app-answer-tiles
+                        [options]="whoOptions"
+                        [small]="true"
+                        [label]="'dig.who' | t"
+                        [value]="item.who || null"
+                        (valueChange)="setWho($event)"
+                      />
+                      <p>{{ 'dig.tool' | t }}</p>
+                      <app-answer-tiles
+                        [options]="toolOptions"
+                        [small]="true"
+                        [label]="'dig.tool' | t"
+                        [value]="item.tool"
+                        (valueChange)="setTool($event)"
+                      />
+                    }
+                    @case ('minutes') {
+                      <div class="nav" role="group" [attr.aria-label]="'dig.minutes' | t">
+                        @for (minutes of minuteOptions; track minutes) {
+                          <button
+                            type="button"
+                            class="c-button"
+                            [attr.data-minutes]="minutes"
+                            [attr.aria-pressed]="item.activeMinutes === minutes"
+                            (click)="setMinutes(minutes)"
+                          >
+                            {{ minutes }}
+                          </button>
+                        }
+                        <input
+                          name="minutes"
+                          inputmode="numeric"
+                          [attr.aria-label]="'dig.otherMinutes' | t"
+                          [placeholder]="'dig.otherMinutes' | t"
+                          [value]="item.activeMinutes ?? ''"
+                          (input)="typeMinutes($event)"
+                        />
+                      </div>
+                    }
+                    @case ('wait') {
+                      <app-answer-tiles
+                        [options]="waitOptions"
+                        [small]="true"
+                        [label]="'dig.wait' | t"
+                        [value]="'' + item.waitMinutes"
+                        (valueChange)="pickWait($event)"
+                      />
+                      <div class="nav">
+                        <input
+                          name="wait"
+                          inputmode="decimal"
+                          [attr.aria-label]="'dig.otherTime' | t"
+                          [placeholder]="'dig.otherTime' | t"
+                          [value]="waitAmount()"
+                          (input)="typeWait($event)"
+                        />
+                        <button
+                          type="button"
+                          class="c-button"
+                          data-unit="hours"
+                          [attr.aria-pressed]="unit() === 'hours'"
+                          (click)="setUnit('hours')"
+                        >
+                          {{ 'dig.hours' | t }}
+                        </button>
+                        <button
+                          type="button"
+                          class="c-button"
+                          data-unit="days"
+                          [attr.aria-pressed]="unit() === 'days'"
+                          (click)="setUnit('days')"
+                        >
+                          {{ 'dig.days' | t }}
+                        </button>
+                      </div>
+                      @if (asksCustomer()) {
+                        <div class="nav" role="group" [attr.aria-label]="'dig.customer' | t">
+                          <p>{{ 'dig.customer' | t }}</p>
+                          <button
+                            type="button"
+                            class="c-button"
+                            data-customer="yes"
+                            [attr.aria-pressed]="item.customerWaiting"
+                            (click)="setCustomer(true)"
+                          >
+                            {{ 'dig.yes' | t }}
+                          </button>
+                          <button
+                            type="button"
+                            class="c-button"
+                            data-customer="no"
+                            [attr.aria-pressed]="!item.customerWaiting"
+                            (click)="setCustomer(false)"
+                          >
+                            {{ 'dig.no' | t }}
+                          </button>
+                        </div>
+                      }
+                    }
+                  }
+                </div>
+              }
+            </li>
+          }
+        </ol>
+        @if (full()) {
+          <p role="status">{{ 'dig.full' | t }}</p>
         }
-      </ol>
-    }
-    @case ('exception') {
-      <h1>{{ 'dig.exception' | t }}</h1>
-      <textarea
-        name="exception"
-        rows="2"
-        maxlength="2000"
-        [attr.aria-label]="'dig.exception' | t"
-        [value]="problem().exception"
-        (input)="setException($event)"
-      ></textarea>
-      <label>
-        {{ 'dig.exceptionCount' | t }}
-        <input
-          name="exceptions"
-          inputmode="numeric"
-          [value]="problem().exceptionsLastMonth ?? ''"
-          (input)="typeCount('exceptionsLastMonth', $event)"
+      }
+      @case ('numbers') {
+        <h1>{{ 'dig.numbers' | t }}</h1>
+        @for (count of countFields; track count.field) {
+          <div class="nav" role="group" [attr.data-count]="count.name">
+            <h2>{{ count.key | t }}</h2>
+            @for (option of count.options; track option) {
+              <button
+                type="button"
+                class="c-button"
+                [attr.data-value]="option"
+                [attr.aria-pressed]="countOf(count.field) === option"
+                (click)="setCount(count.field, option)"
+              >
+                {{ option }}
+              </button>
+            }
+            <input
+              [name]="count.name"
+              inputmode="numeric"
+              [attr.aria-label]="count.key | t"
+              [placeholder]="'dig.otherMinutes' | t"
+              [value]="countOf(count.field) ?? ''"
+              (input)="typeCount(count.field, $event)"
+            />
+            <button
+              type="button"
+              class="c-button"
+              data-action="unknown"
+              [attr.aria-pressed]="countOf(count.field) === null"
+              (click)="setCount(count.field, null)"
+            >
+              {{ 'dig.unknown' | t }}
+            </button>
+          </div>
+        }
+      }
+      @case ('ready') {
+        <h1>{{ 'dig.owner' | t }}</h1>
+        <app-answer-tiles
+          data-group="owner"
+          [options]="ownerOptions"
+          [small]="true"
+          [label]="'dig.owner' | t"
+          [value]="problem().owner ?? null"
+          (valueChange)="setOwner($event)"
         />
-      </label>
-    }
-    @case ('loss') {
-      <h1>{{ 'dig.loss' | t }}</h1>
-      <div class="nav">
-        <input
-          name="losses"
-          inputmode="numeric"
-          [attr.aria-label]="'dig.loss' | t"
-          [value]="problem().lossesLastMonth ?? ''"
-          (input)="typeCount('lossesLastMonth', $event)"
+        <h2>{{ 'dig.access' | t }}</h2>
+        <app-answer-tiles
+          data-group="access"
+          [options]="accessOptions"
+          [small]="true"
+          [label]="'dig.access' | t"
+          [value]="problem().access ?? null"
+          (valueChange)="setAccess($event)"
         />
+      }
+      @default {
+        <h1>{{ probe().question }}</h1>
+        @if (probe().choices.length) {
+          <app-answer-tiles
+            [options]="probe().choices"
+            [small]="true"
+            [label]="probe().question"
+            [value]="probe().choice || null"
+            (valueChange)="pickProbe($event)"
+          />
+        }
+        <textarea
+          name="note"
+          rows="3"
+          maxlength="2000"
+          [attr.aria-label]="probe().question"
+          [value]="probe().note"
+          (input)="setNote($event)"
+        ></textarea>
+      }
+    }
+
+    <div class="nav">
+      <button type="button" class="c-button" data-action="back" (click)="previous()">
+        {{ 'nav.back' | t }}
+      </button>
+      @if (screen() === 'steps') {
         <button
           type="button"
           class="c-button"
-          data-action="unknown"
-          [attr.aria-pressed]="problem().lossesLastMonth === null"
-          (click)="setCount('lossesLastMonth', null)"
+          data-action="add"
+          [disabled]="full()"
+          (click)="addStep()"
         >
-          {{ 'dig.unknown' | t }}
+          {{ 'dig.add' | t }}
         </button>
-      </div>
-    }
-    @case ('cases') {
-      <h1>{{ 'dig.cases' | t }}</h1>
-      <input
-        name="cases"
-        inputmode="numeric"
-        [attr.aria-label]="'dig.cases' | t"
-        [value]="problem().casesPerMonth ?? ''"
-        (input)="typeCount('casesPerMonth', $event)"
-      />
-    }
-  }
-
-  <div class="nav">
-    <button type="button" class="c-button" data-action="back" (click)="previous()">
-      {{ 'nav.back' | t }}
-    </button>
-    @if (question() === 'step-what' && stepIndex() > 0) {
-      <button
-        type="button"
-        class="c-button"
-        data-action="end"
-        [disabled]="!canEnd()"
-        (click)="end()"
-      >
-        {{ 'dig.end' | t }}
-      </button>
-    }
-    @if (question() === 'step-wait') {
-      <button type="button" class="c-button" data-action="other" (click)="openOther()">
-        {{ 'dig.otherTime' | t }}
-      </button>
-    }
-    @if (!full()) {
+      }
       <button
         type="button"
         class="c-button c-button--primary"
         data-action="next"
-        [disabled]="!canGoOn()"
+        [disabled]="(screen() === 'tell' && !canSplit()) || (screen() === 'steps' && !stepsTold())"
         (click)="next()"
       >
-        {{ 'nav.next' | t }}
+        @if (screen() === 'steps') {
+          {{ 'dig.stepsRight' | t }}
+        } @else if (screen() === 'ready') {
+          {{ 'dig.seeFinding' | t }}
+        } @else {
+          {{ 'nav.next' | t }}
+        }
       </button>
-    }
-  </div>
-</section>
+    </div>
+  </section>
+}
 
-<app-process-path [steps]="problem().steps" [open]="telling()" />
+<app-confirm-dialog />

@@ -60,6 +60,19 @@ describe('handOff', () => {
     expect(handOff(visit)).not.toContain('בירור מחיר')
   })
 
+  it('holds what was answered on the two problem questions', () => {
+    const probes = ['מאיפה המחיר?', 'מי מחליט?'].map((question, at) => ({
+      question,
+      choices: [],
+      choice: '',
+      note: at ? 'המנהלת' : 'מהמחסן',
+    }))
+    const text = handOff(aVisit({ problems: [aProblem({ probes })] }))
+
+    expect(text).toContain('מאיפה המחיר? מהמחסן')
+    expect(text).toContain('מי מחליט? המנהלת')
+  })
+
   it('is empty without problems', () => {
     expect(handOff(aVisit())).toBe('')
   })

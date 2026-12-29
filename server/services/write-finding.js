@@ -36,7 +36,7 @@ const STEP_FIELDS = [
   'decision'
 ]
 const PROBLEM_FIELDS = [
-  'promptId', 'title', 'trigger', 'exception', 'exceptionsLastMonth', 'lossesLastMonth', 'casesPerMonth'
+  'promptId', 'title', 'trigger', 'told', 'probes', 'exception', 'exceptionsLastMonth', 'lossesLastMonth', 'casesPerMonth'
 ]
 const HUNT_FIELDS = ['promptId', 'isProblem', 'choice', 'note', 'timesLastMonth', 'bother']
 
@@ -103,4 +103,47 @@ export async function writeFinding({ ask, ...request }) {
   const { headline, before, after, sources, scores, problemTitle } = answer
   const { ease, info, safety } = scores
   return { headline, before, after, sources, scores: { ease, info, safety }, problemTitle }
+}
+
+const EARLY_SCHEMA = objectOf({ headline: string, told: string, solution: string, unknown: string })
+
+const EARLY_SYSTEM = `A short interview with a business owner stopped early. Word a preliminary finding in Hebrew, in
+plural address, about the one problem given:
+- headline: one sentence that says where to start, up to ${MAX_SENTENCE} characters
+- told: what the owner told about it, one short sentence
+- solution: a possible solution, one short sentence
+- unknown: what is still unknown, one short sentence
+Rules: claim only what the answers say. Write no hours, no money and no number that is not in the data. Say "problem" and
+"solution"; do not mention AI.
+${DATA_RULE}`
+
+const MONEY = /₪|שקל|ש(?:["״”“]|''|׳׳)ח/
+const HOURS = /\d+(?:[.,]\d+)*\s*(?:שעות|שעה)/g
+
+const ANSWER_FIELDS = ['title', 'choice', 'note', 'timesLastMonth', 'bother']
+
+/** The wording of the preliminary finding; it holds no hours and no money. */
+export async function writeEarlyFinding({ ask, kind, answer: told }) {
+  const data = { kind, problem: pick(told, ANSWER_FIELDS) }
+  const reply = await ask({
+    system: EARLY_SYSTEM,
+    input: dataBlock(data),
+    schema: EARLY_SCHEMA,
+    timeoutMs: TIME_LIMIT_MS
+  })
+
+  const texts = [reply?.headline, reply?.told, reply?.solution, reply?.unknown]
+  const isText = text => typeof text === 'string' && text.trim() !== '' && text.length <= MAX_SENTENCE
+  if (!texts.every(isText)) throw new AiError('bad_answer')
+
+  const known = numbersOf(data)
+  const said = JSON.stringify(data)
+  const clean = text =>
+    !MONEY.test(text) &&
+    numbersIn(text).every(number => known.has(number)) &&
+    (text.match(HOURS) ?? []).every(hours => said.includes(hours))
+  if (!texts.every(clean)) throw new AiError('bad_answer')
+
+  const { headline, unknown, solution } = reply
+  return { headline, told: reply.told, solution, unknown }
 }

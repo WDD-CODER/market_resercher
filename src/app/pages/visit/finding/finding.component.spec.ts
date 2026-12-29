@@ -32,7 +32,7 @@ describe('FindingComponent', () => {
     fixture.componentRef.setInput('visit', current())
     await fixture.whenStable()
     const page = fixture.nativeElement as HTMLElement
-    return { current, page, text: () => page.textContent!.replace(/\s+/g, ' ') }
+    return { current, fixture, page, text: () => page.textContent!.replace(/\s+/g, ' ') }
   }
 
   it('shows the estimate, the money at stake and the runner-up not checked', async () => {
@@ -58,6 +58,16 @@ describe('FindingComponent', () => {
     expect(text()).not.toContain('על הכף')
     expect(text()).not.toContain('אפשר לחסוך')
     expect(page.querySelectorAll('.figures article').length).toBe(1)
+  })
+
+  it('says what is missing after a stopped check', async () => {
+    const { text, current, fixture } = await render({}, { casesPerMonth: null })
+
+    current.update((visit) => ({ ...visit, finding: { ...visit.finding!, partial: true } }))
+    fixture.componentRef.setInput('visit', current())
+    await fixture.whenStable()
+
+    expect(text()).toContain('לא צוין')
   })
 
   it('opens the calculation in a dialog', async () => {

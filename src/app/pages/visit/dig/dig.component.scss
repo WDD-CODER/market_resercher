@@ -1,35 +1,16 @@
-/* The question in the middle of the screen, the process band at its end. Elements only: no class of its own. */
-:host {
-  display: grid;
-  flex: 1;
-  grid-template-columns: minmax(0, 1fr);
-  grid-template-rows: 1fr auto;
-}
-
-section {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  align-content: center;
-  justify-items: center;
-  gap: var(--space-m);
-
-  text-align: center;
-
-  padding-block-end: var(--space-l);
-  padding-inline: var(--space-m);
-}
-
-p {
+/* The one-question screen of `question.scss` with the parts of the deep check. Elements and attributes only. */
+p,
+li[data-head] {
   color: var(--color-mute);
 }
 
 h1 {
   max-inline-size: 60rem;
+  overflow-wrap: anywhere;
 }
 
 h2 {
   font-size: var(--fs-l);
-  overflow-wrap: anywhere;
 }
 
 app-answer-tiles {
@@ -42,27 +23,19 @@ textarea {
 }
 
 input[inputmode] {
-  max-inline-size: 14rem;
+  max-inline-size: 10rem;
 
   text-align: center;
 }
 
-label {
-  display: grid;
-  justify-items: center;
-  gap: var(--space-xs);
-
-  font-weight: var(--fw-medium);
-}
-
 ol {
   display: grid;
-  gap: var(--space-l);
+  gap: var(--space-xs);
 
   list-style: none;
 
   inline-size: 100%;
-  max-inline-size: 45rem;
+  max-inline-size: 60rem;
 
   margin: 0;
   padding: 0;
@@ -70,7 +43,57 @@ ol {
 
 li {
   display: grid;
+  grid-template-columns: minmax(0, 2fr) repeat(3, minmax(0, 1fr)) var(--size-button);
+  align-items: center;
+  gap: var(--space-xs);
+}
+
+li button {
+  overflow-wrap: anywhere;
+
+  padding-inline: var(--space-s);
+}
+
+/* the kind of work under the step, so that none is taken without being seen */
+small {
+  color: var(--color-mute);
+}
+
+[data-choices] {
+  display: grid;
+  grid-column: 1 / -1;
   grid-template-columns: minmax(0, 1fr);
   justify-items: center;
   gap: var(--space-s);
+}
+
+@media (max-width: 40rem) {
+  li {
+    grid-template-columns: repeat(3, minmax(0, 1fr)) var(--size-button);
+  }
+
+  li [data-cell='text'] {
+    grid-column: 1 / -1;
+  }
+
+  li[data-head] {
+    display: none;
+  }
+}
+
+/* a low sideways tablet keeps the whole question on the screen */
+@media (orientation: landscape) and (max-height: 850px) {
+  section {
+    gap: var(--space-s);
+
+    padding-block-end: var(--space-s);
+  }
+
+  /* the choices of an open step scroll with the steps, and the next button stays on the screen */
+  ol {
+    overflow-y: auto;
+
+    max-inline-size: 70rem;
+    max-block-size: calc(100dvh - 21rem);
+  }
 }

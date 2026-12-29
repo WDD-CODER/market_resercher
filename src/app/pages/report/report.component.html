@@ -2,9 +2,11 @@
   <button type="button" class="c-button c-button--primary" data-action="print" (click)="print()">
     {{ 'report.pdf' | t }}
   </button>
-  <button type="button" class="c-button" data-action="copy" (click)="copyHandOff()">
-    {{ 'report.copy' | t }}
-  </button>
+  @if (!visit().stoppedAt) {
+    <button type="button" class="c-button" data-action="copy" (click)="copyHandOff()">
+      {{ 'report.copy' | t }}
+    </button>
+  }
   <button type="button" class="c-button" data-action="back" (click)="back.emit()">
     {{ 'nav.back' | t }}
   </button>
@@ -26,7 +28,30 @@
   }
 </div>
 
-@if (visit().finding; as finding) {
+@if (visit().stoppedAt) {
+  @if (visit().early; as early) {
+    <main>
+      <p class="mute">{{ heading() }}</p>
+      <p>
+        <strong>{{ 'early.tag' | t }}</strong>
+      </p>
+      <h1>{{ early.headline }}</h1>
+      <p class="mute">{{ 'early.basis' | t: { n: early.answers } }}</p>
+      <h2>{{ 'early.told' | t }}</h2>
+      <p>{{ early.told }}</p>
+      <h2>{{ 'early.solutionTitle' | t }}</h2>
+      <p>{{ early.solution }}</p>
+      <h2>{{ 'early.unknownTitle' | t }}</h2>
+      <p>{{ early.unknown }}</p>
+    </main>
+  } @else {
+    <main>
+      <p class="mute">{{ heading() }}</p>
+      <h1>{{ 'early.none' | t }}</h1>
+      <p>{{ 'early.noneWhy' | t }}</p>
+    </main>
+  }
+} @else if (visit().finding; as finding) {
   @if (parts(); as about) {
     <main>
       <p class="mute">{{ heading() }}</p>

@@ -103,6 +103,10 @@ const step = object({
   group: nullable(oneOf('now', 'prepare', 'people'))
 })
 
+const helper = oneOf('me', 'team', 'outside', 'nobody', 'unknown')
+const choices = list(object({ id: text, label: text, drawing: text, isProblem: flag }), 5)
+const probe = object({ question: text, choices, choice: text, note: text })
+
 const problem = object({
   id: uuid,
   promptId: huntId,
@@ -115,7 +119,11 @@ const problem = object({
   casesPerMonth: nullable(number),
   ease: score,
   info: score,
-  safety: score
+  safety: score,
+  told: optional(text),
+  probes: optional(list(probe, 2)),
+  owner: optional(helper),
+  access: optional(helper)
 })
 
 const finding = object({
@@ -127,8 +135,12 @@ const finding = object({
   sources: list(text),
   edited: flag,
   nextMeeting: nullable(text),
-  basis: optional(text)
+  basis: optional(text),
+  partial: optional(flag)
 })
+
+/* The preliminary finding of a visit that stopped early. */
+const early = object({ headline: text, told: text, solution: text, unknown: text, answers: number, worded: optional(flag) })
 
 /* What the owner told about the business: one fact per subject, and up to two more questions. */
 const profile = object({
@@ -144,19 +156,23 @@ const profile = object({
   )
 })
 
+const cursor = object({
+  stage: oneOf('business', 'know', 'hunt', 'choose', 'dig', 'review', 'finding', 'report'),
+  prompt: number,
+  problem: number,
+  step: number,
+  question: text
+})
+
 const visit = object({
   id: uuid,
   revision: number,
   createdAt: text,
   updatedAt: text,
   lang: oneOf('he', 'en'),
-  cursor: object({
-    stage: oneOf('business', 'know', 'hunt','choose', 'dig', 'review', 'finding', 'report'),
-    prompt: number,
-    problem: number,
-    step: number,
-    question: text
-  }),
+  cursor,
+  stoppedAt: optional(nullable(cursor)),
+  early: optional(nullable(early)),
   business,
   profile: optional(nullable(profile)),
   prompts,

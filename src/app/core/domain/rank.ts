@@ -84,7 +84,7 @@ export function problemStep(problem: Problem): ProcessStep | null {
 
 const weight = (answer: HuntAnswer) => (answer.timesLastMonth ?? 1) * answer.bother
 
-const byWeight = (hunt: HuntAnswer[]) =>
+export const byWeight = (hunt: HuntAnswer[]) =>
   hunt.filter((answer) => answer.isProblem).sort((a, b) => weight(b) - weight(a))
 
 export function preselect(hunt: HuntAnswer[]): string[] {

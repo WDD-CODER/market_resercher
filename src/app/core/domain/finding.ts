@@ -5,6 +5,14 @@ import { formatHours, formatWait, text } from './format'
 import { Ranked, problemStep, rank, runnersUp } from './rank'
 
 const DAY_MINUTES = 1440
+
+/** The ranking of the problems whose process was told; only they can have a finding. */
+export function rankTold(visit: Visit): Ranked[] {
+  return rank(
+    visit.problems.filter((problem) => problem.steps.length > 0),
+    visit.business,
+  )
+}
 const STEP_KINDS: StepKind[] = [
   'retype',
   'chase',
@@ -45,6 +53,8 @@ function basisOf(problem: Problem, hunt: HuntAnswer[]): string {
     problem.exceptionsLastMonth,
     problem.lossesLastMonth,
     problem.casesPerMonth,
+    // Only what a newer visit holds is added, so that the wording of an older one stands.
+    ...(problem.probes?.length ? [problem.probes] : []),
     problem.steps.map((step) => [
       step.id,
       step.text,
@@ -96,7 +106,7 @@ export function templateFinding(ranked: Ranked[], stepId: string | null = null):
 
 /** The ranking with the problem of the finding first. */
 function rankedForFinding(visit: Visit): Ranked[] {
-  const ranked = rank(visit.problems, visit.business)
+  const ranked = rankTold(visit)
   const about = (entry: Ranked) => entry.problem.id === visit.finding?.problemId
   return [...ranked.filter(about), ...ranked.filter((entry) => !about(entry))]
 }
@@ -115,17 +125,19 @@ export function findingParts(visit: Visit) {
 
 /** The fixed wording for the first ranked problem; the tapped step and the agreed date stay. */
 export function rewrittenFinding(visit: Visit): Finding | null {
-  const ranked = rank(visit.problems, visit.business)
+  const ranked = rankTold(visit)
   const old = visit.finding
   const tapped = old && ranked.at(0)?.problem.id === old.problemId ? old.stepId : null
   const made = templateFinding(ranked, tapped)
-  return made && { ...made, nextMeeting: old?.nextMeeting ?? null }
+  if (!made) return null
+  const kept = { ...made, nextMeeting: old?.nextMeeting ?? null }
+  return old?.partial ? { ...kept, partial: true } : kept
 }
 
 /* Wording that is not the fixed one came from the AI, and stays while the facts behind it do. */
 export function keptFinding(visit: Visit): Finding | null {
   const old = visit.finding
-  const ranked = rank(visit.problems, visit.business)
+  const ranked = rankTold(visit)
   const first = ranked.at(0)?.problem
   if (old && first?.id === old.problemId && !fixedAfter().includes(old.after)) {
     const stepStands = first.steps.some((step) => step.id === old.stepId)
@@ -155,7 +167,7 @@ export function wordedVisit(visit: Visit, wording: AiWording, propose: boolean):
     }
   })
   const next = { ...visit, problems }
-  const ranked = rank(problems, visit.business)
+  const ranked = rankTold(next)
   if (ranked[0].problem.id !== base.problemId) return { ...next, finding: rewrittenFinding(next) }
 
   const headline = withCollectFirst(wording.headline, ranked)
@@ -183,5 +195,7 @@ export function findingAt(visit: Visit, stepId: string): Finding | null {
   if (!old) return null
   if (old.edited) return { ...old, stepId, sources: [stepId] }
   const made = templateFinding(rankedForFinding(visit), stepId)
-  return made && { ...made, nextMeeting: old.nextMeeting }
+  if (!made) return null
+  const marked = { ...made, nextMeeting: old.nextMeeting }
+  return old.partial ? { ...marked, partial: true } : marked
 }

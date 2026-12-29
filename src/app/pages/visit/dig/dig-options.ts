@@ -1,5 +1,5 @@
 import { TextKey } from '@content/he'
-import { DrawingId, StepKind, ToolId } from '@models/visit.model'
+import { DrawingId, Helper, StepKind, ToolId } from '@models/visit.model'
 
 /** A tile of a dig question before its label is translated. */
 export interface DigOption<Id extends string = string> {
@@ -44,3 +44,29 @@ export const WAIT_OPTIONS: DigOption[] = [
 ]
 
 export const MINUTE_OPTIONS = [2, 5, 10, 20, 30, 60]
+
+export const OWNER_OPTIONS: DigOption<Helper>[] = [
+  { id: 'me', key: 'who.me', drawing: 'me' },
+  { id: 'team', key: 'helper.team', drawing: 'worker' },
+  { id: 'nobody', key: 'helper.nobody', drawing: 'no' },
+  { id: 'unknown', key: 'dig.unknown', drawing: 'other' },
+]
+
+export const ACCESS_OPTIONS: DigOption<Helper>[] = [
+  { id: 'me', key: 'who.me', drawing: 'me' },
+  { id: 'team', key: 'helper.team', drawing: 'worker' },
+  { id: 'outside', key: 'helper.outside', drawing: 'supplier' },
+  { id: 'unknown', key: 'dig.unknown', drawing: 'other' },
+]
+
+/** The three numbers of a month, each with the values that can be tapped. */
+export const COUNT_FIELDS = [
+  { field: 'casesPerMonth', name: 'cases', key: 'dig.cases', options: [5, 10, 20, 30, 60, 100] },
+  {
+    field: 'exceptionsLastMonth',
+    name: 'exceptions',
+    key: 'dig.exceptionCount',
+    options: [0, 1, 2, 3, 5, 10],
+  },
+  { field: 'lossesLastMonth', name: 'losses', key: 'dig.loss', options: [0, 1, 2, 3, 5, 10] },
+] as const

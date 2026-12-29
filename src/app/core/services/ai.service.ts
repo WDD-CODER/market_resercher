@@ -1,8 +1,20 @@
 import { HttpClient, HttpErrorResponse } from '@angular/common/http'
 import { Injectable, inject } from '@angular/core'
 import { describeBusiness, factText, ownWords, profileOf } from '@domain/profile'
-import { rank } from '@domain/rank'
-import { FactId, Gap, HuntPrompt, Score, Visit } from '@models/visit.model'
+import { rankTold } from '@domain/finding'
+import { strongestAnswer } from '@domain/early-finding'
+import { probeAnswer } from '@domain/probes'
+import { StepDraft } from '@domain/told'
+import {
+  EarlyFinding,
+  FactId,
+  Gap,
+  HuntPrompt,
+  Probe,
+  Problem,
+  Score,
+  Visit,
+} from '@models/visit.model'
 import { firstValueFrom } from 'rxjs'
 import { environment } from '../../../environments/environment'
 
@@ -43,6 +55,8 @@ const UNDERSTANDING_MS = 70000
 const QUESTIONS_MS = 100000
 const MORE_MS = 55000
 const FINDING_MS = 25000
+const STEPS_MS = 25000
+const PROBES_MS = 55000
 const SETTINGS_MS = 20000
 
 /** The six cards as the owner saw and confirmed them. */
@@ -56,6 +70,7 @@ function summaryOf(visit: Visit) {
 export class AiService {
   private readonly http = inject(HttpClient)
   private made: { key: string; prompts: Promise<HuntPrompt[] | null> } | null = null
+  private probed: { key: string; probes: Promise<Probe[] | null> } | null = null
 
   /** The six subjects summed up; only what the owner said or corrected about them is sent. */
   async know(visit: Visit): Promise<AiUnderstanding | null> {
@@ -127,12 +142,83 @@ export class AiService {
     }
   }
 
+  /** The told case as steps. */
+  async steps(visit: Visit, told: string): Promise<StepDraft[] | null> {
+    if (!visit.business.aiConsent) return null
+    try {
+      const reply = await firstValueFrom(
+        this.http.post<{ steps: StepDraft[] }>(`${AI_URL}/steps`, { told }, { timeout: STEPS_MS }),
+      )
+      return reply.steps
+    } catch {
+      return null
+    }
+  }
+
+  /** The two questions about one problem. The same steps are asked about once. */
+  probes(visit: Visit, problem: Problem): Promise<Probe[] | null> {
+    if (!visit.business.aiConsent) return Promise.resolve(null)
+    const steps = problem.steps.map(({ text, who, tool, kind, activeMinutes, waitMinutes }) => ({
+      text,
+      who,
+      tool,
+      kind,
+      activeMinutes,
+      waitMinutes,
+    }))
+    const sent = { title: problem.title, told: problem.told ?? problem.trigger, steps }
+    const key = JSON.stringify([visit.id, problem.id, sent])
+    if (this.probed?.key !== key) {
+      const body = { facts: summaryOf(visit), problem: sent }
+      this.probed = { key, probes: this.askProbes(key, body) }
+    }
+    return this.probed.probes
+  }
+
+  private async askProbes(key: string, body: object): Promise<Probe[] | null> {
+    try {
+      const reply = await firstValueFrom(
+        this.http.post<{ probes: Probe[] }>(`${AI_URL}/probe`, body, { timeout: PROBES_MS }),
+      )
+      return reply.probes
+    } catch {
+      // A failed call is made again the next time it is asked for.
+      if (this.probed?.key === key) this.probed = null
+      return null
+    }
+  }
+
+  /** The preliminary finding about the problem that was found. */
+  async earlyFinding(
+    visit: Visit,
+  ): Promise<Pick<EarlyFinding, 'headline' | 'told' | 'solution' | 'unknown'> | null> {
+    const found = strongestAnswer(visit)
+    if (!visit.business.aiConsent || !found) return null
+    const { note, timesLastMonth, bother } = found.answer
+    const answer = { title: found.prompt.title, choice: found.label, note, timesLastMonth, bother }
+    const body = { preliminary: true, kind: describeBusiness(visit), answer }
+    try {
+      return await firstValueFrom(
+        this.http.post<EarlyFinding>(`${AI_URL}/finding`, body, { timeout: FINDING_MS }),
+      )
+    } catch {
+      return null
+    }
+  }
+
   /** The finding about the problem that ranks first. */
   async finding(visit: Visit): Promise<AiWording | null> {
     if (!visit.business.aiConsent) return null
     const body = {
       kind: describeBusiness(visit),
-      problems: rank(visit.problems, visit.business).map((entry) => entry.problem),
+      // The answers of the two questions go as their words.
+      problems: rankTold(visit).map(({ problem }) => ({
+        ...problem,
+        probes: problem.probes?.map((probe) => ({
+          question: probe.question,
+          answer: probeAnswer(probe),
+        })),
+      })),
       // The words of the chosen answer, not its id.
       hunt: visit.hunt.map((answer) => ({
         ...answer,
