@@ -1,3 +1,4 @@
+import { HE } from '@content/he'
 import { Interview, TalkEntry } from '@models/interview.model'
 import { Visit } from '@models/visit.model'
 
@@ -34,6 +35,10 @@ export function answerText(entry: TalkEntry): string {
 
 export const isAnswered = (entry: TalkEntry) => answerText(entry) !== ''
 
+/** Past the business's details this visit is a conversation, not the six subjects. */
+export const startsConversation = ({ business, profile, prompts }: Visit) =>
+  business.aiConsent && !profile && !prompts.length
+
 const asked = (entries: TalkEntry[]) => entries.filter((entry) => entry.part === 'ask')
 
 /** The part and the place of a screen. `at` is the index of the open entry; before the first there is the telling. */
@@ -63,8 +68,11 @@ export function hasMore(interview: Interview): boolean {
   return interview.round < LAST_CHECK || interview.entries.some((entry) => !isAnswered(entry))
 }
 
-/** What the AI gets: the answers in order, never the name, the contact or the phone. */
-export function talkRequest(interview: Interview) {
+/**
+ * What the AI gets: the answers in order, never the name, the contact or the phone. With `passed`, a question that was
+ * passed without an answer is told too, as not known, so that it is not asked again.
+ */
+export function talkRequest(interview: Interview, { passed = false } = {}) {
   const { telling, area, kind, brief, entries, clues, theories, insights } = interview
   return {
     telling,
@@ -74,33 +82,42 @@ export function talkRequest(interview: Interview) {
     clues,
     theories,
     insights,
-    said: entries.filter(isAnswered).map((entry) => ({
-      question: entry.part === 'check' ? `(shown to the owner) ${entry.question}` : entry.question,
-      answer: answerText(entry),
-      lens: entry.lens,
-    })),
+    said: entries
+      .filter((entry) => isAnswered(entry) || (passed && entry.part !== 'check'))
+      .map((entry) => ({
+        question:
+          entry.part === 'check' ? `(shown to the owner) ${entry.question}` : entry.question,
+        answer: answerText(entry) || HE['know.unknown'],
+        lens: entry.lens,
+      })),
   }
 }
 
 /** Plain text for building the solution. The business name, contact name and phone are never part of it. */
-export function talkHandOff(visit: Visit, label: (key: 'yes' | 'sum') => string): string {
+export function talkHandOff(visit: Visit, label: (key: 'tell' | 'yes' | 'sum') => string): string {
   const { interview } = visit
   if (!interview?.result) return ''
-  const { leaks, move, readyNow, checkFirst } = interview.result
-  const lines = (values: string[]) => values.filter(Boolean).map((value) => `- ${value}`)
+  const { leaks, notNoticed, move, readyNow, compare, leaveAlone, checkFirst } = interview.result
+  const lines = (values: string[]) =>
+    values
+      .filter(Boolean)
+      .map((value) => `- ${value}`)
+      .join('\n')
+  const said = (question: string, answer: string) => `${question}\n${label('yes')} ${answer}`
+  const found = leaks.map((leak) => {
+    const sum = leak.sum && `${label('sum')} ${leak.sum}`
+    return `# ${leak.title}\n${lines([...leak.proof, leak.how, leak.worth, sum, leak.firstStep])}`
+  })
   return [
-    `# ${leaks[0].title}`,
     `${interview.kind}${interview.area ? `, ${interview.area}` : ''}`,
-    lines([leaks[0].how, leaks[0].worth, leaks[0].sum && `${label('sum')} ${leaks[0].sum}`]).join(
-      '\n',
-    ),
-    lines([...move.what, move.build, move.stays]).join('\n'),
+    said(label('tell'), interview.telling),
+    ...found,
+    notNoticed,
+    lines([...move.what, move.build, move.stays]),
     `## ${readyNow.title}\n${readyNow.content}`,
-    lines([checkFirst]).join('\n'),
-    interview.entries
-      .filter(isAnswered)
-      .map((entry) => `${entry.question}\n${label('yes')} ${answerText(entry)}`)
-      .join('\n\n'),
+    compare ? `${compare.text} ${compare.url}` : '',
+    lines([leaveAlone, checkFirst]),
+    ...interview.entries.filter(isAnswered).map((entry) => said(entry.question, answerText(entry))),
   ]
     .filter(Boolean)
     .join('\n\n')

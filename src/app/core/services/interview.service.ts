@@ -92,7 +92,7 @@ export class InterviewService {
     const { interview } = visit
     if (!interview) return null
     const round = interview.round + 1
-    const body = { visit: talkRequest(interview), round }
+    const body = { visit: talkRequest(interview, { passed: true }), round }
     const reply = await this.post<TalkRound>(visit, '/round', body, SHORT_MS)
     if (!reply) return null
     const { insight, clues, theories, questions } = reply
@@ -125,9 +125,17 @@ export class InterviewService {
   async result(visit: Visit): Promise<TalkResult | null> {
     const { interview, id } = visit
     if (!interview) return null
+    const ahead = this.drafts.get(id)
     if (interview.round < LAST_CHECK || !this.grewFrom(visit)) this.prepare(visit)
-    const draft = await this.drafts.get(id)?.draft
+    const used = this.drafts.get(id)
+    let draft = await used?.draft
     this.drafts.delete(id)
+    // A draft made ahead may have failed long ago; the result is asked for now, so it gets one fresh try.
+    if (!draft && used && used === ahead) {
+      this.prepare(visit)
+      draft = await this.drafts.get(id)?.draft
+      this.drafts.delete(id)
+    }
     if (!draft) return null
     const body = { visit: talkRequest(interview), draft }
     return this.post<TalkResult>(visit, '/result', body, SHORT_MS)

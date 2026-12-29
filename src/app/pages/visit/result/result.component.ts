@@ -116,8 +116,8 @@ export class ResultComponent {
   }
 
   async copyAll() {
-    const label = (key: 'yes' | 'sum') =>
-      this.translation.t(key === 'yes' ? 'result.answer' : 'result.sum')
+    const keys = { tell: 'talk.tell', yes: 'result.answer', sum: 'result.sum' } as const
+    const label = (key: keyof typeof keys) => this.translation.t(keys[key])
     await this.copy(talkHandOff(this.visit(), label), 'all')
   }
 
@@ -146,7 +146,12 @@ export class ResultComponent {
     if (!result) return this.failed_.set(true)
     this.visits.update((visit) =>
       visit.id === asked.id && visit.interview
-        ? { ...visit, interview: { ...visit.interview, result } }
+        ? {
+            ...visit,
+            interview: { ...visit.interview, result },
+            // The list shows it as ready, also when the browser's forward button brought the owner here.
+            cursor: { ...visit.cursor, stage: 'result' },
+          }
         : visit,
     )
   }

@@ -148,11 +148,68 @@ describe('TalkComponent', () => {
 
     type('עסק אחר')
     await press('next')
-    request('/start').flush('', down)
+    const questions = [anEntry({ part: 'map', question: 'חדשה' })]
+    request('/start').flush({ kind: 'אחר', area: '', searchTopics: [], understood: '', questions })
     await settle()
 
     expect(interview().telling).toBe('עסק אחר')
-    expect(interview().entries).toEqual([])
+    expect(interview().entries.map((entry) => entry.question)).toEqual(['חדשה'])
+    request('/research')
+  })
+
+  it('a failed new telling leaves the old conversation as it was', async () => {
+    const entries = map()
+    setup(aTalkVisit(aTalk({ entries, round: 1 }), { cursor: at(0, 'tell') }))
+
+    type('עסק אחר')
+    await press('next')
+    request('/start').flush('', down)
+    await settle()
+
+    expect(interview().telling).toBe('נגרות')
+    expect(interview().entries).toEqual(entries)
+  })
+
+  it('an answer given again as before keeps the result', async () => {
+    const result = aResult()
+    const entries = [...map(), anEntry()]
+    setup(aTalkVisit(aTalk({ entries, round: 4, result }), { cursor: at(3) }))
+
+    await press('unknown')
+
+    expect(interview().result).toEqual(result)
+  })
+
+  it('new questions alone keep the result', async () => {
+    const result = aResult()
+    setup(aTalkVisit(aTalk({ entries: map(), round: 1, result }), { cursor: at(2) }))
+
+    await press('next')
+    request('/round').flush({ questions: [anEntry()], insight: '', clues: [], theories: [] })
+    await settle()
+
+    expect(interview().result).toEqual(result)
+  })
+
+  it('a dropped result takes the visit back to the conversation', () => {
+    const entries = [...map(), anEntry({ note: 'א' })]
+    const cursor = { ...at(3), stage: 'result' as const }
+    setup(aTalkVisit(aTalk({ entries, round: 1, result: aResult() }), { cursor }))
+
+    type('ב')
+
+    expect(store.visit().cursor.stage).toBe('talk')
+  })
+
+  it('a question passed without an answer is told to the next round', async () => {
+    const entries = [...map(), anEntry({ question: 'כמה לא חזרו?' })]
+    setup(aTalkVisit(aTalk({ entries, round: 1 }), { cursor: at(3) }))
+
+    await press('next')
+
+    expect(request('/round').request.body.visit.said).toContain(
+      jasmine.objectContaining({ question: 'כמה לא חזרו?', answer: 'לא יודעים' }),
+    )
   })
 
   it('the last check adds two and the total becomes 12', async () => {

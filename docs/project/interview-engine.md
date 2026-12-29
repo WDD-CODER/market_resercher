@@ -21,7 +21,11 @@ contact name and phone are never part of a request.
 In the app: `pages/visit/talk/` (the telling, the questions and the thoughts), `pages/visit/result/`,
 `core/services/interview.service.ts` and `core/domain/interview.ts` (progress, stopping, what is sent, the hand-off
 text). The whole state is `Visit.interview`, so a reload goes on from the same place. The draft of the result starts
-before the last check.
+before the last check; when that early draft failed, asking for the result tries once more.
+
+A round is also told the questions that were passed without an answer, as "לא יודעים", so that they are not asked again.
+A changed telling replaces the conversation only once its first questions arrived. A made result is dropped only when an
+answer changes.
 
 ## How it was measured
 

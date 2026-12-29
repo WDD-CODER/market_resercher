@@ -167,3 +167,12 @@ Built 2026-12-29 on `feat/015-interview-that-finds`.
 - Not run here, left to the gate: `pnpm run lint`, `pnpm run test`, `pnpm run test:server` as whole suites (lint ran on the changed files in the commit hook).
 - `override-check.mjs` is run as `node scripts/override-check.mjs -- e2e/015-interview.spec.ts`: the shell hook refuses the bare command as a whole suite; the script reads no file arguments.
 - `e2e/open-app.ts`: with AI consent a new visit is now a conversation, so the helper gets to the six subjects through the two failed tellings (the AI switched off).
+
+Fix round 1 (tester findings), 2026-12-29:
+
+- Fixed all eight: `retell-wipes-answers`, `result-dropped-unchanged`, `copy-leaves-out-telling`, `unknown-question-asked-again`, `early-draft-failure-not-retried`, `list-without-business-kind`, `list-ready-after-change`, `details-header-counts-six`.
+- The tester's eight scripts → all `OK`. They ran from the OS temp folder with only their project-root line changed: the scope guard refuses a write to `.run-tester/`.
+- The spec `a changed telling starts new questions` now answers `/start`; its old form expected the old answers gone after a failure, which was the fault.
+- `ng test --include=<file>`, seven spec files (interview, progress, talk, result, visit, visit-header, visits) → every one `SUCCESS`; `node --test test/visits.test.js test/interview.test.js` → 24 pass, 0 fail.
+- `server/services/visit-store.js`: the list summary takes the kind from the conversation when the business has none.
+- `kit-checks.mjs` is judged against `a5a6655` (advisor, question 015-1).

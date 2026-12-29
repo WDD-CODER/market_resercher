@@ -169,13 +169,15 @@ export class TalkComponent implements OnInit {
     const { telling: before, area: where, entries } = this.interview()
     if (entries.length && telling === before && area === where) return this.show(0)
 
-    // Another telling is another business: nothing of the old questions stays.
-    this.save({ ...emptyInterview(), telling, area })
+    // Another telling is another business. The old conversation stays until the new questions are here, so that a
+    // failed attempt loses nothing; before there is one, the telling itself is kept at once.
+    const typed = { ...emptyInterview(), telling, area }
+    if (!entries.length) this.save(typed)
     this.move({ prompt: 0, question: 'tell' })
     this.failed_.set(null)
     this.waiting_.set('listening')
     const attempt = ++this.attempt
-    const reply = await this.interviews.start(this.current())
+    const reply = await this.interviews.start({ ...this.current(), interview: typed })
     if (attempt !== this.attempt) return
     this.waiting_.set(null)
     if (!reply) {
@@ -286,11 +288,8 @@ export class TalkComponent implements OnInit {
 
     const before = asked.interview!.entries.length
     const added = next.entries.length > before
-    this.save({
-      ...next,
-      brief: this.current().interview?.brief || next.brief,
-      result: added ? null : next.result,
-    })
+    // A result stays until an answer changes; new questions alone change none.
+    this.save({ ...next, brief: this.current().interview?.brief || next.brief })
     this.move(added ? { prompt: before, question: '' } : { question: '' })
     if (!added) this.finished.emit()
   }
@@ -320,7 +319,11 @@ export class TalkComponent implements OnInit {
   private answer(part: Partial<Pick<TalkEntry, 'choice' | 'note'>>) {
     const id = this.entry()?.id
     const interview = this.current().interview
-    if (!interview) return
+    const open = interview?.entries.find((entry) => entry.id === id)
+    if (!interview || !open) return
+    // "Do not know" or "exactly" tapped again changes nothing, and a made result stays.
+    const keys = Object.keys(part) as (keyof typeof part)[]
+    if (keys.every((key) => part[key] === open[key])) return
     this.save({
       ...interview,
       entries: interview.entries.map((entry) => (entry.id === id ? { ...entry, ...part } : entry)),
@@ -330,7 +333,12 @@ export class TalkComponent implements OnInit {
   }
 
   private save(interview: Interview) {
-    this.visits.update((visit) => ({ ...visit, interview }))
+    this.visits.update((visit) => ({
+      ...visit,
+      interview,
+      // Without a result the visit is back in the conversation, also when the browser's back button brought it here.
+      cursor: interview.result ? visit.cursor : { ...visit.cursor, stage: 'talk' },
+    }))
   }
 
   private show(prompt: number) {
