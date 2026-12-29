@@ -25,6 +25,7 @@ import {
   ToolId,
   Visit,
 } from '@models/visit.model'
+import { AiService } from '@services/ai.service'
 import { TranslationService } from '@services/translation.service'
 import { VisitService } from '@services/visit.service'
 import { AnswerTilesComponent, TileOption } from '@shared/answer-tiles/answer-tiles.component'
@@ -71,6 +72,7 @@ function toNumber(raw: string): number | null {
 export class DigComponent {
   private readonly visits = inject(VisitService)
   private readonly translation = inject(TranslationService)
+  private readonly ai = inject(AiService)
 
   private readonly confirm = viewChild.required(ConfirmDialogComponent)
 
@@ -286,7 +288,14 @@ export class DigComponent {
       return
     }
     if (!told) return
-    this.useSteps(stepsFromTold(told))
+    if (!this.visit().business.aiConsent) return this.useSteps(stepsFromTold(told))
+
+    this.waiting_.set(true)
+    const attempt = ++this.attempt
+    const drafts = await this.ai.steps(this.visit(), told)
+    if (attempt !== this.attempt) return
+    this.waiting_.set(false)
+    this.useSteps(drafts ?? stepsFromTold(told))
   }
 
   private useSteps(drafts: StepDraft[]) {

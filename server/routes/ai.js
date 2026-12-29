@@ -2,6 +2,7 @@ import { Router } from 'express'
 import { knowBusiness, SUBJECTS } from '../services/know-business.js'
 import { makeQuestions } from '../services/make-questions.js'
 import { moreQuestions } from '../services/more-questions.js'
+import { splitSteps } from '../services/split-steps.js'
 import { writeFinding } from '../services/write-finding.js'
 
 /* A card of a subject: a whole answer, the tapped tools and two extra answers. */
@@ -10,6 +11,8 @@ const MAX_CARD = 2500
 const MAX_KIND = 16000
 /* Ten questions and up to two more. */
 const MAX_QUESTIONS = 12
+/* The case as the owner told it. */
+const MAX_TOLD = 2000
 
 const isKind = value => typeof value === 'string' && value.trim() !== '' && value.length <= MAX_KIND
 const isObject = value => value !== null && typeof value === 'object' && !Array.isArray(value)
@@ -21,6 +24,8 @@ const isFindingRequest = ({ kind, problems, hunt }) =>
   problems.length > 0 &&
   problems.every(problem => listOf(problem.steps, 20)) &&
   listOf(hunt, MAX_QUESTIONS)
+
+const isStepsRequest = ({ told }) => typeof told === 'string' && told.trim() !== '' && told.length <= MAX_TOLD
 
 /* One entry for each of the six subjects, each once. */
 const isKnowRequest = ({ facts, people }) =>
@@ -72,6 +77,7 @@ export function createAiRouter({ gate, questions, log }) {
   route('/more', isMoreRequest, async ({ facts, prompts, hunt }) => ({
     prompts: await moreQuestions({ ask: gate.ask, facts, prompts, hunt })
   }))
+  route('/steps', isStepsRequest, ({ told }) => splitSteps({ ask: gate.ask, told }))
   route('/finding', isFindingRequest, ({ kind, problems, hunt }) =>
     writeFinding({ ask: gate.ask, kind, problems, hunt })
   )

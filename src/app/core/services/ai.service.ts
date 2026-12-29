@@ -3,6 +3,7 @@ import { Injectable, inject } from '@angular/core'
 import { describeBusiness, factText, ownWords, profileOf } from '@domain/profile'
 import { rankTold } from '@domain/finding'
 import { probeAnswer } from '@domain/probes'
+import { StepDraft } from '@domain/told'
 import { FactId, Gap, HuntPrompt, Score, Visit } from '@models/visit.model'
 import { firstValueFrom } from 'rxjs'
 import { environment } from '../../../environments/environment'
@@ -44,6 +45,7 @@ const UNDERSTANDING_MS = 70000
 const QUESTIONS_MS = 100000
 const MORE_MS = 55000
 const FINDING_MS = 25000
+const STEPS_MS = 25000
 const SETTINGS_MS = 20000
 
 /** The six cards as the owner saw and confirmed them. */
@@ -124,6 +126,19 @@ export class AiService {
     } catch (error) {
       // A request that never reached the server is made again next time.
       if ((error as HttpErrorResponse).status === 0 && this.made?.key === key) this.made = null
+      return null
+    }
+  }
+
+  /** The told case as steps. */
+  async steps(visit: Visit, told: string): Promise<StepDraft[] | null> {
+    if (!visit.business.aiConsent) return null
+    try {
+      const reply = await firstValueFrom(
+        this.http.post<{ steps: StepDraft[] }>(`${AI_URL}/steps`, { told }, { timeout: STEPS_MS }),
+      )
+      return reply.steps
+    } catch {
       return null
     }
   }
