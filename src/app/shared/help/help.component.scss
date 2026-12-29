@@ -65,6 +65,9 @@ button[data-help] {
   }
 
   button {
+    /* the button is white on the dark window */
+    color: var(--color-ink);
+
     margin-block-start: var(--space-s);
   }
 }
