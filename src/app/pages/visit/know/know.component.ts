@@ -33,7 +33,12 @@ import { AiWaitComponent } from '../ai-wait/ai-wait.component'
   changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [AiWaitComponent, AnswerTilesComponent, DrawingComponent, TranslatePipe],
   templateUrl: './know.component.html',
-  styleUrls: ['../../../shared/field.scss', '../../../shared/screen.scss', './know.component.scss'],
+  styleUrls: [
+    '../../../shared/field.scss',
+    '../../../shared/question.scss',
+    '../../../shared/screen.scss',
+    './know.component.scss',
+  ],
 })
 export class KnowComponent {
   private readonly visits = inject(VisitService)
@@ -55,7 +60,7 @@ export class KnowComponent {
   readonly waiting = this.waiting_.asReadonly()
   private readonly editing_ = signal<FactId | null>(null)
   readonly editing = this.editing_.asReadonly()
-  /** A card was corrected since the page was opened, so the questions are made again. */
+  /** Something confirmed was corrected since the page was opened, so the questions are made again. */
   private corrected = false
   private attempt = 0
 
@@ -137,6 +142,7 @@ export class KnowComponent {
       // A text that was already confirmed gets the new answer in place of the old one.
       facts: facts.map((fact) => {
         if (fact.id !== gap.factId || !fact.confirmed) return fact
+        this.corrected = true
         const old = gapLine(gap)
         const line = gapLine(gap, choice)
         const summary =
@@ -202,6 +208,8 @@ export class KnowComponent {
       confirmed: true,
     }))
     const profile = { facts: confirmed, gaps }
+    // An answer given again since the last confirmation is unconfirmed: that is a correction too.
+    const changed = this.corrected || facts.some((fact) => !fact.confirmed)
     // Read before the change below: it touches neither the questions nor the consent.
     const { prompts, hunt, business } = this.visit()
     const described = describeBusiness({ ...this.visit(), profile })
@@ -213,7 +221,7 @@ export class KnowComponent {
     }))
 
     // Questions that were already answered stay as they were asked.
-    if (prompts.length && (hunt.length || !this.corrected)) return this.finished.emit()
+    if (prompts.length && (hunt.length || !changed)) return this.finished.emit()
     if (!business.aiConsent || !described) return this.startWith(HUNT_PROMPTS)
 
     this.waiting_.set('questions')

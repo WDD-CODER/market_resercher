@@ -14,25 +14,30 @@
       </p>
     </div>
 
-    <button
-      type="button"
-      class="c-button row"
-      data-action="agree"
-      [attr.aria-pressed]="choice() === true"
-      (click)="choose(true)"
-    >
-      {{ 'privacy.agree' | t }}
-    </button>
-    <button
-      type="button"
-      class="c-button row"
-      data-action="no-ai"
-      [attr.aria-pressed]="choice() === false"
-      (click)="choose(false)"
-    >
-      {{ 'privacy.noAi' | t }}
-      <span class="mute">{{ 'privacy.noAiNote' | t }}</span>
-    </button>
+    <div class="nav">
+      <button
+        type="button"
+        class="c-button row"
+        data-action="agree"
+        [attr.aria-pressed]="choice() === true"
+        (click)="choose(true)"
+      >
+        @if (choice() === true) {
+          <span aria-hidden="true">✓</span>
+        }
+        {{ 'privacy.agree' | t }}
+      </button>
+      <button
+        type="button"
+        class="c-button row"
+        data-action="no-ai"
+        [attr.aria-pressed]="choice() === false"
+        (click)="choose(false)"
+      >
+        {{ 'privacy.noAi' | t }}
+        <span class="mute">{{ 'privacy.noAiNote' | t }}</span>
+      </button>
+    </div>
 
     <div class="nav">
       <button type="button" class="c-button" data-action="back" (click)="leavePrivacy()">

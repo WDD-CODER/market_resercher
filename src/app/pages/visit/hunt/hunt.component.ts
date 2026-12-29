@@ -26,7 +26,12 @@ function emptyAnswer(promptId: string): HuntAnswer {
   changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [AnswerTilesComponent, DrawingComponent, NumberStepperComponent, TranslatePipe],
   templateUrl: './hunt.component.html',
-  styleUrls: ['../../../shared/field.scss', '../../../shared/screen.scss', './hunt.component.scss'],
+  styleUrls: [
+    '../../../shared/field.scss',
+    '../../../shared/question.scss',
+    '../../../shared/screen.scss',
+    './hunt.component.scss',
+  ],
 })
 export class HuntComponent {
   private readonly visits = inject(VisitService)

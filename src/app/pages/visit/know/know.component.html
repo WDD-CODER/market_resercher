@@ -25,7 +25,7 @@
         </div>
       }
 
-      <div class="field">
+      <div class="answer">
         <textarea
           name="answer"
           rows="3"
@@ -61,10 +61,10 @@
     } @else {
       <h1>{{ 'know.summaryTitle' | t }}</h1>
       <p class="mute">{{ 'know.summaryWhy' | t }}</p>
-      <div class="cards quiet">
+      <div class="summary-grid quiet">
         @for (card of cards(); track card.id) {
           @if (editing() === card.id) {
-            <label class="card">
+            <label class="summary-card">
               <strong>{{ factKey(card.id) | t }}</strong>
               <textarea
                 rows="4"
@@ -75,7 +75,12 @@
               ></textarea>
             </label>
           } @else {
-            <button type="button" class="card" [attr.data-fact]="card.id" (click)="edit(card.id)">
+            <button
+              type="button"
+              class="summary-card"
+              [attr.data-fact]="card.id"
+              (click)="edit(card.id)"
+            >
               <strong>{{ factKey(card.id) | t }}</strong>
               <span>{{ card.text || ('know.notKnown' | t) }}</span>
             </button>
@@ -119,7 +124,7 @@
       <h2>{{ 'know.subjects' | t }}</h2>
       <ul>
         @for (chip of chips(); track chip.id) {
-          <li [class.done]="chip.done">{{ factKey(chip.id) | t }}</li>
+          <li [class.known]="chip.done">{{ factKey(chip.id) | t }}</li>
         }
       </ul>
     </section>

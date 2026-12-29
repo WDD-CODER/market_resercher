@@ -108,7 +108,7 @@ describe('KnowComponent', () => {
     expect(facts.every((fact) => fact.unknown && !fact.summary && !fact.answer)).toBeTrue()
     expect(gaps).toEqual([])
     expect(page.textContent).toContain('כך הבנו את העסק שלכם')
-    expect(page.querySelectorAll('.card span')[0].textContent).toContain('לא ידוע')
+    expect(page.querySelectorAll('.summary-card span')[0].textContent).toContain('לא ידוע')
   })
 
   it('an edited summary is kept, and is what the questions are made from', async () => {

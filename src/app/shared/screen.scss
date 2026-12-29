@@ -24,3 +24,24 @@ button:disabled {
   opacity: 0.5;
   cursor: default;
 }
+
+/* one choice of a list, across the whole width */
+.row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--space-xs) var(--space-s);
+
+  inline-size: 100%;
+  min-block-size: 4rem;
+
+  text-align: start;
+  overflow-wrap: anywhere;
+
+  border-radius: var(--radius-s);
+
+  span {
+    font-weight: 400;
+  }
+}

@@ -81,6 +81,6 @@ strong {
 }
 
 /* the desk is white like the page, so its buttons stand out by their grey */
-.bar .c-button:not(.c-button--primary) {
+.bar button:not([data-action='print']) {
   background: var(--color-soft);
 }

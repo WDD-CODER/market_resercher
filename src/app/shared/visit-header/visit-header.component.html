@@ -4,7 +4,7 @@
     <span>{{
       'header.count' | t: { label: (part.label | t), n: part.now, total: part.total }
     }}</span>
-    <span class="bar" aria-hidden="true">
+    <span class="track" aria-hidden="true">
       <span [style.inline-size.%]="(part.now / part.total) * 100"></span>
     </span>
   </span>
