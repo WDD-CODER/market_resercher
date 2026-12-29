@@ -157,8 +157,64 @@ const profile = object({
   )
 })
 
+const longText = textUpTo(4000)
+const notes = rule(value => Array.isArray(value) && value.length <= 12 && JSON.stringify(value).length <= 30000)
+
+const talkResult = object({
+  leaks: list(
+    object({
+      title: text,
+      proof: list(text, 4),
+      how: text,
+      sum: text,
+      worth: text,
+      sure: oneOf('said', 'follows', 'check'),
+      firstStep: text,
+      solution: oneOf('prompt', 'assistant', 'automation', 'habit')
+    }),
+    3
+  ),
+  notNoticed: text,
+  move: object({ what: list(text, 5), build: text, stays: text }),
+  readyNow: object({ title: text, content: longText }),
+  compare: nullable(object({ text, url: text })),
+  leaveAlone: text,
+  checkFirst: text
+})
+
+/* The conversation that grows from the answers. */
+const interview = object({
+  telling: longText,
+  area: text,
+  kind: text,
+  understood: text,
+  searchTopics: list(text, 4),
+  brief: textUpTo(8000),
+  entries: list(
+    object({
+      id: uuid,
+      part: oneOf('map', 'ask', 'check'),
+      question: text,
+      kind: oneOf('choice', 'number', 'story'),
+      unit: text,
+      choices: list(object({ id: text, label: text, drawing: text }), 6),
+      lens: text,
+      from: text,
+      purpose: text,
+      choice: text,
+      note: text
+    }),
+    24
+  ),
+  round: number,
+  clues: notes,
+  theories: notes,
+  insights: list(text, 6),
+  result: nullable(talkResult)
+})
+
 const cursor = object({
-  stage: oneOf('business', 'know', 'hunt', 'choose', 'dig', 'review', 'finding', 'report'),
+  stage: oneOf('business', 'talk', 'result', 'know', 'hunt', 'choose', 'dig', 'review', 'finding', 'report'),
   prompt: number,
   problem: number,
   step: number,
@@ -180,7 +236,8 @@ const visit = object({
   hunt: list(huntAnswer, 12),
   moreAsked: optional(flag),
   problems: list(problem, 3),
-  finding: nullable(finding)
+  finding: nullable(finding),
+  interview: optional(nullable(interview))
 })
 
 export function validateVisit(value) {

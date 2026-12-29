@@ -2,7 +2,7 @@ import { AiError, MODELS } from './claude.js'
 
 /* Which key and model are active, and whether today has a call left. */
 
-export function createAiGate({ config, settings, askClaude, now }) {
+export function createAiGate({ config, settings, askClaude, searchClaude, now }) {
   const keyNames = Object.keys(config.claudeKeys).sort()
   const today = () => new Date(now()).toISOString().slice(0, 10)
 
@@ -16,16 +16,20 @@ export function createAiGate({ config, settings, askClaude, now }) {
     }
   }
 
+  /** One counted call with the active key; throws an `AiError` when there is none to make. */
+  const counted = call => async request => {
+    const { activeKey, model } = await choice()
+    if (!activeKey) throw new AiError('off')
+    if (!(await settings.take(today(), config.aiDailyLimit))) throw new AiError('limit')
+    return call({ ...request, apiKey: config.claudeKeys[activeKey], model })
+  }
+
   return {
     keyNames,
     choice,
     usedToday: () => settings.usedOn(today()),
-    /** One counted call with the active key; throws an `AiError` when there is none to make. */
-    async ask(request) {
-      const { activeKey, model } = await choice()
-      if (!activeKey) throw new AiError('off')
-      if (!(await settings.take(today(), config.aiDailyLimit))) throw new AiError('limit')
-      return askClaude({ ...request, apiKey: config.claudeKeys[activeKey], model })
-    }
+    ask: counted(askClaude),
+    /** The same, with a web search. */
+    search: counted(searchClaude)
   }
 }

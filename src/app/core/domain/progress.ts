@@ -1,6 +1,7 @@
 /** Where the visit is and how much of the current part is left. */
 import { Visit } from '@models/visit.model'
 import { DIG_SCREENS, digScreen } from './dig-flow'
+import { talkProgress } from './interview'
 import { knowProgress } from './profile'
 
 export interface Progress {
@@ -16,6 +17,10 @@ const QUESTIONS = 10
 export function progressOf(visit: Visit): Progress {
   const cursor = visit.stoppedAt ?? visit.cursor
   switch (cursor.stage) {
+    case 'talk':
+      return visit.interview && cursor.question !== 'tell'
+        ? talkProgress(visit.interview, cursor.prompt)
+        : { part: 'know', now: 1, total: 4 }
     case 'business':
       return { part: 'know', now: 1, total: knowProgress(visit).total }
     case 'know':

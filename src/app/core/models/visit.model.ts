@@ -1,3 +1,5 @@
+import type { Interview } from './interview.model'
+
 /** One id per picture of the fixed set (`e-adapt`), named by meaning. */
 export const DRAWING_IDS = [
   'now',
@@ -35,7 +37,16 @@ export const DRAWING_IDS = [
 export type DrawingId = (typeof DRAWING_IDS)[number]
 
 export type Stage =
-  'business' | 'know' | 'hunt' | 'choose' | 'dig' | 'review' | 'finding' | 'report'
+  | 'business'
+  | 'talk'
+  | 'result'
+  | 'know'
+  | 'hunt'
+  | 'choose'
+  | 'dig'
+  | 'review'
+  | 'finding'
+  | 'report'
 export type StepKind = 'retype' | 'chase' | 'message' | 'schedule' | 'lookup' | 'decide' | 'human'
 export type ToolId = 'whatsapp' | 'phone' | 'email' | 'paper' | 'excel' | 'system'
 export type Score = 1 | 2 | 3
@@ -189,4 +200,6 @@ export interface Visit {
   moreAsked?: boolean
   problems: Problem[]
   finding: Finding | null
+  /** The conversation that grows from the answers; visits without AI, and older ones, have none. */
+  interview?: Interview | null
 }

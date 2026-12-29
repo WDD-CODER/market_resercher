@@ -46,8 +46,8 @@ test('settings never return a key', async t => {
   assert.deepEqual(body, {
     keyNames: ['MAIN', 'SPARE'],
     activeKey: 'MAIN',
-    model: 'claude-opus-5-6',
-    models: ['claude-opus-5-6', 'claude-sonnet-5-6'],
+    model: 'claude-sonnet-5-6',
+    models: ['claude-sonnet-5-6', 'claude-opus-5-6'],
     usedToday: 0,
     dailyLimit: 60
   })

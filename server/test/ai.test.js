@@ -157,7 +157,7 @@ test('the call asks for structured output with low effort and one retry, and rea
     }
   }))
 
-  const request = { apiKey: 'k', model: MODELS[1], system: 's', input: 'i', schema: {}, timeoutMs: 100 }
+  const request = { apiKey: 'k', model: 'claude-sonnet-5-6', system: 's', input: 'i', schema: {}, timeoutMs: 100 }
   const result = await askClaude(request)
 
   assert.deepEqual(result, { ok: true })

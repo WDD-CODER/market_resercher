@@ -4,6 +4,8 @@ import { Stage } from '@models/visit.model'
 export const STAGE_PROGRESS: Record<Stage, number> = {
   business: 1,
   know: 1,
+  talk: 2,
+  result: 5,
   hunt: 2,
   choose: 2,
   dig: 3,

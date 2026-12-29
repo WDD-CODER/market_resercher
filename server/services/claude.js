@@ -2,7 +2,8 @@ import Anthropic from '@anthropic-ai/sdk'
 
 /* The only file that talks to the AI service. */
 
-export const MODELS = ['claude-opus-5-6', 'claude-sonnet-5-6']
+/* The first is used until another is chosen. The interview was measured on Sonnet, at about a third of the price. */
+export const MODELS = ['claude-sonnet-5-6', 'claude-opus-5-6']
 
 /** A call that gave no usable answer; `reason` is what the app and the log are told. */
 export class AiError extends Error {
@@ -65,6 +66,48 @@ export function createAskClaude(createClient = apiKey => new Anthropic({ apiKey 
 }
 
 export const askClaude = createAskClaude()
+
+const MOST_SEARCHES = 5
+/* A long search can pause; it is taken up again a few times at most. */
+const MOST_TURNS = 4
+
+/** Text written after a web search. Only the text after the last result is returned, without the search itself. */
+export function createSearchClaude(createClient = apiKey => new Anthropic({ apiKey })) {
+  return async function searchClaude({ apiKey, model, system, input, timeoutMs }) {
+    const signal = AbortSignal.timeout(timeoutMs)
+    try {
+      const { messages } = createClient(apiKey)
+      const turns = [{ role: 'user', content: input }]
+      for (let turn = 0; turn < MOST_TURNS; turn++) {
+        const message = await messages
+          .stream(
+            {
+              model,
+              max_tokens: 12000,
+              system,
+              messages: turns,
+              output_config: { effort: 'low' },
+              tools: [{ type: 'web_search_20250305', name: 'web_search', max_uses: MOST_SEARCHES }]
+            },
+            { maxRetries: 1, timeout: timeoutMs, signal }
+          )
+          .finalMessage()
+        if (message.stop_reason === 'pause_turn') {
+          turns.push({ role: 'assistant', content: message.content })
+          continue
+        }
+        if (message.stop_reason !== 'end_turn') throw new AiError('bad_answer')
+        const last = message.content.map(block => block.type).lastIndexOf('web_search_tool_result')
+        return message.content.slice(last + 1).filter(block => block.type === 'text').map(block => block.text).join('')
+      }
+      throw new AiError('timeout')
+    } catch (error) {
+      throw new AiError(signal.aborted ? 'timeout' : reasonOf(error))
+    }
+  }
+}
+
+export const searchClaude = createSearchClaude()
 
 /** The owner's words, in one block they cannot close, to be treated only as data. */
 export function dataBlock(data) {
