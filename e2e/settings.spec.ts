@@ -1,5 +1,5 @@
 import { expect, test } from '@playwright/test'
-import { openApp } from './open-app'
+import { openApp, toQuestions } from './open-app'
 
 test('with the AI switched off, question 1 has the general wording', async ({ page }) => {
   await openApp(page)
@@ -9,9 +9,7 @@ test('with the AI switched off, question 1 has the general wording', async ({ pa
   await page.getByRole('link', { name: 'חזרה לביקורים' }).click()
 
   await page.getByRole('button', { name: 'ביקור חדש' }).click()
-  await page.locator('[name="kind"]').fill('מוסך')
-  await page.getByRole('checkbox').check()
-  await page.getByRole('button', { name: 'מתחילים' }).click()
+  await toQuestions(page, { about: 'מוסך', ai: true })
 
   await expect(
     page.getByRole('heading', {

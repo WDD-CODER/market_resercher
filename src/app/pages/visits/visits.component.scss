@@ -56,7 +56,7 @@ li {
   align-items: center;
   gap: var(--space-m);
 
-  background: var(--color-soft);
+  background: var(--color-bg);
 
   padding-block: var(--space-m);
   padding-inline: var(--space-l);
@@ -96,7 +96,7 @@ h2 {
 }
 
 li button {
-  background: var(--color-bg);
+  background: var(--color-soft);
 }
 
 li .delete {

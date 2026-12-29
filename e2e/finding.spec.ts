@@ -1,5 +1,5 @@
 import { Page, expect, test } from '@playwright/test'
-import { openApp } from './open-app'
+import { openApp, toQuestions } from './open-app'
 
 interface Told {
   text: string
@@ -23,11 +23,9 @@ async function tellWorkedExample(page: Page, name: string): Promise<void> {
   await openApp(page)
   await page.getByRole('button', { name: 'ביקור חדש' }).click()
   await page.locator('[name="name"]').fill(name)
-  await page.locator('[name="kind"]').fill('התקנת מזגנים')
   await page.locator('[name="averageSale"]').fill('1800')
   await page.locator('[name="hourlyCost"]').fill('120')
-  await page.getByRole('button', { name: 'מתחילים' }).click()
-  await expect(page).toHaveURL(/\/visit\/[^/]+\/hunt$/)
+  await toQuestions(page, { about: 'התקנת מזגנים' })
 
   for (let count = 0; count < 10; count++) {
     if (count === 1) {

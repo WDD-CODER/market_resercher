@@ -28,7 +28,7 @@ section {
   align-content: start;
   gap: var(--space-s);
 
-  background: var(--color-soft);
+  background: var(--color-bg);
 
   padding: var(--space-m);
   border-radius: var(--radius-l);
@@ -77,4 +77,9 @@ strong {
   font-variant-numeric: tabular-nums;
 
   margin-block-start: var(--space-xs);
+}
+
+/* on the white column of what stays with people, the tasks are grey */
+section[data-group='people'] article {
+  background: var(--color-soft);
 }

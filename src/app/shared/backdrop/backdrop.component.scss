@@ -1,0 +1,50 @@
+$break-narrow: 1100px;
+$break-phone: 600px;
+
+:host {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+
+  pointer-events: none;
+}
+
+svg {
+  position: absolute;
+  inset-block-start: 0;
+
+  fill: none;
+  stroke: var(--color-outline);
+  stroke-width: 3;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+
+  &:first-of-type {
+    inset-inline-start: 0;
+
+    @media (max-width: $break-narrow) {
+      inset-inline-start: -90px;
+    }
+
+    @media (max-width: $break-phone) {
+      inset-inline-start: -150px;
+    }
+  }
+
+  &:last-of-type {
+    inset-inline-end: 0;
+
+    @media (max-width: $break-narrow) {
+      inset-inline-end: -90px;
+    }
+
+    @media (max-width: $break-phone) {
+      inset-inline-end: -150px;
+    }
+  }
+
+  @media (max-width: $break-phone) {
+    opacity: 0.55;
+  }
+}

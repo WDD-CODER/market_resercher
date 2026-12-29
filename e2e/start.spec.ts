@@ -1,5 +1,5 @@
 import { expect, test } from '@playwright/test'
-import { openApp } from './open-app'
+import { openApp, toQuestions } from './open-app'
 
 test('005-1 the list with no visits says so', async ({ page }) => {
   // An empty list without deleting anything that is stored.
@@ -16,9 +16,7 @@ test('005-2 an answer to the first question is listed as found', async ({ page }
   await openApp(page)
   await page.getByRole('button', { name: 'ביקור חדש' }).click()
   await page.locator('[name="name"]').fill(name)
-  await page.locator('[name="kind"]').fill('מאפייה')
-  await page.getByRole('button', { name: 'מתחילים' }).click()
-  await expect(page).toHaveURL(/\/visit\/[^/]+\/hunt$/)
+  await toQuestions(page, { about: 'מאפייה' })
 
   await page.getByRole('radio', { name: 'יום', exact: true }).click()
   const more = page.getByRole('button', { name: 'יותר', exact: true })

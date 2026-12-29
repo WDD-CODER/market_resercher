@@ -5,7 +5,7 @@ import type { Server } from 'node:http'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { Page, expect, test } from '@playwright/test'
-import { openApp } from './open-app'
+import { openApp, toQuestions } from './open-app'
 
 // Runs against the production build, so it needs `pnpm run build` and no running app: it starts its
 // own server on a copy of the build, with visits in memory and the development passcode.
@@ -115,9 +115,7 @@ test('008 an open visit reopens without a connection', async ({ page, context })
   await openApp(page)
   await startVisit(page)
   await page.locator('[name="name"]').fill('בדיקה')
-  await page.locator('[name="kind"]').fill('התקנת מזגנים')
-  await page.getByRole('button', { name: 'מתחילים' }).click()
-  await expect(page).toHaveURL(/\/visit\/[^/]+\/hunt$/)
+  await toQuestions(page, { about: 'התקנת מזגנים' })
   const question = page.getByRole('heading', { level: 1 })
   const asked = await question.innerText()
   await appIsKept(page)

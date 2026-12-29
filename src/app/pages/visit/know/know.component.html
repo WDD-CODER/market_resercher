@@ -61,7 +61,7 @@
     } @else {
       <h1>{{ 'know.summaryTitle' | t }}</h1>
       <p class="mute">{{ 'know.summaryWhy' | t }}</p>
-      <div class="cards">
+      <div class="cards quiet">
         @for (card of cards(); track card.id) {
           @if (editing() === card.id) {
             <label class="card">

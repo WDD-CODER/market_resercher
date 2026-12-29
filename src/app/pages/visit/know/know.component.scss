@@ -132,3 +132,8 @@ button.card {
     }
   }
 }
+
+/* on a white card a field is grey */
+.card textarea {
+  background: var(--color-soft);
+}
