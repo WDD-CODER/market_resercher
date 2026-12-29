@@ -1,0 +1,179 @@
+@if (result(); as found) {
+  <div class="nav bar">
+    <button type="button" class="c-button" data-action="list" (click)="list.emit()">
+      {{ 'finding.list' | t }}
+    </button>
+    @if (canAsk()) {
+      <button type="button" class="c-button" data-action="more" (click)="more.emit()">
+        {{ 'early.more' | t }}
+      </button>
+    }
+    <button type="button" class="c-button" data-action="copy" (click)="copyAll()">
+      {{ (copied() === 'all' ? 'report.copied' : 'report.copy') | t }}
+    </button>
+    <button type="button" class="c-button c-button--primary" data-action="print" (click)="print()">
+      {{ 'report.pdf' | t }}
+    </button>
+  </div>
+  @if (refused()) {
+    <div class="bar refused">
+      <p role="alert">{{ 'result.refused' | t }}</p>
+      <textarea
+        #fallback
+        readonly
+        rows="8"
+        [attr.aria-label]="'report.copy' | t"
+        [value]="refused()"
+      ></textarea>
+    </div>
+  }
+
+  @let leak = found.leaks[0];
+  <main>
+    <p class="print-only">{{ heading() }}</p>
+    <header class="ask">
+      <app-help key="result.title"
+        ><p class="mute">{{ 'result.kicker' | t }}</p></app-help
+      >
+      <h1>{{ leak.title }}</h1>
+      @if (found.notNoticed) {
+        <p class="lead">{{ found.notNoticed }}</p>
+      }
+    </header>
+
+    <div class="pair">
+      <article>
+        <h2>{{ 'result.proof' | t }}</h2>
+        @for (line of leak.proof; track $index) {
+          <p class="quote">״{{ line }}״</p>
+        }
+        <p>{{ leak.how }}</p>
+      </article>
+      <article>
+        <app-help key="result.worth" data-start
+          ><h2>{{ 'result.worth' | t }}</h2></app-help
+        >
+        <p class="worth">{{ leak.worth || ('result.noFigure' | t) }}</p>
+        @if (leak.sum) {
+          <p>
+            <span class="mute">{{ 'result.sum' | t }}</span> {{ leak.sum }}
+          </p>
+        }
+        <p class="tag">{{ sure[leak.sure] | t }}</p>
+        @if (found.compare; as compare) {
+          <p class="mute">
+            {{ compare.text }}
+            <a [href]="source()" target="_blank" rel="noopener noreferrer">{{ compare.url }}</a>
+          </p>
+        }
+      </article>
+    </div>
+
+    <article>
+      <h2>
+        {{ 'result.move' | t }}
+        <span class="tag" [attr.data-solution]="leak.solution">{{ fix[leak.solution] | t }}</span>
+      </h2>
+      <ol>
+        @for (step of found.move.what; track $index) {
+          <li>{{ step }}</li>
+        }
+      </ol>
+      @if (found.move.build) {
+        <p>
+          <strong>{{ 'result.build' | t }}</strong> {{ found.move.build }}
+        </p>
+      }
+      @if (found.move.stays) {
+        <p>
+          <strong>{{ 'result.stays' | t }}</strong> {{ found.move.stays }}
+        </p>
+      }
+    </article>
+
+    <article class="ready">
+      <div class="top">
+        <app-help key="result.ready" data-start
+          ><h2>{{ 'result.ready' | t }}</h2></app-help
+        >
+        <button type="button" class="c-button" data-action="copy-ready" (click)="copyReady()">
+          {{ (copied() === 'ready' ? 'report.copied' : 'result.copy') | t }}
+        </button>
+      </div>
+      <h3>{{ found.readyNow.title }}</h3>
+      <p class="content">{{ found.readyNow.content }}</p>
+    </article>
+
+    @if (found.leaks.length > 1) {
+      <h2>{{ 'result.others' | t }}</h2>
+      <div class="pair">
+        @for (other of found.leaks.slice(1); track $index) {
+          <article>
+            <h3>{{ other.title }}</h3>
+            <p>{{ other.how }}</p>
+            <p class="worth">{{ other.worth || ('result.noFigure' | t) }}</p>
+            @if (other.sum) {
+              <p>
+                <span class="mute">{{ 'result.sum' | t }}</span> {{ other.sum }}
+              </p>
+            }
+            <p class="tag">{{ sure[other.sure] | t }}</p>
+            @if (other.firstStep) {
+              <p>
+                <strong>{{ 'result.first' | t }}</strong> {{ other.firstStep }}
+              </p>
+            }
+            <p class="tag" [attr.data-solution]="other.solution">
+              {{ fix[other.solution] | t }}
+            </p>
+          </article>
+        }
+      </div>
+    }
+
+    <div class="pair">
+      @if (found.checkFirst) {
+        <article>
+          <h3>{{ 'result.check' | t }}</h3>
+          <p>{{ found.checkFirst }}</p>
+        </article>
+      }
+      @if (found.leaveAlone) {
+        <article>
+          <h3>{{ 'result.leave' | t }}</h3>
+          <p>{{ found.leaveAlone }}</p>
+        </article>
+      }
+    </div>
+    <p class="mute">{{ 'result.note' | t }}</p>
+  </main>
+} @else if (failed()) {
+  <section class="ask wait">
+    <h1 role="alert">{{ 'result.failed' | t }}</h1>
+    <p class="mute">{{ 'talk.failedNote' | t }}</p>
+    <div class="nav">
+      <button type="button" class="c-button" data-action="list" (click)="list.emit()">
+        {{ 'finding.list' | t }}
+      </button>
+      @if (canAsk()) {
+        <button type="button" class="c-button" data-action="more" (click)="more.emit()">
+          {{ 'early.more' | t }}
+        </button>
+      }
+      <button
+        type="button"
+        class="c-button c-button--primary"
+        data-action="retry"
+        (click)="retry()"
+      >
+        {{ 'visits.retry' | t }}
+      </button>
+    </div>
+  </section>
+} @else {
+  <section class="ask wait">
+    <app-drawing id="search" [size]="120" />
+    <h1 role="status">{{ 'result.making' | t }}</h1>
+    <p class="mute">{{ 'result.makingNote' | t }}</p>
+  </section>
+}

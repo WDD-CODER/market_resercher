@@ -1,0 +1,149 @@
+/* The page is white cards on the work page; printing drops the buttons and cuts no card. */
+@page {
+  size: A4;
+  margin: 14mm;
+}
+
+:host {
+  print-color-adjust: exact;
+}
+
+.wait {
+  flex: 1;
+  align-content: center;
+}
+
+.bar {
+  padding: var(--space-m);
+}
+
+.refused textarea {
+  inline-size: 100%;
+
+  background: var(--color-bg);
+
+  padding: var(--space-m);
+  border: 0;
+  border-radius: var(--radius-s);
+}
+
+main {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-m);
+
+  inline-size: 100%;
+  max-inline-size: 68rem;
+
+  overflow-wrap: anywhere;
+
+  margin-inline: auto;
+  padding-block-end: var(--space-xl);
+  padding-inline: var(--space-m);
+}
+
+header {
+  h1 {
+    max-inline-size: 24em;
+  }
+}
+
+.lead {
+  max-inline-size: 50rem;
+
+  font-size: var(--fs-l);
+}
+
+.pair {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr));
+  gap: var(--space-m);
+}
+
+h2 {
+  font-size: var(--fs-l);
+}
+
+h3 {
+  font-size: var(--fs-l);
+}
+
+ol {
+  margin: 0;
+  padding-inline-start: var(--space-l);
+}
+
+.quote {
+  inline-size: 100%;
+
+  background: var(--color-sky);
+
+  padding-block: var(--space-s);
+  padding-inline: var(--space-m);
+  border-radius: var(--radius-s);
+}
+
+.worth {
+  font-size: var(--fs-l);
+  font-weight: var(--fw-bold);
+}
+
+.ready {
+  background: var(--color-prepare);
+
+  .top {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: var(--space-s);
+
+    inline-size: 100%;
+  }
+}
+
+.content {
+  inline-size: 100%;
+
+  background: var(--color-bg);
+  white-space: pre-line;
+
+  padding: var(--space-m);
+  border-radius: var(--radius-s);
+}
+
+.print-only {
+  display: none;
+}
+
+@media print {
+  .bar,
+  .ready button {
+    display: none;
+  }
+
+  .print-only {
+    display: block;
+  }
+
+  main {
+    display: block;
+
+    padding: 0;
+  }
+
+  article {
+    margin-block-end: var(--space-m);
+    border: 1px solid var(--color-line);
+
+    break-inside: avoid;
+  }
+
+  .pair {
+    display: block;
+  }
+
+  h2 {
+    break-after: avoid;
+  }
+}
