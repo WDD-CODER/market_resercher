@@ -2,6 +2,7 @@ import { Router } from 'express'
 import { knowBusiness, SUBJECTS } from '../services/know-business.js'
 import { makeQuestions } from '../services/make-questions.js'
 import { moreQuestions } from '../services/more-questions.js'
+import { probeProblem } from '../services/probe-problem.js'
 import { splitSteps } from '../services/split-steps.js'
 import { writeFinding } from '../services/write-finding.js'
 
@@ -26,6 +27,14 @@ const isFindingRequest = ({ kind, problems, hunt }) =>
   listOf(hunt, MAX_QUESTIONS)
 
 const isStepsRequest = ({ told }) => typeof told === 'string' && told.trim() !== '' && told.length <= MAX_TOLD
+
+const isProbeRequest = ({ facts, problem }) =>
+  isKnowRequest({ facts, people: null }) &&
+  isObject(problem) &&
+  typeof problem.title === 'string' &&
+  typeof problem.told === 'string' &&
+  problem.told.length <= MAX_TOLD &&
+  listOf(problem.steps, 20)
 
 /* One entry for each of the six subjects, each once. */
 const isKnowRequest = ({ facts, people }) =>
@@ -78,6 +87,7 @@ export function createAiRouter({ gate, questions, log }) {
     prompts: await moreQuestions({ ask: gate.ask, facts, prompts, hunt })
   }))
   route('/steps', isStepsRequest, ({ told }) => splitSteps({ ask: gate.ask, told }))
+  route('/probe', isProbeRequest, ({ facts, problem }) => probeProblem({ ask: gate.ask, facts, problem }))
   route('/finding', isFindingRequest, ({ kind, problems, hunt }) =>
     writeFinding({ ask: gate.ask, kind, problems, hunt })
   )

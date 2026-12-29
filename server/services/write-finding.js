@@ -36,7 +36,7 @@ const STEP_FIELDS = [
   'decision'
 ]
 const PROBLEM_FIELDS = [
-  'promptId', 'title', 'trigger', 'exception', 'exceptionsLastMonth', 'lossesLastMonth', 'casesPerMonth'
+  'promptId', 'title', 'trigger', 'told', 'probes', 'exception', 'exceptionsLastMonth', 'lossesLastMonth', 'casesPerMonth'
 ]
 const HUNT_FIELDS = ['promptId', 'isProblem', 'choice', 'note', 'timesLastMonth', 'bother']
 

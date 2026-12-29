@@ -2,6 +2,7 @@ import { test } from 'node:test'
 import assert from 'node:assert/strict'
 import { createApp } from '../src/app.js'
 import { readConfig } from '../config.js'
+import { validateVisit } from '../utils/validate-visit.js'
 
 const config = readConfig({ CLAUDE_KEY_MAIN: 'secret-key-value' })
 
@@ -84,4 +85,64 @@ test('an empty or too long telling is refused', async t => {
   assert.equal((await send('/steps', { told: ' ' })).status, 400)
   assert.equal((await send('/steps', { told: 'א'.repeat(2001) })).status, 400)
   assert.equal(calls.length, 0)
+})
+
+const facts = ['offer', 'arrival', 'journey', 'people', 'records', 'risk'].map(id => ({
+  id,
+  answer: '',
+  unknown: false
+}))
+const probe = question => ({
+  question,
+  choices: [
+    { label: 'מהספק', drawing: 'supplier' },
+    { label: 'מהלקוח', drawing: 'customer' }
+  ]
+})
+const problem = { title: 'הצעות מחיר', told: 'ביררתי מחיר', steps: [step('בירור')] }
+
+test('probe returns exactly two', async t => {
+  const three = ['מאיפה המחיר מגיע?', 'מי מחליט?', 'מה קורה כשזה נתקע?']
+  const { send, calls } = await start(t, () => ({ probes: three.map(probe) }))
+
+  const { status, body } = await send('/probe', { facts, problem })
+
+  assert.equal(status, 200)
+  assert.deepEqual(body.probes.map(entry => entry.question), three.slice(0, 2))
+  assert.deepEqual(body.probes[0].choices[0], { id: 'a1', label: 'מהספק', drawing: 'supplier', isProblem: false })
+  assert.equal(calls[0].effort, 'high')
+  assert.equal(calls[0].timeoutMs, 45000)
+})
+
+test('one usable question is not enough', async t => {
+  const { send } = await start(t, () => ({ probes: [probe('מי מחליט?'), probe('בלי סימן שאלה')] }))
+
+  assert.equal((await send('/probe', { facts, problem })).status, 503)
+})
+
+test('the server keeps the new fields of a visit and of a problem', () => {
+  const id = '11111111-1111-4111-8111-111111111111'
+  const cursor = { stage: 'hunt', prompt: 3, problem: 0, step: 0, question: '' }
+  const visit = {
+    id, revision: 1, createdAt: '', updatedAt: '', lang: 'he',
+    cursor: { ...cursor, stage: 'finding' },
+    stoppedAt: cursor,
+    early: { headline: 'כותרת', told: 'מה', solution: 'פתרון', unknown: 'עוד', answers: 3 },
+    business: {
+      name: '', contact: '', phone: '', kind: '', people: null, tools: [], averageSale: null, hourlyCost: null,
+      aiConsent: false
+    },
+    prompts: [], hunt: [], finding: null,
+    problems: [{
+      id, promptId: 'lost-quote', title: '', trigger: '', steps: [], exception: '', exceptionsLastMonth: null,
+      lossesLastMonth: null, casesPerMonth: null, ease: 2, info: 2, safety: 2,
+      told: 'סיפור', owner: 'team', access: 'outside',
+      probes: [{ question: 'מי?', choices: [], choice: '', note: '' }]
+    }]
+  }
+
+  assert.deepEqual(validateVisit(visit), [])
+  assert.deepEqual(validateVisit({ ...visit, problems: [{ ...visit.problems[0], owner: 'dog' }] }), [
+    'problems[0].owner'
+  ])
 })
