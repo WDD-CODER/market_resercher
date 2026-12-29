@@ -30,7 +30,7 @@ const LONG_MS = 125000
 /** The search began while the first questions were answered; it is waited for only this much longer. */
 const BRIEF_MS = 15000
 
-const blank = (entry: NewEntry): TalkEntry => ({ ...entry, choice: '', note: '' })
+export const blankEntry = (entry: NewEntry): TalkEntry => ({ ...entry, choice: '', note: '' })
 
 const insightEntry = (insight: string): TalkEntry => ({
   id: crypto.randomUUID(),
@@ -56,7 +56,7 @@ export class InterviewService {
   private readonly briefs = new Map<string, Promise<string>>()
   private readonly drafts = new Map<
     string,
-    { answers: string; draft: Promise<TalkResult | null> }
+    { telling: string; said: string[]; draft: Promise<TalkResult | null> }
   >()
 
   start(visit: Visit): Promise<TalkStart | null> {
@@ -74,7 +74,8 @@ export class InterviewService {
     )
     this.briefs.set(visit.id, reading)
     void reading.then((brief) => {
-      this.briefs.delete(visit.id)
+      // A newer search of the same visit stays waited for.
+      if (this.briefs.get(visit.id) === reading) this.briefs.delete(visit.id)
       if (brief) done(brief)
     })
   }
@@ -104,7 +105,7 @@ export class InterviewService {
       entries: [
         ...interview.entries,
         ...(insight ? [insightEntry(insight)] : []),
-        ...questions.map(blank),
+        ...questions.map(blankEntry),
       ],
     }
   }
@@ -113,22 +114,34 @@ export class InterviewService {
   prepare(visit: Visit) {
     if (!visit.interview) return
     const request = talkRequest(visit.interview)
-    const answers = JSON.stringify(request.said)
-    if (this.drafts.get(visit.id)?.answers === answers) return
+    const said = request.said.map((entry) => JSON.stringify(entry))
+    const held = this.drafts.get(visit.id)
+    if (held?.telling === request.telling && held.said.join() === said.join()) return
     const draft = this.post<TalkResult>(visit, '/draft', { visit: request }, LONG_MS)
-    this.drafts.set(visit.id, { answers, draft })
+    this.drafts.set(visit.id, { telling: request.telling, said, draft })
   }
 
   /** The checked result. A draft made before the last answers is used; the check sees those answers. */
   async result(visit: Visit): Promise<TalkResult | null> {
     const { interview, id } = visit
     if (!interview) return null
-    if (interview.round < LAST_CHECK || !this.drafts.has(id)) this.prepare(visit)
+    if (interview.round < LAST_CHECK || !this.grewFrom(visit)) this.prepare(visit)
     const draft = await this.drafts.get(id)?.draft
     this.drafts.delete(id)
     if (!draft) return null
     const body = { visit: talkRequest(interview), draft }
     return this.post<TalkResult>(visit, '/result', body, SHORT_MS)
+  }
+
+  /** Whether the draft that is held was made from these answers, with at most more of them after it. */
+  private grewFrom({ id, interview }: Visit): boolean {
+    const held = this.drafts.get(id)
+    if (!held || !interview) return false
+    const { telling, said } = talkRequest(interview)
+    return (
+      held.telling === telling &&
+      held.said.every((entry, index) => entry === JSON.stringify(said[index]))
+    )
   }
 
   private async post<T>(
