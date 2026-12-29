@@ -26,6 +26,14 @@ button[data-help] {
   padding: 0;
 }
 
+/* a low sideways tablet: the "?" keeps its touch size and barely makes its row taller. It reaches up only,
+   where there is room, so that it never lies over the text or the choices under it. */
+@media (orientation: landscape) and (max-height: 850px) {
+  button[data-help] {
+    margin-block-start: calc(-1 * var(--space-s));
+  }
+}
+
 [popover] {
   position: fixed;
   inset: auto;

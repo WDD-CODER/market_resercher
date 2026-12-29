@@ -65,3 +65,24 @@ test('014-3 an open help stays inside the screen', async ({ page }) => {
   }
   await removeVisit(page, name)
 })
+
+test('014-4 a sideways tablet keeps its layout with the help buttons', async ({ page }) => {
+  await page.setViewportSize({ width: 1280, height: 800 })
+  await openApp(page)
+  const name = await newVisit(page)
+
+  const title = (await page.locator('app-business h1').boundingBox())!
+  const field = (await page.locator('[name="name"]').boundingBox())!
+  expect(title.y + title.height).toBeLessThanOrEqual(field.y)
+
+  await toFirstSubject(page)
+  for (let subject = 2; subject <= 5; subject++) {
+    await page.getByRole('button', { name: 'לא יודעים' }).click()
+    await expect(page.getByText(`היכרות ${subject} מתוך 6`)).toBeVisible()
+  }
+  // 10px of slack, as the screen had before the help buttons.
+  await expect
+    .poll(() => page.evaluate(() => document.documentElement.scrollHeight))
+    .toBeLessThanOrEqual(810)
+  await removeVisit(page, name)
+})

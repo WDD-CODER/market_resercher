@@ -237,14 +237,14 @@ One heading per family, then bullet fields:
 - when: calling the server's AI and settings routes from the app
 - files: src/app/core/services/ai.service.ts
 
-### help — The "?" beside a heading or a figure
+### help — help button with its text, the "?" beside a heading or a figure
 
 - selector: app-help
 - when: explaining a screen or a figure; wrap the heading in it, and add the `key` with its text to `help.ts`
 - classes: .c-button
 - files: src/app/shared/help/help.component.ts, src/app/core/content/help.ts
 
-### guide — The first-time cards of a part
+### guide — first-time guide, the cards of a part
 
 - selector: app-guide
 - when: a part of the visit is opened for the first time on a tablet; `show()` opens it again

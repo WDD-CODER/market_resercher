@@ -22,7 +22,7 @@
     </div>
   </section>
 } @else {
-  <app-guide #guide part="ask" />
+  <app-guide #guide part="ask" [general]="!tailored()" />
   <section class="ask">
     <div class="heading">
       <h1>{{ prompt().question }}</h1>

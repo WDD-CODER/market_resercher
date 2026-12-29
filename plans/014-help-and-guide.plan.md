@@ -119,3 +119,5 @@ What the other parts own (`plans/010-know-the-business.plan.md`, `## Parts`), an
 - Builder 014: `pnpm run build` -> exit 0.
 - Builder 014: the e2e tests in `e2e/014-help-and-guide.spec.ts` are written and listed by `playwright test --list` (3 tests), not run (no running app). `openApp` now marks every guide as seen, so that the older tests are not covered by it.
 - Builder 014: whole suites (`pnpm run lint`, `test`, `test:server`) are left to the gate; `server/` is unchanged.
+- Builder 014, fix round 1: the five tester findings are fixed; the tester's five scripts, run from the run folder -> all OK, exit 0. Client specs of business, dig, hunt, know, guide, help and readiness, one file at a time -> all pass (6, 10, 11, 12, 4, 6, 4). New e2e test `014-4` is written, not run.
+- behaviour: [design] with general questions the first "ask" guide card reads "יש 10 שאלות קצרות" without "שנבנו לעסק שלכם" — reverse: drop `[general]` on `app-guide` in `hunt.component.html`.

@@ -53,6 +53,17 @@ describe('GuideComponent', () => {
     expect(page.textContent).toContain('הסבר 1 מתוך 3')
   })
 
+  it('says the questions were built for the business only when they were', async () => {
+    const claim = 'שנבנו לעסק'
+    const { fixture, page } = await render('ask')
+    expect(page.textContent).toContain(claim)
+
+    fixture.componentRef.setInput('general', true)
+    await fixture.whenStable()
+    expect(page.textContent).toContain('יש 10 שאלות קצרות.')
+    expect(page.textContent).not.toContain(claim)
+  })
+
   it('blocked storage does not break the page', async () => {
     spyOn(Storage.prototype, 'getItem').and.throwError('blocked')
     spyOn(Storage.prototype, 'setItem').and.throwError('blocked')

@@ -82,13 +82,19 @@ export class GuideComponent {
   private readonly dialog = viewChild.required<ElementRef<HTMLDialogElement>>('dialog')
 
   part = input.required<GuidePart>()
+  /** The questions are the general ones, so no card may say they were built for this business. */
+  general = input(false)
 
   private readonly index_ = signal<number | null>(null)
   readonly index = this.index_.asReadonly()
   readonly total = computed(() => CARDS[this.part()].length)
   readonly card = computed(() => {
     const index = this.index()
-    return index === null ? null : CARDS[this.part()][index]
+    if (index === null) return null
+    const card = CARDS[this.part()][index]
+    return this.general() && card.text === 'guide.ask1Text'
+      ? { ...card, text: 'guide.ask1PlainText' as const }
+      : card
   })
 
   constructor() {
