@@ -1,9 +1,9 @@
 @if (visit(); as open) {
-  <!-- the report is a page to send: it has no header -->
-  @if (stage() !== 'report') {
+  <!-- the report and a result are pages to send: they have no header -->
+  @if (stage() !== 'report' && !(stage() === 'result' && open.interview?.result)) {
     <app-visit-header
       [name]="open.business.name || ('visits.new' | t)"
-      [progress]="progress()"
+      [progress]="stage() === 'result' ? null : progress()"
       [note]="note()"
       [saveState]="visits.saveState()"
       [canStop]="canStop()"
@@ -12,11 +12,22 @@
   }
   @switch (stage()) {
     @case ('business') {
-      <app-business
-        [visit]="open"
-        (back)="toList()"
-        (start)="go(open.prompts.length ? 'hunt' : 'know')"
-      />
+      <app-business [visit]="open" (back)="toList()" (start)="start()" />
+    }
+    @case ('talk') {
+      @if (open.business.aiConsent) {
+        <app-talk
+          [visit]="open"
+          (back)="go('business')"
+          (finished)="go('result')"
+          (general)="general()"
+        />
+      }
+    }
+    @case ('result') {
+      @if (open.interview) {
+        <app-result [visit]="open" (more)="moreTalk()" (list)="toList()" />
+      }
     }
     @case ('know') {
       <app-know [visit]="open" (back)="go('business')" (finished)="go('hunt')" />

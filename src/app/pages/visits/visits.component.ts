@@ -76,7 +76,7 @@ export class VisitsComponent {
       stage: visit.stage,
       done: STAGE_PROGRESS[visit.stage],
       stageKey: `stage.${visit.stage}`,
-      ready: visit.stage === 'finding' || visit.stage === 'report',
+      ready: visit.stage === 'finding' || visit.stage === 'report' || visit.stage === 'result',
     })),
   )
 
@@ -139,7 +139,9 @@ export class VisitsComponent {
   }
 
   open(row: Row) {
-    void this.router.navigate(['/visit', row.id, row.ready ? 'report' : row.stage])
+    // A conversation has its own result; every other ready visit has a report.
+    const stage = row.ready && row.stage !== 'result' ? 'report' : row.stage
+    void this.router.navigate(['/visit', row.id, stage])
   }
 
   async remove(row: Row) {
