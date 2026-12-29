@@ -1,0 +1,1163 @@
+{
+  "run": "insight-visit",
+  "branch": "orch/insight-visit",
+  "base": "main",
+  "startedAt": "2026-12-29T18:50:05.258Z",
+  "mainShaAtStart": "09aeb5e749527a1997a3154f7768c3d844d4ecee",
+  "plans": {
+    "015": {
+      "nnn": "015",
+      "title": "A conversation that grows from the answers and finds what the owner missed",
+      "branch": "feat/015-interview-that-finds",
+      "state": "merged",
+      "round": 2,
+      "tier": "judgment",
+      "models": {
+        "builder fix": {
+          "model": "opus",
+          "tier": "judgment",
+          "at": "2026-12-29T20:57:28.237Z"
+        },
+        "judgment builder": {
+          "model": "opus",
+          "tier": "judgment",
+          "at": "2026-12-29T20:48:19.622Z"
+        }
+      },
+      "humanItems": [
+        "Two real or invented businesses with a real key: the questions differ from the first one on, and the result says something the owner had not put together"
+      ],
+      "history": [
+        {
+          "at": "2026-12-29T18:51:24.368Z",
+          "state": "building",
+          "round": 0
+        },
+        {
+          "at": "2026-12-29T18:51:24.715Z",
+          "state": "building",
+          "round": 0
+        },
+        {
+          "at": "2026-12-29T20:07:45.467Z",
+          "state": "gate",
+          "round": 0
+        },
+        {
+          "at": "2026-12-29T20:08:43.970Z",
+          "state": "checking",
+          "round": 0
+        },
+        {
+          "at": "2026-12-29T20:08:45.749Z",
+          "state": "merging",
+          "round": 0
+        },
+        {
+          "at": "2026-12-29T20:08:52.132Z",
+          "state": "merged",
+          "round": 0
+        },
+        {
+          "at": "2026-12-29T20:29:41.400Z",
+          "state": "fixing",
+          "round": 1
+        },
+        {
+          "at": "2026-12-29T20:29:41.696Z",
+          "state": "fixing",
+          "round": 1
+        },
+        {
+          "at": "2026-12-29T20:38:12.547Z",
+          "state": "parked",
+          "round": 1
+        },
+        {
+          "at": "2026-12-29T20:38:22.742Z",
+          "state": "asking",
+          "round": 1
+        },
+        {
+          "at": "2026-12-29T20:38:25.633Z",
+          "state": "fixing",
+          "round": 1
+        },
+        {
+          "at": "2026-12-29T20:38:25.824Z",
+          "state": "fixing",
+          "round": 1
+        },
+        {
+          "at": "2026-12-29T20:46:40.670Z",
+          "state": "gate",
+          "round": 1
+        },
+        {
+          "at": "2026-12-29T20:46:43.004Z",
+          "state": "gate",
+          "round": 1
+        },
+        {
+          "at": "2026-12-29T20:46:43.325Z",
+          "state": "fixing",
+          "round": 1
+        },
+        {
+          "at": "2026-12-29T20:46:43.531Z",
+          "state": "fixing",
+          "round": 1
+        },
+        {
+          "at": "2026-12-29T20:47:13.048Z",
+          "state": "gate",
+          "round": 1
+        },
+        {
+          "at": "2026-12-29T20:48:11.349Z",
+          "state": "gate",
+          "round": 1
+        },
+        {
+          "at": "2026-12-29T20:48:19.427Z",
+          "state": "fixing",
+          "round": 2
+        },
+        {
+          "at": "2026-12-29T20:48:19.623Z",
+          "state": "fixing",
+          "round": 2
+        },
+        {
+          "at": "2026-12-29T20:57:25.556Z",
+          "state": "gate",
+          "round": 2
+        },
+        {
+          "at": "2026-12-29T20:57:27.739Z",
+          "state": "gate",
+          "round": 2
+        },
+        {
+          "at": "2026-12-29T20:57:28.032Z",
+          "state": "fixing",
+          "round": 2
+        },
+        {
+          "at": "2026-12-29T20:57:28.238Z",
+          "state": "fixing",
+          "round": 2
+        },
+        {
+          "at": "2026-12-29T20:57:55.331Z",
+          "state": "gate",
+          "round": 2
+        },
+        {
+          "at": "2026-12-29T20:58:53.025Z",
+          "state": "gate",
+          "round": 2
+        },
+        {
+          "at": "2026-12-29T20:58:53.218Z",
+          "state": "parked",
+          "round": 2
+        },
+        {
+          "at": "2026-12-29T20:59:04.979Z",
+          "state": "asking",
+          "round": 2
+        },
+        {
+          "at": "2026-12-29T20:59:05.588Z",
+          "state": "parked",
+          "round": 2
+        }
+      ],
+      "earlier": [
+        {
+          "nnn": "015",
+          "title": "A conversation that grows from the answers and finds what the owner missed",
+          "branch": "feat/015-interview-that-finds",
+          "state": "merged",
+          "round": 0,
+          "tier": "build",
+          "models": {
+            "builder": {
+              "model": "sonnet",
+              "tier": "build",
+              "at": "2026-12-29T18:51:24.712Z"
+            }
+          },
+          "tiers": [
+            "build"
+          ],
+          "freeDiskGb": 10,
+          "sha": "5ea46dcd93ee0d21538e99280f1e3fa56ec6179c",
+          "calls": [
+            {
+              "stage": "builder",
+              "model": "sonnet",
+              "seconds": 4578.2,
+              "tokens": {
+                "input": 10924013,
+                "output": 89196
+              },
+              "exit": 0
+            }
+          ],
+          "checkedHead": "0a9b7ce4095e22c1e6e11cd0fe6c48047cb9d87e"
+        },
+        {
+          "nnn": "015",
+          "title": "A conversation that grows from the answers and finds what the owner missed",
+          "branch": "feat/015-interview-that-finds",
+          "state": "asking",
+          "round": 1,
+          "tier": "build",
+          "models": {
+            "builder fix": {
+              "model": "sonnet",
+              "tier": "build",
+              "at": "2026-12-29T20:29:41.695Z"
+            }
+          },
+          "tiers": [
+            "build"
+          ],
+          "freeDiskGb": 10,
+          "reason": "asking 015-1: ESCALATE technical: `node \"C:/coding projects/ag/market_resercher/scripts/kit-checks.mjs\" --base origin/orch/insight-visit --plan plans/015-interview-that-finds.plan.md` exits 1 with three reuse-registry-missing-piece findings, because it wants family headings that are new in the diff and this plan's are already on the",
+          "calls": [
+            {
+              "stage": "builder fix",
+              "model": "sonnet",
+              "seconds": 510.5,
+              "tokens": {
+                "input": 2537535,
+                "output": 39905
+              },
+              "exit": 0
+            }
+          ],
+          "park": {
+            "at": "2026-12-29T20:38:15.219Z",
+            "reason": "ESCALATE technical: `node \"C:/coding projects/ag/market_resercher/scripts/kit-checks.mjs\" --base origin/orch/insight-visit --plan plans/015-interview-that-finds.plan.md` exits 1 with three reuse-registry-missing-piece findings, because it wants family headings that are new in the diff and this plan's are already on the"
+          },
+          "parkBranch": "park/insight-visit-015"
+        }
+      ],
+      "tiers": [
+        "build",
+        "judgment"
+      ],
+      "freeDiskGb": 9.9,
+      "sha": "5ea46dcd93ee0d21538e99280f1e3fa56ec6179c",
+      "calls": [
+        {
+          "stage": "builder fix",
+          "model": "sonnet",
+          "seconds": 492.4,
+          "tokens": {
+            "input": 2626751,
+            "output": 33918
+          },
+          "exit": 0
+        },
+        {
+          "stage": "builder fix",
+          "model": "sonnet",
+          "seconds": 27,
+          "tokens": {
+            "input": 85883,
+            "output": 2810
+          },
+          "exit": 0
+        },
+        {
+          "stage": "judgment builder",
+          "model": "opus",
+          "seconds": 543.6,
+          "tokens": {
+            "input": 1085005,
+            "output": 22712
+          },
+          "exit": 0
+        },
+        {
+          "stage": "builder fix",
+          "model": "opus",
+          "seconds": 24.6,
+          "tokens": {
+            "input": 52025,
+            "output": 2312
+          },
+          "exit": 0
+        }
+      ],
+      "roundCauses": [
+        "round 2: gate: node \"C:/coding projects/ag/market_resercher/scripts/kit-checks.mjs\" --base origin/orch/insight-visit --plan plans/015-interview-that-finds.plan.md",
+        "round 3: gate: node \"C:/coding projects/ag/market_resercher/scripts/kit-checks.mjs\" --base origin/orch/insight-visit --plan plans/015-interview-that-finds.plan.md"
+      ],
+      "lastFailure": {
+        "fp": "gate: node \"C:/coding projects/ag/market_resercher/scripts/kit-checks.mjs\" --base origin/orch/insight-visit --plan plans/015-interview-that-finds.plan.md :: KIT_CHECKS: fail (3 findings, 0 debt kinds raised)",
+        "tree": "6d9e664bc9d75f43808e7f4c487052656e2acdfd",
+        "at": "2026-12-29T20:58:53.024Z"
+      },
+      "failureLedger": [
+        {
+          "fp": "gate: node \"C:/coding projects/ag/market_resercher/scripts/kit-checks.mjs\" --base origin/orch/insight-visit --plan plans/015-interview-that-finds.plan.md :: KIT_CHECKS: fail (3 findings, 0 debt kinds raised)",
+          "tree": "1af4cf508ab7355462aec9d53baec3184a8bb2cc",
+          "at": "2026-12-29T20:48:11.348Z"
+        },
+        {
+          "fp": "gate: node \"C:/coding projects/ag/market_resercher/scripts/kit-checks.mjs\" --base origin/orch/insight-visit --plan plans/015-interview-that-finds.plan.md :: KIT_CHECKS: fail (3 findings, 0 debt kinds raised)",
+          "tree": "6d9e664bc9d75f43808e7f4c487052656e2acdfd",
+          "at": "2026-12-29T20:58:53.024Z"
+        }
+      ],
+      "escalations": [
+        {
+          "step": "round 2",
+          "check": "node \"C:/coding projects/ag/market_resercher/scripts/kit-checks.mjs\" --base origin/orch/insight-visit --plan plans/015-interview-that-finds.plan.md"
+        }
+      ],
+      "replan": "no — the builder gave no planChange",
+      "resetToBase": "5ea46dcd93ee0d21538e99280f1e3fa56ec6179c",
+      "resetFrom": "86484ada1e859f904608e1efacda0b1511ab2413",
+      "resetSaved": "park/insight-visit-015-was-86484ad",
+      "reason": "same reason twice: gate: node \"C:/coding projects/ag/market_resercher/scripts/kit-checks.mjs\" --base origin/orch/insight-visit --plan plans/015-interview-that-finds.plan.md — ask 015-2 not answered: the tester's fix round ends the run",
+      "park": {
+        "at": "2026-12-29T20:58:56.047Z",
+        "reason": "same reason twice: gate: node \"C:/coding projects/ag/market_resercher/scripts/kit-checks.mjs\" --base origin/orch/insight-visit --plan plans/015-interview-that-finds.plan.md"
+      },
+      "parkBranch": "park/insight-visit-015"
+    }
+  },
+  "notes": [
+    {
+      "at": "2026-12-29T18:50:17.596Z",
+      "plan": "015",
+      "text": "decided without the Human: plan file copied: plans/015-interview-that-finds.plan.md was on main but not on orch/insight-visit: the run copied it there (one commit) instead of asking"
+    },
+    {
+      "at": "2026-12-29T18:51:24.180Z",
+      "plan": "015",
+      "text": "the folder market_resercher-orch-insight-visit-015 was installed (root, scripts, server)"
+    },
+    {
+      "at": "2026-12-29T20:07:43.153Z",
+      "plan": "015",
+      "text": "builder left undone (round 0): [ui] New visit, the header shows היכרות 2 מתוך 4: written, not run; [ui] A corrected thought opens the next question: written, not run; [ui] The ready text is visible and copied: written, not run; [ui] Without AI the six subjects open: written, not run; [human] Two businesses with a real key: the Hu"
+    },
+    {
+      "at": "2026-12-29T20:08:51.984Z",
+      "plan": "015",
+      "text": "merge check: skipped — clean merge"
+    },
+    {
+      "at": "2026-12-29T20:08:52.480Z",
+      "plan": "015",
+      "text": "decided without the Human: design: [design:talk] new family talk (nearest family: none) — picture: (no picture: no catalog page set)"
+    },
+    {
+      "at": "2026-12-29T20:08:52.795Z",
+      "plan": "015",
+      "text": "decided without the Human: design: [design:result] new family result (nearest family: none) — picture: (no picture: no catalog page set)"
+    },
+    {
+      "at": "2026-12-29T20:08:53.089Z",
+      "plan": "015",
+      "text": "decided without the Human: design: [design:bookmark] new family bookmark (nearest family: none) — picture: (no picture: no catalog page set)"
+    },
+    {
+      "at": "2026-12-29T20:08:53.453Z",
+      "plan": "015",
+      "text": "decided without the Human: design: [no-mockup] src/app/pages/report/report — changed: src/app/pages/report/report.component.scss"
+    },
+    {
+      "at": "2026-12-29T20:08:53.788Z",
+      "plan": "015",
+      "text": "decided without the Human: design: [no-mockup] src/app/pages/visit/hunt/hunt — changed: src/app/pages/visit/hunt/hunt.component.html, src/app/pages/visit/hunt/hunt.component.scss"
+    },
+    {
+      "at": "2026-12-29T20:08:54.095Z",
+      "plan": "015",
+      "text": "decided without the Human: design: [no-mockup] src/app/shared/bookmark — changed: src/app/shared/bookmark.scss"
+    },
+    {
+      "at": "2026-12-29T20:08:54.397Z",
+      "plan": "015",
+      "text": "decided without the Human: design: [no-mockup] src/app/shared/page — changed: src/app/shared/page.scss"
+    },
+    {
+      "at": "2026-12-29T20:08:54.701Z",
+      "plan": "015",
+      "text": "decided without the Human: design: [no-mockup] src/app/shared/question — changed: src/app/shared/question.scss"
+    },
+    {
+      "at": "2026-12-29T20:08:54.844Z",
+      "plan": "015",
+      "text": "new design pieces of plan 015 not shown: no ui.catalogRoute is set and the plan has no page of its own to render them on"
+    },
+    {
+      "at": "2026-12-29T20:09:20.194Z",
+      "text": "the folder market_resercher-orch-merge-insight-visit was installed (root, scripts, server)"
+    },
+    {
+      "at": "2026-12-29T20:09:20.384Z",
+      "text": "FINAL: same tree as plan 015's gate — pnpm run build, pnpm run lint, pnpm run test, node scripts/override-check.mjs skipped"
+    },
+    {
+      "at": "2026-12-29T20:09:57.124Z",
+      "text": "the folder market_resercher-orch-test-insight-visit-final was installed (root, scripts, server)"
+    },
+    {
+      "at": "2026-12-29T20:29:03.729Z",
+      "text": "the tester tried 22 thing(s): 3 fault(s) proved"
+    },
+    {
+      "at": "2026-12-29T20:29:04.192Z",
+      "plan": "015",
+      "text": "the tester sends back: If you change the first telling or the area and the AI cannot answer, all your earlier answers are deleted, while the screen says they are saved.; After 'answer more questions', pressing 'do not know' or 'exactly' as before throws away the finished result and writes it again, though no answer changed.; The text copied for building the solution leaves out what the owner told"
+    },
+    {
+      "at": "2026-12-29T20:29:41.257Z",
+      "plan": "015",
+      "text": "the folder market_resercher-orch-insight-visit-015 was installed (root, scripts, server)"
+    },
+    {
+      "at": "2026-12-29T20:38:12.350Z",
+      "plan": "015",
+      "text": "builder left undone (round 1): kit-checks against origin/orch/insight-visit: exits 1 (see blocker); 015-1: written, not run; 015-2: written, not run; 015-3: written, not run; 015-4: written, not run"
+    },
+    {
+      "at": "2026-12-29T20:38:22.588Z",
+      "plan": "015",
+      "text": "parked: nothing to save (nothing uncommitted)"
+    },
+    {
+      "at": "2026-12-29T20:38:22.890Z",
+      "plan": "015",
+      "text": "ask 015-1 (technical, the Human or the advisor answers): Should kit-checks for this fix round be judged against the commit before the plan (a5a6655), where it passes?"
+    },
+    {
+      "at": "2026-12-29T20:38:23.216Z",
+      "plan": "015",
+      "text": "decided without the Human: advisor · technical: ask 015-1 (\"Should kit-checks for this fix round be judged against the commit before the plan (a5a6655), where it passes?\") answered: Yes: run the gate's kit-checks with base a5a6655 and accept the branch as it is"
+    },
+    {
+      "at": "2026-12-29T20:38:23.361Z",
+      "plan": "015",
+      "text": "ask 015-1 answered by the advisor: Yes: run the gate's kit-checks with base a5a6655 and accept the branch as it is"
+    },
+    {
+      "at": "2026-12-29T20:46:38.418Z",
+      "plan": "015",
+      "text": "builder left undone (round 1): [ui] after the telling the header shows 2 of 4: written, not run; [ui] a corrected thought opens the next question: written, not run; [ui] the ready text is visible and copied: written, not run; [ui] without AI the six subjects open: written, not run"
+    },
+    {
+      "at": "2026-12-29T20:46:42.392Z",
+      "plan": "015",
+      "text": "GATE: not run — node \"C:/coding projects/ag/market_resercher/scripts/kit-checks.mjs\" --base origin/orch/insight-visit --plan plans/015-interview-that-finds.plan.md failed first; runs after the fix: pnpm run build"
+    },
+    {
+      "at": "2026-12-29T20:46:42.568Z",
+      "plan": "015",
+      "text": "GATE: not run — node \"C:/coding projects/ag/market_resercher/scripts/kit-checks.mjs\" --base origin/orch/insight-visit --plan plans/015-interview-that-finds.plan.md failed first; runs after the fix: pnpm run lint"
+    },
+    {
+      "at": "2026-12-29T20:46:42.713Z",
+      "plan": "015",
+      "text": "GATE: not run — node \"C:/coding projects/ag/market_resercher/scripts/kit-checks.mjs\" --base origin/orch/insight-visit --plan plans/015-interview-that-finds.plan.md failed first; runs after the fix: pnpm run test"
+    },
+    {
+      "at": "2026-12-29T20:46:42.857Z",
+      "plan": "015",
+      "text": "GATE: not run — node \"C:/coding projects/ag/market_resercher/scripts/kit-checks.mjs\" --base origin/orch/insight-visit --plan plans/015-interview-that-finds.plan.md failed first; runs after the fix: pnpm run test:server"
+    },
+    {
+      "at": "2026-12-29T20:46:43.162Z",
+      "plan": "015",
+      "text": "node \"C:/coding projects/ag/market_resercher/scripts/kit-checks.mjs\" --base origin/orch/insight-visit --plan plans/015-interview-that-finds.plan.md failed before the slow checks: back to the builder (a bounce, not counted in maxFixRounds); the next gate runs every check"
+    },
+    {
+      "at": "2026-12-29T20:47:10.741Z",
+      "plan": "015",
+      "text": "builder left undone (round 1): 015-1 header counts 2 of 4: written, not run; 015-2 corrected thought opens the next question: written, not run; 015-3 ready text is copied: written, not run; 015-4 without AI the six subjects open: written, not run"
+    },
+    {
+      "at": "2026-12-29T20:48:11.121Z",
+      "plan": "015",
+      "text": "GATE: passed before on this tree (1af4cf5) — not run again: node scripts/override-check.mjs"
+    },
+    {
+      "at": "2026-12-29T20:48:19.274Z",
+      "plan": "015",
+      "text": "escalated to a fresh judgment-tier builder (round 2): gate: node \"C:/coding projects/ag/market_resercher/scripts/kit-checks.mjs\" --base origin/orch/insight-visit --plan plans/015-interview-that-finds.plan.md"
+    },
+    {
+      "at": "2026-12-29T20:57:23.349Z",
+      "plan": "015",
+      "text": "builder left undone (round 2): kit-checks with base origin/orch/insight-visit: exits 1 and cannot pass in a fix round, because it wants headings that are new in the diff; accepted by the advisor with base a5a6655; [ui] telling, header 2 of 4: written, not run; [ui] corrected thought: written, not run; [ui] result and copy: writte"
+    },
+    {
+      "at": "2026-12-29T20:57:27.141Z",
+      "plan": "015",
+      "text": "GATE: not run — node \"C:/coding projects/ag/market_resercher/scripts/kit-checks.mjs\" --base origin/orch/insight-visit --plan plans/015-interview-that-finds.plan.md failed first; runs after the fix: pnpm run build"
+    },
+    {
+      "at": "2026-12-29T20:57:27.289Z",
+      "plan": "015",
+      "text": "GATE: not run — node \"C:/coding projects/ag/market_resercher/scripts/kit-checks.mjs\" --base origin/orch/insight-visit --plan plans/015-interview-that-finds.plan.md failed first; runs after the fix: pnpm run lint"
+    },
+    {
+      "at": "2026-12-29T20:57:27.437Z",
+      "plan": "015",
+      "text": "GATE: not run — node \"C:/coding projects/ag/market_resercher/scripts/kit-checks.mjs\" --base origin/orch/insight-visit --plan plans/015-interview-that-finds.plan.md failed first; runs after the fix: pnpm run test"
+    },
+    {
+      "at": "2026-12-29T20:57:27.591Z",
+      "plan": "015",
+      "text": "GATE: not run — node \"C:/coding projects/ag/market_resercher/scripts/kit-checks.mjs\" --base origin/orch/insight-visit --plan plans/015-interview-that-finds.plan.md failed first; runs after the fix: pnpm run test:server"
+    },
+    {
+      "at": "2026-12-29T20:57:27.881Z",
+      "plan": "015",
+      "text": "node \"C:/coding projects/ag/market_resercher/scripts/kit-checks.mjs\" --base origin/orch/insight-visit --plan plans/015-interview-that-finds.plan.md failed before the slow checks: back to the builder (a bounce, not counted in maxFixRounds); the next gate runs every check"
+    },
+    {
+      "at": "2026-12-29T20:57:53.001Z",
+      "plan": "015",
+      "text": "builder left undone (round 2): kit-checks from base origin/orch/insight-visit still exits 1: the run branch already contains the three headings; the advisor's answer replaces this base with a5a6655"
+    },
+    {
+      "at": "2026-12-29T20:58:52.802Z",
+      "plan": "015",
+      "text": "GATE: passed before on this tree (6d9e664) — not run again: node scripts/override-check.mjs"
+    },
+    {
+      "at": "2026-12-29T20:59:04.830Z",
+      "plan": "015",
+      "text": "parked: nothing to save (nothing uncommitted)"
+    },
+    {
+      "at": "2026-12-29T20:59:05.133Z",
+      "plan": "015",
+      "text": "ask 015-2 (technical, the Human or the advisor answers): Plan 015 failed twice for the same reason (gate: node \"C:/coding projects/ag/market_resercher/scripts/kit-checks.mjs\" --base origin/orch/insight-visit --plan plans/015-interview-that-finds.plan.md). Leave it parked, or retry it?"
+    },
+    {
+      "at": "2026-12-29T20:59:05.441Z",
+      "plan": "015",
+      "text": "decided without the Human: advisor · technical: ask 015-2 (\"Plan 015 failed twice for the same reason (gate: node \"C:/coding projects/ag/market_resercher/scripts/kit-checks.mjs\" --base origin/orch/insight-visit --plan pl\") answered: park: leave the plan parked for the Human to replan"
+    },
+    {
+      "at": "2026-12-29T20:59:05.741Z",
+      "plan": "015",
+      "text": "ask 015-2 raised in the tester's fix round — plan 015 parked; the question was: Plan 015 failed twice for the same reason (gate: node \"C:/coding projects/ag/market_resercher/scripts/kit-checks.mjs\" --base origin/orch/insight-visit --plan plans/015-interview-that-finds.plan.md). Leave it parked, or retry it?"
+    },
+    {
+      "at": "2026-12-29T20:59:12.259Z",
+      "text": "builders at once: at most 1"
+    },
+    {
+      "at": "2026-12-29T20:59:12.579Z",
+      "text": "make this a default? [design] screens with no mockup (a failed telling, round or result, the result waiting screen, a story question, a refused copy) reuse the app's one-question screen, buttons and fields; the result car (trigger: screen) — reply: default yes run-screen"
+    },
+    {
+      "at": "2026-12-29T20:59:12.727Z",
+      "text": "make this a default? a new round is told about every question passed without an answer as '(they do not know)', also one passed with 'next' on an empty field; the result requests are unchanged — reverse: remove the second (trigger: destructive-action) — reply: default yes run-destructive-action"
+    },
+    {
+      "at": "2026-12-29T20:59:12.877Z",
+      "text": "make this a default? changing an answer after a result marks the visit as in conversation again in the visits list — reverse: remove the stage change in TalkComponent.answer (trigger: list) — reply: default yes run-list"
+    }
+  ],
+  "attempts": 1,
+  "phase": "stopped",
+  "freeDiskGb": 9.9,
+  "updatedAt": "2026-12-29T20:59:13.992Z",
+  "selfDecided": [
+    {
+      "plan": "015",
+      "kind": "plan file copied",
+      "what": "plans/015-interview-that-finds.plan.md was on main but not on orch/insight-visit: the run copied it there (one commit) instead of asking",
+      "why": "the plan was saved after the run branch was cut",
+      "undo": "nothing to undo: the same file as on main",
+      "at": "2026-12-29T18:50:17.387Z",
+      "id": "S1"
+    },
+    {
+      "plan": "015",
+      "kind": "design",
+      "what": "[design:talk] new family talk (nearest family: none) — picture: (no picture: no catalog page set)",
+      "why": "the plan added a design piece; no ui.catalogRoute is set, so no picture was taken",
+      "undo": "",
+      "at": "2026-12-29T20:08:52.324Z",
+      "id": "S2"
+    },
+    {
+      "plan": "015",
+      "kind": "design",
+      "what": "[design:result] new family result (nearest family: none) — picture: (no picture: no catalog page set)",
+      "why": "the plan added a design piece; no ui.catalogRoute is set, so no picture was taken",
+      "undo": "",
+      "at": "2026-12-29T20:08:52.649Z",
+      "id": "S3"
+    },
+    {
+      "plan": "015",
+      "kind": "design",
+      "what": "[design:bookmark] new family bookmark (nearest family: none) — picture: (no picture: no catalog page set)",
+      "why": "the plan added a design piece; no ui.catalogRoute is set, so no picture was taken",
+      "undo": "",
+      "at": "2026-12-29T20:08:52.939Z",
+      "id": "S4"
+    },
+    {
+      "plan": "015",
+      "kind": "design",
+      "what": "[no-mockup] src/app/pages/report/report — changed: src/app/pages/report/report.component.scss",
+      "why": "no approved mockup of the plan covers it",
+      "undo": "git checkout origin/main -- src/app/pages/report/report.component.scss on the run branch",
+      "at": "2026-12-29T20:08:53.281Z",
+      "id": "S5"
+    },
+    {
+      "plan": "015",
+      "kind": "design",
+      "what": "[no-mockup] src/app/pages/visit/hunt/hunt — changed: src/app/pages/visit/hunt/hunt.component.html, src/app/pages/visit/hunt/hunt.component.scss",
+      "why": "no approved mockup of the plan covers it",
+      "undo": "git checkout origin/main -- src/app/pages/visit/hunt/hunt.component.html src/app/pages/visit/hunt/hunt.component.scss on the run branch",
+      "at": "2026-12-29T20:08:53.637Z",
+      "id": "S6"
+    },
+    {
+      "plan": "015",
+      "kind": "design",
+      "what": "[no-mockup] src/app/shared/bookmark — changed: src/app/shared/bookmark.scss",
+      "why": "no approved mockup of the plan covers it",
+      "undo": "git checkout origin/main -- src/app/shared/bookmark.scss on the run branch",
+      "at": "2026-12-29T20:08:53.933Z",
+      "id": "S7"
+    },
+    {
+      "plan": "015",
+      "kind": "design",
+      "what": "[no-mockup] src/app/shared/page — changed: src/app/shared/page.scss",
+      "why": "no approved mockup of the plan covers it",
+      "undo": "git checkout origin/main -- src/app/shared/page.scss on the run branch",
+      "at": "2026-12-29T20:08:54.249Z",
+      "id": "S8"
+    },
+    {
+      "plan": "015",
+      "kind": "design",
+      "what": "[no-mockup] src/app/shared/question — changed: src/app/shared/question.scss",
+      "why": "no approved mockup of the plan covers it",
+      "undo": "git checkout origin/main -- src/app/shared/question.scss on the run branch",
+      "at": "2026-12-29T20:08:54.541Z",
+      "id": "S9"
+    },
+    {
+      "plan": "015",
+      "kind": "advisor · technical",
+      "what": "ask 015-1 (\"Should kit-checks for this fix round be judged against the commit before the plan (a5a6655), where it passes?\") answered: Yes: run the gate's kit-checks with base a5a6655 and accept the branch as it is",
+      "why": "technical: the option the ask recommends (once per plan in a run)",
+      "undo": "before merge it: read the plan's change; a second question on this plan goes to the Human or parks",
+      "at": "2026-12-29T20:38:23.067Z",
+      "id": "S10"
+    },
+    {
+      "plan": "015",
+      "kind": "advisor · technical",
+      "what": "ask 015-2 (\"Plan 015 failed twice for the same reason (gate: node \"C:/coding projects/ag/market_resercher/scripts/kit-checks.mjs\" --base origin/orch/insight-visit --plan pl\") answered: park: leave the plan parked for the Human to replan",
+      "why": "technical: the judgment-tier builder already failed — INV-1: no third builder, parked for the Human",
+      "undo": "replan it, or answer with a new approach and relaunch the run — the work is kept on park/insight-visit-015",
+      "at": "2026-12-29T20:59:05.295Z",
+      "id": "S11"
+    }
+  ],
+  "tester": {
+    "early": {},
+    "final": {
+      "at": "2026-12-29T20:09:21.869Z",
+      "tree": "79149611d915adccb58747a0db31abdb4c6f6885",
+      "plans": [
+        "015"
+      ],
+      "checked": [
+        {
+          "plan": "015",
+          "item": "015-H1",
+          "what": "Two businesses with a real key: the questions differ from the first one, and the result says something the owner had not put together",
+          "ran": "Only a made-up AI was used; no real key or network",
+          "result": "owner: needs a real key and the owner's judgement of the questions and the result"
+        },
+        {
+          "plan": "015",
+          "item": "app start",
+          "what": "How the app was run",
+          "ran": "Production build served by the real server on a free port, in-memory stores, made-up AI. `npm run start` was not used because another process held port 3000",
+          "result": "ok"
+        },
+        {
+          "plan": "015",
+          "item": "ui-1",
+          "what": "After the telling the header shows היכרות 2 מתוך 4",
+          "ran": "New visit with AI in the browser, header read",
+          "result": "ok"
+        },
+        {
+          "plan": "015",
+          "item": "ui-2",
+          "what": "Correcting the thought opens the next question, and the correction is sent as an answer",
+          "ran": "לא בדיוק, typed a correction, הבא; read the round 3 request",
+          "result": "ok"
+        },
+        {
+          "plan": "015",
+          "item": "ui-3",
+          "what": "The ready text is visible and העתקה copies it",
+          "ran": "Result page, then read the clipboard",
+          "result": "ok"
+        },
+        {
+          "plan": "015",
+          "item": "ui-4",
+          "what": "Without AI a new visit opens the six subjects and calls no AI",
+          "ran": "New visit with להמשיך בלי AI",
+          "result": "ok"
+        },
+        {
+          "plan": "015",
+          "item": "auto-build",
+          "what": "The production build succeeds",
+          "ran": "npx ng build --configuration production",
+          "result": "ok"
+        },
+        {
+          "plan": "015",
+          "item": "auto-suites",
+          "what": "test:server, test and lint exit 0",
+          "ran": "Not rerun",
+          "result": "not tried: the gate runs the project's suites"
+        },
+        {
+          "plan": "015",
+          "item": "rounds",
+          "what": "Ten questions in rounds of 4, 3 and 3, up to 2 more, thoughts not counted, an empty last check goes to the result",
+          "ran": "Full conversations; header read on the screens",
+          "result": "ok"
+        },
+        {
+          "plan": "015",
+          "item": "stop",
+          "what": "Finish now appears after two answered questions, asks first, and also works while a round is on its way",
+          "ran": "Header button, both dialog answers",
+          "result": "ok"
+        },
+        {
+          "plan": "015",
+          "item": "failures",
+          "what": "A failed round keeps the answers and can be retried, also after reload; two failed tellings offer the general questions",
+          "ran": "AI switched to fail; reload during the failure and during the wait",
+          "result": "ok"
+        },
+        {
+          "plan": "015",
+          "item": "telling-change",
+          "what": "A changed telling starts new questions without losing anything if the AI cannot answer",
+          "ran": "Changed the telling with the AI failing",
+          "result": "fault retell-wipes-answers"
+        },
+        {
+          "plan": "015",
+          "item": "result-drop",
+          "what": "Only a changed answer drops the result",
+          "ran": "More questions, לא יודעים again, walked to the end",
+          "result": "fault result-dropped-unchanged"
+        },
+        {
+          "plan": "015",
+          "item": "copy-all",
+          "what": "Copy for building copies everything without names",
+          "ran": "Copied and read the clipboard",
+          "result": "fault copy-leaves-out-telling"
+        },
+        {
+          "plan": "015",
+          "item": "result-page",
+          "what": "Result sections, source link, print (called, and print view shows name and date with no buttons), reload and reopening make no new call",
+          "ran": "Browser, print media emulation; the real PDF dialog was not opened",
+          "result": "ok"
+        },
+        {
+          "plan": "015",
+          "item": "list",
+          "what": "A visit at its result opens the result from the visits list",
+          "ran": "Opened it from the list",
+          "result": "ok"
+        },
+        {
+          "plan": "015",
+          "item": "consent",
+          "what": "No consent sends nothing, the name is never sent, the server refuses a request without consent",
+          "ran": "Read the AI calls; direct requests to /interview/start",
+          "result": "ok"
+        },
+        {
+          "plan": "015",
+          "item": "bookmark-help",
+          "what": "The bookmark saves the question to the bank; the button in a help window can be read",
+          "ran": "Bank page after saving; computed colours of the window button",
+          "result": "ok"
+        },
+        {
+          "plan": "015",
+          "item": "source-rule",
+          "what": "A source that is not in the brief is not shown; an emptied ready text is refused",
+          "ran": "Called the result services with made-up answers",
+          "result": "ok"
+        },
+        {
+          "plan": "015",
+          "item": "mockups",
+          "what": "Screens match the approved mockups",
+          "ran": "Looked for plans/mockups/015",
+          "result": "not tried: the mockups are not in this copy"
+        },
+        {
+          "plan": "015",
+          "item": "other",
+          "what": "Older stored visits, two tablets at once, daily AI limit, refused clipboard, dictation, real tablet",
+          "ran": "None",
+          "result": "not tried: no set-up or device for these here"
+        },
+        {
+          "plan": "010-014",
+          "item": "earlier-plans",
+          "what": "The diff from BASE also holds plans 010 to 014; only the parts plan 015 shares with them were used",
+          "ran": "None beyond the bank, help and six-subject entry",
+          "result": "not tried: not part of the plan given for this test, and not all of their files were read"
+        }
+      ],
+      "found": [
+        {
+          "id": "retell-wipes-answers",
+          "plan": "015",
+          "file": "src/app/pages/visit/talk/talk.component.ts",
+          "line": 173,
+          "rule": "If you change the first telling or the area and the AI cannot answer, all your earlier answers are deleted, while the screen says they are saved.",
+          "reasoning": "Expected: the old questions stay until new ones arrive. Got: after one failed attempt the four answers were gone, and typing the old telling again did not bring them back; the screen read 'מה שעניתם שמור'. The entries are cleared and saved before the AI is asked. Use: going back to the telling to add a sentence on a weak connection.",
+          "severity": "major",
+          "script": "C:\\coding projects\\ag\\market_resercher\\.claude\\orchestrator-runs\\insight-visit\\tester\\final\\retell-wipes-answers.mjs",
+          "shown": "FAULT: after one failed attempt with a changed telling, the four answers given before are gone while the failure screen said \"what you answered is saved\" (old telling again shows: לא הצלחנו להכין את השאלות הבאות)"
+        },
+        {
+          "id": "result-dropped-unchanged",
+          "plan": "015",
+          "file": "src/app/pages/visit/talk/talk.component.ts",
+          "line": 328,
+          "rule": "After 'answer more questions', pressing 'do not know' or 'exactly' as before throws away the finished result and writes it again, though no answer changed.",
+          "reasoning": "Expected: the plan drops the result only when an answer changes. Got: a second result was made with nothing changed. Use: after a result with one unknown question, press לענות על עוד שאלות, still not know, and go back to the end. The wording can differ from what was already shown, it takes about a minute, and without a connection the earlier result is lost.",
+          "severity": "major",
+          "script": "C:\\coding projects\\ag\\market_resercher\\.claude\\orchestrator-runs\\insight-visit\\tester\\final\\result-dropped-unchanged.mjs",
+          "shown": "FAULT: no answer was changed, yet the finished result was thrown away and written again by the AI (results made: 1 before, 2 after)"
+        },
+        {
+          "id": "copy-leaves-out-telling",
+          "plan": "015",
+          "file": "src/app/core/domain/interview.ts",
+          "line": 86,
+          "rule": "The text copied for building the solution leaves out what the owner told at the start, and also the second and third leaks.",
+          "reasoning": "Expected: the plan says copy for building copies everything without names. Got: the first leak, the move, the ready text and the questions and answers, but not the telling, which is often the richest text. Use: every copy for building.",
+          "severity": "major",
+          "script": "C:\\coding projects\\ag\\market_resercher\\.claude\\orchestrator-runs\\insight-visit\\tester\\final\\copy-leaves-out-telling.mjs",
+          "shown": "FAULT: the text copied for building has the questions and answers but not what the owner told at the start; the second and third leaks are missing too"
+        }
+      ],
+      "minor": [
+        {
+          "id": "unknown-question-asked-again",
+          "plan": "015",
+          "file": "src/app/core/domain/interview.ts",
+          "line": 77,
+          "rule": "A question you answered 'do not know' can be asked again in a later round, because the AI is never told about it.",
+          "reasoning": "Expected: the round instructions say to leave out what the owner already said they do not know. Got: only answered questions are sent and compared, so a repeated question was shown again. Minor because it depends on the real AI repeating itself.",
+          "severity": "minor",
+          "script": "C:\\coding projects\\ag\\market_resercher\\.claude\\orchestrator-runs\\insight-visit\\tester\\final\\unknown-question-asked-again.mjs",
+          "shown": "FAULT: the AI of round 2 was never told the question was asked and not known, and the same question is shown to the owner again"
+        },
+        {
+          "id": "early-draft-failure-not-retried",
+          "plan": "015",
+          "file": "src/app/core/services/interview.service.ts",
+          "line": 128,
+          "rule": "If the draft prepared during the last questions failed, the result screen says it failed without trying again.",
+          "reasoning": "Expected: one fresh attempt when the result is asked for. Got: the failure screen with only one draft ever requested, although the AI was working again. Retry fixes it.",
+          "severity": "minor",
+          "script": "C:\\coding projects\\ag\\market_resercher\\.claude\\orchestrator-runs\\insight-visit\\tester\\final\\early-draft-failure-not-retried.mjs",
+          "shown": "FAULT: the AI works again, but the result screen says it failed without one fresh try (drafts asked: 1)"
+        },
+        {
+          "id": "list-without-business-kind",
+          "plan": "015",
+          "file": "src/app/pages/visit/talk/talk.component.ts",
+          "line": 190,
+          "rule": "In the visits list, a conversation visit shows no kind of business under its name.",
+          "reasoning": "Expected: the kind line that visits through the six subjects get. Got: an empty line, although the AI named the kind; it is stored only inside the conversation.",
+          "severity": "minor",
+          "script": "C:\\coding projects\\ag\\market_resercher\\.claude\\orchestrator-runs\\insight-visit\\tester\\final\\list-without-business-kind.mjs",
+          "shown": "FAULT: the visits list row of a conversation visit has no kind of business, although the AI named it"
+        },
+        {
+          "id": "list-ready-after-change",
+          "plan": "015",
+          "file": "src/app/pages/visits/visits.component.ts",
+          "line": 79,
+          "rule": "If you go back from the result with the browser's back button and change an answer, the list still says the report is ready.",
+          "reasoning": "Expected: not ready, since the result was dropped. Got: 'הדוח מוכן', and opening it makes a new result. Minor: it needs browser back and then a change.",
+          "severity": "minor",
+          "script": "C:\\coding projects\\ag\\market_resercher\\.claude\\orchestrator-runs\\insight-visit\\tester\\final\\list-ready-after-change.mjs",
+          "shown": "FAULT: the result was dropped by a new answer, and the visits list still says \"the report is ready\""
+        },
+        {
+          "id": "details-header-counts-six",
+          "plan": "015",
+          "file": "src/app/core/domain/progress.ts",
+          "line": 25,
+          "rule": "After you agree to AI, the header still says 1 of 6, and the next screen says 1 of 4.",
+          "reasoning": "Expected: the same total before and at the telling. Got: 6, then 4. It does no harm.",
+          "severity": "minor",
+          "script": "C:\\coding projects\\ag\\market_resercher\\.claude\\orchestrator-runs\\insight-visit\\tester\\final\\details-header-counts-six.mjs",
+          "shown": "FAULT: with AI agreed the header says \"1 of 6\", and on the next screen \"1 of 4\""
+        }
+      ],
+      "dropped": [],
+      "settled": [],
+      "tokens": {
+        "calls": 1,
+        "input": 5288553,
+        "output": 70955
+      }
+    }
+  },
+  "stopReason": "tester: If you change the first telling or the area and the AI cannot answer, all your earlier answers are deleted, while the screen says they are saved. (and 2 more)",
+  "stops": [
+    {
+      "at": "2026-12-29T20:59:06.090Z",
+      "reason": "tester: If you change the first telling or the area and the AI cannot answer, all your earlier answers are deleted, while the screen says they are saved. (and 2 more)",
+      "attempt": 1
+    }
+  ],
+  "decisions": [
+    {
+      "id": "D1",
+      "plan": "015",
+      "type": "behaviour",
+      "text": "behaviour: [design] screens with no mockup (a failed telling, round or result, the result waiting screen, a story question, a refused copy) reuse the app's one-question screen, buttons and fields; the result cards use the app's shared white card with its quiet heading — reverse: draw them and restyle",
+      "alsoFrom": [],
+      "attempt": 1
+    },
+    {
+      "id": "D2",
+      "plan": "015",
+      "type": "behaviour",
+      "text": "behaviour: [design] the finish-now dialog of the conversation shows how many questions were answered, that a result is made from what was told, and that one can come back — reverse: drop lines in stopTalk()",
+      "alsoFrom": [],
+      "attempt": 1
+    },
+    {
+      "id": "D3",
+      "plan": "015",
+      "type": "behaviour",
+      "text": "behaviour: 'בדיוק ככה' is stored as the answer to a thought, and 'לא בדיוק' with an empty field is stored as 'לא בדיוק', so the AI hears it — reverse: leave the note empty in corrected()",
+      "alsoFrom": [],
+      "attempt": 1
+    },
+    {
+      "id": "D4",
+      "plan": "015",
+      "type": "behaviour",
+      "text": "behaviour: when all rounds were asked, 'לענות על עוד שאלות' opens the first unanswered question — reverse: drop moreTalk()'s search and keep the cursor",
+      "alsoFrom": [],
+      "attempt": 1
+    },
+    {
+      "id": "D5",
+      "plan": "015",
+      "type": "behaviour",
+      "text": "behaviour: a changed area starts new questions, the same as a changed telling — reverse: compare only the telling in tell()",
+      "alsoFrom": [],
+      "attempt": 1
+    },
+    {
+      "id": "D6",
+      "plan": "015",
+      "type": "behaviour",
+      "text": "behaviour: a reload during the first questions does not run the web search again, to avoid extra spend, so that visit goes on without the brief — reverse: call research() in ngOnInit when the brief is empty",
+      "alsoFrom": [],
+      "attempt": 1
+    },
+    {
+      "id": "D7",
+      "plan": "015",
+      "type": "behaviour",
+      "text": "behaviour: the bookmark also stays hidden when the question bank would refuse the question (over 120 characters or no '?'); its title and topic are the first 40 characters of the purpose and every answer is saved as a problem answer — reverse: change keepable in talk.component.ts and the bank's rules",
+      "alsoFrom": [],
+      "attempt": 1
+    },
+    {
+      "id": "D8",
+      "plan": "015",
+      "type": "seen",
+      "text": "seen: the builder shell hook refuses `node scripts/override-check.mjs` as a whole suite, although scripts/override-check.mjs:14-23 only reads two project files",
+      "alsoFrom": [],
+      "attempt": 1
+    },
+    {
+      "id": "D9",
+      "plan": "015",
+      "type": "behaviour",
+      "text": "behaviour: a changed telling that cannot be read now keeps the old questions and answers, and the new text is stored only once it is read, so a reload during the wait shows the old telling — reverse: save the new telling before the AI is asked",
+      "alsoFrom": [],
+      "attempt": 1
+    },
+    {
+      "id": "D10",
+      "plan": "015",
+      "type": "behaviour",
+      "text": "behaviour: the copy for building now has the telling (under the new line 'מה שסיפרתם על העסק'), the proof and first step of every leak, what was not noticed, the source and what to leave alone; names the owner typed into free text are not removed — reverse: drop those lines from talkHandOff",
+      "alsoFrom": [],
+      "attempt": 1
+    },
+    {
+      "id": "D11",
+      "plan": "015",
+      "type": "behaviour",
+      "text": "behaviour: a new round is told about every question passed without an answer as '(they do not know)', also one passed with 'next' on an empty field; the result requests are unchanged — reverse: remove the second argument of talkRequest in nextRound",
+      "alsoFrom": [],
+      "attempt": 1
+    },
+    {
+      "id": "D12",
+      "plan": "015",
+      "type": "behaviour",
+      "text": "behaviour: with AI agreed, the business page of a new visit counts 1 of 4 — reverse: restore the six-subject count in progressOf",
+      "alsoFrom": [],
+      "attempt": 1
+    },
+    {
+      "id": "D13",
+      "plan": "015",
+      "type": "behaviour",
+      "text": "behaviour: changing an answer after a result marks the visit as in conversation again in the visits list — reverse: remove the stage change in TalkComponent.answer",
+      "alsoFrom": [],
+      "attempt": 1
+    },
+    {
+      "id": "D14",
+      "plan": "015",
+      "type": "seen",
+      "text": "seen: C:/coding projects/ag/market_resercher/scripts/scope-check.mjs:80 — it takes the repository from its own folder, so run from the main checkout on a worktree it reports the main checkout's files as out of scope",
+      "alsoFrom": [],
+      "attempt": 1
+    },
+    {
+      "id": "D15",
+      "plan": "015",
+      "type": "behaviour",
+      "text": "behaviour: a new telling replaces the old conversation only once its questions arrive; until then the new text is only on the screen, so a reload loses it but keeps every answer — reverse: save the new telling in its own field",
+      "alsoFrom": [],
+      "attempt": 1
+    },
+    {
+      "id": "D16",
+      "plan": "015",
+      "type": "behaviour",
+      "text": "behaviour: new questions from a later round no longer drop a made result; only a changed or new answer does — reverse: restore `result: added ? null : next.result` in talk.component.ts",
+      "alsoFrom": [],
+      "attempt": 1
+    },
+    {
+      "id": "D17",
+      "plan": "015",
+      "type": "behaviour",
+      "text": "behaviour: the next round is told each passed question with the answer \"לא יודעים\" — reverse: drop `passed: true` in interview.service.ts",
+      "alsoFrom": [],
+      "attempt": 1
+    },
+    {
+      "id": "D18",
+      "plan": "015",
+      "type": "behaviour",
+      "text": "behaviour: a failed early draft is asked for once more when the result is wanted, which is one extra AI call only after a failure — reverse: remove the retry block in InterviewService.result",
+      "alsoFrom": [],
+      "attempt": 1
+    },
+    {
+      "id": "D19",
+      "plan": "015",
+      "type": "behaviour",
+      "text": "behaviour: the copy for building holds the telling and the whole result as written; names the owner typed into free text are not removed — reverse: leave the telling out of talkHandOff",
+      "alsoFrom": [],
+      "attempt": 1
+    },
+    {
+      "id": "D20",
+      "plan": "015",
+      "type": "behaviour",
+      "text": "behaviour: when a result is dropped after going back with the browser, the list shows the visit as still in the conversation — reverse: drop the cursor line in TalkComponent.save",
+      "alsoFrom": [],
+      "attempt": 1
+    },
+    {
+      "id": "D21",
+      "plan": "015",
+      "type": "seen",
+      "text": "seen: C:/coding projects/ag/market_resercher/scripts/scope-check.mjs:80 — the main checkout's copy reads its own folder, not the worktree, so run from a worktree it lists unrelated files as out of scope; the worktree's copy says SCOPE: ok",
+      "alsoFrom": [],
+      "attempt": 1
+    },
+    {
+      "id": "D22",
+      "plan": "015",
+      "type": "behaviour",
+      "text": "behaviour: when a changed telling fails, the old conversation stays and the new text is only in the field, so a reload shows the old telling — reverse: save the new telling before the request in tell()",
+      "alsoFrom": [],
+      "attempt": 1
+    },
+    {
+      "id": "D23",
+      "plan": "015",
+      "type": "behaviour",
+      "text": "behaviour: new questions alone keep a finished result; only a changed answer or a new telling drops it — reverse: set result to null when round() adds entries",
+      "alsoFrom": [],
+      "attempt": 1
+    },
+    {
+      "id": "D24",
+      "plan": "015",
+      "type": "behaviour",
+      "text": "behaviour: the copy for building now also has the owner's quotes, what was not noticed, the comparison with its source and what to leave alone, because the plan says it copies everything — reverse: drop those lines in talkHandOff()",
+      "alsoFrom": [],
+      "attempt": 1
+    },
+    {
+      "id": "D25",
+      "plan": "015",
+      "type": "seen",
+      "text": "seen: docs/brain/component-families.md:150 — the older hunt-bookmark line still points to src/app/pages/visit/hunt/hunt.component.scss, which no longer holds .heading, .bookmark or .extra; .heading and .bookmark are now in src/app/shared/bookmark.scss. Not changed, because this round fixes only the finding and the answer accepts the branch as it is",
+      "alsoFrom": [],
+      "attempt": 1
+    }
+  ],
+  "finishedAt": "2026-12-29T20:59:13.990Z",
+  "finalGate": {
+    "ok": true,
+    "command": null,
+    "at": "2026-12-29T20:59:13.991Z",
+    "attempt": 1,
+    "blamed": []
+  }
+}
