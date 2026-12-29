@@ -16,7 +16,7 @@ strong {
   overflow-wrap: anywhere;
 }
 
-.who {
+[data-who] {
   display: grid;
 }
 
@@ -41,7 +41,7 @@ strong {
   }
 }
 
-.note {
+[data-note] {
   color: var(--color-mute);
   font-size: var(--fs-s);
   font-weight: 400;

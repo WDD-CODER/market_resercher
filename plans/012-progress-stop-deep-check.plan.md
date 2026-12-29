@@ -67,7 +67,11 @@ A file outside the scope: STOP, name the file, the change and why, offer `approv
 - An old visit that stopped in the old deep check opens on the steps with nothing lost
 
 ## Reuse Check
-- none — the existing visit header gets a bar in place of the five dots — uses: .c-button
+- visit-bar — family: visit-header — rung: 3 — why: the header gets a bar of the current part in place of the five dots, and the button that stops — uses: .c-button
+- split-steps — family: split-steps — rung: 4 — why: the told case becomes steps; nothing on the server does that — uses: none (server only)
+- probe-problem — family: probe-problem — rung: 4 — why: two questions about one problem, another shape than the ten — uses: none (server only)
+- early-finding — family: visit-pages — rung: 3 — why: the preliminary finding is a new page inside the visit shell — uses: .c-button, --color-bg
+- card — family: screen-styles — rung: 3 — why: moved out of the finding page so that the preliminary finding uses it too — uses: --color-bg
 
 ## Adopt Check
 - none — why: no new package

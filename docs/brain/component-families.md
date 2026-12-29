@@ -81,6 +81,7 @@ One heading per family, then bullet fields:
 - selector: app-visit-header
 - when: the top of every stage of a visit; it shows the bar of the current part (`progressOf`) and offers to stop
 - files: src/app/shared/visit-header/visit-header.component.ts
+- also: visit-bar, the bar of the current part and the button that stops: src/app/shared/visit-header/visit-header.component.ts
 - also: part-count (.count .track), "N of M" with a bar of the current part: src/app/shared/visit-header/visit-header.component.scss
 
 ### number-stepper — Tapping a count without the keyboard
@@ -153,6 +154,7 @@ One heading per family, then bullet fields:
 - when: the bottom buttons of a screen, its progress dots and a labelled field, shared by two or more screens
 - classes: .nav, .dots, .done, .row, .ask
 - files: src/app/shared/screen.scss, src/app/shared/progress-dots.scss, src/app/shared/field.scss
+- also: card (article h2), a white card with a quiet heading (finding, preliminary finding): src/app/shared/card.scss
 - also: .mute, the quiet word beside the text (finding, report): src/app/shared/screen.scss
 - also: error (.error), the warning line of sign-in and settings; add to a component's `styleUrls`: src/app/shared/error.scss
 - also: .row, one choice of a list across the whole width (settings, privacy): src/app/shared/screen.scss

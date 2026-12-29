@@ -67,7 +67,12 @@ function toNumber(raw: string): number | null {
   changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [AiWaitComponent, AnswerTilesComponent, ConfirmDialogComponent, TranslatePipe],
   templateUrl: './dig.component.html',
-  styleUrls: ['../../../shared/field.scss', '../../../shared/screen.scss', './dig.component.scss'],
+  styleUrls: [
+    '../../../shared/field.scss',
+    '../../../shared/question.scss',
+    '../../../shared/screen.scss',
+    './dig.component.scss',
+  ],
   host: { class: 'quiet' },
 })
 export class DigComponent {

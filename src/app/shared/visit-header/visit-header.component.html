@@ -1,4 +1,4 @@
-<span class="who">
+<span data-who>
   <strong>{{ name() }}</strong>
   <span class="saved" role="status">{{ saveText() | t }}</span>
 </span>
@@ -14,7 +14,7 @@
         <span [style.inline-size.%]="(part.now / part.total) * 100"></span>
       </span>
       @if (note()) {
-        <span class="note">{{ note() }}</span>
+        <span data-note>{{ note() }}</span>
       }
     }
   </span>

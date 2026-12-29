@@ -25,25 +25,6 @@ h1 {
   padding-inline: var(--space-m);
 }
 
-article {
-  display: grid;
-  justify-items: start;
-  align-content: start;
-  gap: var(--space-xs);
-
-  background: var(--color-bg);
-  font-variant-numeric: tabular-nums;
-
-  padding: var(--space-l);
-  border-radius: var(--radius-l);
-}
-
-h2 {
-  color: var(--color-mute);
-  font-size: var(--fs-m);
-  font-weight: var(--fw-medium);
-}
-
 strong {
   font-size: var(--fs-xl);
   font-weight: var(--fw-bold);

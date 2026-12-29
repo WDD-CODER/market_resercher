@@ -29,7 +29,11 @@ import { AiWaitComponent } from '../ai-wait/ai-wait.component'
   changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [AiWaitComponent, CalculationTableComponent, ProcessPathComponent, TranslatePipe],
   templateUrl: './finding.component.html',
-  styleUrls: ['../../../shared/screen.scss', './finding.component.scss'],
+  styleUrls: [
+    '../../../shared/card.scss',
+    '../../../shared/screen.scss',
+    './finding.component.scss',
+  ],
 })
 export class FindingComponent implements OnInit {
   private readonly visits = inject(VisitService)

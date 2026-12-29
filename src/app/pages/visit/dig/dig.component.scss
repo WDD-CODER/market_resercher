@@ -1,23 +1,6 @@
-/* One screen of the deep check in the middle of the page. Elements and attributes only. */
-:host {
-  display: flex;
-  flex: 1;
-  flex-direction: column;
-}
-
-section {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  justify-items: center;
-  gap: var(--space-m);
-
-  text-align: center;
-
-  padding-block-end: var(--space-l);
-  padding-inline: var(--space-m);
-}
-
-p {
+/* The one-question screen of `question.scss` with the parts of the deep check. Elements and attributes only. */
+p,
+li[data-head] {
   color: var(--color-mute);
 }
 
@@ -69,11 +52,6 @@ li button {
   overflow-wrap: anywhere;
 
   padding-inline: var(--space-s);
-}
-
-li[data-head] {
-  color: var(--color-mute);
-  font-size: var(--fs-s);
 }
 
 [data-choices] {

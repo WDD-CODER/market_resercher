@@ -1,7 +1,7 @@
 @if (waiting()) {
   <app-ai-wait text="ai.preparingFinding" skipText="ai.skipContinue" (skip)="skip()" />
 } @else {
-  <section>
+  <section class="ask">
     @if (visit().early; as early) {
       <strong>{{ 'early.tag' | t }}</strong>
       <h1>{{ early.headline }}</h1>

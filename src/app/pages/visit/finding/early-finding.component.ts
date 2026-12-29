@@ -20,7 +20,12 @@ import { AiWaitComponent } from '../ai-wait/ai-wait.component'
   changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [AiWaitComponent, TranslatePipe],
   templateUrl: './early-finding.component.html',
-  styleUrls: ['../../../shared/screen.scss', './early-finding.component.scss'],
+  styleUrls: [
+    '../../../shared/card.scss',
+    '../../../shared/question.scss',
+    '../../../shared/screen.scss',
+    './early-finding.component.scss',
+  ],
 })
 export class EarlyFindingComponent implements OnInit {
   private readonly visits = inject(VisitService)
