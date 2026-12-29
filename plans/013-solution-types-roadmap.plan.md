@@ -68,6 +68,8 @@ A file outside the scope: STOP, name the file, the change and why, offer `approv
 
 ## Reuse Check
 - none — extends the finding, tasks, report and hand-off that exist — uses: .c-button, .c-band, .c-tile
+- .tag — family: screen-styles — rung: 3 — why: the label of a kind of solution, on the finding and the task cards — uses: --color-soft, --color-done, --color-sky
+- report-stages (.stages .stage) — family: visit-pages — rung: 3 — why: the three stages of the ninety day plan inside the report — uses: --color-soft, --space-s
 
 ## Adopt Check
 - none — why: no new package
