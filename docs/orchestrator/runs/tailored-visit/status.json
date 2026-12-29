@@ -1,0 +1,4129 @@
+{
+  "run": "tailored-visit",
+  "branch": "orch/tailored-visit",
+  "base": "main",
+  "startedAt": "2026-12-29T08:22:50.351Z",
+  "mainShaAtStart": "e7dad482ecb013818712740c9198ac26f9f596b2",
+  "plans": {
+    "010": {
+      "nnn": "010",
+      "title": "Know the business first, then ask tailored questions that end",
+      "branch": "feat/010-know-the-business",
+      "state": "merged",
+      "round": 1,
+      "tier": "build",
+      "models": {
+        "builder": {
+          "model": "sonnet",
+          "tier": "build",
+          "at": "2026-12-29T08:24:03.321Z"
+        },
+        "tester": {
+          "model": "sonnet",
+          "at": "2026-12-29T08:40:42.471Z"
+        },
+        "builder fix": {
+          "model": "sonnet",
+          "tier": "build",
+          "at": "2026-12-29T09:06:46.366Z"
+        }
+      },
+      "humanItems": [
+        "With a real key, two different businesses: the extra questions ask about something truly missing, and the summary is right"
+      ],
+      "history": [
+        {
+          "at": "2026-12-29T08:24:03.133Z",
+          "state": "building",
+          "round": 0
+        },
+        {
+          "at": "2026-12-29T08:24:03.322Z",
+          "state": "building",
+          "round": 0
+        },
+        {
+          "at": "2026-12-29T08:39:33.662Z",
+          "state": "gate",
+          "round": 0
+        },
+        {
+          "at": "2026-12-29T08:39:33.946Z",
+          "state": "gate",
+          "round": 0
+        },
+        {
+          "at": "2026-12-29T08:40:02.488Z",
+          "state": "checking",
+          "round": 0
+        },
+        {
+          "at": "2026-12-29T08:40:42.472Z",
+          "state": "checking",
+          "round": 0
+        },
+        {
+          "at": "2026-12-29T08:57:40.955Z",
+          "state": "checking",
+          "round": 0
+        },
+        {
+          "at": "2026-12-29T08:57:41.123Z",
+          "state": "fixing",
+          "round": 1
+        },
+        {
+          "at": "2026-12-29T08:57:41.349Z",
+          "state": "fixing",
+          "round": 1
+        },
+        {
+          "at": "2026-12-29T09:06:35.386Z",
+          "state": "gate",
+          "round": 1
+        },
+        {
+          "at": "2026-12-29T09:06:45.659Z",
+          "state": "gate",
+          "round": 1
+        },
+        {
+          "at": "2026-12-29T09:06:46.076Z",
+          "state": "fixing",
+          "round": 1
+        },
+        {
+          "at": "2026-12-29T09:06:46.368Z",
+          "state": "fixing",
+          "round": 1
+        },
+        {
+          "at": "2026-12-29T09:08:54.482Z",
+          "state": "gate",
+          "round": 1
+        },
+        {
+          "at": "2026-12-29T09:09:50.535Z",
+          "state": "checking",
+          "round": 1
+        },
+        {
+          "at": "2026-12-29T09:14:16.943Z",
+          "state": "merging",
+          "round": 1
+        },
+        {
+          "at": "2026-12-29T09:14:24.851Z",
+          "state": "merged",
+          "round": 1
+        }
+      ],
+      "tiers": [
+        "build"
+      ],
+      "freeDiskGb": 9.7,
+      "sha": "226a394e7ee863425fb06ba5e0532b119b03177d",
+      "calls": [
+        {
+          "stage": "builder",
+          "model": "sonnet",
+          "seconds": 928,
+          "tokens": {
+            "input": 13870890,
+            "output": 106968
+          },
+          "exit": 0
+        },
+        {
+          "stage": "tester",
+          "model": "sonnet",
+          "seconds": 772.8,
+          "tokens": {
+            "input": 4350757,
+            "output": 73219
+          },
+          "exit": 0
+        },
+        {
+          "stage": "builder fix",
+          "model": "sonnet",
+          "seconds": 529.7,
+          "tokens": {
+            "input": 3243470,
+            "output": 38465
+          },
+          "exit": 0
+        },
+        {
+          "stage": "builder fix",
+          "model": "sonnet",
+          "seconds": 125.1,
+          "tokens": {
+            "input": 467451,
+            "output": 5587
+          },
+          "exit": 0
+        }
+      ],
+      "uiCards": [
+        {
+          "card": "With the AI off, finish the six subjects: the screen \"כך הבנו את העסק שלכם. נכון?\" shows the owner's own words",
+          "status": "unchecked",
+          "via": "none",
+          "page": "",
+          "screenshots": [],
+          "round": 0
+        }
+      ],
+      "lastFailure": {
+        "fp": "tester: later-calls-cut,review-white-on-white",
+        "tree": "84fd47092350687dbfcea48389cdf8aabfb39b76",
+        "at": "2026-12-29T08:57:40.953Z"
+      },
+      "failureLedger": [
+        {
+          "fp": "tester: later-calls-cut,review-white-on-white",
+          "tree": "84fd47092350687dbfcea48389cdf8aabfb39b76",
+          "at": "2026-12-29T08:57:40.953Z"
+        }
+      ],
+      "roundCauses": [
+        "round 1: tester: When a subject's card is longer than 300 characters, the AI that writes the questions and the finding never sees the rest, including the extra-question answer and your corrections at the end.; On your review page the three text boxes, the back button and the unchosen scor",
+        "round 2: gate: node \"C:/coding projects/AG/market_resercher/scripts/kit-checks.mjs\" --base origin/orch/tailored-visit --plan plans/010-know-the-business.plan.md"
+      ],
+      "checkedHead": "d452f26656a3a1479c1deb91d51f42b845e981c8"
+    },
+    "011": {
+      "nnn": "011",
+      "title": "Ten tailored questions, two more when needed, and a question bank",
+      "branch": "feat/011-tailored-questions-bank",
+      "state": "merged",
+      "round": 1,
+      "tier": "build",
+      "models": {
+        "builder": {
+          "model": "sonnet",
+          "tier": "build",
+          "at": "2026-12-29T09:16:09.425Z"
+        },
+        "tester": {
+          "model": "sonnet",
+          "at": "2026-12-29T09:41:03.162Z"
+        },
+        "builder fix": {
+          "model": "sonnet",
+          "tier": "build",
+          "at": "2026-12-29T09:50:40.896Z"
+        }
+      },
+      "humanItems": [
+        "With a real key, two different businesses: at least eight of the ten questions would make no sense for the other one",
+        "Save a question, then start a visit for a near kind of business and one for a far kind: it may come back in the first, never in the second"
+      ],
+      "history": [
+        {
+          "at": "2026-12-29T09:16:09.156Z",
+          "state": "building",
+          "round": 0
+        },
+        {
+          "at": "2026-12-29T09:16:09.428Z",
+          "state": "building",
+          "round": 0
+        },
+        {
+          "at": "2026-12-29T09:38:57.773Z",
+          "state": "gate",
+          "round": 0
+        },
+        {
+          "at": "2026-12-29T09:39:53.435Z",
+          "state": "checking",
+          "round": 0
+        },
+        {
+          "at": "2026-12-29T09:41:03.164Z",
+          "state": "checking",
+          "round": 0
+        },
+        {
+          "at": "2026-12-29T09:50:40.117Z",
+          "state": "checking",
+          "round": 0
+        },
+        {
+          "at": "2026-12-29T09:50:40.438Z",
+          "state": "fixing",
+          "round": 1
+        },
+        {
+          "at": "2026-12-29T09:50:40.898Z",
+          "state": "fixing",
+          "round": 1
+        },
+        {
+          "at": "2026-12-29T09:55:54.220Z",
+          "state": "gate",
+          "round": 1
+        },
+        {
+          "at": "2026-12-29T09:56:40.150Z",
+          "state": "checking",
+          "round": 1
+        },
+        {
+          "at": "2026-12-29T09:58:32.950Z",
+          "state": "merging",
+          "round": 1
+        },
+        {
+          "at": "2026-12-29T09:58:41.196Z",
+          "state": "merged",
+          "round": 1
+        }
+      ],
+      "tiers": [
+        "build"
+      ],
+      "freeDiskGb": 9.5,
+      "sha": "9eca348e213481c3bf684644d0bff14c4bdf40da",
+      "calls": [
+        {
+          "stage": "builder",
+          "model": "sonnet",
+          "seconds": 1364.9,
+          "tokens": {
+            "input": 9876910,
+            "output": 105277
+          },
+          "exit": 0
+        },
+        {
+          "stage": "tester",
+          "model": "sonnet",
+          "seconds": 496.6,
+          "tokens": {
+            "input": 3113975,
+            "output": 53647
+          },
+          "exit": 0
+        },
+        {
+          "stage": "builder fix",
+          "model": "sonnet",
+          "seconds": 310.1,
+          "tokens": {
+            "input": 901975,
+            "output": 16127
+          },
+          "exit": 0
+        }
+      ],
+      "lastFailure": {
+        "fp": "tester: times-used-counts-calls",
+        "tree": "23eb62d632975a45a064d8757095485b902a4483",
+        "at": "2026-12-29T09:50:40.114Z"
+      },
+      "failureLedger": [
+        {
+          "fp": "tester: times-used-counts-calls",
+          "tree": "23eb62d632975a45a064d8757095485b902a4483",
+          "at": "2026-12-29T09:50:40.114Z"
+        }
+      ],
+      "roundCauses": [
+        "round 1: tester: The question bank overstates how many visits used a saved question: correcting the summary, reloading it, or starting without waiting each adds a count."
+      ],
+      "checkedHead": "35d9d458d896ace0522ecb5c1ed4078e66e3ce29"
+    },
+    "012": {
+      "nnn": "012",
+      "title": "True progress, stop at any time, and a deep check in six screens",
+      "branch": "feat/012-progress-stop-deep-check",
+      "state": "merged",
+      "round": 1,
+      "tier": "build",
+      "models": {
+        "builder": {
+          "model": "sonnet",
+          "tier": "build",
+          "at": "2026-12-29T10:00:34.597Z"
+        },
+        "tester": {
+          "model": "sonnet",
+          "at": "2026-12-29T10:25:32.816Z"
+        },
+        "builder fix": {
+          "model": "sonnet",
+          "tier": "build",
+          "at": "2026-12-29T10:44:45.330Z"
+        }
+      },
+      "humanItems": [
+        "A whole visit of one problem on the tablet feels like it moves toward an end"
+      ],
+      "history": [
+        {
+          "at": "2026-12-29T10:00:34.316Z",
+          "state": "building",
+          "round": 0
+        },
+        {
+          "at": "2026-12-29T10:00:34.600Z",
+          "state": "building",
+          "round": 0
+        },
+        {
+          "at": "2026-12-29T10:23:43.879Z",
+          "state": "gate",
+          "round": 0
+        },
+        {
+          "at": "2026-12-29T10:24:37.083Z",
+          "state": "checking",
+          "round": 0
+        },
+        {
+          "at": "2026-12-29T10:25:32.818Z",
+          "state": "checking",
+          "round": 0
+        },
+        {
+          "at": "2026-12-29T10:44:44.823Z",
+          "state": "checking",
+          "round": 0
+        },
+        {
+          "at": "2026-12-29T10:44:45.032Z",
+          "state": "fixing",
+          "round": 1
+        },
+        {
+          "at": "2026-12-29T10:44:45.332Z",
+          "state": "fixing",
+          "round": 1
+        },
+        {
+          "at": "2026-12-29T10:55:40.973Z",
+          "state": "gate",
+          "round": 1
+        },
+        {
+          "at": "2026-12-29T10:56:55.674Z",
+          "state": "checking",
+          "round": 1
+        },
+        {
+          "at": "2026-12-29T11:02:42.931Z",
+          "state": "merging",
+          "round": 1
+        },
+        {
+          "at": "2026-12-29T11:02:51.272Z",
+          "state": "merged",
+          "round": 1
+        }
+      ],
+      "tiers": [
+        "build"
+      ],
+      "freeDiskGb": 6.8,
+      "sha": "06b4cfc7a989836f8c39b1c9c90629d7b7c6c478",
+      "calls": [
+        {
+          "stage": "builder",
+          "model": "sonnet",
+          "seconds": 1386.4,
+          "tokens": {
+            "input": 10375121,
+            "output": 115225
+          },
+          "exit": 0
+        },
+        {
+          "stage": "tester",
+          "model": "sonnet",
+          "seconds": 912.1,
+          "tokens": {
+            "input": 6548714,
+            "output": 77210
+          },
+          "exit": 0
+        },
+        {
+          "stage": "builder fix",
+          "model": "sonnet",
+          "seconds": 651.9,
+          "tokens": {
+            "input": 2268313,
+            "output": 39399
+          },
+          "exit": 0
+        }
+      ],
+      "lastFailure": {
+        "fp": "tester: handoff-drops-answers,no-ai-zero-savings,stop-deep-no-return,stop-hides-finding,stop-overwrites-edit",
+        "tree": "d9ab7bf091affc5e63eafc5ec4e2a107a155ec3a",
+        "at": "2026-12-29T10:44:44.821Z"
+      },
+      "failureLedger": [
+        {
+          "fp": "tester: handoff-drops-answers,no-ai-zero-savings,stop-deep-no-return,stop-hides-finding,stop-overwrites-edit",
+          "tree": "d9ab7bf091affc5e63eafc5ec4e2a107a155ec3a",
+          "at": "2026-12-29T10:44:44.821Z"
+        }
+      ],
+      "roundCauses": [
+        "round 1: tester: After one finished deep check, pressing 'finish now' while starting the next one hides the finding and shows a preliminary one with no steps, hours or money.; Wording Dan edited in the finding is replaced by the fixed template when a second deep check is stopped on or aft"
+      ],
+      "checkedHead": "7fd554dcafe08d66ffcf5f7afaece984f90a61d9"
+    },
+    "013": {
+      "nnn": "013",
+      "title": "What to build for each task, a ninety day plan, and careful numbers",
+      "branch": "feat/013-solution-types-roadmap",
+      "state": "merged",
+      "round": 2,
+      "tier": "build",
+      "models": {
+        "builder fix": {
+          "model": "sonnet",
+          "tier": "build",
+          "at": "2026-12-29T13:34:50.875Z"
+        }
+      },
+      "humanItems": [
+        "The report of a real visit is one Dan would send without editing"
+      ],
+      "history": [
+        {
+          "at": "2026-12-29T11:04:51.536Z",
+          "state": "building",
+          "round": 0
+        },
+        {
+          "at": "2026-12-29T11:04:51.832Z",
+          "state": "building",
+          "round": 0
+        },
+        {
+          "at": "2026-12-29T11:29:14.997Z",
+          "state": "gate",
+          "round": 0
+        },
+        {
+          "at": "2026-12-29T11:30:14.516Z",
+          "state": "checking",
+          "round": 0
+        },
+        {
+          "at": "2026-12-29T11:31:22.042Z",
+          "state": "checking",
+          "round": 0
+        },
+        {
+          "at": "2026-12-29T11:44:17.355Z",
+          "state": "checking",
+          "round": 0
+        },
+        {
+          "at": "2026-12-29T11:44:17.643Z",
+          "state": "fixing",
+          "round": 1
+        },
+        {
+          "at": "2026-12-29T11:44:18.035Z",
+          "state": "fixing",
+          "round": 1
+        },
+        {
+          "at": "2026-12-29T12:17:50.979Z",
+          "state": "gate",
+          "round": 1
+        },
+        {
+          "at": "2026-12-29T12:19:05.304Z",
+          "state": "checking",
+          "round": 1
+        },
+        {
+          "at": "2026-12-29T12:21:32.118Z",
+          "state": "merging",
+          "round": 1
+        },
+        {
+          "at": "2026-12-29T12:21:42.336Z",
+          "state": "merged",
+          "round": 1
+        },
+        {
+          "at": "2026-12-29T13:34:50.172Z",
+          "state": "fixing",
+          "round": 2
+        },
+        {
+          "at": "2026-12-29T13:34:50.879Z",
+          "state": "fixing",
+          "round": 2
+        },
+        {
+          "at": "2026-12-29T13:43:38.852Z",
+          "state": "gate",
+          "round": 2
+        },
+        {
+          "at": "2026-12-29T13:44:57.896Z",
+          "state": "checking",
+          "round": 2
+        },
+        {
+          "at": "2026-12-29T13:44:59.579Z",
+          "state": "merging",
+          "round": 2
+        },
+        {
+          "at": "2026-12-29T13:45:06.738Z",
+          "state": "merged",
+          "round": 2
+        }
+      ],
+      "earlier": [
+        {
+          "nnn": "013",
+          "title": "What to build for each task, a ninety day plan, and careful numbers",
+          "branch": "feat/013-solution-types-roadmap",
+          "state": "merged",
+          "round": 1,
+          "tier": "build",
+          "models": {
+            "builder": {
+              "model": "sonnet",
+              "tier": "build",
+              "at": "2026-12-29T11:04:51.830Z"
+            },
+            "tester": {
+              "model": "sonnet",
+              "at": "2026-12-29T11:31:22.040Z"
+            },
+            "builder fix": {
+              "model": "sonnet",
+              "tier": "build",
+              "at": "2026-12-29T11:44:18.032Z"
+            }
+          },
+          "tiers": [
+            "build"
+          ],
+          "freeDiskGb": 13.7,
+          "sha": "6f2aedab0dc6d38d5aaf57b2510ee75de03b7dd8",
+          "calls": [
+            {
+              "stage": "builder",
+              "model": "sonnet",
+              "seconds": 1459.9,
+              "tokens": {
+                "input": 5447246,
+                "output": 61184
+              },
+              "exit": 0
+            },
+            {
+              "stage": "tester",
+              "model": "sonnet",
+              "seconds": 668,
+              "tokens": {
+                "input": 4252306,
+                "output": 55759
+              },
+              "exit": 0
+            },
+            {
+              "stage": "builder fix",
+              "model": "sonnet",
+              "seconds": 2010.3,
+              "tokens": {
+                "input": 589078,
+                "output": 3008
+              },
+              "exit": 0
+            }
+          ],
+          "lastFailure": {
+            "fp": "tester: approval-delivery,old-report-stale,sensitive-line",
+            "tree": "dc56a51f5141b60ab6e3d3edbc9283e99f162db1",
+            "at": "2026-12-29T11:44:17.352Z"
+          },
+          "failureLedger": [
+            {
+              "fp": "tester: approval-delivery,old-report-stale,sensitive-line",
+              "tree": "dc56a51f5141b60ab6e3d3edbc9283e99f162db1",
+              "at": "2026-12-29T11:44:17.352Z"
+            }
+          ],
+          "roundCauses": [
+            "round 1: tester: A message to a customer about a delivery ('תיאום מועד אספקה') loses 'ואתם מאשרים', because the word for delivery contains the letters of the word for supplier.; The report can say no sensitive data was mentioned when the owner said there is some, and say there is some whe"
+          ],
+          "checkedHead": "086ef27f440b01aabda6947c4252b6a4363f0c64"
+        }
+      ],
+      "tiers": [
+        "build"
+      ],
+      "freeDiskGb": 11.1,
+      "sha": "93ec11c99f3aa3a08767c329060db1f770e4842a",
+      "calls": [
+        {
+          "stage": "builder fix",
+          "model": "sonnet",
+          "seconds": 522.9,
+          "tokens": {
+            "input": 840181,
+            "output": 11764
+          },
+          "exit": 0
+        }
+      ],
+      "checkedHead": "aa52247eda003661535a1dab5b1009f8b01d7137"
+    },
+    "014": {
+      "nnn": "014",
+      "title": "Help on every screen and a short first-time guide",
+      "branch": "feat/014-help-and-guide",
+      "state": "merged",
+      "round": 1,
+      "tier": "build",
+      "models": {
+        "builder fix": {
+          "model": "sonnet",
+          "tier": "build",
+          "at": "2026-12-29T14:09:23.643Z"
+        }
+      },
+      "humanItems": [
+        "Someone who never saw the app gets from the first screen to a finding without asking Dan what to do"
+      ],
+      "history": [
+        {
+          "at": "2026-12-29T12:23:28.920Z",
+          "state": "building",
+          "round": 0
+        },
+        {
+          "at": "2026-12-29T12:23:29.425Z",
+          "state": "building",
+          "round": 0
+        },
+        {
+          "at": "2026-12-29T12:44:48.104Z",
+          "state": "gate",
+          "round": 0
+        },
+        {
+          "at": "2026-12-29T12:46:41.461Z",
+          "state": "checking",
+          "round": 0
+        },
+        {
+          "at": "2026-12-29T12:46:44.673Z",
+          "state": "merging",
+          "round": 0
+        },
+        {
+          "at": "2026-12-29T12:46:55.810Z",
+          "state": "merged",
+          "round": 0
+        },
+        {
+          "at": "2026-12-29T14:09:23.332Z",
+          "state": "fixing",
+          "round": 1
+        },
+        {
+          "at": "2026-12-29T14:09:23.645Z",
+          "state": "fixing",
+          "round": 1
+        },
+        {
+          "at": "2026-12-29T14:23:04.590Z",
+          "state": "gate",
+          "round": 1
+        },
+        {
+          "at": "2026-12-29T14:24:06.092Z",
+          "state": "checking",
+          "round": 1
+        },
+        {
+          "at": "2026-12-29T14:24:08.460Z",
+          "state": "merging",
+          "round": 1
+        },
+        {
+          "at": "2026-12-29T14:24:16.912Z",
+          "state": "merged",
+          "round": 1
+        }
+      ],
+      "earlier": [
+        {
+          "nnn": "014",
+          "title": "Help on every screen and a short first-time guide",
+          "branch": "feat/014-help-and-guide",
+          "state": "merged",
+          "round": 0,
+          "tier": "build",
+          "models": {
+            "builder": {
+              "model": "sonnet",
+              "tier": "build",
+              "at": "2026-12-29T12:23:29.423Z"
+            }
+          },
+          "tiers": [
+            "build"
+          ],
+          "freeDiskGb": 11.8,
+          "sha": "e3c91e78794ab77dc66b11484711f8f8a2ab7085",
+          "calls": [
+            {
+              "stage": "builder",
+              "model": "sonnet",
+              "seconds": 1271.7,
+              "tokens": {
+                "input": 6036091,
+                "output": 74932
+              },
+              "exit": 0
+            }
+          ],
+          "checkedHead": "169fe9d75ac0a7083a7488f08a2bfa10486daf91"
+        }
+      ],
+      "tiers": [
+        "build"
+      ],
+      "freeDiskGb": 10.4,
+      "sha": "6d8085d19e8ef6c659f035014b6dce761e200589",
+      "calls": [
+        {
+          "stage": "builder fix",
+          "model": "sonnet",
+          "seconds": 817.4,
+          "tokens": {
+            "input": 2486240,
+            "output": 27198
+          },
+          "exit": 0
+        }
+      ],
+      "checkedHead": "2047531388bfe511b160e723a931e6f043b71d33"
+    }
+  },
+  "notes": [
+    {
+      "at": "2026-12-29T08:24:03.005Z",
+      "plan": "010",
+      "text": "the folder market_resercher-orch-tailored-visit-010 was installed (root, scripts, server)"
+    },
+    {
+      "at": "2026-12-29T08:39:31.471Z",
+      "plan": "010",
+      "text": "builder left undone (round 0): [ui] New visit, answer subject 1: written, not run; [ui] With the AI off, finish the six subjects: written, not run; [human] A real key with two different businesses: not for the builder; The older e2e tests were updated for the new start and not run"
+    },
+    {
+      "at": "2026-12-29T08:39:33.821Z",
+      "plan": "010",
+      "text": "[ui] With the AI off, finish the six subjects: the screen \"כך הבנו את העסק שלכם. נכון?\" shows the owner's own words: written, not run — checked by the run's [ui] step / the Human"
+    },
+    {
+      "at": "2026-12-29T08:39:34.156Z",
+      "plan": "010",
+      "text": "GATE: whole suites — left to the final gate (5 plans in this run)"
+    },
+    {
+      "at": "2026-12-29T08:39:34.285Z",
+      "plan": "010",
+      "text": "GATE: the plan's own Done-when names the whole suite pnpm run test — its run in the final gate is that item's evidence"
+    },
+    {
+      "at": "2026-12-29T08:40:03.773Z",
+      "plan": "010",
+      "text": "tested before its merge: plan 011 builds on it"
+    },
+    {
+      "at": "2026-12-29T08:40:42.350Z",
+      "plan": "010",
+      "text": "the folder market_resercher-orch-test-tailored-visit-010 was installed (root, scripts, server)"
+    },
+    {
+      "at": "2026-12-29T08:57:40.434Z",
+      "plan": "010",
+      "text": "the tester tried 24 thing(s): 2 fault(s) proved"
+    },
+    {
+      "at": "2026-12-29T09:06:31.479Z",
+      "plan": "010",
+      "text": "builder left undone (round 1): [ui] subject 1 then the header shows 2 of 6: written, not run; [ui] with the AI off the summary shows the owner's words: written, not run; the new e2e test for drawings on an upright tablet: written, not run (the drawing-behind-label script covers it and prints OK)"
+    },
+    {
+      "at": "2026-12-29T09:06:35.803Z",
+      "plan": "010",
+      "text": "GATE: whole suites — left to the final gate (5 plans in this run)"
+    },
+    {
+      "at": "2026-12-29T09:06:35.973Z",
+      "plan": "010",
+      "text": "GATE: the plan's own Done-when names the whole suite pnpm run test — its run in the final gate is that item's evidence"
+    },
+    {
+      "at": "2026-12-29T09:06:44.980Z",
+      "plan": "010",
+      "text": "GATE: not run — node \"C:/coding projects/AG/market_resercher/scripts/kit-checks.mjs\" --base origin/orch/tailored-visit --plan plans/010-know-the-business.plan.md failed first; runs after the fix: pnpm run build"
+    },
+    {
+      "at": "2026-12-29T09:06:45.197Z",
+      "plan": "010",
+      "text": "GATE: not run — node \"C:/coding projects/AG/market_resercher/scripts/kit-checks.mjs\" --base origin/orch/tailored-visit --plan plans/010-know-the-business.plan.md failed first; runs after the fix: pnpm run lint"
+    },
+    {
+      "at": "2026-12-29T09:06:45.426Z",
+      "plan": "010",
+      "text": "GATE: not run — node \"C:/coding projects/AG/market_resercher/scripts/kit-checks.mjs\" --base origin/orch/tailored-visit --plan plans/010-know-the-business.plan.md failed first; runs after the fix: pnpm run test:server"
+    },
+    {
+      "at": "2026-12-29T09:06:45.869Z",
+      "plan": "010",
+      "text": "node \"C:/coding projects/AG/market_resercher/scripts/kit-checks.mjs\" --base origin/orch/tailored-visit --plan plans/010-know-the-business.plan.md failed before the slow checks: back to the builder (a bounce, not counted in maxFixRounds); the next gate runs every check"
+    },
+    {
+      "at": "2026-12-29T09:08:51.689Z",
+      "plan": "010",
+      "text": "builder left undone (round 1): 010-1 header counts the second subject: written, not run; 010-2 summary shows the owner's own words with the AI off: written, not run"
+    },
+    {
+      "at": "2026-12-29T09:08:54.848Z",
+      "plan": "010",
+      "text": "GATE: whole suites — left to the final gate (5 plans in this run)"
+    },
+    {
+      "at": "2026-12-29T09:08:55.044Z",
+      "plan": "010",
+      "text": "GATE: the plan's own Done-when names the whole suite pnpm run test — its run in the final gate is that item's evidence"
+    },
+    {
+      "at": "2026-12-29T09:10:52.149Z",
+      "plan": "010",
+      "text": "the folder market_resercher-orch-test-tailored-visit-010 was installed (root, scripts, server)"
+    },
+    {
+      "at": "2026-12-29T09:14:16.227Z",
+      "plan": "010",
+      "text": "the tester's 2 fault script(s) run again: 2 fixed"
+    },
+    {
+      "at": "2026-12-29T09:14:24.712Z",
+      "plan": "010",
+      "text": "merge check: skipped — clean merge"
+    },
+    {
+      "at": "2026-12-29T09:14:25.335Z",
+      "plan": "010",
+      "text": "decided without the Human: test changed — fewer checks?: e2e/dig.spec.ts: 11 → 10 checks"
+    },
+    {
+      "at": "2026-12-29T09:14:25.851Z",
+      "plan": "010",
+      "text": "decided without the Human: test changed — fewer checks?: e2e/finding.spec.ts: 7 → 6 checks"
+    },
+    {
+      "at": "2026-12-29T09:14:26.377Z",
+      "plan": "010",
+      "text": "decided without the Human: test changed — fewer checks?: e2e/offline.spec.ts: 9 → 8 checks"
+    },
+    {
+      "at": "2026-12-29T09:14:27.013Z",
+      "plan": "010",
+      "text": "decided without the Human: test changed — fewer checks?: e2e/start.spec.ts: 6 → 5 checks"
+    },
+    {
+      "at": "2026-12-29T09:14:27.941Z",
+      "plan": "010",
+      "text": "decided without the Human: design: [design:backdrop] new family backdrop (nearest family: none) — picture: (no picture: no catalog page set)"
+    },
+    {
+      "at": "2026-12-29T09:14:28.573Z",
+      "plan": "010",
+      "text": "decided without the Human: design: [design:know-business] new family know-business (nearest family: visit-header) — picture: (no picture: no catalog page set)"
+    },
+    {
+      "at": "2026-12-29T09:14:29.068Z",
+      "plan": "010",
+      "text": "decided without the Human: design: new engine class .c-tile (nearest family: none) — picture: (no picture: no catalog page set)"
+    },
+    {
+      "at": "2026-12-29T09:14:29.581Z",
+      "plan": "010",
+      "text": "decided without the Human: design: new engine class .c-button (nearest family: none) — picture: (no picture: no catalog page set)"
+    },
+    {
+      "at": "2026-12-29T09:14:30.051Z",
+      "plan": "010",
+      "text": "decided without the Human: design: new engine class .c-round-button (nearest family: none) — picture: (no picture: no catalog page set)"
+    },
+    {
+      "at": "2026-12-29T09:14:30.442Z",
+      "plan": "010",
+      "text": "decided without the Human: design: new token --color-page (nearest family: none) — picture: (no picture: no catalog page set)"
+    },
+    {
+      "at": "2026-12-29T09:14:30.802Z",
+      "plan": "010",
+      "text": "decided without the Human: design: new token --color-outline (nearest family: none) — picture: (no picture: no catalog page set)"
+    },
+    {
+      "at": "2026-12-29T09:14:31.109Z",
+      "plan": "010",
+      "text": "decided without the Human: design: new token --color-sky (nearest family: none) — picture: (no picture: no catalog page set)"
+    },
+    {
+      "at": "2026-12-29T09:14:31.471Z",
+      "plan": "010",
+      "text": "decided without the Human: design: [no-mockup] src/app/pages/visit/review/review — changed: src/app/pages/visit/review/review.component.scss"
+    },
+    {
+      "at": "2026-12-29T09:14:31.753Z",
+      "plan": "010",
+      "text": "decided without the Human: design: [no-mockup] src/app/pages/visit/visit — changed: src/app/pages/visit/visit.component.html"
+    },
+    {
+      "at": "2026-12-29T09:14:32.106Z",
+      "plan": "010",
+      "text": "decided without the Human: design: [no-mockup] src/app/shared/field — changed: src/app/shared/field.scss"
+    },
+    {
+      "at": "2026-12-29T09:14:32.439Z",
+      "plan": "010",
+      "text": "decided without the Human: design: [no-mockup] src/app/shared/question — changed: src/app/shared/question.scss"
+    },
+    {
+      "at": "2026-12-29T09:14:32.746Z",
+      "plan": "010",
+      "text": "decided without the Human: design: [no-mockup] src/app/shared/screen — changed: src/app/shared/screen.scss"
+    },
+    {
+      "at": "2026-12-29T09:14:32.888Z",
+      "plan": "010",
+      "text": "new design pieces of plan 010 not shown: no ui.catalogRoute is set and the plan has no page of its own to render them on"
+    },
+    {
+      "at": "2026-12-29T09:16:08.958Z",
+      "plan": "011",
+      "text": "the folder market_resercher-orch-tailored-visit-011 was installed (root, scripts, server)"
+    },
+    {
+      "at": "2026-12-29T09:38:54.555Z",
+      "plan": "011",
+      "text": "builder left undone (round 0): [ui] /bank with one saved question: written, not run; [ui] A visit without AI, question 1 and no bookmark: written, not run"
+    },
+    {
+      "at": "2026-12-29T09:38:58.265Z",
+      "plan": "011",
+      "text": "GATE: whole suites — left to the final gate (5 plans in this run)"
+    },
+    {
+      "at": "2026-12-29T09:38:58.532Z",
+      "plan": "011",
+      "text": "GATE: the plan's own Done-when names the whole suite pnpm run test — its run in the final gate is that item's evidence"
+    },
+    {
+      "at": "2026-12-29T09:39:54.885Z",
+      "plan": "011",
+      "text": "tested before its merge: plan 012 builds on it"
+    },
+    {
+      "at": "2026-12-29T09:41:02.745Z",
+      "plan": "011",
+      "text": "the folder market_resercher-orch-test-tailored-visit-011 was installed (root, scripts, server)"
+    },
+    {
+      "at": "2026-12-29T09:50:39.088Z",
+      "plan": "011",
+      "text": "the tester tried 16 thing(s): 1 fault(s) proved"
+    },
+    {
+      "at": "2026-12-29T09:55:51.232Z",
+      "plan": "011",
+      "text": "builder left undone (round 1): e2e/offline.spec.ts and e2e/start.spec.ts (in the focused list): not run, they need a running app"
+    },
+    {
+      "at": "2026-12-29T09:55:54.637Z",
+      "plan": "011",
+      "text": "GATE: whole suites — left to the final gate (5 plans in this run)"
+    },
+    {
+      "at": "2026-12-29T09:55:54.899Z",
+      "plan": "011",
+      "text": "GATE: the plan's own Done-when names the whole suite pnpm run test — its run in the final gate is that item's evidence"
+    },
+    {
+      "at": "2026-12-29T09:57:30.668Z",
+      "plan": "011",
+      "text": "the folder market_resercher-orch-test-tailored-visit-011 was installed (root, scripts, server)"
+    },
+    {
+      "at": "2026-12-29T09:58:31.971Z",
+      "plan": "011",
+      "text": "the tester's 1 fault script(s) run again: 1 fixed"
+    },
+    {
+      "at": "2026-12-29T09:58:40.990Z",
+      "plan": "011",
+      "text": "merge check: skipped — clean merge"
+    },
+    {
+      "at": "2026-12-29T09:58:41.814Z",
+      "plan": "011",
+      "text": "decided without the Human: test changed — fewer checks?: server/test/ai.test.js: 49 → 45 checks"
+    },
+    {
+      "at": "2026-12-29T09:58:43.109Z",
+      "plan": "011",
+      "text": "decided without the Human: design: [design:make-questions] new family make-questions (nearest family: question-store) — picture: (no picture: no catalog page set)"
+    },
+    {
+      "at": "2026-12-29T09:58:43.653Z",
+      "plan": "011",
+      "text": "decided without the Human: design: [design:question-store] new family question-store (nearest family: question-bank) — picture: (no picture: no catalog page set)"
+    },
+    {
+      "at": "2026-12-29T09:58:44.275Z",
+      "plan": "011",
+      "text": "decided without the Human: design: [design:question-bank] new family question-bank (nearest family: question-store) — picture: (no picture: no catalog page set)"
+    },
+    {
+      "at": "2026-12-29T09:58:44.847Z",
+      "plan": "011",
+      "text": "decided without the Human: design: [no-mockup] src/app/pages/bank/bank — changed: src/app/pages/bank/bank.component.html, src/app/pages/bank/bank.component.scss"
+    },
+    {
+      "at": "2026-12-29T09:58:45.286Z",
+      "plan": "011",
+      "text": "decided without the Human: design: [no-mockup] src/app/pages/visit/hunt/hunt — changed: src/app/pages/visit/hunt/hunt.component.html, src/app/pages/visit/hunt/hunt.component.scss"
+    },
+    {
+      "at": "2026-12-29T09:58:45.656Z",
+      "plan": "011",
+      "text": "decided without the Human: design: [no-mockup] src/app/pages/visits/visits — changed: src/app/pages/visits/visits.component.html, src/app/pages/visits/visits.component.scss"
+    },
+    {
+      "at": "2026-12-29T09:58:46.061Z",
+      "plan": "011",
+      "text": "decided without the Human: design: [no-mockup] src/app/shared/screen — changed: src/app/shared/screen.scss"
+    },
+    {
+      "at": "2026-12-29T09:58:46.255Z",
+      "plan": "011",
+      "text": "new design pieces of plan 011 not shown: no ui.catalogRoute is set and the plan has no page of its own to render them on"
+    },
+    {
+      "at": "2026-12-29T10:00:34.096Z",
+      "plan": "012",
+      "text": "the folder market_resercher-orch-tailored-visit-012 was installed (root, scripts, server)"
+    },
+    {
+      "at": "2026-12-29T10:23:41.228Z",
+      "plan": "012",
+      "text": "builder left undone (round 0): [ui] Question 4 header: written, not run; [ui] Stop at question 4 shows the preliminary finding: written, not run; [ui] More questions returns to question 4: written, not run; e2e/dig.spec.ts and e2e/finding.spec.ts moved to the new screens: written, not run; Fit on 1280x800 without scrolling: not m"
+    },
+    {
+      "at": "2026-12-29T10:23:44.219Z",
+      "plan": "012",
+      "text": "GATE: whole suites — left to the final gate (5 plans in this run)"
+    },
+    {
+      "at": "2026-12-29T10:23:44.548Z",
+      "plan": "012",
+      "text": "GATE: the plan's own Done-when names the whole suite pnpm run test — its run in the final gate is that item's evidence"
+    },
+    {
+      "at": "2026-12-29T10:24:38.710Z",
+      "plan": "012",
+      "text": "tested before its merge: plan 013 builds on it"
+    },
+    {
+      "at": "2026-12-29T10:25:32.632Z",
+      "plan": "012",
+      "text": "the folder market_resercher-orch-test-tailored-visit-012 was installed (root, scripts, server)"
+    },
+    {
+      "at": "2026-12-29T10:44:44.289Z",
+      "plan": "012",
+      "text": "the tester tried 28 thing(s): 5 fault(s) proved"
+    },
+    {
+      "at": "2026-12-29T10:55:37.484Z",
+      "plan": "012",
+      "text": "builder left undone (round 1): 012-1, 012-2, 012-3 [ui]: written earlier, not run"
+    },
+    {
+      "at": "2026-12-29T10:55:41.413Z",
+      "plan": "012",
+      "text": "GATE: whole suites — left to the final gate (5 plans in this run)"
+    },
+    {
+      "at": "2026-12-29T10:55:41.669Z",
+      "plan": "012",
+      "text": "GATE: the plan's own Done-when names the whole suite pnpm run test — its run in the final gate is that item's evidence"
+    },
+    {
+      "at": "2026-12-29T10:57:55.299Z",
+      "plan": "012",
+      "text": "the folder market_resercher-orch-test-tailored-visit-012 was installed (root, scripts, server)"
+    },
+    {
+      "at": "2026-12-29T11:02:41.770Z",
+      "plan": "012",
+      "text": "the tester's 5 fault script(s) run again: 5 fixed"
+    },
+    {
+      "at": "2026-12-29T11:02:51.044Z",
+      "plan": "012",
+      "text": "merge check: skipped — clean merge"
+    },
+    {
+      "at": "2026-12-29T11:02:51.992Z",
+      "plan": "012",
+      "text": "decided without the Human: test changed — fewer checks?: e2e/dig.spec.ts: 10 → 7 checks"
+    },
+    {
+      "at": "2026-12-29T11:02:52.810Z",
+      "plan": "012",
+      "text": "decided without the Human: test changed — fewer checks?: src/app/core/domain/dig-flow.spec.ts: 11 → 10 checks"
+    },
+    {
+      "at": "2026-12-29T11:02:53.839Z",
+      "plan": "012",
+      "text": "decided without the Human: test changed — fewer checks?: src/app/pages/visit/dig/dig.component.spec.ts: 35 → 20 checks"
+    },
+    {
+      "at": "2026-12-29T11:02:54.806Z",
+      "plan": "012",
+      "text": "decided without the Human: test changed — fewer checks?: src/app/shared/visit-header/visit-header.component.spec.ts: 5 → 4 checks"
+    },
+    {
+      "at": "2026-12-29T11:02:55.342Z",
+      "plan": "012",
+      "text": "decided without the Human: design: [design:split-steps] new family split-steps (nearest family: none) — picture: (no picture: no catalog page set)"
+    },
+    {
+      "at": "2026-12-29T11:02:55.856Z",
+      "plan": "012",
+      "text": "decided without the Human: design: [design:probe-problem] new family probe-problem (nearest family: none) — picture: (no picture: no catalog page set)"
+    },
+    {
+      "at": "2026-12-29T11:02:56.395Z",
+      "plan": "012",
+      "text": "decided without the Human: design: [no-mockup] src/app/pages/report/report — changed: src/app/pages/report/report.component.html"
+    },
+    {
+      "at": "2026-12-29T11:02:56.866Z",
+      "plan": "012",
+      "text": "decided without the Human: design: [no-mockup] src/app/pages/visit/choose/choose — changed: src/app/pages/visit/choose/choose.component.html"
+    },
+    {
+      "at": "2026-12-29T11:02:57.470Z",
+      "plan": "012",
+      "text": "decided without the Human: design: [no-mockup] src/app/pages/visit/dig/dig — changed: src/app/pages/visit/dig/dig.component.html, src/app/pages/visit/dig/dig.component.scss"
+    },
+    {
+      "at": "2026-12-29T11:02:57.902Z",
+      "plan": "012",
+      "text": "decided without the Human: design: [no-mockup] src/app/pages/visit/finding/early-finding — changed: src/app/pages/visit/finding/early-finding.component.html, src/app/pages/visit/finding/early-finding.component.scss"
+    },
+    {
+      "at": "2026-12-29T11:02:58.296Z",
+      "plan": "012",
+      "text": "decided without the Human: design: [no-mockup] src/app/pages/visit/finding/finding — changed: src/app/pages/visit/finding/finding.component.html, src/app/pages/visit/finding/finding.component.scss"
+    },
+    {
+      "at": "2026-12-29T11:02:58.659Z",
+      "plan": "012",
+      "text": "decided without the Human: design: [no-mockup] src/app/pages/visit/visit — changed: src/app/pages/visit/visit.component.html"
+    },
+    {
+      "at": "2026-12-29T11:02:59.037Z",
+      "plan": "012",
+      "text": "decided without the Human: design: [no-mockup] src/app/shared/card — changed: src/app/shared/card.scss"
+    },
+    {
+      "at": "2026-12-29T11:02:59.568Z",
+      "plan": "012",
+      "text": "decided without the Human: design: [no-mockup] src/app/shared/confirm-dialog/confirm-dialog — changed: src/app/shared/confirm-dialog/confirm-dialog.component.html"
+    },
+    {
+      "at": "2026-12-29T11:03:00.073Z",
+      "plan": "012",
+      "text": "decided without the Human: design: [no-mockup] src/app/shared/visit-header/visit-header — changed: src/app/shared/visit-header/visit-header.component.html, src/app/shared/visit-header/visit-header.component.scss"
+    },
+    {
+      "at": "2026-12-29T11:03:00.312Z",
+      "plan": "012",
+      "text": "new design pieces of plan 012 not shown: no ui.catalogRoute is set and the plan has no page of its own to render them on"
+    },
+    {
+      "at": "2026-12-29T11:04:51.247Z",
+      "plan": "013",
+      "text": "the folder market_resercher-orch-tailored-visit-013 was installed (root, scripts, server)"
+    },
+    {
+      "at": "2026-12-29T11:29:11.985Z",
+      "plan": "013",
+      "text": "builder left undone (round 0): [ui] The finding shows which solution fits and how ready the owner is: written, not run; [ui] The report shows the three months in three stages: written, not run; [ui] The report's visits list button opens the list: written, not run"
+    },
+    {
+      "at": "2026-12-29T11:29:15.386Z",
+      "plan": "013",
+      "text": "GATE: whole suites — left to the final gate (5 plans in this run)"
+    },
+    {
+      "at": "2026-12-29T11:29:15.566Z",
+      "plan": "013",
+      "text": "GATE: the plan's own Done-when names the whole suite pnpm run test — its run in the final gate is that item's evidence"
+    },
+    {
+      "at": "2026-12-29T11:30:16.304Z",
+      "plan": "013",
+      "text": "tested before its merge: plan 014 builds on it"
+    },
+    {
+      "at": "2026-12-29T11:31:21.788Z",
+      "plan": "013",
+      "text": "the folder market_resercher-orch-test-tailored-visit-013 was installed (root, scripts, server)"
+    },
+    {
+      "at": "2026-12-29T11:44:16.687Z",
+      "plan": "013",
+      "text": "the tester tried 21 thing(s): 3 fault(s) proved"
+    },
+    {
+      "at": "2026-12-29T12:17:48.514Z",
+      "plan": "013",
+      "text": "builder left undone (round 1): roadmap-people-finding (minor): left unfixed. The plan's Review Focus says that when every task stays with people the ninety day plan says there are no tasks and invents none, and roadmap.spec.ts asserts three empty stages.; [ui] 013-1: written, not run; [ui] 013-2: written, not run; [ui] 013-3: wri"
+    },
+    {
+      "at": "2026-12-29T12:17:51.283Z",
+      "plan": "013",
+      "text": "GATE: whole suites — left to the final gate (5 plans in this run)"
+    },
+    {
+      "at": "2026-12-29T12:17:51.430Z",
+      "plan": "013",
+      "text": "GATE: the plan's own Done-when names the whole suite pnpm run test — its run in the final gate is that item's evidence"
+    },
+    {
+      "at": "2026-12-29T12:20:05.624Z",
+      "plan": "013",
+      "text": "the folder market_resercher-orch-test-tailored-visit-013 was installed (root, scripts, server)"
+    },
+    {
+      "at": "2026-12-29T12:21:30.864Z",
+      "plan": "013",
+      "text": "the tester's 3 fault script(s) run again: 3 fixed"
+    },
+    {
+      "at": "2026-12-29T12:21:41.789Z",
+      "plan": "013",
+      "text": "merge check: skipped — clean merge"
+    },
+    {
+      "at": "2026-12-29T12:21:44.860Z",
+      "plan": "013",
+      "text": "decided without the Human: design: [no-mockup] src/app/pages/report/calculation-table/calculation-table — changed: src/app/pages/report/calculation-table/calculation-table.component.html, src/app/pages/report/calculation-table/calculation-table.component.scss"
+    },
+    {
+      "at": "2026-12-29T12:21:45.414Z",
+      "plan": "013",
+      "text": "decided without the Human: design: [no-mockup] src/app/pages/report/report — changed: src/app/pages/report/report.component.html, src/app/pages/report/report.component.scss"
+    },
+    {
+      "at": "2026-12-29T12:21:45.969Z",
+      "plan": "013",
+      "text": "decided without the Human: design: [no-mockup] src/app/pages/visit/finding/finding — changed: src/app/pages/visit/finding/finding.component.html"
+    },
+    {
+      "at": "2026-12-29T12:21:46.444Z",
+      "plan": "013",
+      "text": "decided without the Human: design: [no-mockup] src/app/pages/visit/review/review — changed: src/app/pages/visit/review/review.component.html"
+    },
+    {
+      "at": "2026-12-29T12:21:46.932Z",
+      "plan": "013",
+      "text": "decided without the Human: design: [no-mockup] src/app/pages/visit/tasks/tasks — changed: src/app/pages/visit/tasks/tasks.component.html"
+    },
+    {
+      "at": "2026-12-29T12:21:47.453Z",
+      "plan": "013",
+      "text": "decided without the Human: design: [no-mockup] src/app/pages/visit/visit — changed: src/app/pages/visit/visit.component.html"
+    },
+    {
+      "at": "2026-12-29T12:21:48.193Z",
+      "plan": "013",
+      "text": "decided without the Human: design: [no-mockup] src/app/shared/tag — changed: src/app/shared/tag.scss"
+    },
+    {
+      "at": "2026-12-29T12:23:28.714Z",
+      "plan": "014",
+      "text": "the folder market_resercher-orch-tailored-visit-014 was installed (root, scripts, server)"
+    },
+    {
+      "at": "2026-12-29T12:44:41.553Z",
+      "plan": "014",
+      "text": "builder left undone (round 0): [ui] Question 1, press \"?\": written, not run; [ui] A new browser gets the guide and skip holds after reload: written, not run; Help stays inside the screen at 375, 800 and 1280 px (e2e 014-3): written, not run; [human] A first-time user gets to a finding without asking Dan: the Human's check; pnpm r"
+    },
+    {
+      "at": "2026-12-29T12:44:48.626Z",
+      "plan": "014",
+      "text": "[auto] `pnpm run lint` exits 0: a whole suite the builder does not run — the gate's result decides"
+    },
+    {
+      "at": "2026-12-29T12:44:49.269Z",
+      "plan": "014",
+      "text": "GATE: whole suites — left to the final gate (5 plans in this run)"
+    },
+    {
+      "at": "2026-12-29T12:44:49.510Z",
+      "plan": "014",
+      "text": "GATE: the plan's own Done-when names the whole suite pnpm run test — its run in the final gate is that item's evidence"
+    },
+    {
+      "at": "2026-12-29T12:46:55.629Z",
+      "plan": "014",
+      "text": "merge check: skipped — clean merge"
+    },
+    {
+      "at": "2026-12-29T12:46:56.347Z",
+      "plan": "014",
+      "text": "decided without the Human: design: [design:help] new family help (nearest family: none) — picture: (no picture: no catalog page set)"
+    },
+    {
+      "at": "2026-12-29T12:46:56.737Z",
+      "plan": "014",
+      "text": "decided without the Human: design: [design:guide] new family guide (nearest family: none) — picture: (no picture: no catalog page set)"
+    },
+    {
+      "at": "2026-12-29T12:46:57.380Z",
+      "plan": "014",
+      "text": "decided without the Human: design: [no-mockup] src/app/pages/bank/bank — changed: src/app/pages/bank/bank.component.html"
+    },
+    {
+      "at": "2026-12-29T12:46:58.075Z",
+      "plan": "014",
+      "text": "decided without the Human: design: [no-mockup] src/app/pages/login/login — changed: src/app/pages/login/login.component.html"
+    },
+    {
+      "at": "2026-12-29T12:46:58.635Z",
+      "plan": "014",
+      "text": "decided without the Human: design: [no-mockup] src/app/pages/report/report — changed: src/app/pages/report/report.component.html"
+    },
+    {
+      "at": "2026-12-29T12:46:59.159Z",
+      "plan": "014",
+      "text": "decided without the Human: design: [no-mockup] src/app/pages/settings/settings — changed: src/app/pages/settings/settings.component.html"
+    },
+    {
+      "at": "2026-12-29T12:46:59.569Z",
+      "plan": "014",
+      "text": "decided without the Human: design: [no-mockup] src/app/pages/visit/business/business — changed: src/app/pages/visit/business/business.component.html"
+    },
+    {
+      "at": "2026-12-29T12:46:59.971Z",
+      "plan": "014",
+      "text": "decided without the Human: design: [no-mockup] src/app/pages/visit/choose/choose — changed: src/app/pages/visit/choose/choose.component.html"
+    },
+    {
+      "at": "2026-12-29T12:47:00.397Z",
+      "plan": "014",
+      "text": "decided without the Human: design: [no-mockup] src/app/pages/visit/dig/dig — changed: src/app/pages/visit/dig/dig.component.html"
+    },
+    {
+      "at": "2026-12-29T12:47:00.831Z",
+      "plan": "014",
+      "text": "decided without the Human: design: [no-mockup] src/app/pages/visit/finding/early-finding — changed: src/app/pages/visit/finding/early-finding.component.html"
+    },
+    {
+      "at": "2026-12-29T12:47:01.285Z",
+      "plan": "014",
+      "text": "decided without the Human: design: [no-mockup] src/app/pages/visit/finding/finding — changed: src/app/pages/visit/finding/finding.component.html"
+    },
+    {
+      "at": "2026-12-29T12:47:01.688Z",
+      "plan": "014",
+      "text": "decided without the Human: design: [no-mockup] src/app/pages/visit/hunt/hunt — changed: src/app/pages/visit/hunt/hunt.component.html"
+    },
+    {
+      "at": "2026-12-29T12:47:02.212Z",
+      "plan": "014",
+      "text": "decided without the Human: design: [no-mockup] src/app/pages/visit/know/know — changed: src/app/pages/visit/know/know.component.html"
+    },
+    {
+      "at": "2026-12-29T12:47:02.755Z",
+      "plan": "014",
+      "text": "decided without the Human: design: [no-mockup] src/app/pages/visit/review/review — changed: src/app/pages/visit/review/review.component.html"
+    },
+    {
+      "at": "2026-12-29T12:47:03.193Z",
+      "plan": "014",
+      "text": "decided without the Human: design: [no-mockup] src/app/pages/visit/tasks/tasks — changed: src/app/pages/visit/tasks/tasks.component.html"
+    },
+    {
+      "at": "2026-12-29T12:47:03.753Z",
+      "plan": "014",
+      "text": "decided without the Human: design: [no-mockup] src/app/pages/visits/visits — changed: src/app/pages/visits/visits.component.html"
+    },
+    {
+      "at": "2026-12-29T12:47:04.193Z",
+      "plan": "014",
+      "text": "decided without the Human: design: [no-mockup] src/app/shared/guide/guide — changed: src/app/shared/guide/guide.component.html"
+    },
+    {
+      "at": "2026-12-29T12:47:04.623Z",
+      "plan": "014",
+      "text": "decided without the Human: design: [no-mockup] src/app/shared/help/help — changed: src/app/shared/help/help.component.html, src/app/shared/help/help.component.scss"
+    },
+    {
+      "at": "2026-12-29T12:47:04.814Z",
+      "plan": "014",
+      "text": "new design pieces of plan 014 not shown: no ui.catalogRoute is set and the plan has no page of its own to render them on"
+    },
+    {
+      "at": "2026-12-29T12:48:10.679Z",
+      "text": "the folder market_resercher-orch-merge-tailored-visit was installed (root, scripts, server)"
+    },
+    {
+      "at": "2026-12-29T12:48:10.940Z",
+      "text": "FINAL: same tree as plan 014's gate — pnpm run build, pnpm run lint, node scripts/override-check.mjs skipped"
+    },
+    {
+      "at": "2026-12-29T13:16:58.930Z",
+      "text": "FINAL: pnpm run test failed (exit 1); run once more alone under the heavy lock: fail"
+    },
+    {
+      "at": "2026-12-29T13:33:12.576Z",
+      "plan": "013",
+      "text": "final gate: pnpm run test passes before the merge of plan 013 and fails after it"
+    },
+    {
+      "at": "2026-12-29T13:34:49.548Z",
+      "plan": "013",
+      "text": "the folder market_resercher-orch-tailored-visit-013 was installed (root, scripts, server)"
+    },
+    {
+      "at": "2026-12-29T13:43:34.198Z",
+      "plan": "013",
+      "text": "builder left undone (round 2): 013-1: written, not run; 013-2: written, not run; 013-3: written, not run"
+    },
+    {
+      "at": "2026-12-29T13:43:39.439Z",
+      "plan": "013",
+      "text": "GATE: whole suites — left to the final gate (5 plans in this run)"
+    },
+    {
+      "at": "2026-12-29T13:43:39.721Z",
+      "plan": "013",
+      "text": "GATE: the plan's own Done-when names the whole suite pnpm run test — its run in the final gate is that item's evidence"
+    },
+    {
+      "at": "2026-12-29T13:45:06.586Z",
+      "plan": "013",
+      "text": "merge check: skipped — clean merge"
+    },
+    {
+      "at": "2026-12-29T13:45:30.783Z",
+      "text": "FINAL: same tree as plan 013's gate — pnpm run build, pnpm run lint, node scripts/override-check.mjs skipped"
+    },
+    {
+      "at": "2026-12-29T13:47:01.954Z",
+      "text": "the folder market_resercher-orch-test-tailored-visit-final was installed (root, scripts, server)"
+    },
+    {
+      "at": "2026-12-29T14:08:19.920Z",
+      "text": "the tester tried 20 thing(s): 1 fault(s) proved"
+    },
+    {
+      "at": "2026-12-29T14:08:20.956Z",
+      "plan": "014",
+      "text": "the tester sends back: On a sideways tablet, the first screen of every new visit is scrambled: the title is squeezed into one column beside the fields, and the six fields no longer sit in their two rows of three."
+    },
+    {
+      "at": "2026-12-29T14:09:23.113Z",
+      "plan": "014",
+      "text": "the folder market_resercher-orch-tailored-visit-014 was installed (root, scripts, server)"
+    },
+    {
+      "at": "2026-12-29T14:23:01.254Z",
+      "plan": "014",
+      "text": "builder left undone (round 1): 014-1: written, not run; 014-2: written, not run; e2e tests 014-3 and 014-4: written, not run"
+    },
+    {
+      "at": "2026-12-29T14:23:05.106Z",
+      "plan": "014",
+      "text": "GATE: whole suites — left to the final gate (5 plans in this run)"
+    },
+    {
+      "at": "2026-12-29T14:23:05.371Z",
+      "plan": "014",
+      "text": "GATE: the plan's own Done-when names the whole suite pnpm run test — its run in the final gate is that item's evidence"
+    },
+    {
+      "at": "2026-12-29T14:24:16.690Z",
+      "plan": "014",
+      "text": "merge check: skipped — clean merge"
+    },
+    {
+      "at": "2026-12-29T14:24:18.259Z",
+      "plan": "014",
+      "text": "decided without the Human: design: [design:help] new family help (nearest family: none) — picture: (no picture: no catalog page set)"
+    },
+    {
+      "at": "2026-12-29T14:24:18.703Z",
+      "plan": "014",
+      "text": "decided without the Human: design: [design:guide] new family guide (nearest family: none) — picture: (no picture: no catalog page set)"
+    },
+    {
+      "at": "2026-12-29T14:24:19.201Z",
+      "plan": "014",
+      "text": "decided without the Human: design: [no-mockup] src/app/pages/visit/business/business — changed: src/app/pages/visit/business/business.component.scss"
+    },
+    {
+      "at": "2026-12-29T14:24:19.664Z",
+      "plan": "014",
+      "text": "decided without the Human: design: [no-mockup] src/app/pages/visit/dig/dig — changed: src/app/pages/visit/dig/dig.component.html"
+    },
+    {
+      "at": "2026-12-29T14:24:20.295Z",
+      "plan": "014",
+      "text": "decided without the Human: design: [no-mockup] src/app/pages/visit/hunt/hunt — changed: src/app/pages/visit/hunt/hunt.component.html"
+    },
+    {
+      "at": "2026-12-29T14:24:20.942Z",
+      "plan": "014",
+      "text": "decided without the Human: design: [no-mockup] src/app/pages/visit/know/know — changed: src/app/pages/visit/know/know.component.scss"
+    },
+    {
+      "at": "2026-12-29T14:24:21.515Z",
+      "plan": "014",
+      "text": "decided without the Human: design: [no-mockup] src/app/shared/help/help — changed: src/app/shared/help/help.component.scss"
+    },
+    {
+      "at": "2026-12-29T14:24:21.793Z",
+      "plan": "014",
+      "text": "new design pieces of plan 014 not shown: no ui.catalogRoute is set and the plan has no page of its own to render them on"
+    },
+    {
+      "at": "2026-12-29T14:24:53.178Z",
+      "text": "FINAL: same tree as plan 014's gate — pnpm run build, pnpm run lint, node scripts/override-check.mjs skipped"
+    },
+    {
+      "at": "2026-12-29T14:35:14.043Z",
+      "text": "the folder market_resercher-orch-test-tailored-visit-final was installed (root, scripts, server)"
+    },
+    {
+      "at": "2026-12-29T14:37:24.182Z",
+      "text": "the tester's 1 fault script(s) run again: 1 fixed"
+    },
+    {
+      "at": "2026-12-29T14:37:24.718Z",
+      "text": "builders at once: at most 1"
+    },
+    {
+      "at": "2026-12-29T14:37:25.351Z",
+      "text": "make this a default? [design] the business details page now ends with 'הבא', and 'מתחילים' is on the privacy screen; no field on the details page is required — reverse: restore the label and add a required field (trigger: screen) — reply: default yes run-screen"
+    },
+    {
+      "at": "2026-12-29T14:37:25.617Z",
+      "text": "make this a default? the business kind shown in the visits list is now the first 120 characters of the confirmed 'what you sell' summary; the AI calls get all six summaries, each cut at 300 characters — reverse: change co (trigger: list) — reply: default yes run-list"
+    },
+    {
+      "at": "2026-12-29T14:37:25.826Z",
+      "text": "make this a default? [design] subject 5 keeps the tool tiles above the text field, and every subject keeps the line asking for no customer names; the mockup of subject 3 shows neither — reverse: remove them from know.comp (trigger: destructive-action) — reply: default yes run-destructive-action"
+    }
+  ],
+  "attempts": 1,
+  "phase": "finished",
+  "freeDiskGb": 10.4,
+  "updatedAt": "2026-12-29T14:37:26.896Z",
+  "tester": {
+    "early": {
+      "010": {
+        "at": "2026-12-29T08:40:03.894Z",
+        "tree": "ecfd8a2063c6bc4341e8ea6c2400b8d01c9d5bc8",
+        "plans": [
+          "010"
+        ],
+        "checked": [
+          {
+            "plan": "010",
+            "item": "010-H1",
+            "what": "With a real key, two different businesses: the extra questions ask about something truly missing and the summary is right",
+            "ran": "Only a fake AI, plus the real SDK against a local stand-in for the service",
+            "result": "not tried: no real key, and no network beyond this machine is allowed, so the quality of the questions and summary was never seen"
+          },
+          {
+            "plan": "010",
+            "what": "[ui] After answering subject 1 the header shows 'היכרות 2 מתוך 6'",
+            "ran": "Built app served by the real server, new visit in Chromium, answered subject 1",
+            "result": "ok"
+          },
+          {
+            "plan": "010",
+            "what": "[ui] With the AI unavailable or refused, the summary shows the owner's own words",
+            "ran": "Six subjects with 'continue without AI', and with the know call failing",
+            "result": "ok"
+          },
+          {
+            "plan": "010",
+            "what": "Six fixed subjects, one screen each with a 'כדאי לספר' line; 'לא יודעים' is recorded and goes on; chips are not clickable; whitespace alone does not enable next",
+            "ran": "Walked all six screens at 1180x820, 820x1180 and 360x780",
+            "result": "ok"
+          },
+          {
+            "plan": "010",
+            "what": "0 to 2 extra questions, total grows from 6 to 7 or 8 and the screen says so; back and choosing a tile work",
+            "ran": "Fake AI returning one and two gaps",
+            "result": "ok"
+          },
+          {
+            "plan": "010",
+            "what": "A saved extra-question answer stays with its meaning when the business is summed up again",
+            "ran": "Answered a gap, changed subject 1, same question returned with its answers reversed",
+            "result": "fault gap-choice-swaps"
+          },
+          {
+            "plan": "010",
+            "what": "After the summary is edited, the edited text is what every later AI call receives",
+            "ran": "Corrected a long card and answered a gap, then read the question-writing request",
+            "result": "fault later-calls-cut"
+          },
+          {
+            "plan": "010",
+            "what": "A corrected card is used by a second summing-up call",
+            "ran": "Corrected a card, went back, changed subject 6",
+            "result": "fault know-ignores-correction"
+          },
+          {
+            "plan": "010",
+            "what": "A correction made after the questions exist makes them again, also after a reload",
+            "ran": "Confirm, back, edit a card, reload, confirm",
+            "result": "fault edit-lost-after-reload"
+          },
+          {
+            "plan": "010",
+            "what": "A card opens its text for editing; an emptied card is left out of the question request",
+            "ran": "Tapped cards, typed, emptied (the box is not focused by the first tap; not counted as a fault)",
+            "result": "ok"
+          },
+          {
+            "plan": "010",
+            "what": "Skipping either wait goes on, and a late answer changes nothing",
+            "ran": "Fake AI delayed 4 s, pressed skip on the summary wait and the questions wait",
+            "result": "ok"
+          },
+          {
+            "plan": "010",
+            "what": "Privacy screen: nothing chosen at first, start disabled, choice saved, back returns to the business page, no call without consent",
+            "ran": "Both choices in the browser; counted AI calls on the no-AI path (0)",
+            "result": "ok"
+          },
+          {
+            "plan": "010",
+            "what": "Privacy screen looks like the approved picture",
+            "ran": "Screenshot beside plans/mockups/010/q-privacy.html",
+            "result": "fault agree-text-jumps"
+          },
+          {
+            "plan": "010",
+            "what": "Name, contact and phone are not sent; more than six, repeated or unknown subjects and over-long answers are refused",
+            "ran": "Read the requests the app sent; posted eight bad bodies to /api/v1/ai/know",
+            "result": "ok"
+          },
+          {
+            "plan": "010",
+            "what": "High effort streams through the real SDK; cut-off, broken stream, bad key and time limit give a reason",
+            "ran": "Real @anthropic-ai/sdk against a local SSE stand-in",
+            "result": "ok"
+          },
+          {
+            "plan": "010",
+            "what": "A visit made before this change opens, is not sent back, and its business page leads on to the questions",
+            "ran": "Seeded an old visit with no profile, opened its pages, back then next",
+            "result": "ok"
+          },
+          {
+            "plan": "010",
+            "what": "An old visit can still have its AI consent changed, as before",
+            "ran": "Seeded old visit, back from the questions to the business page",
+            "result": "fault privacy-old-visit"
+          },
+          {
+            "plan": "010",
+            "what": "The business description in the visits list and hand-off is whole",
+            "ran": "First answer of about 200 characters, confirmed, opened the visits list",
+            "result": "fault kind-cut-120"
+          },
+          {
+            "plan": "010",
+            "what": "Older pages still work under the new background (Dan's review page)",
+            "ran": "Screenshot and computed colours of the review page with a seeded finding",
+            "result": "fault review-white-on-white"
+          },
+          {
+            "plan": "010",
+            "what": "Visits, settings, dig, choose, finding and tasks pages under the new background",
+            "ran": "Screenshots at 1180x820",
+            "result": "ok"
+          },
+          {
+            "plan": "010",
+            "what": "The background is never behind text on a tablet",
+            "ran": "Measured drawings against words on bare page at 1180x820, 1024x768, 820x1180 and 768x1024 (visits, business, privacy, subjects, summary)",
+            "result": "fault drawing-behind-label"
+          },
+          {
+            "plan": "010",
+            "what": "The report and print stay white",
+            "ran": "Report screenshot and print emulation (white page, background hidden)",
+            "result": "ok"
+          },
+          {
+            "plan": "010",
+            "what": "[auto] build",
+            "ran": "ng build --configuration production",
+            "result": "ok"
+          },
+          {
+            "plan": "010",
+            "what": "[auto] test, test:server, lint and the Playwright specs",
+            "ran": "Not run",
+            "result": "not tried: the project's suites are left to the gate. The builder's notes say the Playwright specs were written but never run"
+          }
+        ],
+        "found": [
+          {
+            "id": "later-calls-cut",
+            "plan": "010",
+            "file": "src/app/core/domain/profile.ts",
+            "line": 52,
+            "rule": "When a subject's card is longer than 300 characters, the AI that writes the questions and the finding never sees the rest, including the extra-question answer and your corrections at the end.",
+            "reasoning": "Expected: the edited text is what every later AI call receives. Got: each summary is sliced to 300 characters, so an answer added after a 260 to 300 character summary arrives half a word long or not at all. Use that hits it: any AI summary near its 300 limit plus an extra question, or a dictated answer longer than 300 characters when the summing-up call fails. The screen still shows the full text, so nothing tells Dan it was dropped.",
+            "severity": "major",
+            "script": "C:\\coding projects\\AG\\market_resercher\\.claude\\orchestrator-runs\\tailored-visit\\tester\\010\\later-calls-cut.mjs",
+            "shown": "FAULT: the AI that writes the questions never gets the answer to the extra question nor the correction typed at the end of a card (cut at 300 characters per subject)",
+            "fixed": true
+          },
+          {
+            "id": "review-white-on-white",
+            "plan": "010",
+            "file": "src/app/shared/field.scss",
+            "line": 29,
+            "rule": "On your review page the three text boxes, the back button and the unchosen score buttons are now white on a white card, so they look like plain text.",
+            "reasoning": "Expected: older pages keep visible fields and buttons under the new look. Got: the new rules make every field and button white, and the review cards are white too (before this change the fields and buttons there were grey). Use that hits it: Dan passes this page on every visit to correct the finding.",
+            "severity": "major",
+            "script": "C:\\coding projects\\AG\\market_resercher\\.claude\\orchestrator-runs\\tailored-visit\\tester\\010\\review-white-on-white.mjs",
+            "shown": "FAULT: on the review page these fields and buttons are white on a white card with no edge: headline, before, after, חזרה, 1, 3, 1, 3, 1, 3",
+            "fixed": true
+          }
+        ],
+        "minor": [
+          {
+            "id": "kind-cut-120",
+            "plan": "010",
+            "file": "src/app/pages/visit/know/know.component.ts",
+            "line": 218,
+            "rule": "The business description in the visits list and the hand-off is cut at 120 characters, in the middle of a word, with no mark.",
+            "reasoning": "Expected: a whole description, as the old typed line was. Got: the first subject's summary sliced to 120 characters. Use that hits it: a first answer or summary longer than 120 characters; the hand-off then carries half a sentence.",
+            "severity": "minor",
+            "script": "C:\\coding projects\\AG\\market_resercher\\.claude\\orchestrator-runs\\tailored-visit\\tester\\010\\kind-cut-120.mjs",
+            "shown": "FAULT: the business description (visits list and hand-off) is cut in the middle of a word at 120 characters, with no mark",
+            "fixed": true
+          },
+          {
+            "id": "gap-choice-swaps",
+            "plan": "010",
+            "file": "src/app/pages/visit/know/know.component.ts",
+            "line": 269,
+            "rule": "If you change an answer and the AI asks the same extra question with its answers in another order, a different answer is marked as the one you chose.",
+            "reasoning": "Expected: the chosen words stay chosen or nothing is chosen. Got: the choice is kept by position id (a1, a2), so 'בביקור' becomes 'בטלפון'. Minor because it needs a re-summing and the same question text with reordered answers.",
+            "severity": "minor",
+            "script": "C:\\coding projects\\AG\\market_resercher\\.claude\\orchestrator-runs\\tailored-visit\\tester\\010\\gap-choice-swaps.mjs",
+            "shown": "FAULT: the owner picked \"בביקור\" but the summary now says \"בטלפון\", because the same question came back with its answers in another order",
+            "fixed": true
+          },
+          {
+            "id": "edit-lost-after-reload",
+            "plan": "010",
+            "file": "src/app/pages/visit/know/know.component.ts",
+            "line": 212,
+            "rule": "If you correct a card after the questions exist and the page reloads before you confirm, the old questions stay.",
+            "reasoning": "Expected: the questions start again when the summary is corrected. Got: the fact of the correction is held only in the page's memory, and the edited card is already stored as confirmed. Minor because it needs a reload between the edit and confirming.",
+            "severity": "minor",
+            "script": "C:\\coding projects\\AG\\market_resercher\\.claude\\orchestrator-runs\\tailored-visit\\tester\\010\\edit-lost-after-reload.mjs",
+            "shown": "FAULT: a card corrected and then reloaded before confirming does not make the questions again",
+            "fixed": true
+          },
+          {
+            "id": "know-ignores-correction",
+            "plan": "010",
+            "file": "src/app/core/services/ai.service.ts",
+            "line": 58,
+            "rule": "If you correct a card and then change another answer, the AI sums up again from your old answer for the corrected subject.",
+            "reasoning": "Expected: the edited text is what every later AI call receives. Got: the second summing-up call sends the original typed answers, so its extra questions can ask about what was already corrected. The corrected card itself is kept. Minor because it needs a correction followed by a changed answer.",
+            "severity": "minor",
+            "script": "C:\\coding projects\\AG\\market_resercher\\.claude\\orchestrator-runs\\tailored-visit\\tester\\010\\know-ignores-correction.mjs",
+            "shown": "FAULT: the second summing-up call gets the old answer, not the card the owner corrected",
+            "fixed": true
+          },
+          {
+            "id": "privacy-old-visit",
+            "plan": "010",
+            "file": "src/app/pages/visit/business/business.component.ts",
+            "line": 80,
+            "rule": "On a visit made before this change you can no longer switch the AI off or on.",
+            "reasoning": "Expected: consent can still be changed, as the old checkbox on the business page allowed. Got: the checkbox is gone and next jumps past the privacy screen once questions exist. Minor because it affects only visits already under way before this change.",
+            "severity": "minor",
+            "script": "C:\\coding projects\\AG\\market_resercher\\.claude\\orchestrator-runs\\tailored-visit\\tester\\010\\privacy-old-visit.mjs",
+            "shown": "FAULT: a visit made before this change can no longer turn the AI off: no checkbox on the business page and next skips the privacy screen",
+            "fixed": true
+          },
+          {
+            "id": "agree-text-jumps",
+            "plan": "010",
+            "file": "src/app/shared/screen.scss",
+            "line": 32,
+            "rule": "When you tap 'with AI' on the privacy screen, its text jumps to the far side of the row, away from the check mark.",
+            "reasoning": "Expected: the check mark beside the text, as in the approved picture q-privacy. Got: the row spreads its two parts to opposite ends, so the text moves about 360px when chosen. Cosmetic.",
+            "severity": "minor",
+            "script": "C:\\coding projects\\AG\\market_resercher\\.claude\\orchestrator-runs\\tailored-visit\\tester\\010\\agree-text-jumps.mjs",
+            "shown": "FAULT: choosing \"with AI\" makes its text jump 362px across the row, away from the check mark",
+            "fixed": true
+          },
+          {
+            "id": "drawing-behind-label",
+            "plan": "010",
+            "file": "src/app/shared/backdrop/backdrop.component.scss",
+            "line": 27,
+            "rule": "On a tablet held upright, background drawings lie behind the words 'שם העסק' and 'טלפון' on the business page.",
+            "reasoning": "Expected: the background is never behind text on a tablet. Got: at 820x1180 the drawings cross those two labels. Cosmetic, since the outlines are faint.",
+            "severity": "minor",
+            "script": "C:\\coding projects\\AG\\market_resercher\\.claude\\orchestrator-runs\\tailored-visit\\tester\\010\\drawing-behind-label.mjs",
+            "shown": "FAULT: on a tablet held upright a background drawing lies behind the words: שם העסק, טלפון",
+            "fixed": true
+          }
+        ],
+        "dropped": [],
+        "settled": [],
+        "tokens": {
+          "calls": 1,
+          "input": 4350757,
+          "output": 73219
+        },
+        "why": "plan 011 builds on it"
+      },
+      "011": {
+        "at": "2026-12-29T09:39:55.023Z",
+        "tree": "212b893b3cb5add1743148afe698843a5fada65f",
+        "plans": [
+          "011"
+        ],
+        "checked": [
+          {
+            "plan": "011",
+            "item": "011-H1",
+            "what": "two different businesses get mostly different questions",
+            "ran": "only a fake AI was used; the instructions and the summary sent to the model were checked",
+            "result": "owner: needs a real key and your judgement of the questions"
+          },
+          {
+            "plan": "011",
+            "item": "011-H2",
+            "what": "a saved question may return for a near kind of business, never for a far one",
+            "ran": "1000 saved questions: 60 sent, the one sharing a word with subject 1 first; whether the model leaves it out for a far business was not tried",
+            "result": "owner: needs a real key; the server sends saved questions of any kind and the model decides"
+          },
+          {
+            "plan": "011",
+            "what": "/bank shows the heading and a saved question",
+            "ran": "built app in a browser at 900 and 360 px",
+            "result": "ok"
+          },
+          {
+            "plan": "011",
+            "what": "a visit without AI opens general question 1 with no bookmark and makes no AI call",
+            "ran": "browser flow without consent, and with the AI switched off in settings",
+            "result": "ok"
+          },
+          {
+            "plan": "011",
+            "what": "the ten questions are asked for when the summary opens, again only after an edit, with a skippable waiting screen",
+            "ran": "browser flow with a slow fake AI",
+            "result": "ok"
+          },
+          {
+            "plan": "011",
+            "what": "unknown bank id replaced, four good questions give 503, five give ten on ten topics",
+            "ran": "server calls with a fake AI",
+            "result": "ok"
+          },
+          {
+            "plan": "011",
+            "what": "up to two more questions, asked once; one and two extras; drop, skip waiting, reload, going back",
+            "ran": "browser flows and server calls",
+            "result": "ok"
+          },
+          {
+            "plan": "011",
+            "what": "the bookmark saves, removes on a second tap, is disabled offline, and a double tap saves once",
+            "ran": "browser",
+            "result": "ok"
+          },
+          {
+            "plan": "011",
+            "what": "bank routes need a token, refuse bad input, never store the offer text, store the same text once",
+            "ran": "server calls",
+            "result": "ok"
+          },
+          {
+            "plan": "011",
+            "what": "timesUsed grows by one for each visit whose questions were made with the saved question",
+            "ran": "node .run-tester/times-used-counts-calls.mjs",
+            "result": "fault times-used-counts-calls"
+          },
+          {
+            "plan": "011",
+            "what": "bank page search, kind filter, edit, delete with a question first",
+            "ran": "browser",
+            "result": "ok"
+          },
+          {
+            "plan": "011",
+            "what": "editing a saved question into one that already exists",
+            "ran": "node .run-tester/duplicate-edit-message.mjs",
+            "result": "fault duplicate-edit-message"
+          },
+          {
+            "plan": "011",
+            "what": "old visits with fixed ids stay valid, 12 questions are accepted, duplicate ids refused",
+            "ran": "validateVisit on each",
+            "result": "ok"
+          },
+          {
+            "plan": "011",
+            "what": "high effort streams with 32000 tokens, low keeps 8000, no thinking field",
+            "ran": "askClaude with a fake client",
+            "result": "ok"
+          },
+          {
+            "plan": "011",
+            "what": "production build",
+            "ran": "pnpm run build",
+            "result": "ok"
+          },
+          {
+            "plan": "011",
+            "what": "server tests, client tests and lint",
+            "ran": "not run here",
+            "result": "not tried: the gate runs them"
+          }
+        ],
+        "found": [
+          {
+            "id": "times-used-counts-calls",
+            "plan": "011",
+            "file": "server/routes/ai.js",
+            "line": 71,
+            "rule": "The question bank overstates how many visits used a saved question: correcting the summary, reloading it, or starting without waiting each adds a count.",
+            "reasoning": "Expected: the plan says timesUsed grows by one when a visit's ten questions are made with it, and the page reads it as \"used in N visits\". Got: one visit with one summary correction counted 2, and a visit that skipped the wait and got only general questions counted 1 more, so the page said 3 visits. Because the server counts every /ai/questions call, including replaced and discarded ones. Dan meets it whenever he corrects a summary, and the count also decides which saved questions are sent first.",
+            "severity": "major",
+            "script": "C:\\coding projects\\AG\\market_resercher\\.claude\\orchestrator-runs\\tailored-visit\\tester\\011\\times-used-counts-calls.mjs",
+            "shown": "FAULT: one visit used the saved question (a second got only general questions), but timesUsed was 2 after the first and 3 after the second; the bank page says: לגלות היתה בשימוש ב־3 ביקורים.",
+            "fixed": true
+          }
+        ],
+        "minor": [
+          {
+            "id": "duplicate-edit-message",
+            "plan": "011",
+            "file": "src/app/pages/bank/bank.component.ts",
+            "line": 124,
+            "rule": "If you edit a saved question into the same text as another one, the page says to check for empty fields and a question mark, not that the question already exists.",
+            "reasoning": "Expected: a message that names the duplicate. Got: the general \"no field empty, ends with ?\" text, although both were fine, because the server's 409 is shown like any other failure. It is rare, and nothing is lost.",
+            "severity": "minor",
+            "script": "C:\\coding projects\\AG\\market_resercher\\.claude\\orchestrator-runs\\tailored-visit\\tester\\011\\duplicate-edit-message.mjs",
+            "shown": "FAULT: the edit was refused because that question is already saved, but the page says: השמירה לא הצליחה. בדקו שאף שדה לא ריק ושהשאלה מסתיימת בסימן שאלה",
+            "fixed": true
+          }
+        ],
+        "dropped": [],
+        "settled": [],
+        "tokens": {
+          "calls": 1,
+          "input": 3113975,
+          "output": 53647
+        },
+        "why": "plan 012 builds on it"
+      },
+      "012": {
+        "at": "2026-12-29T10:24:38.904Z",
+        "tree": "2e876dc2fbfac1a37cbdc2b078c8e80664156f19",
+        "plans": [
+          "012"
+        ],
+        "checked": [
+          {
+            "plan": "012",
+            "item": "012-H1",
+            "what": "A whole visit of one problem on the tablet feels like it moves toward an end",
+            "ran": "walked a whole visit at 1280x800: the bar showed 1-6, then 1-10, then 1-6, then 'the finding is ready'",
+            "result": "owner: only you can judge the feel; the counts I saw were right on that walk"
+          },
+          {
+            "plan": "012",
+            "what": "[ui] question 4 shows 'שאלה 4 מתוך 10'",
+            "ran": "browser, new visit, answered three questions",
+            "result": "ok"
+          },
+          {
+            "plan": "012",
+            "what": "[ui] stop at question 4 shows 'ממצא ראשוני'; the text stays after a reload",
+            "ran": "browser, stop then yes, then reload, with one problem found",
+            "result": "ok"
+          },
+          {
+            "plan": "012",
+            "what": "[ui] 'more questions' returns to question 4",
+            "ran": "browser, press the button on the preliminary finding",
+            "result": "ok"
+          },
+          {
+            "plan": "012",
+            "what": "the header bar per part (ask, extra questions not included, check, done, stopped)",
+            "ran": "browser through all stages",
+            "result": "ok"
+          },
+          {
+            "plan": "012",
+            "what": "stop with no problem found, and on the summary screen",
+            "ran": "browser: stop at question 1 and on the summary, then more",
+            "result": "ok"
+          },
+          {
+            "plan": "012",
+            "what": "the report of a visit stopped with no problem found, opened from the visits list",
+            "ran": "stopped-empty-report.mjs",
+            "result": "fault stopped-empty-report"
+          },
+          {
+            "plan": "012",
+            "what": "stop after a finished deep check",
+            "ran": "full check, check another, stop on its first screen, open report",
+            "result": "fault stop-hides-finding"
+          },
+          {
+            "plan": "012",
+            "what": "stop in a second deep check that has steps, after Dan edited the wording",
+            "ran": "full check, edit headline, check another, stop on the steps",
+            "result": "fault stop-overwrites-edit"
+          },
+          {
+            "plan": "012",
+            "what": "stop in a deep check with steps, then answer the rest",
+            "ran": "stop on the steps, then look for a way back",
+            "result": "fault stop-deep-no-return"
+          },
+          {
+            "plan": "012",
+            "what": "stop, then the browser's back button, then reopen from the list",
+            "ran": "browser-back-loses-place.mjs",
+            "result": "fault browser-back-loses-place"
+          },
+          {
+            "plan": "012",
+            "what": "stop while waiting for more questions",
+            "ran": "fake AI with a slow answer, stop, then more",
+            "result": "ok"
+          },
+          {
+            "plan": "012",
+            "what": "preliminary finding worded by the AI, with its wait screen",
+            "ran": "fake AI with a delay",
+            "result": "ok"
+          },
+          {
+            "plan": "012",
+            "what": "preliminary finding refuses hours and money",
+            "ran": "writeEarlyFinding with several wordings",
+            "result": "fault early-money-gershayim"
+          },
+          {
+            "plan": "012",
+            "what": "six deep-check screens, forward and back",
+            "ran": "browser, with and without a fake AI",
+            "result": "ok"
+          },
+          {
+            "plan": "012",
+            "what": "steps: delete asks first; an added step appears; steps are split again when the telling changes",
+            "ran": "browser",
+            "result": "fault retell-wipes-corrections"
+          },
+          {
+            "plan": "012",
+            "what": "numbers that were not said are dropped and said ones stay",
+            "ran": "splitSteps with 18 Hebrew tellings",
+            "result": "fault word-numbers-dropped"
+          },
+          {
+            "plan": "012",
+            "what": "two questions about the problem: asked when the steps open, fixed ones without AI",
+            "ran": "browser with and without a fake AI",
+            "result": "ok"
+          },
+          {
+            "plan": "012",
+            "what": "the answers to the two questions reach the hand-off",
+            "ran": "finish a check, copy the hand-off",
+            "result": "fault handoff-drops-answers"
+          },
+          {
+            "plan": "012",
+            "what": "finding, tasks and report of a visit without AI",
+            "ran": "browser, steps with minutes, 30 cases",
+            "result": "fault no-ai-zero-savings"
+          },
+          {
+            "plan": "012",
+            "what": "one problem per check, checked ones left out, three at most",
+            "ran": "three checks in a row; the button then disappears",
+            "result": "ok"
+          },
+          {
+            "plan": "012",
+            "what": "an old visit in the middle of the old deep check opens on the steps with its data kept",
+            "ran": "visit seeded through the API with cursor 'step-work'",
+            "result": "ok"
+          },
+          {
+            "plan": "012",
+            "what": "the other chosen problems of that old visit can still be checked",
+            "ran": "old-check-problems-marked-done.mjs",
+            "result": "fault old-check-problems-marked-done"
+          },
+          {
+            "plan": "012",
+            "what": "question screens fit 1280x800 with everything closed (ten questions, summary, six check screens with 4 steps and 5 answers, preliminary finding)",
+            "ran": "measured page height in the browser",
+            "result": "ok"
+          },
+          {
+            "plan": "012",
+            "what": "the steps screen with one step open for editing at 1280x800",
+            "ran": "steps-editor-overflow.mjs",
+            "result": "fault steps-editor-overflow"
+          },
+          {
+            "plan": "012",
+            "what": "the server accepts what the app saves; a note of about 2,000 characters before stopping",
+            "ran": "browser saves through the whole flow; a 1,990-character note then stop",
+            "result": "ok for normal use. The long note left the visit saved only on the tablet; this needs a note of nearly 2,000 characters, so it is not raised"
+          },
+          {
+            "plan": "012",
+            "what": "a real AI service, a real tablet and dictation",
+            "ran": "-",
+            "result": "not tried: no network or key allowed; the AI was faked"
+          },
+          {
+            "plan": "012",
+            "what": "[auto] server tests, client tests, lint, build",
+            "ran": "-",
+            "result": "not tried: left to the gate"
+          }
+        ],
+        "found": [
+          {
+            "id": "stop-hides-finding",
+            "plan": "012",
+            "file": "src/app/pages/visit/visit.component.ts",
+            "line": 191,
+            "rule": "After one finished deep check, pressing 'finish now' while starting the next one hides the finding and shows a preliminary one with no steps, hours or money.",
+            "reasoning": "Expected the result to use the finished check. Got a preliminary finding and report, often about the problem already checked, saying one case still has to be checked in depth before hours and money can be worked out. It happens when Dan presses 'check another problem' and the customer runs out of time. The full finding comes back only by answering on and going back.",
+            "severity": "major",
+            "script": "C:\\coding projects\\AG\\market_resercher\\.claude\\orchestrator-runs\\tailored-visit\\tester\\012\\stop-hides-finding.mjs",
+            "shown": "FAULT: after a finished deep check, stopping during the next one replaces the finding and the report with a preliminary one without the steps, hours or money: שמירה כ־PDF | חזרה | בדיקה, 29 בדצמבר 2026 | ממצא ראשוני | הצעות מחיר שנתקעות: שם כדאי להתחיל. | מבוסס על מה שעניתם עד עכשיו (10). כדי לחשב שעות וכסף צריך לבדוק מקרה אחד לעומק. | מה סיפרתם | לא זוכרים. פעם אחת בחודש האחרון. | איך אפשר לפתור ",
+            "fixed": true
+          },
+          {
+            "id": "stop-overwrites-edit",
+            "plan": "012",
+            "file": "src/app/pages/visit/visit.component.ts",
+            "line": 49,
+            "rule": "Wording Dan edited in the finding is replaced by the fixed template when a second deep check is stopped on or after its steps.",
+            "reasoning": "Expected edited text to be kept, as it is everywhere else. Got the template headline and the edited mark cleared, so Dan's text is lost. Stopping calls the rewrite that never keeps edited wording.",
+            "severity": "major",
+            "script": "C:\\coding projects\\AG\\market_resercher\\.claude\\orchestrator-runs\\tailored-visit\\tester\\012\\stop-overwrites-edit.mjs",
+            "shown": "FAULT: the headline Dan edited is replaced by the template when a second deep check is stopped: הצעות מחיר שנתקעות: \"קיבלתי פניה\" לוקח 10 שעות בחודש. את זה כדאי לפתור קודם.",
+            "fixed": true
+          },
+          {
+            "id": "stop-deep-no-return",
+            "plan": "012",
+            "file": "src/app/core/domain/dig-flow.ts",
+            "line": 43,
+            "rule": "Stopping a deep check that has steps says you can come back and answer the rest, but no button leads back and the problem counts as already checked.",
+            "reasoning": "Expected a way back to the unfinished check. Got the message 'we checked what can be checked' and only a return to the finding. Stopping fills owner and access with 'unknown', which marks the problem as checked. Only the browser's back button, used before leaving, still reaches it.",
+            "severity": "major",
+            "script": "C:\\coding projects\\AG\\market_resercher\\.claude\\orchestrator-runs\\tailored-visit\\tester\\012\\stop-deep-no-return.mjs",
+            "shown": "FAULT: the stop window promises one can come back and answer the rest, but after stopping at deep-check screen 2 no button leads back and the problem counts as checked: בדיקה | נשמר | שאלה 10 מתוך 10 | מחפשים מה לשפר | סיום ותוצאה עכשיו | בדקנו את מה שאפשר לבדוק | חזרה לממצא",
+            "fixed": true
+          },
+          {
+            "id": "no-ai-zero-savings",
+            "plan": "012",
+            "file": "src/app/core/domain/told.ts",
+            "line": 45,
+            "rule": "Without AI, every step is silently marked as work that needs a person, so the report says 0 hours can be saved and no task can be automated.",
+            "reasoning": "Expected the kind of work to be asked or shown, as before. Got every split step stored as 'human', with the kind hidden behind a tap on the step text and not shown on the steps screen. With 20-minute steps and 30 cases the report says '0 עד 0' hours. It happens in any visit where the customer declines AI or the AI call fails.",
+            "severity": "major",
+            "script": "C:\\coding projects\\AG\\market_resercher\\.claude\\orchestrator-runs\\tailored-visit\\tester\\012\\no-ai-zero-savings.mjs",
+            "shown": "FAULT: without AI, two steps of 20 minutes, 30 cases a month: the steps screen never shows a kind of work, every step is stored as \"needs a person\", and the report says 0 to 0 hours can be saved",
+            "fixed": true
+          },
+          {
+            "id": "handoff-drops-answers",
+            "plan": "012",
+            "file": "src/app/core/domain/hand-off.ts",
+            "line": 38,
+            "rule": "What the owner answers on the two problem questions never appears in the hand-off Dan copies.",
+            "reasoning": "Expected the answers of deep-check screens 3 and 4 in the hand-off. With AI questions neither answer is there, and they are not in the report either. Without AI the 'what did you search for' answer is missing, although before this change it went under inputs.",
+            "severity": "major",
+            "script": "C:\\coding projects\\AG\\market_resercher\\.claude\\orchestrator-runs\\tailored-visit\\tester\\012\\handoff-drops-answers.mjs",
+            "shown": "FAULT: the hand-off for building the solution lacks what the owner answered on the two problem questions: המחיר מגיע מהמחסן הצפוני / רק המנהלת מאשרת הנחה",
+            "fixed": true
+          }
+        ],
+        "minor": [
+          {
+            "id": "retell-wipes-corrections",
+            "plan": "012",
+            "file": "src/app/pages/visit/dig/dig.component.ts",
+            "line": 350,
+            "rule": "Going back and adding a sentence to the story rebuilds the steps and drops every correction and added step without asking.",
+            "reasoning": "Expected a question first, or the corrections kept. A corrected 33 minutes and a hand-added step vanished. The plan only says a changed telling is split, so this is minor.",
+            "severity": "minor",
+            "script": "C:\\coding projects\\AG\\market_resercher\\.claude\\orchestrator-runs\\tailored-visit\\tester\\012\\retell-wipes-corrections.mjs",
+            "shown": "FAULT: adding a sentence to the telling rebuilds the steps and silently drops the 33 minutes that were corrected by hand",
+            "fixed": true
+          },
+          {
+            "id": "old-check-problems-marked-done",
+            "plan": "012",
+            "file": "src/app/core/domain/dig-flow.ts",
+            "line": 43,
+            "rule": "In a visit left in the middle of the old deep check, the other chosen problems count as checked once the first is finished.",
+            "reasoning": "A problem with no steps and never checked cannot be chosen again, and with three chosen the 'check another' button disappears. Only visits saved mid-check before this change are affected.",
+            "severity": "minor",
+            "script": "C:\\coding projects\\AG\\market_resercher\\.claude\\orchestrator-runs\\tailored-visit\\tester\\012\\old-check-problems-marked-done.mjs",
+            "shown": "FAULT: a visit saved in the old deep check with two chosen problems: after the first is finished, the second (never checked, no steps) counts as checked and cannot be chosen",
+            "fixed": true
+          },
+          {
+            "id": "stopped-empty-report",
+            "plan": "012",
+            "file": "src/app/pages/report/report.component.html",
+            "line": 31,
+            "rule": "A visit stopped before any problem was found is listed as having a report, which opens as an empty page.",
+            "reasoning": "Expected the 'no problem yet' page. Got only the print and back buttons. It takes stopping with nothing found and then reopening from the list.",
+            "severity": "minor",
+            "script": "C:\\coding projects\\AG\\market_resercher\\.claude\\orchestrator-runs\\tailored-visit\\tester\\012\\stopped-empty-report.mjs",
+            "shown": "FAULT: a visit stopped before any problem was found is listed with a ready report, and opening it shows an empty page with only buttons: שמירה כ־PDF | חזרה",
+            "fixed": true
+          },
+          {
+            "id": "browser-back-loses-place",
+            "plan": "012",
+            "file": "src/app/pages/visit/visit.component.ts",
+            "line": 206,
+            "rule": "If you leave the preliminary finding with the browser's back button and answer on, reopening the visit later skips the remaining questions.",
+            "reasoning": "Expected to reopen at question 5. It opened the choose-a-problem page, because the saved place still says 'finding'. It takes the back button plus leaving the visit before the questions end.",
+            "severity": "minor",
+            "script": "C:\\coding projects\\AG\\market_resercher\\.claude\\orchestrator-runs\\tailored-visit\\tester\\012\\browser-back-loses-place.mjs",
+            "shown": "FAULT: after stopping, going back with the browser and answering on, reopening the visit does not return to question 5 but opens /choose: אחורה | נשמר | שאלה 10 מתוך 10 | מחפשים מה לשפר | סיום ותוצאה עכשיו | לא מצאנו משהו שמציק מספיק | חזרה לשאלות",
+            "fixed": true
+          },
+          {
+            "id": "word-numbers-dropped",
+            "plan": "012",
+            "file": "server/services/split-steps.js",
+            "line": 41,
+            "rule": "Times said in words above ten, or with 'and a half', such as 'עשרים דקות' or 'שעה וחצי', show as not said.",
+            "reasoning": "The owner said the time, so it should stay. It is dropped because only words up to ten are recognised. The steps screen shows 'לא צוין', where it can be corrected.",
+            "severity": "minor",
+            "script": "C:\\coding projects\\AG\\market_resercher\\.claude\\orchestrator-runs\\tailored-visit\\tester\\012\\word-numbers-dropped.mjs",
+            "shown": "FAULT: a time the owner said in words is dropped and shows as not said: עבדתי על זה עשרים דקות / ההכנה לקחה שעה וחצי",
+            "fixed": true
+          },
+          {
+            "id": "steps-editor-overflow",
+            "plan": "012",
+            "file": "src/app/pages/visit/dig/dig.component.scss",
+            "line": 57,
+            "rule": "On a 1280x800 tablet, opening a step's text or 'who' choices pushes the next button below the screen.",
+            "reasoning": "With four steps the page is 968 pixels high with the text choices open. The closed screen fits, and scrolling reaches the button.",
+            "severity": "minor",
+            "script": "C:\\coding projects\\AG\\market_resercher\\.claude\\orchestrator-runs\\tailored-visit\\tester\\012\\steps-editor-overflow.mjs",
+            "shown": "FAULT: on a 1280x800 tablet the steps screen with four steps and one step open for editing is 968 pixels high, so the next button is below the screen",
+            "fixed": true
+          },
+          {
+            "id": "early-money-gershayim",
+            "plan": "012",
+            "file": "server/services/write-finding.js",
+            "line": 120,
+            "rule": "A preliminary finding that mentions money written as ש״ח, with the Hebrew mark, is accepted.",
+            "reasoning": "The plan says no money. The filter only knows the plain quote mark. The AI is also told not to write money, so this will rarely happen.",
+            "severity": "minor",
+            "script": "C:\\coding projects\\AG\\market_resercher\\.claude\\orchestrator-runs\\tailored-visit\\tester\\012\\early-money-gershayim.mjs",
+            "shown": "FAULT: a preliminary finding that speaks of money, written with the Hebrew gershayim, is accepted",
+            "fixed": true
+          }
+        ],
+        "dropped": [],
+        "settled": [],
+        "tokens": {
+          "calls": 1,
+          "input": 6548714,
+          "output": 77210
+        },
+        "why": "plan 013 builds on it"
+      },
+      "013": {
+        "at": "2026-12-29T11:30:16.494Z",
+        "tree": "cd08fee88bfb973f08487af755ee4a3f647aa90e",
+        "plans": [
+          "013"
+        ],
+        "checked": [
+          {
+            "plan": "013",
+            "item": "013-H1",
+            "what": "Whether the report of a real visit can be sent without editing",
+            "ran": "Told the worked example in the running app without AI, read the report on screen and as an A4 PDF",
+            "result": "owner: only Dan can judge it. Fix the delivery-approval, sensitive-data and old-visit faults first. In the A4 PDF the three stages print as two side by side and one below; no row or stage is cut"
+          },
+          {
+            "plan": "013",
+            "what": "[ui] The finding shows which solution fits and how ready the owner is",
+            "ran": "Browser, finding of a checked visit: both headings, the tag and four readiness lines were visible",
+            "result": "ok"
+          },
+          {
+            "plan": "013",
+            "what": "[ui] The report shows the three months in three stages; the empty stages say so",
+            "ran": "Browser report and printed PDF",
+            "result": "ok"
+          },
+          {
+            "plan": "013",
+            "what": "[ui] 'לרשימת הביקורים' on the report opens the visits list; the button is also on the finding and tasks pages",
+            "ran": "Pressed it on the report and landed on /; saw it on the finding and tasks pages",
+            "result": "ok"
+          },
+          {
+            "plan": "013",
+            "what": "Hours round down (half under 10, whole from 10, under 0.5 in words), money down to 10, sums exact",
+            "ran": "Formatted 0, 0.49, 0.5, 6.45, 9.99, 10.9, 1297 and float sums; compared the calculation table with exact sums",
+            "result": "ok"
+          },
+          {
+            "plan": "013",
+            "what": "A range of hours reads sensibly after rounding down",
+            "ran": "Ranges for small steps through hoursRange and bareRange",
+            "result": "fault range-same-ends"
+          },
+          {
+            "plan": "013",
+            "what": "Solution rules: automation, assistant, ready prompt, none for people's work; Dan's choice wins. 'More than one person' is read across the whole problem, since a step has only one person",
+            "ran": "Rule cases through solutionOf, including lookup in a system, chase, safety 1 and a supplier beside the owner",
+            "result": "ok"
+          },
+          {
+            "plan": "013",
+            "what": "The review page changes the solution and the choice is kept",
+            "ran": "Chose 'אוטומציה מלאה' for a step in the browser, reopened the tasks page",
+            "result": "ok"
+          },
+          {
+            "plan": "013",
+            "what": "The server accepts a visit with or without a solution and refuses other values",
+            "ran": "validateVisit with none, 'assistant', 'x' and null",
+            "result": "ok"
+          },
+          {
+            "plan": "013",
+            "what": "Message and chase steps say 'ואתם מאשרים' unless they go to a supplier",
+            "ran": "Real app and hand-off with a delivery message to a customer",
+            "result": "fault approval-delivery"
+          },
+          {
+            "plan": "013",
+            "what": "The approval is shown cleanly on the finding card",
+            "ran": "Built app, finding about a reminder step",
+            "result": "fault approval-said-twice"
+          },
+          {
+            "plan": "013",
+            "what": "Readiness: information, access, sensitive data, owner; unknown never blocks",
+            "ran": "Real app and hand-off with several wordings of the sixth subject; visit with no profile",
+            "result": "fault sensitive-line"
+          },
+          {
+            "plan": "013",
+            "what": "Roadmap: each task appears once, up to two per stage, the rest under 'בהמשך'",
+            "ran": "800 steps over 40 problems: 405 open tasks, 405 unique, stages 1, 2, 2",
+            "result": "ok"
+          },
+          {
+            "plan": "013",
+            "what": "Stage 1 names the finding's own step whatever its solution",
+            "ran": "roadmapOf on a visit where every task stays with people",
+            "result": "fault roadmap-people-finding"
+          },
+          {
+            "plan": "013",
+            "what": "'היום' is a full sentence; an AI sentence under five words is replaced by the template",
+            "ran": "Real app without AI; wordedVisit with 2, 4 and 5 or more words",
+            "result": "ok"
+          },
+          {
+            "plan": "013",
+            "what": "Figures and text of an older visit change to the careful ones when it is opened",
+            "ran": "Opened an older-shaped visit at the report address, which is where the visits list sends it",
+            "result": "fault old-report-stale"
+          },
+          {
+            "plan": "013",
+            "what": "The money line, one mention of AI, white paper, rows and stages not cut",
+            "ran": "Report text and A4 PDF",
+            "result": "ok"
+          },
+          {
+            "plan": "013",
+            "what": "The hand-off holds cases, hours, solution, readiness, owner and access, and no name or phone",
+            "ran": "Copied the hand-off in the browser and read it",
+            "result": "ok"
+          },
+          {
+            "plan": "013",
+            "what": "The hand-off of a finding that stays with people",
+            "ran": "handOff on a problem with safety 1",
+            "result": "fault handoff-people-solution"
+          },
+          {
+            "plan": "013",
+            "what": "Wording from the AI with a real key",
+            "ran": "none",
+            "result": "not tried: no real AI service or key is used"
+          },
+          {
+            "plan": "013",
+            "what": "[auto] test:server, test, lint and the production build",
+            "ran": "none; only a development build was made",
+            "result": "not tried: the gate runs these"
+          }
+        ],
+        "found": [
+          {
+            "id": "approval-delivery",
+            "plan": "013",
+            "file": "src/app/core/domain/solution.ts",
+            "line": 41,
+            "rule": "A message to a customer about a delivery ('תיאום מועד אספקה') loses 'ואתם מאשרים', because the word for delivery contains the letters of the word for supplier.",
+            "reasoning": "Expected every message or chase step to carry the approval words unless it goes to a supplier. Got none for 'תיאום מועד אספקה' or 'שליחת עדכון על אספקה' on the tasks page, report, roadmap and hand-off. The code looks for 'ספק' anywhere inside the step text. Delivery messages are ordinary for Dan's kind of customers, and the hand-off would tell the builder of the agent that no approval is needed.",
+            "severity": "major",
+            "script": "C:\\coding projects\\AG\\market_resercher\\.claude\\orchestrator-runs\\tailored-visit\\tester\\013\\approval-delivery.mjs",
+            "shown": "FAULT: customer messages lose the approval words: תיאום מועד אספקה, שליחת עדכון על אספקה",
+            "fixed": true
+          },
+          {
+            "id": "sensitive-line",
+            "plan": "013",
+            "file": "src/app/core/domain/readiness.ts",
+            "line": 14,
+            "rule": "The report can say no sensitive data was mentioned when the owner said there is some, and say there is some when the owner said they keep none.",
+            "reasoning": "'אין לנו גיבוי ויש פרטים רגישים של לקוחות' shows 'לא צוין מידע רגיש', seen in the real app, because any 'אין' within 25 characters before 'רגיש' counts as a denial. 'לא שומרים מידע רגיש' shows 'יש, צריך זהירות', because 'לא' is not treated as a denial. Dan meets this on the finding, the report he sends and the hand-off whenever the sixth subject is worded either way.",
+            "severity": "major",
+            "script": "C:\\coding projects\\AG\\market_resercher\\.claude\\orchestrator-runs\\tailored-visit\\tester\\013\\sensitive-line.mjs",
+            "shown": "FAULT: told \"אין לנו גיבוי ויש פרטים רגישים של לקוחות\" but shows \"מידע רגיש: לא צוין מידע רגיש\" ; told \"תלויים בספק אחד ואין תחליף ויש גם מידע רגיש\" but shows \"מידע רגיש: לא צוין מידע רגיש\" ; told \"לא שומרים מידע רגיש\" but shows \"מידע רגיש: יש, צריך זהירות\"",
+            "fixed": true
+          },
+          {
+            "id": "old-report-stale",
+            "plan": "013",
+            "file": "src/app/pages/report/report.component.ts",
+            "line": 49,
+            "rule": "An older visit opened from the visits list still shows its old rounded-up headline, and only the step name under 'היום'.",
+            "reasoning": "The plan says figures of old visits change to the careful ones when opened. The list sends a finished visit straight to the report, which shows the stored finding as it is. The headline said 13 hours while the table below said 12, 'היום' was just 'כתיבת ההצעה', and the old 'אחרי' text stayed. Dan hits this by reopening any visit made before this change. Visiting the finding page first would refresh it, but nothing sends him there.",
+            "severity": "major",
+            "script": "C:\\coding projects\\AG\\market_resercher\\.claude\\orchestrator-runs\\tailored-visit\\tester\\013\\old-report-stale.mjs",
+            "shown": "FAULT: the headline still says 13 hours while the table below says 12; the text for today is only the step name",
+            "fixed": true
+          }
+        ],
+        "minor": [
+          {
+            "id": "range-same-ends",
+            "plan": "013",
+            "file": "src/app/core/domain/format.ts",
+            "line": 27,
+            "rule": "Small savings read '0.5 עד 0.5 שעות', a range from a number to itself.",
+            "reasoning": "Both ends are rounded down separately and then shown as a range even when equal. It appears on task cards and in the table for short steps. Equal ends could already happen with the old rounding.",
+            "severity": "minor",
+            "script": "C:\\coding projects\\AG\\market_resercher\\.claude\\orchestrator-runs\\tailored-visit\\tester\\013\\range-same-ends.mjs",
+            "shown": "FAULT: the card reads 0.5 עד 0.5 שעות בחודש / 0.5 עד 0.5 שעות בחודש",
+            "fixed": true
+          },
+          {
+            "id": "approval-said-twice",
+            "plan": "013",
+            "file": "src/app/pages/visit/finding/finding.component.html",
+            "line": 58,
+            "rule": "The solution card of a reminder or message finding says 'you approve' twice.",
+            "reasoning": "The fixed 'after' sentence already says it sends after you approve, and the card adds 'ואתם מאשרים' under it. It is repetitive but not untrue.",
+            "severity": "minor",
+            "script": "C:\\coding projects\\AG\\market_resercher\\.claude\\orchestrator-runs\\tailored-visit\\tester\\013\\approval-said-twice.mjs",
+            "shown": "FAULT: the card says \"you approve\" 2 times: איזה פתרון מתאים / אוטומציה מלאה / התזכורת מוכנה לבד, יוצאת אחרי שאתם מאשרים, ואתם רואים מי לא ענה. / ואתם מאשרים",
+            "fixed": true
+          },
+          {
+            "id": "handoff-people-solution",
+            "plan": "013",
+            "file": "src/app/core/domain/hand-off.ts",
+            "line": 77,
+            "rule": "When the finding's step stays with people, the copied hand-off says the solution kind was 'not recorded'.",
+            "reasoning": "The finding page shows 'נשאר אצל אנשים' for the same step, while the hand-off shows 'לא נרשם'. It only happens when the main finding is people's work, which is uncommon.",
+            "severity": "minor",
+            "script": "C:\\coding projects\\AG\\market_resercher\\.claude\\orchestrator-runs\\tailored-visit\\tester\\013\\handoff-people-solution.mjs",
+            "shown": "FAULT: the finding says it stays with people, the hand-off says the solution kind was not recorded",
+            "fixed": true
+          },
+          {
+            "id": "roadmap-people-finding",
+            "plan": "013",
+            "file": "src/app/core/domain/roadmap.ts",
+            "line": 60,
+            "rule": "When every task stays with people, the first 30 days do not name the step the finding is about.",
+            "reasoning": "The plan says stage 1 holds the finding's own step whatever its solution. It is dropped when no task is open, and included when at least one other task is. This needs every task of the visit to be people's work, which is rare.",
+            "severity": "minor",
+            "script": "C:\\coding projects\\AG\\market_resercher\\.claude\\orchestrator-runs\\tailored-visit\\tester\\013\\roadmap-people-finding.mjs",
+            "shown": "FAULT: the finding is about one step, but stage 1 of the plan does not name it",
+            "fixed": false
+          }
+        ],
+        "dropped": [],
+        "settled": [],
+        "tokens": {
+          "calls": 1,
+          "input": 4252306,
+          "output": 55759
+        },
+        "why": "plan 014 builds on it"
+      }
+    },
+    "final": {
+      "at": "2026-12-29T13:46:03.942Z",
+      "tree": "94a03d1c226b0658d2a860b19f9ce3208d040bac",
+      "plans": [
+        "010",
+        "011",
+        "012",
+        "014",
+        "013"
+      ],
+      "checked": [
+        {
+          "plan": "014",
+          "item": "",
+          "what": "How the app was run: ports 3000 and 4200 were already taken, so I did not use `npm run start`. A development build was served by the project's own server on free ports, with a stand-in for the model where AI was on.",
+          "ran": "ng build, createApp({ appDir }), Playwright Chromium",
+          "result": "ok"
+        },
+        {
+          "plan": "014",
+          "what": "\"?\" opens a short text and closes on a second tap, Escape, a tap elsewhere and keyboard 'next'; focus returns; one open at a time",
+          "ran": "real taps and keys on the question, intake and other screens",
+          "result": "ok"
+        },
+        {
+          "plan": "014",
+          "what": "An open help stays inside the screen and follows scrolling",
+          "ran": "62 helps opened at each of 375x780, 800x1280 and 1280x800; real taps after scrolling",
+          "result": "ok"
+        },
+        {
+          "plan": "014",
+          "what": "Every place the plan names has a help",
+          "ran": "full visit with and without the stand-in model, early stop, settings, bank, visits list",
+          "result": "ok"
+        },
+        {
+          "plan": "014",
+          "what": "Each help text and guide card is true for its screen",
+          "ran": "texts read back from all screens and compared with what the screen does",
+          "result": "fault model-help-says-below"
+        },
+        {
+          "plan": "014",
+          "what": "Help on a deep-check question that has only a text box (AI off)",
+          "ran": "dig probe screen, opened '?'",
+          "result": "fault free-text-question-help"
+        },
+        {
+          "plan": "014",
+          "what": "Guide shows once per part; skip, Escape and reload keep it away; replay from '?'; Enter walks the cards; blocked storage does not break the page; fits 375px",
+          "ran": "new browser contexts, with and without blocked storage",
+          "result": "ok"
+        },
+        {
+          "plan": "014",
+          "what": "Guide card text when the AI is off",
+          "ran": "new browser, continued without AI, read the card at question 1",
+          "result": "fault guide-claims-tailored-without-ai"
+        },
+        {
+          "plan": "014",
+          "what": "Pages look as before apart from the new buttons",
+          "ran": "screenshots before and after plan 014 at 1280x800, including print",
+          "result": "fault business-title-squeezed"
+        },
+        {
+          "plan": "010",
+          "what": "Header counts the six subjects, the summary shows the owner's words with AI off, and the help buttons do not break these screens",
+          "ran": "intake at three widths",
+          "result": "ok"
+        },
+        {
+          "plan": "012",
+          "what": "Question screens still fit 1280x800 with the help buttons",
+          "ran": "heights before and after, including long stand-in questions with five answers, and four steps",
+          "result": "fault records-screen-scrolls"
+        },
+        {
+          "plan": "012",
+          "what": "Stop at question 4 gives a preliminary finding, 'more questions' returns to 4, deep check is six screens",
+          "ran": "used in the browser",
+          "result": "ok"
+        },
+        {
+          "plan": "011",
+          "what": "Ten general questions without AI with no bookmark; with the stand-in model the bookmark saves, the bank shows it, and two more questions make 12",
+          "ran": "used in the browser",
+          "result": "ok"
+        },
+        {
+          "plan": "013",
+          "what": "Finding cards, 'how we calculated', report stages, copy without the phone number, back to the visits list",
+          "ran": "used in the browser",
+          "result": "ok"
+        },
+        {
+          "plan": "010",
+          "item": "010-H1",
+          "what": "Extra intake questions and summary with a real key",
+          "ran": "only a stand-in model",
+          "result": "not tried: needs a real model key and the network"
+        },
+        {
+          "plan": "011",
+          "item": "011-H1",
+          "what": "Questions differ between two businesses",
+          "ran": "only a stand-in model",
+          "result": "not tried: needs a real model key and the network"
+        },
+        {
+          "plan": "011",
+          "item": "011-H2",
+          "what": "A saved question returns only for a near kind of business",
+          "ran": "only a stand-in model",
+          "result": "not tried: the choice is the real model's"
+        },
+        {
+          "plan": "012",
+          "item": "012-H1",
+          "what": "A whole visit feels like it moves toward an end",
+          "ran": "walked the flow in a desktop browser",
+          "result": "owner: a matter of feel on the tablet"
+        },
+        {
+          "plan": "014",
+          "item": "014-H1",
+          "what": "A newcomer reaches a finding without asking Dan",
+          "ran": "walked the flow myself",
+          "result": "owner: needs a person who has never seen the app"
+        },
+        {
+          "plan": "013",
+          "item": "013-H1",
+          "what": "The report is one Dan would send",
+          "ran": "opened and printed reports with made-up data",
+          "result": "owner: Dan's judgment on a real visit"
+        }
+      ],
+      "found": [
+        {
+          "id": "business-title-squeezed",
+          "plan": "014",
+          "file": "src/app/pages/visit/business/business.component.scss",
+          "line": 17,
+          "rule": "On a sideways tablet, the first screen of every new visit is scrambled: the title is squeezed into one column beside the fields, and the six fields no longer sit in their two rows of three.",
+          "reasoning": "Expected the title across the top, then name, contact and phone in one row and the three numbers in the next, as before plan 014. Got a title 339px wide that wraps beside the name field, with phone, people and average sale in the second row and hourly cost alone in a third. The stylesheet makes `h1` span all columns, but the h1 now sits inside `app-help`, which takes only one. Dan and his customer see this at the start of every visit on a 1280x800 tablet. The same script prints OK on the build from before plan 014.",
+          "severity": "major",
+          "script": "C:\\coding projects\\AG\\market_resercher\\.claude\\orchestrator-runs\\tailored-visit\\tester\\final\\business-title-squeezed.mjs",
+          "shown": "FAULT: at 1280x800 the title is squeezed beside the fields and the rows are broken; title 80-145, width 339, field tops {\"name\":101,\"contact\":101,\"phone\":199,\"people\":199,\"averageSale\":199,\"hourlyCost\":297}",
+          "fixed": true
+        }
+      ],
+      "minor": [
+        {
+          "id": "guide-claims-tailored-without-ai",
+          "plan": "014",
+          "file": "src/app/core/content/he.ts",
+          "line": 16,
+          "rule": "With the AI off, the first-time guide still says the 10 questions were built for your business, although they are the general ones.",
+          "reasoning": "Expected no claim of tailoring after 'continue without AI'; got 'יש 10 שאלות קצרות שנבנו לעסק שלכם'. It is minor because the wording is copied from the approved guide picture, and a tablet shows it only once.",
+          "severity": "minor",
+          "script": "C:\\coding projects\\AG\\market_resercher\\.claude\\orchestrator-runs\\tailored-visit\\tester\\final\\guide-claims-tailored-without-ai.mjs",
+          "shown": "FAULT: with the AI off the guide says the questions were built for your business, but they are the general ones",
+          "fixed": true
+        },
+        {
+          "id": "records-screen-scrolls",
+          "plan": "014",
+          "file": "src/app/pages/visit/know/know.component.html",
+          "line": 44,
+          "rule": "On a 1280x800 tablet, the 'where is information kept' screen now needs a 40px scroll to see the bottom of the subject chips.",
+          "reasoning": "Expected question screens to fit, as plan 012 asks. Got a page 840px tall; it was 805px before plan 014, and the added help buttons account for the rest. All action buttons stay visible and it already scrolled slightly, so it is minor. A marked problem with the note box open and the found-so-far band also reaches 808px.",
+          "severity": "minor",
+          "script": "C:\\coding projects\\AG\\market_resercher\\.claude\\orchestrator-runs\\tailored-visit\\tester\\final\\records-screen-scrolls.mjs",
+          "shown": "FAULT: the subject screen about where information is kept is 840px tall on an 800px screen",
+          "fixed": true
+        },
+        {
+          "id": "free-text-question-help",
+          "plan": "014",
+          "file": "src/app/pages/visit/dig/dig.component.html",
+          "line": 289,
+          "rule": "With the AI off, the help on the two deep-check questions says 'not sure? choose the closest', but there is only a text box and nothing to choose.",
+          "reasoning": "Expected help that says how to answer this screen; got the shared text for AI questions on the two fixed questions. It is minor because it happens only without AI and does no harm.",
+          "severity": "minor",
+          "script": "C:\\coding projects\\AG\\market_resercher\\.claude\\orchestrator-runs\\tailored-visit\\tester\\final\\free-text-question-help.mjs",
+          "shown": "FAULT: the question has only a text box, and its help says \"not sure? choose the closest\"",
+          "fixed": true
+        },
+        {
+          "id": "model-help-says-below",
+          "plan": "014",
+          "file": "src/app/core/content/help.ts",
+          "line": 146,
+          "rule": "The help beside the models in settings says the difference is written under the name, but on a tablet it is written beside it.",
+          "reasoning": "Expected the text to match the screen; at 1280x800 the note sits on the same row as the model name, at the other end. It is minor because Dan still finds the note at once.",
+          "severity": "minor",
+          "script": "C:\\coding projects\\AG\\market_resercher\\.claude\\orchestrator-runs\\tailored-visit\\tester\\final\\model-help-says-below.mjs",
+          "shown": "FAULT: the help says the difference is written under the name, on a tablet it is written beside it",
+          "fixed": true
+        }
+      ],
+      "dropped": [],
+      "settled": [],
+      "tokens": {
+        "calls": 1,
+        "input": 8712826,
+        "output": 86378
+      }
+    }
+  },
+  "selfDecided": [
+    {
+      "plan": "010",
+      "kind": "test changed — fewer checks?",
+      "what": "e2e/dig.spec.ts: 11 → 10 checks",
+      "why": "an existing test the plan changed now checks less; it may be right (an old check removed on purpose) or a test bent to pass",
+      "undo": "read the diff: git diff 226a394e^1 226a394e -- e2e/dig.spec.ts",
+      "at": "2026-12-29T09:14:25.183Z",
+      "id": "S1"
+    },
+    {
+      "plan": "010",
+      "kind": "test changed — fewer checks?",
+      "what": "e2e/finding.spec.ts: 7 → 6 checks",
+      "why": "an existing test the plan changed now checks less; it may be right (an old check removed on purpose) or a test bent to pass",
+      "undo": "read the diff: git diff 226a394e^1 226a394e -- e2e/finding.spec.ts",
+      "at": "2026-12-29T09:14:25.638Z",
+      "id": "S2"
+    },
+    {
+      "plan": "010",
+      "kind": "test changed — fewer checks?",
+      "what": "e2e/offline.spec.ts: 9 → 8 checks",
+      "why": "an existing test the plan changed now checks less; it may be right (an old check removed on purpose) or a test bent to pass",
+      "undo": "read the diff: git diff 226a394e^1 226a394e -- e2e/offline.spec.ts",
+      "at": "2026-12-29T09:14:26.194Z",
+      "id": "S3"
+    },
+    {
+      "plan": "010",
+      "kind": "test changed — fewer checks?",
+      "what": "e2e/start.spec.ts: 6 → 5 checks",
+      "why": "an existing test the plan changed now checks less; it may be right (an old check removed on purpose) or a test bent to pass",
+      "undo": "read the diff: git diff 226a394e^1 226a394e -- e2e/start.spec.ts",
+      "at": "2026-12-29T09:14:26.800Z",
+      "id": "S4"
+    },
+    {
+      "plan": "010",
+      "kind": "design",
+      "what": "[design:backdrop] new family backdrop (nearest family: none) — picture: (no picture: no catalog page set)",
+      "why": "the plan added a design piece; no ui.catalogRoute is set, so no picture was taken",
+      "undo": "",
+      "at": "2026-12-29T09:14:27.731Z",
+      "id": "S5"
+    },
+    {
+      "plan": "010",
+      "kind": "design",
+      "what": "[design:know-business] new family know-business (nearest family: visit-header) — picture: (no picture: no catalog page set)",
+      "why": "the plan added a design piece; no ui.catalogRoute is set, so no picture was taken",
+      "undo": "",
+      "at": "2026-12-29T09:14:28.259Z",
+      "id": "S6"
+    },
+    {
+      "plan": "010",
+      "kind": "design",
+      "what": "new engine class .c-tile (nearest family: none) — picture: (no picture: no catalog page set)",
+      "why": "the plan added a design piece; no ui.catalogRoute is set, so no picture was taken",
+      "undo": "",
+      "at": "2026-12-29T09:14:28.832Z",
+      "id": "S7"
+    },
+    {
+      "plan": "010",
+      "kind": "design",
+      "what": "new engine class .c-button (nearest family: none) — picture: (no picture: no catalog page set)",
+      "why": "the plan added a design piece; no ui.catalogRoute is set, so no picture was taken",
+      "undo": "",
+      "at": "2026-12-29T09:14:29.321Z",
+      "id": "S8"
+    },
+    {
+      "plan": "010",
+      "kind": "design",
+      "what": "new engine class .c-round-button (nearest family: none) — picture: (no picture: no catalog page set)",
+      "why": "the plan added a design piece; no ui.catalogRoute is set, so no picture was taken",
+      "undo": "",
+      "at": "2026-12-29T09:14:29.828Z",
+      "id": "S9"
+    },
+    {
+      "plan": "010",
+      "kind": "design",
+      "what": "new token --color-page (nearest family: none) — picture: (no picture: no catalog page set)",
+      "why": "the plan added a design piece; no ui.catalogRoute is set, so no picture was taken",
+      "undo": "",
+      "at": "2026-12-29T09:14:30.251Z",
+      "id": "S10"
+    },
+    {
+      "plan": "010",
+      "kind": "design",
+      "what": "new token --color-outline (nearest family: none) — picture: (no picture: no catalog page set)",
+      "why": "the plan added a design piece; no ui.catalogRoute is set, so no picture was taken",
+      "undo": "",
+      "at": "2026-12-29T09:14:30.642Z",
+      "id": "S11"
+    },
+    {
+      "plan": "010",
+      "kind": "design",
+      "what": "new token --color-sky (nearest family: none) — picture: (no picture: no catalog page set)",
+      "why": "the plan added a design piece; no ui.catalogRoute is set, so no picture was taken",
+      "undo": "",
+      "at": "2026-12-29T09:14:30.955Z",
+      "id": "S12"
+    },
+    {
+      "plan": "010",
+      "kind": "design",
+      "what": "[no-mockup] src/app/pages/visit/review/review — changed: src/app/pages/visit/review/review.component.scss",
+      "why": "no approved mockup of the plan covers it",
+      "undo": "git checkout origin/main -- src/app/pages/visit/review/review.component.scss on the run branch",
+      "at": "2026-12-29T09:14:31.320Z",
+      "id": "S13"
+    },
+    {
+      "plan": "010",
+      "kind": "design",
+      "what": "[no-mockup] src/app/pages/visit/visit — changed: src/app/pages/visit/visit.component.html",
+      "why": "no approved mockup of the plan covers it",
+      "undo": "git checkout origin/main -- src/app/pages/visit/visit.component.html on the run branch",
+      "at": "2026-12-29T09:14:31.609Z",
+      "id": "S14"
+    },
+    {
+      "plan": "010",
+      "kind": "design",
+      "what": "[no-mockup] src/app/shared/field — changed: src/app/shared/field.scss",
+      "why": "no approved mockup of the plan covers it",
+      "undo": "git checkout origin/main -- src/app/shared/field.scss on the run branch",
+      "at": "2026-12-29T09:14:31.907Z",
+      "id": "S15"
+    },
+    {
+      "plan": "010",
+      "kind": "design",
+      "what": "[no-mockup] src/app/shared/question — changed: src/app/shared/question.scss",
+      "why": "no approved mockup of the plan covers it",
+      "undo": "git checkout origin/main -- src/app/shared/question.scss on the run branch",
+      "at": "2026-12-29T09:14:32.278Z",
+      "id": "S16"
+    },
+    {
+      "plan": "010",
+      "kind": "design",
+      "what": "[no-mockup] src/app/shared/screen — changed: src/app/shared/screen.scss",
+      "why": "no approved mockup of the plan covers it",
+      "undo": "git checkout origin/main -- src/app/shared/screen.scss on the run branch",
+      "at": "2026-12-29T09:14:32.594Z",
+      "id": "S17"
+    },
+    {
+      "plan": "011",
+      "kind": "test changed — fewer checks?",
+      "what": "server/test/ai.test.js: 49 → 45 checks",
+      "why": "an existing test the plan changed now checks less; it may be right (an old check removed on purpose) or a test bent to pass",
+      "undo": "read the diff: git diff 9eca348e^1 9eca348e -- server/test/ai.test.js",
+      "at": "2026-12-29T09:58:41.520Z",
+      "id": "S18"
+    },
+    {
+      "plan": "011",
+      "kind": "design",
+      "what": "[design:make-questions] new family make-questions (nearest family: question-store) — picture: (no picture: no catalog page set)",
+      "why": "the plan added a design piece; no ui.catalogRoute is set, so no picture was taken",
+      "undo": "",
+      "at": "2026-12-29T09:58:42.890Z",
+      "id": "S19"
+    },
+    {
+      "plan": "011",
+      "kind": "design",
+      "what": "[design:question-store] new family question-store (nearest family: question-bank) — picture: (no picture: no catalog page set)",
+      "why": "the plan added a design piece; no ui.catalogRoute is set, so no picture was taken",
+      "undo": "",
+      "at": "2026-12-29T09:58:43.371Z",
+      "id": "S20"
+    },
+    {
+      "plan": "011",
+      "kind": "design",
+      "what": "[design:question-bank] new family question-bank (nearest family: question-store) — picture: (no picture: no catalog page set)",
+      "why": "the plan added a design piece; no ui.catalogRoute is set, so no picture was taken",
+      "undo": "",
+      "at": "2026-12-29T09:58:43.961Z",
+      "id": "S21"
+    },
+    {
+      "plan": "011",
+      "kind": "design",
+      "what": "[no-mockup] src/app/pages/bank/bank — changed: src/app/pages/bank/bank.component.html, src/app/pages/bank/bank.component.scss",
+      "why": "the plan says it needs no mockup",
+      "undo": "git checkout origin/main -- src/app/pages/bank/bank.component.html src/app/pages/bank/bank.component.scss on the run branch",
+      "at": "2026-12-29T09:58:44.593Z",
+      "id": "S22"
+    },
+    {
+      "plan": "011",
+      "kind": "design",
+      "what": "[no-mockup] src/app/pages/visit/hunt/hunt — changed: src/app/pages/visit/hunt/hunt.component.html, src/app/pages/visit/hunt/hunt.component.scss",
+      "why": "the plan says it needs no mockup",
+      "undo": "git checkout origin/main -- src/app/pages/visit/hunt/hunt.component.html src/app/pages/visit/hunt/hunt.component.scss on the run branch",
+      "at": "2026-12-29T09:58:45.101Z",
+      "id": "S23"
+    },
+    {
+      "plan": "011",
+      "kind": "design",
+      "what": "[no-mockup] src/app/pages/visits/visits — changed: src/app/pages/visits/visits.component.html, src/app/pages/visits/visits.component.scss",
+      "why": "the plan says it needs no mockup",
+      "undo": "git checkout origin/main -- src/app/pages/visits/visits.component.html src/app/pages/visits/visits.component.scss on the run branch",
+      "at": "2026-12-29T09:58:45.464Z",
+      "id": "S24"
+    },
+    {
+      "plan": "011",
+      "kind": "design",
+      "what": "[no-mockup] src/app/shared/screen — changed: src/app/shared/screen.scss",
+      "why": "the plan says it needs no mockup",
+      "undo": "git checkout origin/main -- src/app/shared/screen.scss on the run branch",
+      "at": "2026-12-29T09:58:45.862Z",
+      "id": "S25"
+    },
+    {
+      "plan": "012",
+      "kind": "test changed — fewer checks?",
+      "what": "e2e/dig.spec.ts: 10 → 7 checks",
+      "why": "an existing test the plan changed now checks less; it may be right (an old check removed on purpose) or a test bent to pass",
+      "undo": "read the diff: git diff 06b4cfc7^1 06b4cfc7 -- e2e/dig.spec.ts",
+      "at": "2026-12-29T11:02:51.751Z",
+      "id": "S26"
+    },
+    {
+      "plan": "012",
+      "kind": "test changed — fewer checks?",
+      "what": "src/app/core/domain/dig-flow.spec.ts: 11 → 10 checks",
+      "why": "an existing test the plan changed now checks less; it may be right (an old check removed on purpose) or a test bent to pass",
+      "undo": "read the diff: git diff 06b4cfc7^1 06b4cfc7 -- src/app/core/domain/dig-flow.spec.ts",
+      "at": "2026-12-29T11:02:52.544Z",
+      "id": "S27"
+    },
+    {
+      "plan": "012",
+      "kind": "test changed — fewer checks?",
+      "what": "src/app/pages/visit/dig/dig.component.spec.ts: 35 → 20 checks",
+      "why": "an existing test the plan changed now checks less; it may be right (an old check removed on purpose) or a test bent to pass",
+      "undo": "read the diff: git diff 06b4cfc7^1 06b4cfc7 -- src/app/pages/visit/dig/dig.component.spec.ts",
+      "at": "2026-12-29T11:02:53.571Z",
+      "id": "S28"
+    },
+    {
+      "plan": "012",
+      "kind": "test changed — fewer checks?",
+      "what": "src/app/shared/visit-header/visit-header.component.spec.ts: 5 → 4 checks",
+      "why": "an existing test the plan changed now checks less; it may be right (an old check removed on purpose) or a test bent to pass",
+      "undo": "read the diff: git diff 06b4cfc7^1 06b4cfc7 -- src/app/shared/visit-header/visit-header.component.spec.ts",
+      "at": "2026-12-29T11:02:54.528Z",
+      "id": "S29"
+    },
+    {
+      "plan": "012",
+      "kind": "design",
+      "what": "[design:split-steps] new family split-steps (nearest family: none) — picture: (no picture: no catalog page set)",
+      "why": "the plan added a design piece; no ui.catalogRoute is set, so no picture was taken",
+      "undo": "",
+      "at": "2026-12-29T11:02:55.080Z",
+      "id": "S30"
+    },
+    {
+      "plan": "012",
+      "kind": "design",
+      "what": "[design:probe-problem] new family probe-problem (nearest family: none) — picture: (no picture: no catalog page set)",
+      "why": "the plan added a design piece; no ui.catalogRoute is set, so no picture was taken",
+      "undo": "",
+      "at": "2026-12-29T11:02:55.622Z",
+      "id": "S31"
+    },
+    {
+      "plan": "012",
+      "kind": "design",
+      "what": "[no-mockup] src/app/pages/report/report — changed: src/app/pages/report/report.component.html",
+      "why": "the plan says it needs no mockup",
+      "undo": "git checkout origin/main -- src/app/pages/report/report.component.html on the run branch",
+      "at": "2026-12-29T11:02:56.163Z",
+      "id": "S32"
+    },
+    {
+      "plan": "012",
+      "kind": "design",
+      "what": "[no-mockup] src/app/pages/visit/choose/choose — changed: src/app/pages/visit/choose/choose.component.html",
+      "why": "the plan says it needs no mockup",
+      "undo": "git checkout origin/main -- src/app/pages/visit/choose/choose.component.html on the run branch",
+      "at": "2026-12-29T11:02:56.625Z",
+      "id": "S33"
+    },
+    {
+      "plan": "012",
+      "kind": "design",
+      "what": "[no-mockup] src/app/pages/visit/dig/dig — changed: src/app/pages/visit/dig/dig.component.html, src/app/pages/visit/dig/dig.component.scss",
+      "why": "the plan says it needs no mockup",
+      "undo": "git checkout origin/main -- src/app/pages/visit/dig/dig.component.html src/app/pages/visit/dig/dig.component.scss on the run branch",
+      "at": "2026-12-29T11:02:57.079Z",
+      "id": "S34"
+    },
+    {
+      "plan": "012",
+      "kind": "design",
+      "what": "[no-mockup] src/app/pages/visit/finding/early-finding — changed: src/app/pages/visit/finding/early-finding.component.html, src/app/pages/visit/finding/early-finding.component.scss",
+      "why": "the plan says it needs no mockup",
+      "undo": "git checkout origin/main -- src/app/pages/visit/finding/early-finding.component.html src/app/pages/visit/finding/early-finding.component.scss on the run branch",
+      "at": "2026-12-29T11:02:57.694Z",
+      "id": "S35"
+    },
+    {
+      "plan": "012",
+      "kind": "design",
+      "what": "[no-mockup] src/app/pages/visit/finding/finding — changed: src/app/pages/visit/finding/finding.component.html, src/app/pages/visit/finding/finding.component.scss",
+      "why": "the plan says it needs no mockup",
+      "undo": "git checkout origin/main -- src/app/pages/visit/finding/finding.component.html src/app/pages/visit/finding/finding.component.scss on the run branch",
+      "at": "2026-12-29T11:02:58.109Z",
+      "id": "S36"
+    },
+    {
+      "plan": "012",
+      "kind": "design",
+      "what": "[no-mockup] src/app/pages/visit/visit — changed: src/app/pages/visit/visit.component.html",
+      "why": "the plan says it needs no mockup",
+      "undo": "git checkout origin/main -- src/app/pages/visit/visit.component.html on the run branch",
+      "at": "2026-12-29T11:02:58.473Z",
+      "id": "S37"
+    },
+    {
+      "plan": "012",
+      "kind": "design",
+      "what": "[no-mockup] src/app/shared/card — changed: src/app/shared/card.scss",
+      "why": "the plan says it needs no mockup",
+      "undo": "git checkout origin/main -- src/app/shared/card.scss on the run branch",
+      "at": "2026-12-29T11:02:58.845Z",
+      "id": "S38"
+    },
+    {
+      "plan": "012",
+      "kind": "design",
+      "what": "[no-mockup] src/app/shared/confirm-dialog/confirm-dialog — changed: src/app/shared/confirm-dialog/confirm-dialog.component.html",
+      "why": "the plan says it needs no mockup",
+      "undo": "git checkout origin/main -- src/app/shared/confirm-dialog/confirm-dialog.component.html on the run branch",
+      "at": "2026-12-29T11:02:59.295Z",
+      "id": "S39"
+    },
+    {
+      "plan": "012",
+      "kind": "design",
+      "what": "[no-mockup] src/app/shared/visit-header/visit-header — changed: src/app/shared/visit-header/visit-header.component.html, src/app/shared/visit-header/visit-header.component.scss",
+      "why": "the plan says it needs no mockup",
+      "undo": "git checkout origin/main -- src/app/shared/visit-header/visit-header.component.html src/app/shared/visit-header/visit-header.component.scss on the run branch",
+      "at": "2026-12-29T11:02:59.813Z",
+      "id": "S40"
+    },
+    {
+      "plan": "013",
+      "kind": "design",
+      "what": "[no-mockup] src/app/pages/report/calculation-table/calculation-table — changed: src/app/pages/report/calculation-table/calculation-table.component.html, src/app/pages/report/calculation-table/calculation-table.component.scss",
+      "why": "the plan says it needs no mockup",
+      "undo": "git checkout origin/main -- src/app/pages/report/calculation-table/calculation-table.component.html src/app/pages/report/calculation-table/calculation-table.component.scss on the run branch",
+      "at": "2026-12-29T12:21:44.590Z",
+      "id": "S41"
+    },
+    {
+      "plan": "013",
+      "kind": "design",
+      "what": "[no-mockup] src/app/pages/report/report — changed: src/app/pages/report/report.component.html, src/app/pages/report/report.component.scss",
+      "why": "the plan says it needs no mockup",
+      "undo": "git checkout origin/main -- src/app/pages/report/report.component.html src/app/pages/report/report.component.scss on the run branch",
+      "at": "2026-12-29T12:21:45.156Z",
+      "id": "S42"
+    },
+    {
+      "plan": "013",
+      "kind": "design",
+      "what": "[no-mockup] src/app/pages/visit/finding/finding — changed: src/app/pages/visit/finding/finding.component.html",
+      "why": "the plan says it needs no mockup",
+      "undo": "git checkout origin/main -- src/app/pages/visit/finding/finding.component.html on the run branch",
+      "at": "2026-12-29T12:21:45.674Z",
+      "id": "S43"
+    },
+    {
+      "plan": "013",
+      "kind": "design",
+      "what": "[no-mockup] src/app/pages/visit/review/review — changed: src/app/pages/visit/review/review.component.html",
+      "why": "the plan says it needs no mockup",
+      "undo": "git checkout origin/main -- src/app/pages/visit/review/review.component.html on the run branch",
+      "at": "2026-12-29T12:21:46.217Z",
+      "id": "S44"
+    },
+    {
+      "plan": "013",
+      "kind": "design",
+      "what": "[no-mockup] src/app/pages/visit/tasks/tasks — changed: src/app/pages/visit/tasks/tasks.component.html",
+      "why": "the plan says it needs no mockup",
+      "undo": "git checkout origin/main -- src/app/pages/visit/tasks/tasks.component.html on the run branch",
+      "at": "2026-12-29T12:21:46.662Z",
+      "id": "S45"
+    },
+    {
+      "plan": "013",
+      "kind": "design",
+      "what": "[no-mockup] src/app/pages/visit/visit — changed: src/app/pages/visit/visit.component.html",
+      "why": "the plan says it needs no mockup",
+      "undo": "git checkout origin/main -- src/app/pages/visit/visit.component.html on the run branch",
+      "at": "2026-12-29T12:21:47.196Z",
+      "id": "S46"
+    },
+    {
+      "plan": "013",
+      "kind": "design",
+      "what": "[no-mockup] src/app/shared/tag — changed: src/app/shared/tag.scss",
+      "why": "the plan says it needs no mockup",
+      "undo": "git checkout origin/main -- src/app/shared/tag.scss on the run branch",
+      "at": "2026-12-29T12:21:47.693Z",
+      "id": "S47"
+    },
+    {
+      "plan": "014",
+      "kind": "design",
+      "what": "[design:help] new family help (nearest family: none) — picture: (no picture: no catalog page set)",
+      "why": "the plan added a design piece; no ui.catalogRoute is set, so no picture was taken",
+      "undo": "",
+      "at": "2026-12-29T12:46:56.116Z",
+      "id": "S48"
+    },
+    {
+      "plan": "014",
+      "kind": "design",
+      "what": "[design:guide] new family guide (nearest family: none) — picture: (no picture: no catalog page set)",
+      "why": "the plan added a design piece; no ui.catalogRoute is set, so no picture was taken",
+      "undo": "",
+      "at": "2026-12-29T12:46:56.547Z",
+      "id": "S49"
+    },
+    {
+      "plan": "014",
+      "kind": "design",
+      "what": "[no-mockup] src/app/pages/bank/bank — changed: src/app/pages/bank/bank.component.html",
+      "why": "the plan says it needs no mockup",
+      "undo": "git checkout origin/main -- src/app/pages/bank/bank.component.html on the run branch",
+      "at": "2026-12-29T12:46:57.138Z",
+      "id": "S50"
+    },
+    {
+      "plan": "014",
+      "kind": "design",
+      "what": "[no-mockup] src/app/pages/login/login — changed: src/app/pages/login/login.component.html",
+      "why": "the plan says it needs no mockup",
+      "undo": "git checkout origin/main -- src/app/pages/login/login.component.html on the run branch",
+      "at": "2026-12-29T12:46:57.766Z",
+      "id": "S51"
+    },
+    {
+      "plan": "014",
+      "kind": "design",
+      "what": "[no-mockup] src/app/pages/report/report — changed: src/app/pages/report/report.component.html",
+      "why": "the plan says it needs no mockup",
+      "undo": "git checkout origin/main -- src/app/pages/report/report.component.html on the run branch",
+      "at": "2026-12-29T12:46:58.305Z",
+      "id": "S52"
+    },
+    {
+      "plan": "014",
+      "kind": "design",
+      "what": "[no-mockup] src/app/pages/settings/settings — changed: src/app/pages/settings/settings.component.html",
+      "why": "the plan says it needs no mockup",
+      "undo": "git checkout origin/main -- src/app/pages/settings/settings.component.html on the run branch",
+      "at": "2026-12-29T12:46:58.932Z",
+      "id": "S53"
+    },
+    {
+      "plan": "014",
+      "kind": "design",
+      "what": "[no-mockup] src/app/pages/visit/business/business — changed: src/app/pages/visit/business/business.component.html",
+      "why": "the plan says it needs no mockup",
+      "undo": "git checkout origin/main -- src/app/pages/visit/business/business.component.html on the run branch",
+      "at": "2026-12-29T12:46:59.358Z",
+      "id": "S54"
+    },
+    {
+      "plan": "014",
+      "kind": "design",
+      "what": "[no-mockup] src/app/pages/visit/choose/choose — changed: src/app/pages/visit/choose/choose.component.html",
+      "why": "the plan says it needs no mockup",
+      "undo": "git checkout origin/main -- src/app/pages/visit/choose/choose.component.html on the run branch",
+      "at": "2026-12-29T12:46:59.763Z",
+      "id": "S55"
+    },
+    {
+      "plan": "014",
+      "kind": "design",
+      "what": "[no-mockup] src/app/pages/visit/dig/dig — changed: src/app/pages/visit/dig/dig.component.html",
+      "why": "the plan says it needs no mockup",
+      "undo": "git checkout origin/main -- src/app/pages/visit/dig/dig.component.html on the run branch",
+      "at": "2026-12-29T12:47:00.182Z",
+      "id": "S56"
+    },
+    {
+      "plan": "014",
+      "kind": "design",
+      "what": "[no-mockup] src/app/pages/visit/finding/early-finding — changed: src/app/pages/visit/finding/early-finding.component.html",
+      "why": "the plan says it needs no mockup",
+      "undo": "git checkout origin/main -- src/app/pages/visit/finding/early-finding.component.html on the run branch",
+      "at": "2026-12-29T12:47:00.598Z",
+      "id": "S57"
+    },
+    {
+      "plan": "014",
+      "kind": "design",
+      "what": "[no-mockup] src/app/pages/visit/finding/finding — changed: src/app/pages/visit/finding/finding.component.html",
+      "why": "the plan says it needs no mockup",
+      "undo": "git checkout origin/main -- src/app/pages/visit/finding/finding.component.html on the run branch",
+      "at": "2026-12-29T12:47:01.069Z",
+      "id": "S58"
+    },
+    {
+      "plan": "014",
+      "kind": "design",
+      "what": "[no-mockup] src/app/pages/visit/hunt/hunt — changed: src/app/pages/visit/hunt/hunt.component.html",
+      "why": "the plan says it needs no mockup",
+      "undo": "git checkout origin/main -- src/app/pages/visit/hunt/hunt.component.html on the run branch",
+      "at": "2026-12-29T12:47:01.477Z",
+      "id": "S59"
+    },
+    {
+      "plan": "014",
+      "kind": "design",
+      "what": "[no-mockup] src/app/pages/visit/know/know — changed: src/app/pages/visit/know/know.component.html",
+      "why": "the plan says it needs no mockup",
+      "undo": "git checkout origin/main -- src/app/pages/visit/know/know.component.html on the run branch",
+      "at": "2026-12-29T12:47:01.901Z",
+      "id": "S60"
+    },
+    {
+      "plan": "014",
+      "kind": "design",
+      "what": "[no-mockup] src/app/pages/visit/review/review — changed: src/app/pages/visit/review/review.component.html",
+      "why": "the plan says it needs no mockup",
+      "undo": "git checkout origin/main -- src/app/pages/visit/review/review.component.html on the run branch",
+      "at": "2026-12-29T12:47:02.510Z",
+      "id": "S61"
+    },
+    {
+      "plan": "014",
+      "kind": "design",
+      "what": "[no-mockup] src/app/pages/visit/tasks/tasks — changed: src/app/pages/visit/tasks/tasks.component.html",
+      "why": "the plan says it needs no mockup",
+      "undo": "git checkout origin/main -- src/app/pages/visit/tasks/tasks.component.html on the run branch",
+      "at": "2026-12-29T12:47:02.979Z",
+      "id": "S62"
+    },
+    {
+      "plan": "014",
+      "kind": "design",
+      "what": "[no-mockup] src/app/pages/visits/visits — changed: src/app/pages/visits/visits.component.html",
+      "why": "the plan says it needs no mockup",
+      "undo": "git checkout origin/main -- src/app/pages/visits/visits.component.html on the run branch",
+      "at": "2026-12-29T12:47:03.411Z",
+      "id": "S63"
+    },
+    {
+      "plan": "014",
+      "kind": "design",
+      "what": "[no-mockup] src/app/shared/guide/guide — changed: src/app/shared/guide/guide.component.html",
+      "why": "the plan says it needs no mockup",
+      "undo": "git checkout origin/main -- src/app/shared/guide/guide.component.html on the run branch",
+      "at": "2026-12-29T12:47:03.999Z",
+      "id": "S64"
+    },
+    {
+      "plan": "014",
+      "kind": "design",
+      "what": "[no-mockup] src/app/shared/help/help — changed: src/app/shared/help/help.component.html, src/app/shared/help/help.component.scss",
+      "why": "the plan says it needs no mockup",
+      "undo": "git checkout origin/main -- src/app/shared/help/help.component.html src/app/shared/help/help.component.scss on the run branch",
+      "at": "2026-12-29T12:47:04.392Z",
+      "id": "S65"
+    },
+    {
+      "plan": "014",
+      "kind": "design",
+      "what": "[design:help] new family help (nearest family: none) — picture: (no picture: no catalog page set)",
+      "why": "the plan added a design piece; no ui.catalogRoute is set, so no picture was taken",
+      "undo": "",
+      "at": "2026-12-29T14:24:17.872Z",
+      "id": "S66"
+    },
+    {
+      "plan": "014",
+      "kind": "design",
+      "what": "[design:guide] new family guide (nearest family: none) — picture: (no picture: no catalog page set)",
+      "why": "the plan added a design piece; no ui.catalogRoute is set, so no picture was taken",
+      "undo": "",
+      "at": "2026-12-29T14:24:18.491Z",
+      "id": "S67"
+    },
+    {
+      "plan": "014",
+      "kind": "design",
+      "what": "[no-mockup] src/app/pages/visit/business/business — changed: src/app/pages/visit/business/business.component.scss",
+      "why": "the plan says it needs no mockup",
+      "undo": "git checkout origin/main -- src/app/pages/visit/business/business.component.scss on the run branch",
+      "at": "2026-12-29T14:24:18.990Z",
+      "id": "S68"
+    },
+    {
+      "plan": "014",
+      "kind": "design",
+      "what": "[no-mockup] src/app/pages/visit/dig/dig — changed: src/app/pages/visit/dig/dig.component.html",
+      "why": "the plan says it needs no mockup",
+      "undo": "git checkout origin/main -- src/app/pages/visit/dig/dig.component.html on the run branch",
+      "at": "2026-12-29T14:24:19.422Z",
+      "id": "S69"
+    },
+    {
+      "plan": "014",
+      "kind": "design",
+      "what": "[no-mockup] src/app/pages/visit/hunt/hunt — changed: src/app/pages/visit/hunt/hunt.component.html",
+      "why": "the plan says it needs no mockup",
+      "undo": "git checkout origin/main -- src/app/pages/visit/hunt/hunt.component.html on the run branch",
+      "at": "2026-12-29T14:24:19.948Z",
+      "id": "S70"
+    },
+    {
+      "plan": "014",
+      "kind": "design",
+      "what": "[no-mockup] src/app/pages/visit/know/know — changed: src/app/pages/visit/know/know.component.scss",
+      "why": "the plan says it needs no mockup",
+      "undo": "git checkout origin/main -- src/app/pages/visit/know/know.component.scss on the run branch",
+      "at": "2026-12-29T14:24:20.662Z",
+      "id": "S71"
+    },
+    {
+      "plan": "014",
+      "kind": "design",
+      "what": "[no-mockup] src/app/shared/help/help — changed: src/app/shared/help/help.component.scss",
+      "why": "the plan says it needs no mockup",
+      "undo": "git checkout origin/main -- src/app/shared/help/help.component.scss on the run branch",
+      "at": "2026-12-29T14:24:21.217Z",
+      "id": "S72"
+    }
+  ],
+  "decisions": [
+    {
+      "id": "D1",
+      "plan": "010",
+      "type": "behaviour",
+      "text": "behaviour: [design] neither privacy choice is preselected, and 'מתחילים' stays disabled until one is tapped — reverse: preselect 'agree' in business.component.ts",
+      "alsoFrom": [],
+      "attempt": 1
+    },
+    {
+      "id": "D2",
+      "plan": "010",
+      "type": "behaviour",
+      "text": "behaviour: [design] the business details page now ends with 'הבא', and 'מתחילים' is on the privacy screen; no field on the details page is required — reverse: restore the label and add a required field",
+      "alsoFrom": [],
+      "attempt": 1
+    },
+    {
+      "id": "D3",
+      "plan": "010",
+      "type": "behaviour",
+      "text": "behaviour: on a subject, 'הבא' is disabled until something is typed or a tool is tapped; 'לא יודעים' is the way past — reverse: drop the disabled condition",
+      "alsoFrom": [],
+      "attempt": 1
+    },
+    {
+      "id": "D4",
+      "plan": "010",
+      "type": "behaviour",
+      "text": "behaviour: a subject answered 'לא יודעים' never gets a follow-up question — reverse: let unknown subjects into the open set in know-business.js",
+      "alsoFrom": [],
+      "attempt": 1
+    },
+    {
+      "id": "D5",
+      "plan": "010",
+      "type": "behaviour",
+      "text": "behaviour: the answer to a follow-up question is added to its subject's card as the question followed by the answer — reverse: change factText in profile.ts",
+      "alsoFrom": [],
+      "attempt": 1
+    },
+    {
+      "id": "D6",
+      "plan": "010",
+      "type": "behaviour",
+      "text": "behaviour: the business kind shown in the visits list is now the first 120 characters of the confirmed 'what you sell' summary; the AI calls get all six summaries, each cut at 300 characters — reverse: change confirm() and describeBusiness()",
+      "alsoFrom": [],
+      "attempt": 1
+    },
+    {
+      "id": "D7",
+      "plan": "010",
+      "type": "behaviour",
+      "text": "behaviour: after going back and correcting something, the ten questions are made again only if none of them was answered — reverse: drop the hunt.length condition in confirm()",
+      "alsoFrom": [],
+      "attempt": 1
+    },
+    {
+      "id": "D8",
+      "plan": "010",
+      "type": "behaviour",
+      "text": "behaviour: [design] subject 5 keeps the tool tiles above the text field, and every subject keeps the line asking for no customer names; the mockup of subject 3 shows neither — reverse: remove them from know.component.html",
+      "alsoFrom": [],
+      "attempt": 1
+    },
+    {
+      "id": "D9",
+      "plan": "010",
+      "type": "behaviour",
+      "text": "behaviour: [design] the follow-up screens say 'נוספו N שאלות להשלמה' as a line under the question, not inside the header — reverse: add a note field to the header's progress",
+      "alsoFrom": [],
+      "attempt": 1
+    },
+    {
+      "id": "D10",
+      "plan": "010",
+      "type": "behaviour",
+      "text": "behaviour: [design] the background outlines sit where the mockups put them; on a narrow tablet they can pass behind the edge of full-width text, which the plan's UI note says should not happen — reverse: move them further out in backdrop.component.scss",
+      "alsoFrom": [],
+      "attempt": 1
+    },
+    {
+      "id": "D11",
+      "plan": "010",
+      "type": "seen",
+      "text": "seen: the builder shell hook (scripts/lib/builder-tests.mjs) refused `node scripts/override-check.mjs`, a required check, as a whole suite; it ran only with `-- <file>` appended, which the script ignores",
+      "alsoFrom": [],
+      "attempt": 1
+    },
+    {
+      "id": "D12",
+      "plan": "010",
+      "type": "behaviour",
+      "text": "behaviour: the business page now always goes on to the privacy screen, also once the questions exist, so the AI can be switched on or off; a visit with questions then continues to them. Reverse: restore the direct jump in BusinessComponent.next().",
+      "alsoFrom": [],
+      "attempt": 1
+    },
+    {
+      "id": "D13",
+      "plan": "010",
+      "type": "behaviour",
+      "text": "behaviour: correcting a confirmed card removes questions that nobody has answered yet from the stored visit; answered ones stay. If the owner leaves before confirming, the hunt page sends them back to the summary. Reverse: drop dropQuestions() in know.component.ts.",
+      "alsoFrom": [],
+      "attempt": 1
+    },
+    {
+      "id": "D14",
+      "plan": "010",
+      "type": "behaviour",
+      "text": "behaviour: a card may now hold 2500 characters and the AI gets all six whole, so long visits send more text than before. Reverse: restore the 300-character cut in describeBusiness() and the 2000 limits.",
+      "alsoFrom": [],
+      "attempt": 1
+    },
+    {
+      "id": "D15",
+      "plan": "010",
+      "type": "behaviour",
+      "text": "behaviour: [design] the background drawings are hidden on upright screens and at 1000px wide or less, because there is no empty side for them there. Reverse: remove that media query in backdrop.component.scss.",
+      "alsoFrom": [],
+      "attempt": 1
+    },
+    {
+      "id": "D16",
+      "plan": "010",
+      "type": "removes",
+      "text": "removes: the faint background drawings on phones and upright tablets — reverse: remove the media query in backdrop.component.scss and restore the phone offsets and opacity",
+      "alsoFrom": [],
+      "attempt": 1
+    },
+    {
+      "id": "D17",
+      "plan": "010",
+      "type": "seen",
+      "text": "seen: src/app/pages/visit/business/business.component.scss:3 — the business form spans the full width, so on a sideways tablet (about 1180px) the drawings may still lie behind its outer labels; judged from the CSS, not checked in a browser",
+      "alsoFrom": [],
+      "attempt": 1
+    },
+    {
+      "id": "D18",
+      "plan": "011",
+      "type": "removes",
+      "text": "removes: the \"הניסוח הכללי\" button on AI questions whose subject is not one of the ten general ones; it stays where the subject matches, and on older visits — reverse: give every AI question a general counterpart and offer it in hunt.component.ts",
+      "alsoFrom": [],
+      "attempt": 1
+    },
+    {
+      "id": "D19",
+      "plan": "011",
+      "type": "behaviour",
+      "text": "behaviour: [design] the bank page's edit form opens inside the card with the question, its answers, topic, kind of business and purpose; the short title is kept as it was — reverse: add a title field to bank.component.html",
+      "alsoFrom": [],
+      "attempt": 1
+    },
+    {
+      "id": "D20",
+      "plan": "011",
+      "type": "behaviour",
+      "text": "behaviour: [design] while the AI decides whether to ask more, the existing waiting screen shows \"בודקים אם חסר לנו עוד משהו\" with \"להמשיך בלי לחכות\" — reverse: remove the waiting branch in hunt.component.html",
+      "alsoFrom": [],
+      "attempt": 1
+    },
+    {
+      "id": "D21",
+      "plan": "011",
+      "type": "behaviour",
+      "text": "behaviour: [design] the screen before the extra questions has a singular wording when only one was added — reverse: drop the *One texts in he.ts",
+      "alsoFrom": [],
+      "attempt": 1
+    },
+    {
+      "id": "D22",
+      "plan": "011",
+      "type": "behaviour",
+      "text": "behaviour: [design] the visits list got a \"מאגר השאלות\" button beside settings — reverse: remove it from visits.component.html",
+      "alsoFrom": [],
+      "attempt": 1
+    },
+    {
+      "id": "D23",
+      "plan": "011",
+      "type": "behaviour",
+      "text": "behaviour: the topic of a question is a short Hebrew text, because the approved bank picture shows it as a tag Dan can edit — reverse: change the topic rule in make-questions.js",
+      "alsoFrom": [],
+      "attempt": 1
+    },
+    {
+      "id": "D24",
+      "plan": "011",
+      "type": "behaviour",
+      "text": "behaviour: \"לוותר ולהמשיך\" removes the added questions, so the visit returns to ten and is not asked again — reverse: keep them in dropAdded()",
+      "alsoFrom": [],
+      "attempt": 1
+    },
+    {
+      "id": "D25",
+      "plan": "011",
+      "type": "behaviour",
+      "text": "behaviour: more questions are asked only for a visit that has a business summary and AI consent, so older visits are never asked — reverse: drop the profile condition in next()",
+      "alsoFrom": [],
+      "attempt": 1
+    },
+    {
+      "id": "D26",
+      "plan": "011",
+      "type": "behaviour",
+      "text": "behaviour: without AI consent, saving a question sends no description of the business and the kind stays empty — reverse: always send it in offer()",
+      "alsoFrom": [],
+      "attempt": 1
+    },
+    {
+      "id": "D27",
+      "plan": "011",
+      "type": "behaviour",
+      "text": "behaviour: a bookmark tap that fails leaves the bookmark as it was, with no message — reverse: show an error line in the catch of toggleSaved()",
+      "alsoFrom": [],
+      "attempt": 1
+    },
+    {
+      "id": "D28",
+      "plan": "011",
+      "type": "behaviour",
+      "text": "behaviour: a failed question-making call is not repeated for the same summary unless it never reached the server — reverse: clear the kept answer on every failure in AiService.ask()",
+      "alsoFrom": [],
+      "attempt": 1
+    },
+    {
+      "id": "D29",
+      "plan": "011",
+      "type": "seen",
+      "text": "seen: scripts/lib/builder-tests.mjs — the builder shell hook refuses `node scripts/override-check.mjs`, a listed check, as a whole-suite command",
+      "alsoFrom": [],
+      "attempt": 1
+    },
+    {
+      "id": "D30",
+      "plan": "011",
+      "type": "behaviour",
+      "text": "behaviour: a visit stops counting for a saved question when its stored questions no longer hold it (made again, or swapped for a general one) — reverse: drop the second update in the question store's count",
+      "alsoFrom": [],
+      "attempt": 1
+    },
+    {
+      "id": "D31",
+      "plan": "011",
+      "type": "behaviour",
+      "text": "behaviour: deleting a visit leaves the count as it was, because the question was used in that visit — reverse: call usedBy(id, []) in the visits delete route",
+      "alsoFrom": [],
+      "attempt": 1
+    },
+    {
+      "id": "D32",
+      "plan": "011",
+      "type": "behaviour",
+      "text": "behaviour: [design] a duplicate edit shows «השאלה הזו כבר שמורה במאגר» in the bank page's existing error line — reverse: remove the bank.duplicate key and the 409 branch",
+      "alsoFrom": [],
+      "attempt": 1
+    },
+    {
+      "id": "D33",
+      "plan": "012",
+      "type": "removes",
+      "text": "removes: the per-step switches 'looked for information', 'typed twice' and 'had to decide' are no longer asked, so the hand-off's inputs and decisions may be thinner — reverse: add them to the choices that open on a step in dig.component.html",
+      "alsoFrom": [],
+      "attempt": 1
+    },
+    {
+      "id": "D34",
+      "plan": "012",
+      "type": "removes",
+      "text": "removes: the live drawn process under the deep-check questions; the approved pictures do not have it, and the finding still draws it — reverse: add app-process-path back to dig.component.html",
+      "alsoFrom": [],
+      "attempt": 1
+    },
+    {
+      "id": "D35",
+      "plan": "012",
+      "type": "removes",
+      "text": "removes: the free question about exceptions when the AI writes the two questions; it stays as one of the two fixed questions without AI — reverse: add the field to the numbers screen",
+      "alsoFrom": [],
+      "attempt": 1
+    },
+    {
+      "id": "D36",
+      "plan": "012",
+      "type": "behaviour",
+      "text": "behaviour: [design] each step is a row whose values open their choices below it; the tool sits under 'who', and the kind of work and 'did the customer wait' are kept there although the picture has no column for them — reverse: remove those choices",
+      "alsoFrom": [],
+      "attempt": 1
+    },
+    {
+      "id": "D37",
+      "plan": "012",
+      "type": "behaviour",
+      "text": "behaviour: changing the told text and going on splits it again and replaces corrected steps; the same text keeps them — reverse: split only when there are no steps",
+      "alsoFrom": [],
+      "attempt": 1
+    },
+    {
+      "id": "D38",
+      "plan": "012",
+      "type": "behaviour",
+      "text": "behaviour: stopping during a deep check with steps counts that problem as checked, and its missing figures say 'לא צוין' — reverse: leave owner and access unset in partialVisit",
+      "alsoFrom": [],
+      "attempt": 1
+    },
+    {
+      "id": "D39",
+      "plan": "012",
+      "type": "behaviour",
+      "text": "behaviour: [design] added a simple preliminary report behind 'לדוח ראשוני', without hours, money or the copy button — reverse: remove that button and the report branch",
+      "alsoFrom": [],
+      "attempt": 1
+    },
+    {
+      "id": "D40",
+      "plan": "012",
+      "type": "behaviour",
+      "text": "behaviour: a stopped visit opened from the visits list lands on the preliminary report, whose back button shows the preliminary finding — reverse: send the stopped state in the visit summary and open the finding",
+      "alsoFrom": [],
+      "attempt": 1
+    },
+    {
+      "id": "D41",
+      "plan": "012",
+      "type": "behaviour",
+      "text": "behaviour: [design] the finding page has buttons for the visits list, 'עריכה', 'לבדוק עוד בעיה' and the report beside the existing ones — reverse: remove the buttons",
+      "alsoFrom": [],
+      "attempt": 1
+    },
+    {
+      "id": "D42",
+      "plan": "012",
+      "type": "behaviour",
+      "text": "behaviour: the finding page now asks the AI for the wording, and asks again when the facts changed unless Dan edited it — reverse: word only when there is no finding yet",
+      "alsoFrom": [],
+      "attempt": 1
+    },
+    {
+      "id": "D43",
+      "plan": "012",
+      "type": "seen",
+      "text": "seen: src/app/core/domain/hand-off.ts:631 — the hand-off text does not include the answers to the two new questions (the fuller hand-off belongs to plan 013)",
+      "alsoFrom": [],
+      "attempt": 1
+    },
+    {
+      "id": "D44",
+      "plan": "012",
+      "type": "seen",
+      "text": "seen: C:/coding projects/AG/market_resercher/scripts/scope-check.mjs:80 — run from the main folder against a worktree plan, it checks the main folder and reports files the branch did not change",
+      "alsoFrom": [],
+      "attempt": 1
+    },
+    {
+      "id": "D45",
+      "plan": "012",
+      "type": "behaviour",
+      "text": "behaviour: stopping after a finished deep check, during a next one with no steps yet, shows the finished finding and makes no preliminary one; the stop window then leaves out the 'preliminary finding' line — reverse: drop hasCheck() in visit.component.ts",
+      "alsoFrom": [],
+      "attempt": 1
+    },
+    {
+      "id": "D46",
+      "plan": "012",
+      "type": "behaviour",
+      "text": "behaviour: a deep check stopped part-way no longer counts as checked and can be chosen again; owner and access stay empty instead of 'unknown' — reverse: fill them again in partialVisit()",
+      "alsoFrom": [],
+      "attempt": 1
+    },
+    {
+      "id": "D47",
+      "plan": "012",
+      "type": "behaviour",
+      "text": "behaviour: a changed telling now asks before it rebuilds the steps (existing dialog; 'להשאיר את השלבים' keeps them) — reverse: remove the confirm in split()",
+      "alsoFrom": [],
+      "attempt": 1
+    },
+    {
+      "id": "D48",
+      "plan": "012",
+      "type": "behaviour",
+      "text": "behaviour: [design] each step row now shows its kind of work in small muted text; without AI it still starts as 'needs a person' until corrected — reverse: remove the small[data-kind] line in dig.component.html",
+      "alsoFrom": [],
+      "attempt": 1
+    },
+    {
+      "id": "D49",
+      "plan": "012",
+      "type": "behaviour",
+      "text": "behaviour: [design] on a low sideways screen the step list is wider and scrolls by itself, so the Next button stays on screen; lower rows can be out of view until scrolled — reverse: remove the ol rule in the landscape media query of dig.component.scss",
+      "alsoFrom": [],
+      "attempt": 1
+    },
+    {
+      "id": "D50",
+      "plan": "012",
+      "type": "behaviour",
+      "text": "behaviour: the hand-off has a new section 'שאלות על הבעיה' for the AI's two questions and their answers; the report is unchanged — reverse: remove the 'asked' section in hand-off.ts",
+      "alsoFrom": [],
+      "attempt": 1
+    },
+    {
+      "id": "D51",
+      "plan": "012",
+      "type": "seen",
+      "text": "seen: src/app/pages/visit/visit.component.ts stop() — after a finished check, stopping on a hunt question reached with the browser's back button lands on the finding, which has no 'answer more questions' button, although the stop window says one can return",
+      "alsoFrom": [],
+      "attempt": 1
+    },
+    {
+      "id": "D52",
+      "plan": "013",
+      "type": "behaviour",
+      "text": "behaviour: a task starts by itself when it is a reminder (chase), and writes into a system when its tool is 'other software' and it is not a lookup — reverse: change the two conditions in solution.ts",
+      "alsoFrom": [],
+      "attempt": 1
+    },
+    {
+      "id": "D53",
+      "plan": "013",
+      "type": "behaviour",
+      "text": "behaviour: 'done by more than one person' means the problem's steps name more than one person, not counting a supplier — reverse: change severalPeople() in solution.ts",
+      "alsoFrom": [],
+      "attempt": 1
+    },
+    {
+      "id": "D54",
+      "plan": "013",
+      "type": "behaviour",
+      "text": "behaviour: a message or reminder is treated as going to a supplier only when its text names a supplier and no customer; otherwise it says 'ואתם מאשרים' — reverse: change needsApproval() in solution.ts",
+      "alsoFrom": [],
+      "attempt": 1
+    },
+    {
+      "id": "D55",
+      "plan": "013",
+      "type": "behaviour",
+      "text": "behaviour: the fixed 'after' text for a reminder now says it goes out after the owner approves, and the AI is told the same — reverse: restore 'finding.after.chase' and the prompt line in write-finding.js",
+      "alsoFrom": [],
+      "attempt": 1
+    },
+    {
+      "id": "D56",
+      "plan": "013",
+      "type": "behaviour",
+      "text": "behaviour: full automations are kept out of the first 30 days (except the finding's own step), and an automation that needs preparing can appear in stage 2 — reverse: change the filters in roadmap.ts",
+      "alsoFrom": [],
+      "attempt": 1
+    },
+    {
+      "id": "D57",
+      "plan": "013",
+      "type": "behaviour",
+      "text": "behaviour: when every task stays with people, the plan leaves out the finding's own step too, so no task is invented — reverse: drop the open.length condition in roadmap.ts",
+      "alsoFrom": [],
+      "attempt": 1
+    },
+    {
+      "id": "D58",
+      "plan": "013",
+      "type": "behaviour",
+      "text": "behaviour: sensitive data reads 'yes' when subject 6 mentions customers, health, money or payment, 'none mentioned' when it says nothing is sensitive, and 'to be checked' otherwise — reverse: change the two patterns in readiness.ts",
+      "alsoFrom": [],
+      "attempt": 1
+    },
+    {
+      "id": "D59",
+      "plan": "013",
+      "type": "behaviour",
+      "text": "behaviour: a range of hours whose low end is under half an hour reads 'עד N שעות', and an exact zero still reads 0 — reverse: change hoursRange() and bareRange() in format.ts",
+      "alsoFrom": [],
+      "attempt": 1
+    },
+    {
+      "id": "D60",
+      "plan": "013",
+      "type": "behaviour",
+      "text": "behaviour: [design] the finding keeps the 'על הכף' card, and the report keeps its sorted tasks, next meeting and later sections, although the pictures leave them out — reverse: delete those blocks in the two templates",
+      "alsoFrom": [],
+      "attempt": 1
+    },
+    {
+      "id": "D61",
+      "plan": "013",
+      "type": "behaviour",
+      "text": "behaviour: [design] added a small label for the solution kind (shared/tag.scss), three stage cards in the report, and solution buttons beside the group buttons on the review page — reverse: remove tag.scss, the .stages styles and the buttons",
+      "alsoFrom": [],
+      "attempt": 1
+    },
+    {
+      "id": "D62",
+      "plan": "013",
+      "type": "behaviour",
+      "text": "behaviour: the report and its hand-off show an older visit's finding with up-to-date wording without saving it; text Dan edited is kept — reverse: read visit() instead of current() in report.component.ts",
+      "alsoFrom": [],
+      "attempt": 1
+    },
+    {
+      "id": "D63",
+      "plan": "013",
+      "type": "behaviour",
+      "text": "behaviour: [design] the solution card drops its 'ואתם מאשרים' line when the 'after' sentence already says you approve — reverse: remove the `said` condition in finding.component.ts",
+      "alsoFrom": [],
+      "attempt": 1
+    },
+    {
+      "id": "D64",
+      "plan": "013",
+      "type": "behaviour",
+      "text": "behaviour: [design] a range whose two ends round to the same figure is shown as one figure, for hours and money — reverse: remove the equal-ends branches in format.ts",
+      "alsoFrom": [],
+      "attempt": 1
+    },
+    {
+      "id": "D65",
+      "plan": "013",
+      "type": "behaviour",
+      "text": "behaviour: when the owner denies only one kind of sensitive data, such as card details, and names no other, the line says it is still to be checked — reverse: return 'ready.notSensitive' for any denial in readiness.ts",
+      "alsoFrom": [],
+      "attempt": 1
+    },
+    {
+      "id": "D66",
+      "plan": "014",
+      "type": "behaviour",
+      "text": "behaviour: [design] the help box is the dark box from the picture without its small arrow, and it floats over the screen under or above the '?'; the '?' is a grey circle so it shows on white, blue and page backgrounds — reverse: change help.component.scss",
+      "alsoFrom": [],
+      "attempt": 1
+    },
+    {
+      "id": "D67",
+      "plan": "014",
+      "type": "behaviour",
+      "text": "behaviour: [design] screens with no picture (visits, question bank, settings, review, login, waiting screen, report) got the same '?' beside their headings; on the report it is hidden in print — reverse: remove the app-help wrapper on that heading",
+      "alsoFrom": [],
+      "attempt": 1
+    },
+    {
+      "id": "D68",
+      "plan": "014",
+      "type": "behaviour",
+      "text": "behaviour: the bookmark's explanation is inside the question's '?' instead of a second '?' beside it — reverse: give the bookmark its own app-help",
+      "alsoFrom": [],
+      "attempt": 1
+    },
+    {
+      "id": "D69",
+      "plan": "014",
+      "type": "behaviour",
+      "text": "behaviour: no '?' on the stop and conflict windows, the header progress bar, or the headings of single cards (problem choices, saved questions, visit rows, task names) — reverse: wrap those headings in app-help with a new key",
+      "alsoFrom": [],
+      "attempt": 1
+    },
+    {
+      "id": "D70",
+      "plan": "014",
+      "type": "behaviour",
+      "text": "behaviour: an open help also closes when something else is activated by keyboard, such as 'next' — reverse: drop the document click handler in help.component.ts",
+      "alsoFrom": [],
+      "attempt": 1
+    },
+    {
+      "id": "D71",
+      "plan": "014",
+      "type": "behaviour",
+      "text": "behaviour: a guide counts as seen as soon as it appears, so a reload in the middle of it does not show it again — reverse: call seen.add in close() instead of show()",
+      "alsoFrom": [],
+      "attempt": 1
+    },
+    {
+      "id": "D72",
+      "plan": "014",
+      "type": "behaviour",
+      "text": "behaviour: I wrote the help texts and the nine guide cards in Hebrew; the last card's button reads 'הבנתי' — reverse: edit help.ts and the guide.* keys in he.ts",
+      "alsoFrom": [],
+      "attempt": 1
+    },
+    {
+      "id": "D73",
+      "plan": "013",
+      "type": "seen",
+      "text": "seen: scripts/lib/checks/reuse-new-items.mjs:127 — a rung 3 Reuse Check row passes only if its registry line is added in the branch's diff, so a fix round on work already merged into the run branch fails although the line exists",
+      "alsoFrom": [],
+      "attempt": 1
+    },
+    {
+      "id": "D74",
+      "plan": "014",
+      "type": "behaviour",
+      "text": "behaviour: [design] with the general questions, the first guide card of that part no longer says they were built for the business; this differs from the approved picture's wording — reverse: drop `[general]` on app-guide in hunt.component.html",
+      "alsoFrom": [],
+      "attempt": 1
+    },
+    {
+      "id": "D75",
+      "plan": "014",
+      "type": "behaviour",
+      "text": "behaviour: [design] a deep-check question with only a text box has its own help text, which says to write a few words or leave it empty — reverse: use `question.ai` again in dig.component.html",
+      "alsoFrom": [],
+      "attempt": 1
+    },
+    {
+      "id": "D76",
+      "plan": "014",
+      "type": "behaviour",
+      "text": "behaviour: [design] on a landscape screen up to 850px tall, the \"?\" reaches 12px above its row on every screen and keeps its touch size; the gap under the subjects heading is smaller — reverse: remove the two landscape media rules in help.component.scss and know.component.scss",
+      "alsoFrom": [],
+      "attempt": 1
+    },
+    {
+      "id": "D77",
+      "plan": "014",
+      "type": "seen",
+      "text": "seen: C:/coding projects/AG/market_resercher/scripts/scope-check.mjs:80 — the main checkout's copy, run from this worktree, reports SCOPE: out for plans/mockups/001/*.html, which are not in this branch's diff; the worktree copy reports ok",
+      "alsoFrom": [],
+      "attempt": 1
+    }
+  ],
+  "finishedAt": "2026-12-29T14:37:26.895Z",
+  "finalGate": {
+    "ok": true,
+    "command": null,
+    "at": "2026-12-29T14:37:26.896Z",
+    "attempt": 1,
+    "blamed": []
+  }
+}
