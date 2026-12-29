@@ -3,7 +3,7 @@ import { TestBed } from '@angular/core/testing'
 import { Router, provideRouter } from '@angular/router'
 import { RouterTestingHarness } from '@angular/router/testing'
 import { HUNT_PROMPTS } from '@content/hunt-prompts'
-import { aVisit } from '@domain/test-data'
+import { aProblem, aStep, aVisit } from '@domain/test-data'
 import { Visit } from '@models/visit.model'
 import { VisitService } from '@services/visit.service'
 import { VisitComponent } from './visit.component'
@@ -86,6 +86,63 @@ describe('VisitComponent', () => {
     expect(router.url).toBe('/visit/visit/hunt')
     expect(visit().stoppedAt).toBeUndefined()
     expect(page().textContent).toContain('שאלה 4 מתוך 10')
+  })
+
+  it('stopping a second deep check keeps the edited wording and leaves the problem open', async () => {
+    const finding = {
+      problemId: 'done',
+      stepId: 'step',
+      headline: 'הכותרת שלי',
+      before: '',
+      after: '',
+      sources: [],
+      edited: true,
+      nextMeeting: null,
+    }
+    for (const steps of [[], [aStep({ id: 'other' })]]) {
+      TestBed.resetTestingModule()
+      const visit = signal(
+        aVisit({
+          cursor: { stage: 'dig', prompt: 0, problem: 1, step: 0, question: 'steps' },
+          prompts: HUNT_PROMPTS,
+          problems: [
+            aProblem({ id: 'done', told: 'א', owner: 'me', access: 'me' }),
+            aProblem({ id: 'open', told: 'ב', steps }),
+          ],
+          finding,
+        }),
+      )
+      TestBed.configureTestingModule({
+        providers: [
+          provideRouter([{ path: 'visit/:id/:stage', component: VisitComponent }]),
+          {
+            provide: VisitService,
+            useValue: {
+              visit,
+              saveState: signal('saved'),
+              conflict: signal(null),
+              open: () => Promise.resolve('ok'),
+              close: () => undefined,
+              update: (change: (v: Visit) => Visit) => visit.update(change),
+            },
+          },
+        ],
+      })
+      const harness = await RouterTestingHarness.create('/visit/visit/dig')
+      const page = harness.fixture.nativeElement as HTMLElement
+      for (const selector of [
+        '[data-action="stop"]',
+        'app-visit > app-confirm-dialog [data-answer="yes"]',
+      ]) {
+        page.querySelector<HTMLButtonElement>(selector)!.click()
+        await new Promise((resolve) => setTimeout(resolve, 50))
+        await harness.fixture.whenStable()
+      }
+
+      expect(visit().stoppedAt).toBeUndefined()
+      expect(visit().finding?.headline).toBe('הכותרת שלי')
+      expect(visit().problems[1].owner).toBeUndefined()
+    }
   })
 
   it('opens an unknown stage at the cursor', async () => {

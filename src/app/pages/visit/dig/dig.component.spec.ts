@@ -79,6 +79,23 @@ describe('DigComponent', () => {
     expect(problemNow().steps.map((step) => step.id)).toEqual(['a', 'b'])
   })
 
+  it('asks before a changed telling rebuilds the corrected steps', async () => {
+    const { press, next, show, problemNow, page } = await render('tell', {
+      told: 'סיפור. ועוד.',
+      trigger: 'סיפור',
+      steps: two(),
+    })
+
+    await next()
+    await press('[data-answer="no"]')
+    // The answer of the dialog is not tracked by whenStable.
+    await new Promise((resolve) => setTimeout(resolve))
+    await show()
+
+    expect(problemNow().steps.map((step) => step.id)).toEqual(['a', 'b'])
+    expect(page.querySelector('[data-kind]')).not.toBeNull()
+  })
+
   it('asks before a step is deleted', async () => {
     const { press, show, problemNow, page } = await render('steps', { steps: two() })
 

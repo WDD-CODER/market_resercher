@@ -54,6 +54,11 @@ li button {
   padding-inline: var(--space-s);
 }
 
+/* the kind of work under the step, so that none is taken without being seen */
+small {
+  color: var(--color-mute);
+}
+
 [data-choices] {
   display: grid;
   grid-column: 1 / -1;
@@ -82,5 +87,13 @@ li button {
     gap: var(--space-s);
 
     padding-block-end: var(--space-s);
+  }
+
+  /* the choices of an open step scroll with the steps, and the next button stays on the screen */
+  ol {
+    overflow-y: auto;
+
+    max-inline-size: 70rem;
+    max-block-size: calc(100dvh - 21rem);
   }
 }

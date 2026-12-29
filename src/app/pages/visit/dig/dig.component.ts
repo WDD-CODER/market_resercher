@@ -159,6 +159,10 @@ export class DigComponent {
     inject(DestroyRef).onDestroy(() => this.attempt++)
   }
 
+  kindName(kind: StepKind): string {
+    return this.kindOptions.find((option) => option.id === kind)?.label ?? ''
+  }
+
   wait(minutes: number): string {
     return minutes < HOUR_MINUTES ? this.translation.t('dig.noWait') : formatWait(minutes)
   }
@@ -322,7 +326,7 @@ export class DigComponent {
     this.show({ ...this.cursor(), question: 'probe-1' })
   }
 
-  /** The same telling keeps the steps and what was corrected in them. */
+  /** The same telling keeps the steps; a changed one rebuilds them only after a yes. */
   private async split() {
     const told = this.told().trim()
     const { steps, trigger } = this.problem()
@@ -331,10 +335,22 @@ export class DigComponent {
       return
     }
     if (!told) return
+    const attempt = ++this.attempt
+    if (steps.length) {
+      const rebuild = await this.confirm().ask('dig.confirmRetell', undefined, {
+        yes: 'dig.retellYes',
+        no: 'dig.retellNo',
+      })
+      if (attempt !== this.attempt) return
+      if (!rebuild) {
+        this.updateProblem((problem) => ({ ...problem, told, trigger: told }))
+        this.show({ ...this.cursor(), question: 'steps' })
+        return
+      }
+    }
     if (!this.visit().business.aiConsent) return this.useSteps(stepsFromTold(told))
 
     this.waiting_.set('steps')
-    const attempt = ++this.attempt
     const drafts = await this.ai.steps(this.visit(), told)
     if (attempt !== this.attempt) return
     this.waiting_.set(null)

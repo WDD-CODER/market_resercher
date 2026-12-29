@@ -12,7 +12,7 @@ import { toSignal } from '@angular/core/rxjs-interop'
 import { ActivatedRoute, Router } from '@angular/router'
 import { TextKey } from '@content/he'
 import { earlyTemplate } from '@domain/early-finding'
-import { rewrittenFinding } from '@domain/finding'
+import { openedFinding } from '@domain/finding'
 import { progressOf } from '@domain/progress'
 import { Stage, Visit } from '@models/visit.model'
 import { TranslationService } from '@services/translation.service'
@@ -33,21 +33,30 @@ import { ReviewComponent } from './review/review.component'
 import { STAGE_PROGRESS } from './stage-progress'
 import { TasksComponent } from './tasks/tasks.component'
 
-/** The finding of a deep check that was stopped: what was not said is marked. */
+/**
+ * The finding of a deep check that was stopped: what was not said is marked, and wording Dan edited stays.
+ * The problem does not count as checked, so that it can be chosen again and finished.
+ */
 function partialVisit(visit: Visit, problemId: string): Visit {
   const problems = visit.problems.map((problem) =>
     problem.id === problemId
       ? {
           ...problem,
           steps: problem.steps.filter((step) => step.text.trim()),
-          owner: problem.owner ?? ('unknown' as const),
-          access: problem.access ?? ('unknown' as const),
+          // A problem of the old deep check has none; with it, it is not taken for a checked one.
+          told: problem.told ?? problem.trigger,
         }
       : problem,
   )
   const next = { ...visit, problems }
-  const finding = rewrittenFinding(next)
-  return { ...next, finding: finding && { ...finding, partial: true } }
+  const finding = openedFinding(next)
+  const stopped = finding?.problemId === problemId
+  return { ...next, finding: finding && (stopped ? { ...finding, partial: true } : finding) }
+}
+
+/** Whether a deep check was finished; it is the result, and no preliminary finding takes its place. */
+function hasCheck({ finding, problems }: Visit): boolean {
+  return !!finding || problems.some((p) => p.steps.length > 0 && !!p.owner && !!p.access)
 }
 
 /** The pages that ask; stopping is offered on them, and arriving on one ends a stop. */
@@ -168,13 +177,15 @@ export class VisitComponent {
     const progress = this.progress()
     if (!open || !progress) return
     const answered = { n: open.hunt.length, total: progress.total }
+    // What the stop will make: a preliminary finding, unless a deep check already gives one.
+    const from: TextKey[] = hasCheck(open) ? [] : ['stop.from']
     const yes = await this.confirm()?.ask('stop.title', answered, {
       yes: 'stop.yes',
       no: 'stop.no',
       lines:
         progress.part === 'ask'
-          ? ['stop.answered', 'stop.from', 'stop.return']
-          : ['stop.from', 'stop.return'],
+          ? ['stop.answered', ...from, 'stop.return']
+          : [...from, 'stop.return'],
     })
     const visit = this.visit()
     if (!yes || !visit) return
@@ -185,7 +196,7 @@ export class VisitComponent {
     // A deep check that already has steps is enough for a finding of its own.
     if (problem?.steps.some((step) => step.text.trim())) {
       this.visits.update((current) => partialVisit(current, problem.id))
-    } else {
+    } else if (!hasCheck(visit)) {
       this.visits.update((current) => ({
         ...current,
         stoppedAt: { ...current.cursor, stage },
@@ -206,7 +217,8 @@ export class VisitComponent {
   private goOn() {
     if (!this.visit()?.stoppedAt) return
     this.visits.update((visit) => {
-      const next = { ...visit }
+      // The browser's back button leaves the finding in the cursor; the visit is on this question.
+      const next = { ...visit, cursor: { ...visit.cursor, stage: this.stage() as Stage } }
       delete next.stoppedAt
       delete next.early
       return next

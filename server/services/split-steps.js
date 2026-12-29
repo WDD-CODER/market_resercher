@@ -40,22 +40,43 @@ ${DATA_RULE}`
 
 const WORD_NUMBERS = {
   אחד: 1, אחת: 1, שני: 2, שתי: 2, שניים: 2, שתיים: 2, שלוש: 3, שלושה: 3, ארבע: 4, ארבעה: 4, חמש: 5, חמישה: 5,
-  שש: 6, שישה: 6, שבע: 7, שבעה: 7, שמונה: 8, תשע: 9, תשעה: 9, עשר: 10, עשרה: 10
+  שש: 6, שישה: 6, שבע: 7, שבעה: 7, שמונה: 8, תשע: 9, תשעה: 9, עשר: 10, עשרה: 10,
+  עשרים: 20, שלושים: 30, ארבעים: 40, חמישים: 50, שישים: 60, שבעים: 70, שמונים: 80, תשעים: 90, מאה: 100
 }
+/* The first word of 11 to 19, where it differs from the number alone. */
+const TEEN_STARTS = { שתים: 2, שנים: 2 }
 /* A length of time said in words, without a number. */
 const PHRASES = [
   ['רבע שעה', 15], ['חצי שעה', 30], ['שעה', 60], ['שעתיים', 120], ['יום', DAY_MINUTES], ['יומיים', 2 * DAY_MINUTES],
-  ['שבוע', 7 * DAY_MINUTES], ['שבועיים', 14 * DAY_MINUTES]
+  ['שבוע', 7 * DAY_MINUTES], ['שבועיים', 14 * DAY_MINUTES],
+  ['שעה ורבע', 75], ['שעה וחצי', 90], ['שעתיים וחצי', 150], ['יום וחצי', 1.5 * DAY_MINUTES],
+  ['שבוע וחצי', 10.5 * DAY_MINUTES]
 ]
 /* What a number counts, when the unit appears in the telling. */
 const UNITS = [[/שעה|שעות/, 60], [/יום|ימים/, DAY_MINUTES], [/שבוע/, 7 * DAY_MINUTES]]
 
 const numbersIn = text => (text.match(/\d+(?:[.,]\d+)*/g) ?? []).map(number => Number(number.replace(/,/g, '')))
 
+/* Numbers said in words, also two words as one number: "עשרים וחמש", "שבע עשרה". */
+function wordNumbersIn(told) {
+  const words = told.split(/[^\p{L}]+/u).filter(Boolean)
+  const bare = word => word.replace(/^[ובלמה]/, '')
+  const valueOf = word => WORD_NUMBERS[bare(word)] ?? WORD_NUMBERS[word]
+  return words.flatMap((word, index) => {
+    const next = words[index + 1] ?? ''
+    const value = valueOf(word)
+    const unit = next.startsWith('ו') ? WORD_NUMBERS[next.slice(1)] : undefined
+    if (value >= 20 && unit < 10) return [value, value + unit]
+    const first = value ?? TEEN_STARTS[bare(word)]
+    if (first < 10 && (next === 'עשר' || next === 'עשרה')) return [first + 10]
+    return value ? [value] : []
+  })
+}
+
 /* Every length of time, in minutes, that the telling can mean. */
 function timesIn(told) {
-  const words = told.split(/[^\p{L}]+/u).map(word => WORD_NUMBERS[word.replace(/^[ובלמה]/, '')] ?? WORD_NUMBERS[word])
-  const numbers = [...numbersIn(told), ...words.filter(Boolean)]
+  const whole = [...numbersIn(told), ...wordNumbersIn(told)]
+  const numbers = told.includes('וחצי') ? [...whole, ...whole.map(number => number + 0.5)] : whole
   const units = [1, ...UNITS.filter(([said]) => said.test(told)).map(([, minutes]) => minutes)]
   const phrases = PHRASES.filter(([phrase]) => told.includes(phrase)).map(([, minutes]) => minutes)
   return new Set([...numbers.flatMap(number => units.map(unit => Math.round(number * unit))), ...phrases])

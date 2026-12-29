@@ -36,9 +36,9 @@ export function previousScreen(problem: Problem, cursor: Cursor): Cursor {
 
 /**
  * Whether the deep check of a problem was finished. A problem checked before the six screens existed
- * has no `told`, and counts once the visit has a finding.
+ * has no `told`, and counts once it has steps and the visit has a finding.
  */
 export function isChecked(problem: Problem, finding: Finding | null): boolean {
   if (problem.owner && problem.access) return true
-  return problem.told === undefined && finding !== null
+  return problem.told === undefined && problem.steps.length > 0 && finding !== null
 }

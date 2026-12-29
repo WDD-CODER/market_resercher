@@ -117,7 +117,7 @@ Rules: claim only what the answers say. Write no hours, no money and no number t
 "solution"; do not mention AI.
 ${DATA_RULE}`
 
-const MONEY = /₪|שקל|ש"ח/
+const MONEY = /₪|שקל|ש(?:["״”“]|''|׳׳)ח/
 const HOURS = /\d+(?:[.,]\d+)*\s*(?:שעות|שעה)/g
 
 const ANSWER_FIELDS = ['title', 'choice', 'note', 'timesLastMonth', 'bother']

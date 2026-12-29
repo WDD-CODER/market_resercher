@@ -44,6 +44,12 @@
       <h2>{{ 'early.unknownTitle' | t }}</h2>
       <p>{{ early.unknown }}</p>
     </main>
+  } @else {
+    <main>
+      <p class="mute">{{ heading() }}</p>
+      <h1>{{ 'early.none' | t }}</h1>
+      <p>{{ 'early.noneWhy' | t }}</p>
+    </main>
   }
 } @else if (visit().finding; as finding) {
   @if (parts(); as about) {

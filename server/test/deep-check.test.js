@@ -71,6 +71,16 @@ test('a time said in words or in numbers stays', async t => {
   assert.deepEqual(body.steps.map(entry => [entry.activeMinutes, entry.waitMinutes]), [[10, 2880], [null, 180]])
 })
 
+test('a time said in tens, in teens or with a half stays', async t => {
+  for (const [told, minutes] of [['עשרים וחמש דקות', 25], ['שבע עשרה דקות', 17], ['שעה וחצי', 90], ['שלוש וחצי שעות', 210]]) {
+    const { send } = await start(t, () => ({ steps: [step('עבודה', { activeMinutes: minutes })] }))
+
+    const { body } = await send('/steps', { told })
+
+    assert.equal(body.steps[0].activeMinutes, minutes, told)
+  }
+})
+
 test('nine steps are cut to eight', async t => {
   const { send } = await start(t, () => ({ steps: Array.from({ length: 9 }, (_, i) => step(`שלב ${'א'.repeat(i + 1)}`)) }))
 
@@ -161,7 +171,7 @@ const wording = change => ({
 })
 
 test('a preliminary finding holds no hours', async t => {
-  for (const change of [{ solution: 'אפשר לחסוך 6 שעות בחודש.' }, { solution: 'חוסכים מאות שקלים.' }]) {
+  for (const change of [{ solution: 'אפשר לחסוך 6 שעות בחודש.' }, { solution: 'חוסכים מאות שקלים.' }, { solution: 'חוסכים מאות ש״ח.' }]) {
     const { send } = await start(t, () => wording(change))
     assert.equal((await send('/finding', early)).status, 503)
   }

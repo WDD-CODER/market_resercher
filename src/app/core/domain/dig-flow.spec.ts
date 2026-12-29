@@ -42,6 +42,22 @@ describe('dig flow', () => {
     expect(digScreen(aProblem(), at(''))).toBe('tell')
   })
 
+  it('does not count an old problem without steps as checked', () => {
+    const finding = {
+      problemId: 'a',
+      stepId: 'step',
+      headline: '',
+      before: '',
+      after: '',
+      sources: [],
+      edited: false,
+      nextMeeting: null,
+    }
+
+    expect(isChecked(aProblem(), finding)).toBeTrue()
+    expect(isChecked(aProblem({ steps: [] }), finding)).toBeFalse()
+  })
+
   it('counts a problem as checked once its last screen was left', () => {
     expect(isChecked(aProblem({ told: '' }), null)).toBeFalse()
     expect(isChecked(aProblem({ told: '', owner: 'me', access: 'unknown' }), null)).toBeTrue()
