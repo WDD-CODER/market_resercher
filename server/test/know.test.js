@@ -164,3 +164,13 @@ test('high effort streams with room for thinking', async () => {
   assert.equal(seen[0].output_config.effort, 'high')
   assert.equal(seen[0].thinking, undefined)
 })
+
+test('a corrected card longer than a typed answer is taken whole', async t => {
+  const { send, calls } = await start(t, () => ({ summaries: summaries(), gaps: [] }))
+  const card = `${'א'.repeat(2400)} סוף`
+
+  const { status } = await send(body({ offer: { answer: card } }))
+
+  assert.equal(status, 200)
+  assert.ok(calls[0].input.includes(card))
+})

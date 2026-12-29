@@ -42,3 +42,9 @@ test('a profile is checked field by field', () => {
     'profile.gaps'
   ])
 })
+
+test('a card holds a whole answer and its extra answers', () => {
+  const card = length => ({ facts: [{ ...fact, summary: 'א'.repeat(length) }], gaps: [] })
+  assert.deepEqual(validateVisit(visit({ profile: card(2500) })), [])
+  assert.deepEqual(validateVisit(visit({ profile: card(2501) })), ['profile.facts[0].summary'])
+})

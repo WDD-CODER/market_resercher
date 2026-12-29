@@ -45,8 +45,14 @@ export class BusinessComponent {
   readonly business = computed(() => this.visit().business)
   readonly privacy = computed(() => this.visit().cursor.question === 'privacy')
   private readonly chosen_ = signal<boolean | null>(null)
-  /** With or without AI; nothing is chosen for the owner, and an earlier yes is kept. */
-  readonly choice = computed(() => this.chosen_() ?? (this.business().aiConsent || null))
+  /**
+   * With or without AI; nothing is chosen for the owner, and an earlier yes is kept. A visit that
+   * already has its questions was answered before, so its no is kept too.
+   */
+  readonly choice = computed(() => {
+    const { aiConsent } = this.business()
+    return this.chosen_() ?? (aiConsent || (this.visit().prompts.length ? false : null))
+  })
 
   readonly numbers = computed<Record<NumberField, string>>(() => {
     const show = (field: NumberField) => {
@@ -74,10 +80,9 @@ export class BusinessComponent {
     this.change({ [field]: toNumber(text) })
   }
 
-  /** A visit that already has its questions is past the first one. */
+  /** Every visit passes the privacy screen, so that the choice about the AI can be changed. */
   next(event: Event) {
     event.preventDefault()
-    if (this.visit().prompts.length) return this.start.emit()
     this.show('privacy')
   }
 
@@ -92,7 +97,8 @@ export class BusinessComponent {
 
   begin() {
     if (this.choice() === null) return
-    this.show('0')
+    // A visit that already has its questions is past the first subject.
+    this.show(this.visit().prompts.length ? '' : '0')
     this.start.emit()
   }
 

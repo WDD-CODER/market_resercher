@@ -42,6 +42,15 @@ h1 {
   padding-inline: var(--space-m);
 }
 
+/* the check mark stays beside its text; only the note of a row goes to the far side */
+.privacy .row {
+  justify-content: flex-start;
+
+  .mute {
+    margin-inline-start: auto;
+  }
+}
+
 .terms {
   display: grid;
   gap: var(--space-s);

@@ -7,6 +7,16 @@
   gap: var(--space-m);
 }
 
+/* a card is white, so its fields and unchosen buttons are grey; on a grey problem they stay white */
+.card textarea,
+.card button:not(.c-button--primary) {
+  background: var(--color-soft);
+}
+
+.card article:not(.first) button:not(.c-button--primary) {
+  background: var(--color-bg);
+}
+
 .sheets {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 26rem), 1fr));

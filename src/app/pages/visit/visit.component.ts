@@ -78,7 +78,8 @@ export class VisitComponent {
     if (!visit) return null
     const label = 'know.progress' as const
     if (this.stage() === 'know') return { label, ...knowProgress(visit) }
-    if (this.stage() === 'business' && visit.cursor.question === 'privacy') {
+    const first = this.stage() === 'business' && !visit.prompts.length
+    if (first && visit.cursor.question === 'privacy') {
       return { label, now: 1, total: FACT_IDS.length }
     }
     return null

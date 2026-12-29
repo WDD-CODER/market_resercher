@@ -3,10 +3,13 @@ import { adaptPrompts } from '../services/adapt-prompts.js'
 import { knowBusiness, SUBJECTS } from '../services/know-business.js'
 import { writeFinding } from '../services/write-finding.js'
 
-const MAX_TEXT = 2000
+/* A card of a subject: a whole answer, the tapped tools and two extra answers. */
+const MAX_CARD = 2500
+/* The business as described to the AI: six whole cards with their names. */
+const MAX_KIND = 16000
 const TOOLS = ['whatsapp', 'phone', 'email', 'paper', 'excel', 'system']
 
-const isKind = value => typeof value === 'string' && value.trim() !== '' && value.length <= MAX_TEXT
+const isKind = value => typeof value === 'string' && value.trim() !== '' && value.length <= MAX_KIND
 const isObject = value => value !== null && typeof value === 'object' && !Array.isArray(value)
 const listOf = (value, max) => Array.isArray(value) && value.length <= max && value.every(isObject)
 
@@ -33,7 +36,7 @@ const isKnowRequest = ({ facts, people }) =>
     ({ id, answer, unknown }) =>
       Object.hasOwn(SUBJECTS, id) &&
       typeof answer === 'string' &&
-      answer.length <= MAX_TEXT &&
+      answer.length <= MAX_CARD &&
       typeof unknown === 'boolean'
   )
 

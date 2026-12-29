@@ -5,6 +5,8 @@
 
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i
 const MAX_TEXT = 2000
+/* A card of a subject: a whole answer, the tapped tools and two extra answers. */
+const MAX_CARD = 2500
 
 export const isUuid = value => typeof value === 'string' && UUID.test(value)
 
@@ -13,7 +15,8 @@ const rule = test => (value, path, errors) => {
 }
 
 const uuid = rule(isUuid)
-const text = rule(value => typeof value === 'string' && value.length <= MAX_TEXT)
+const textUpTo = max => rule(value => typeof value === 'string' && value.length <= max)
+const text = textUpTo(MAX_TEXT)
 const number = rule(value => Number.isFinite(value) && value >= 0)
 const flag = rule(value => typeof value === 'boolean')
 const oneOf = (...allowed) => rule(value => allowed.includes(value))
@@ -121,7 +124,7 @@ const finding = object({
 
 /* What the owner told about the business: one fact per subject, and up to two more questions. */
 const profile = object({
-  facts: list(object({ id: factId, answer: text, unknown: flag, summary: text, confirmed: flag }), 6),
+  facts: list(object({ id: factId, answer: text, unknown: flag, summary: textUpTo(MAX_CARD), confirmed: flag }), 6),
   gaps: list(
     object({
       question: text,

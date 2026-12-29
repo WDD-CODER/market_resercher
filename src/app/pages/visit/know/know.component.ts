@@ -11,12 +11,14 @@ import {
 import { HUNT_PROMPTS } from '@content/hunt-prompts'
 import {
   FACT_IDS,
+  MAX_CARD,
   describeBusiness,
   factText,
   gapLine,
   knowScreen,
   ownWords,
   profileOf,
+  shortDescription,
 } from '@domain/profile'
 import { Fact, FactId, HuntPrompt, Profile, ToolId, Visit } from '@models/visit.model'
 import { AiService, AiUnderstanding } from '@services/ai.service'
@@ -50,6 +52,7 @@ export class KnowComponent {
   finished = output()
 
   readonly subjects = FACT_IDS
+  readonly maxCard = MAX_CARD
   readonly tools = Object.entries(TOOL_DRAWINGS).map(([id, drawing]) => ({
     id: id as ToolId,
     key: `tool.${id as ToolId}` as const,
@@ -60,8 +63,6 @@ export class KnowComponent {
   readonly waiting = this.waiting_.asReadonly()
   private readonly editing_ = signal<FactId | null>(null)
   readonly editing = this.editing_.asReadonly()
-  /** Something confirmed was corrected since the page was opened, so the questions are made again. */
-  private corrected = false
   private attempt = 0
 
   constructor() {
@@ -142,14 +143,15 @@ export class KnowComponent {
       // A text that was already confirmed gets the new answer in place of the old one.
       facts: facts.map((fact) => {
         if (fact.id !== gap.factId || !fact.confirmed) return fact
-        this.corrected = true
+        this.dropQuestions()
         const old = gapLine(gap)
         const line = gapLine(gap, choice)
         const summary =
           old && fact.summary.includes(old)
             ? fact.summary.replace(old, line)
-            : [fact.summary, line].filter(Boolean).join(' ')
-        return { ...fact, summary: summary.trim().slice(0, 2000) }
+            : // the new answer is kept whole, also on a full card
+              [fact.summary.slice(0, MAX_CARD - line.length - 1), line].filter(Boolean).join(' ')
+        return { ...fact, summary: summary.trim().slice(0, MAX_CARD) }
       }),
     })
   }
@@ -190,7 +192,7 @@ export class KnowComponent {
   correct(id: FactId, event: Event) {
     const summary = (event.target as HTMLTextAreaElement).value
     const unknown = summary.trim() === ''
-    this.corrected = true
+    this.dropQuestions()
     this.save({
       ...this.profile(),
       facts: this.profile().facts.map((fact) =>
@@ -209,13 +211,13 @@ export class KnowComponent {
     }))
     const profile = { facts: confirmed, gaps }
     // An answer given again since the last confirmation is unconfirmed: that is a correction too.
-    const changed = this.corrected || facts.some((fact) => !fact.confirmed)
+    const changed = facts.some((fact) => !fact.confirmed)
     // Read before the change below: it touches neither the questions nor the consent.
     const { prompts, hunt, business } = this.visit()
     const described = describeBusiness({ ...this.visit(), profile })
     this.visits.update((visit) => ({
       ...visit,
-      business: { ...visit.business, kind: confirmed[0].summary.slice(0, 120) },
+      business: { ...visit.business, kind: shortDescription(confirmed[0].summary) },
       profile,
       cursor: { ...visit.cursor, question: 'summary' },
     }))
@@ -264,13 +266,24 @@ export class KnowComponent {
       return { ...fact, summary: words ? told || fact.summary || words : '' }
     })
     const asked = understanding
-      ? understanding.gaps.map((gap) => ({
-          ...gap,
-          choice: gaps.find((old) => old.question === gap.question)?.choice ?? '',
-        }))
+      ? understanding.gaps.map((gap) => {
+          // Kept by its words: the same question may come back with its answers in another order.
+          const old = gaps.find((entry) => entry.question === gap.question)
+          const chosen = old?.choices.find((entry) => entry.id === old.choice)?.label
+          return { ...gap, choice: gap.choices.find((entry) => entry.label === chosen)?.id ?? '' }
+        })
       : gaps.filter((gap) => !summed.find((fact) => fact.id === gap.factId)?.unknown)
     this.save({ facts: summed, gaps: asked })
     this.show(asked.length ? 'gap0' : 'summary')
+  }
+
+  /**
+   * A confirmed text was corrected, so questions nobody answered yet are made again. They are taken
+   * out of the stored visit, so that a reload before confirming does not keep them.
+   */
+  private dropQuestions() {
+    if (this.visit().hunt.length) return
+    this.visits.update((visit) => ({ ...visit, prompts: [] }))
   }
 
   private startWith(prompts: HuntPrompt[]) {

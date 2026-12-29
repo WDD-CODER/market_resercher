@@ -4,10 +4,10 @@ import { Fact, FactId, Gap, Profile, ToolId, Visit } from '@models/visit.model'
 
 export const FACT_IDS: FactId[] = ['offer', 'arrival', 'journey', 'people', 'records', 'risk']
 
-/** The longest text the server keeps. */
+/** The longest short description the server keeps. */
 const MAX_TEXT = 2000
-/** So that all six summaries fit in the one text the later AI calls get. */
-const MAX_DESCRIBED = 300
+/** The longest card of a subject: a whole answer, the tapped tools and two extra answers. */
+export const MAX_CARD = 2500
 
 /** A visit without a profile: what was written before as "what you do" answers the first subject. */
 export function profileOf(visit: Visit): Profile {
@@ -28,7 +28,7 @@ export function profileOf(visit: Visit): Profile {
 export function ownWords(fact: Fact, tools: ToolId[]): string {
   if (fact.unknown) return ''
   const picked = fact.id === 'records' ? tools.map((id) => HE[`tool.${id}`]).join(', ') : ''
-  return [picked, fact.answer.trim()].filter(Boolean).join('. ').slice(0, MAX_TEXT)
+  return [picked, fact.answer.trim()].filter(Boolean).join('. ').slice(0, MAX_CARD)
 }
 
 export function gapLine(gap: Gap, choiceId = gap.choice): string {
@@ -40,7 +40,7 @@ export function gapLine(gap: Gap, choiceId = gap.choice): string {
 export function factText(fact: Fact, gaps: Gap[]): string {
   if (fact.confirmed) return fact.summary
   const lines = gaps.filter((gap) => gap.factId === fact.id).map((gap) => gapLine(gap))
-  return [fact.summary, ...lines].filter(Boolean).join(' ').slice(0, MAX_TEXT)
+  return [fact.summary, ...lines].filter(Boolean).join(' ').slice(0, MAX_CARD)
 }
 
 /** The business as later AI calls get it: the summaries, or the old short description. */
@@ -49,9 +49,16 @@ export function describeBusiness(visit: Visit): string {
   if (!profile) return visit.business.kind
   return profile.facts
     .filter((fact) => fact.summary.trim())
-    .map((fact) => `${HE[`fact.${fact.id}`]}: ${fact.summary.trim().slice(0, MAX_DESCRIBED)}`)
+    .map((fact) => `${HE[`fact.${fact.id}`]}: ${fact.summary.trim()}`)
     .join('\n')
-    .slice(0, MAX_TEXT)
+}
+
+/** The one-line description of the business: whole, or cut after a word and marked. */
+export function shortDescription(text: string): string {
+  if (text.length <= MAX_TEXT) return text
+  const cut = text.slice(0, MAX_TEXT)
+  const space = cut.lastIndexOf(' ')
+  return `${cut.slice(0, space > 0 ? space : MAX_TEXT - 1)}…`
 }
 
 export type KnowScreen =

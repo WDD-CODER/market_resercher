@@ -68,7 +68,7 @@
               <strong>{{ factKey(card.id) | t }}</strong>
               <textarea
                 rows="4"
-                maxlength="2000"
+                [attr.maxlength]="maxCard"
                 [attr.data-fact]="card.id"
                 [value]="card.text"
                 (input)="correct(card.id, $event)"

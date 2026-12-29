@@ -16,6 +16,13 @@ test('010-1 after the first subject the header counts the second', async ({ page
   await removeVisit(page, name)
 })
 
+test('a tablet held upright has no drawing behind the words', async ({ page }) => {
+  await page.setViewportSize({ width: 820, height: 1180 })
+  await openApp(page)
+
+  await expect(page.locator('app-backdrop')).toBeHidden()
+})
+
 test("010-2 without the AI the summary shows the owner's own words", async ({ page }) => {
   const name = `בדיקה ${Date.now()}`
   await openApp(page)

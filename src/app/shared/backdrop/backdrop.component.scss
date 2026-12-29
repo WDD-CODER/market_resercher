@@ -1,5 +1,6 @@
 $break-narrow: 1100px;
-$break-phone: 600px;
+/* a centred page of 760px and the drawings beside it need more than this */
+$break-no-room: 1000px;
 
 :host {
   position: fixed;
@@ -8,6 +9,11 @@ $break-phone: 600px;
   overflow: hidden;
 
   pointer-events: none;
+
+  /* upright or narrow there is no empty side: the drawings would lie behind the words */
+  @media (max-width: $break-no-room), (orientation: portrait) {
+    display: none;
+  }
 }
 
 svg {
@@ -26,10 +32,6 @@ svg {
     @media (max-width: $break-narrow) {
       inset-inline-start: -90px;
     }
-
-    @media (max-width: $break-phone) {
-      inset-inline-start: -150px;
-    }
   }
 
   &:last-of-type {
@@ -38,13 +40,5 @@ svg {
     @media (max-width: $break-narrow) {
       inset-inline-end: -90px;
     }
-
-    @media (max-width: $break-phone) {
-      inset-inline-end: -150px;
-    }
-  }
-
-  @media (max-width: $break-phone) {
-    opacity: 0.55;
   }
 }

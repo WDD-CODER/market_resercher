@@ -3,7 +3,7 @@ import { HttpTestingController, provideHttpClientTesting } from '@angular/common
 import { signal } from '@angular/core'
 import { TestBed } from '@angular/core/testing'
 import { HUNT_PROMPTS } from '@content/hunt-prompts'
-import { knowProgress } from '@domain/profile'
+import { knowProgress, shortDescription } from '@domain/profile'
 import { aBusiness, aVisit } from '@domain/test-data'
 import { Visit } from '@models/visit.model'
 import { VisitService } from '@services/visit.service'
@@ -183,5 +183,92 @@ describe('KnowComponent', () => {
     expect(page.querySelector('[data-fact="offer"] span')!.textContent).toContain(
       'סיכום offer מה חסר ב-offer? כך',
     )
+  })
+
+  it('later calls get every card whole, however long', async () => {
+    const { current, press, answerAll, show, request } = await render()
+    const long = (id: string) => `${'א'.repeat(400)} סוף-${id}`
+    await answerAll()
+    request('know').flush({
+      summaries: IDS.map((id) => ({ id, text: long(id), understood: true })),
+      gaps: [],
+    })
+    await show()
+    await press('[data-action="confirm"]')
+
+    const { kind } = request('prompts').request.body
+    for (const id of IDS) expect(kind).toContain(`סוף-${id}`)
+    expect(current().business.kind).toBe(long('offer'))
+  })
+
+  it('a very long description is cut after a word and marked', () => {
+    const text = 'אבגדהו '.repeat(400).trim()
+
+    const cut = shortDescription(text)
+
+    expect(cut.length).toBeLessThanOrEqual(2000)
+    expect(cut.endsWith('אבגדהו…')).toBeTrue()
+  })
+
+  it('a chosen answer stays chosen when its answers come back in another order', async () => {
+    const { current, press, type, answerAll, show, request } = await render()
+    await answerAll()
+    request('know').flush({ summaries: summaries(), gaps: [gap('offer')] })
+    await show()
+    await press('[role="radio"]')
+    for (let screen = 0; screen < 6; screen++) await press('[data-action="back"]')
+    await type('[name="answer"]', 'שונה')
+    for (let screen = 0; screen < 6; screen++) await press('[data-action="next"]')
+
+    const asked = gap('offer')
+    const [first, second] = asked.choices
+    request('know').flush({
+      summaries: summaries(),
+      gaps: [
+        {
+          ...asked,
+          choices: [
+            { ...second, id: 'a1' },
+            { ...first, id: 'a2' },
+          ],
+        },
+      ],
+    })
+    await show()
+
+    expect(current().profile!.gaps[0].choice).toBe('a2')
+  })
+
+  it('a second summing-up gets the corrected card, not the old answer', async () => {
+    const { press, type, answerAll, show, request } = await render()
+    await answerAll()
+    request('know').flush({ summaries: summaries(), gaps: [] })
+    await show()
+    await press('[data-fact="offer"]')
+    await type('textarea[data-fact="offer"]', 'בעצם רק דוודים')
+
+    await press('[data-action="back"]')
+    await type('[name="answer"]', 'ספק חדש')
+    await press('[data-action="next"]')
+
+    expect(request('know').request.body.facts[0].answer).toBe('בעצם רק דוודים')
+  })
+
+  it('a correction drops the unanswered questions from the stored visit', async () => {
+    const { current, press, type, answerAll, show, request } = await render()
+    await answerAll()
+    request('know').flush({ summaries: summaries(), gaps: [] })
+    await show()
+    // Questions made earlier, none of them answered yet.
+    current.update((visit) => ({ ...visit, prompts: HUNT_PROMPTS }))
+    await show()
+
+    await press('[data-fact="offer"]')
+    await type('textarea[data-fact="offer"]', 'רק דוודים')
+
+    // Stored with the correction, so a reload before confirming makes them again.
+    expect(current().prompts).toEqual([])
+    await press('[data-action="confirm"]')
+    expect(request('prompts').request.body.kind).toContain('רק דוודים')
   })
 })

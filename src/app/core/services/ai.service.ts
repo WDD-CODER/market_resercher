@@ -49,13 +49,13 @@ const SETTINGS_MS = 20000
 export class AiService {
   private readonly http = inject(HttpClient)
 
-  /** The six subjects summed up; only what the owner said about them is sent. */
+  /** The six subjects summed up; only what the owner said or corrected about them is sent. */
   async know(visit: Visit): Promise<AiUnderstanding | null> {
     const { aiConsent, people, tools } = visit.business
     if (!aiConsent) return null
     const facts = profileOf(visit).facts.map((fact) => ({
       id: fact.id,
-      answer: ownWords(fact, tools),
+      answer: fact.confirmed ? fact.summary : ownWords(fact, tools),
       unknown: fact.unknown,
     }))
     try {

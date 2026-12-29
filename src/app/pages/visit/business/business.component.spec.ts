@@ -86,11 +86,40 @@ describe('BusinessComponent', () => {
     }
   })
 
-  it('a visit that already has its questions goes straight on', async () => {
-    const { press, starts } = await render(aVisit({ prompts: HUNT_PROMPTS }))
+  it('a visit that already has its questions can still turn the AI off or on', async () => {
+    for (const consent of [true, false]) {
+      TestBed.resetTestingModule()
+      const visit = aVisit({
+        prompts: HUNT_PROMPTS,
+        business: aBusiness({ aiConsent: consent }),
+      })
+      const { current, button, press, starts } = await render(visit)
+
+      await press('[type="submit"]')
+      // What was chosen before is still chosen.
+      expect(button('[data-action="start"]').disabled).toBeFalse()
+      await press(`[data-action="${consent ? 'no-ai' : 'agree'}"]`)
+      await press('[data-action="start"]')
+
+      expect(current().business.aiConsent).toBe(!consent)
+      expect(current().cursor.question).toBe('')
+      expect(starts()).toBe(1)
+    }
+  })
+
+  it('the check mark stays beside the text of the chosen row', async () => {
+    const { button, press } = await render(fresh())
 
     await press('[type="submit"]')
+    await press('[data-action="agree"]')
 
-    expect(starts()).toBe(1)
+    const agree = button('[data-action="agree"]')
+    const text = document.createRange()
+    text.selectNodeContents(agree.lastChild!)
+    const mark = agree.querySelector('span')!.getBoundingClientRect()
+    const words = text.getBoundingClientRect()
+    // Side by side, whichever way the line runs.
+    const apart = Math.max(words.left - mark.right, mark.left - words.right)
+    expect(apart).toBeLessThan(40)
   })
 })
