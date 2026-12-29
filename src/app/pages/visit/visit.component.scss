@@ -1,0 +1,13 @@
+:host {
+  display: flex;
+  flex-direction: column;
+
+  min-block-size: 100vh;
+}
+
+.loading {
+  color: var(--color-mute);
+  text-align: center;
+
+  padding: var(--space-xl);
+}

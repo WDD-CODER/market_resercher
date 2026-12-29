@@ -1,0 +1,145 @@
+/*
+ * The shape of a `Visit`, as described in plans/002-visit-app-look.plan.md.
+ * Each check adds the path of every value that breaks it.
+ */
+
+const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i
+const MAX_TEXT = 2000
+
+export const isUuid = value => typeof value === 'string' && UUID.test(value)
+
+const rule = test => (value, path, errors) => {
+  if (!test(value)) errors.push(path)
+}
+
+const uuid = rule(isUuid)
+const text = rule(value => typeof value === 'string' && value.length <= MAX_TEXT)
+const number = rule(value => Number.isFinite(value) && value >= 0)
+const flag = rule(value => typeof value === 'boolean')
+const oneOf = (...allowed) => rule(value => allowed.includes(value))
+
+const nullable = check => (value, path, errors) => {
+  if (value !== null) check(value, path, errors)
+}
+
+const list = (item, max = Infinity) => (value, path, errors) => {
+  if (!Array.isArray(value) || value.length > max) return errors.push(path)
+  value.forEach((entry, index) => item(entry, `${path}[${index}]`, errors))
+}
+
+const optional = check => (value, path, errors) => {
+  if (value !== undefined) check(value, path, errors)
+}
+
+/* Known fields only, and every one of them present unless optional. */
+const object = shape => (value, path, errors) => {
+  if (value === null || typeof value !== 'object' || Array.isArray(value)) return errors.push(path || 'visit')
+  const at = key => (path ? `${path}.${key}` : key)
+  for (const [key, check] of Object.entries(shape)) check(value[key], at(key), errors)
+  for (const key of Object.keys(value)) {
+    if (!Object.hasOwn(shape, key)) errors.push(at(key))
+  }
+}
+
+const huntId = oneOf(
+  'slow-reply', 'lost-quote', 'repeat-question', 'double-typing', 'waiting',
+  'in-your-head', 'rework', 'unpaid', 'no-show', 'evening'
+)
+const tool = oneOf('whatsapp', 'phone', 'email', 'paper', 'excel', 'system')
+const score = oneOf(1, 2, 3)
+
+const business = object({
+  name: text,
+  contact: text,
+  phone: text,
+  kind: text,
+  people: nullable(number),
+  tools: list(tool),
+  averageSale: nullable(number),
+  hourlyCost: nullable(number),
+  aiConsent: flag
+})
+
+const prompt = object({
+  id: huntId,
+  title: text,
+  question: text,
+  choices: list(object({ id: text, label: text, drawing: text, isProblem: flag }))
+})
+
+const huntAnswer = object({
+  promptId: huntId,
+  isProblem: flag,
+  choice: text,
+  note: text,
+  timesLastMonth: nullable(number),
+  bother: score
+})
+
+const step = object({
+  id: uuid,
+  text,
+  who: text,
+  tool: nullable(tool),
+  kind: oneOf('retype', 'chase', 'message', 'schedule', 'lookup', 'decide', 'human'),
+  activeMinutes: nullable(number),
+  waitMinutes: number,
+  customerWaiting: flag,
+  lookedFor: text,
+  typedTwice: flag,
+  decision: text,
+  group: nullable(oneOf('now', 'prepare', 'people'))
+})
+
+const problem = object({
+  id: uuid,
+  promptId: huntId,
+  title: text,
+  trigger: text,
+  steps: list(step, 20),
+  exception: text,
+  exceptionsLastMonth: nullable(number),
+  lossesLastMonth: nullable(number),
+  casesPerMonth: nullable(number),
+  ease: score,
+  info: score,
+  safety: score
+})
+
+const finding = object({
+  problemId: uuid,
+  stepId: uuid,
+  headline: text,
+  before: text,
+  after: text,
+  sources: list(text),
+  edited: flag,
+  nextMeeting: nullable(text),
+  basis: optional(text)
+})
+
+const visit = object({
+  id: uuid,
+  revision: number,
+  createdAt: text,
+  updatedAt: text,
+  lang: oneOf('he', 'en'),
+  cursor: object({
+    stage: oneOf('business', 'hunt', 'choose', 'dig', 'review', 'finding', 'report'),
+    prompt: number,
+    problem: number,
+    step: number,
+    question: text
+  }),
+  business,
+  prompts: list(prompt, 10),
+  hunt: list(huntAnswer, 10),
+  problems: list(problem, 3),
+  finding: nullable(finding)
+})
+
+export function validateVisit(value) {
+  const errors = []
+  visit(value, '', errors)
+  return errors
+}

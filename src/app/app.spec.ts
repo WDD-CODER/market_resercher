@@ -1,6 +1,8 @@
+import { provideHttpClient } from '@angular/common/http'
 import { TestBed } from '@angular/core/testing'
-import { provideRouter } from '@angular/router'
+import { Router, provideRouter } from '@angular/router'
 import { RouterTestingHarness } from '@angular/router/testing'
+import { AuthService } from '@services/auth.service'
 import { App } from './app'
 import { routes } from './app.routes'
 
@@ -8,7 +10,11 @@ describe('App', () => {
   beforeEach(async () => {
     await TestBed.configureTestingModule({
       imports: [App],
-      providers: [provideRouter(routes)],
+      providers: [
+        provideRouter(routes),
+        provideHttpClient(),
+        { provide: AuthService, useValue: { token: () => 'token' } },
+      ],
     }).compileComponents()
   })
 
@@ -17,9 +23,9 @@ describe('App', () => {
     expect(fixture.componentInstance).toBeTruthy()
   })
 
-  it('should render the placeholder page on the root route', async () => {
-    const harness = await RouterTestingHarness.create('/')
-    const compiled = harness.routeNativeElement as HTMLElement
-    expect(compiled.querySelector('h1')?.textContent).toContain('Market Researcher')
+  it('sends an unknown address to the visits list', async () => {
+    await RouterTestingHarness.create('/no/such/page')
+
+    expect(TestBed.inject(Router).url).toBe('/')
   })
 })

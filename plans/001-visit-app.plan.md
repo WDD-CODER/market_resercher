@@ -97,7 +97,11 @@ Each line has its test in the plan named.
 6. Eight steps with long Hebrew names: the path scrolls inside its own band, the page does not (plan 002)
 
 ## Reuse Check
-- none — this part only changes server code — uses: none (no styling)
+- session-store — family: none — rung: 4 — why: signed-in devices need their own storage and no server piece existed — uses: none (no styling)
+- visit-store — family: none — rung: 4 — why: the saving rules for visits, in memory and Mongo — uses: none (no styling)
+- entity-types — family: none — rung: 4 — why: the one list of collection names the backend standard asks for — uses: none (no styling)
+- passcode — family: none — rung: 4 — why: shared by the server settings, sign-in and the hash command — uses: none (no styling)
+- validate-visit — family: none — rung: 4 — why: every visit write is checked against one shape — uses: none (no styling)
 
 ## Adopt Check
 - Database driver — candidate: mongodb — considered: mongoose — verdict: adopt — license: Apache-2.0 — why: one collection of whole documents needs no model layer
@@ -137,8 +141,8 @@ Mockups-approved: Human 2026-12-28 — a463bf3413260995
 
 ## Atomic Sub-tasks
 
-- [ ] T1: Only Dan can open the app, and his tablet stays signed in — passcode, tokens, lockout — server/
-- [ ] T2: Visits are stored safely, even when a reply gets lost on the way — store and API — server/
+- [x] T1: Only Dan can open the app, and his tablet stays signed in — passcode, tokens, lockout — server/
+- [x] T2: Visits are stored safely, even when a reply gets lost on the way — store and API — server/
 
 Write the named tests first and see them fail. The `Visit` type is described in `plans/002-visit-app-look.plan.md`.
 
@@ -215,6 +219,11 @@ question library, proposals, file upload, voice recording, several users.
 ## Execution Notes
 
 - Human 2026-12-28: screens approved (`designs ok`). After the full plan and its seven packages were listed for approval, Dan asked to orchestrate and execute it overnight. The Planner split it into plans 001 to 009 so each part is checked and merged on its own.
+- Builder: both test files were run before their code and failed. `node --test server/test/visits.test.js server/test/auth.test.js server/test/health.test.js` → exit 0, pass 30, fail 0.
+- Builder: a start of `server/src/index.js` without settings printed the two development lines and `GET /api/v1/health` → 200; `pnpm install --frozen-lockfile` in `server/` → done; `pnpm audit --prod` in `server/` → no known vulnerabilities.
+- Builder: `mongodb` is held at `^7` (8.0.0 needs Node 22.24, `server/package.json` allows 22.9). The Mongo stores have not run against a database: `MONGODB_TEST_URI` was not set.
+- Builder: ESCALATE, scope. `kit-checks.mjs` → exit 1: each of `session-store`, `visit-store`, `entity-types`, `passcode`, `validate-visit` (rung 4 in `## Reuse Check`) needs a new family heading in `docs/brain/component-families.md`, which the scope does not list. Offer: `approved: docs/brain/component-families.md, docs/brain/inventory.md`.
+- Builder (resume): question 001-1 answered `approved` by the advisor. Added the five family headings and ran `node scripts/inventory.mjs`. `kit-checks.mjs` → exit 0, `KIT_CHECKS: ok (9 checks)`.
 
 ## Design (approved by Dan on 2026-12-28)
 

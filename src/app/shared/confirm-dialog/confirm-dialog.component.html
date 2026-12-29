@@ -1,0 +1,18 @@
+<dialog #dialog aria-labelledby="confirm-question" (cancel)="onCancel($event)">
+  @if (question(); as asked) {
+    <h2 id="confirm-question">{{ asked.key | t: asked.values }}</h2>
+  }
+  <div class="actions">
+    <button type="button" class="c-button" data-answer="no" (click)="answer(false)">
+      {{ 'confirm.no' | t }}
+    </button>
+    <button
+      type="button"
+      class="c-button c-button--primary"
+      data-answer="yes"
+      (click)="answer(true)"
+    >
+      {{ 'confirm.yes' | t }}
+    </button>
+  </div>
+</dialog>

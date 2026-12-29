@@ -1,0 +1,41 @@
+$break-tablet: 900px;
+
+:host {
+  display: grid;
+  justify-items: center;
+  gap: var(--space-l);
+
+  text-align: center;
+
+  padding-block-end: var(--space-l);
+  padding-inline: var(--space-m);
+}
+
+.context {
+  color: var(--color-mute);
+}
+
+.cards {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-m);
+
+  inline-size: 100%;
+  max-inline-size: 60rem;
+
+  @media (max-width: $break-tablet) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+h2 {
+  font-size: var(--fs-l);
+}
+
+p {
+  font-variant-numeric: tabular-nums;
+}
+
+.cards p {
+  color: var(--color-mute);
+}

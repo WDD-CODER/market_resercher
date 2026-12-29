@@ -59,7 +59,9 @@ A file outside the scope: STOP, name the file, the change and why, offer `approv
 - Going back and choosing other problems keeps the steps of a problem that stays chosen
 
 ## Reuse Check
-- none — built from the shared pieces of plan 002 — uses: .c-tile, .c-button, .c-band
+- login, visits, visit, business, hunt, choose (.error .wide .third .hint .tools .agree .context .cards .ask .more .moods .found .later .loading .notice .status .who .date .progress .delete) — family: none — rung: 4 — why: the pages of the first half of a visit and their own layout — uses: .c-tile, .c-button, .c-band
+- conflict-dialog — family: confirm-dialog — rung: 3 — why: a choice between two named answers, which a yes or no question cannot ask — uses: .c-button
+- screen, progress-dots, field (.nav .dots .done) — family: none — rung: 4 — why: styles that two or more screens share — uses: --space-s, --color-line, --color-done
 
 ## Adopt Check
 - none — why: no new package
@@ -71,10 +73,10 @@ A file outside the scope: STOP, name the file, the change and why, offer `approv
 
 ## Atomic Sub-tasks
 
-- [ ] T1: Dan signs in and sees his visits — login, list, delete with a question first — src/app/pages/login/, src/app/pages/visits/
-- [ ] T2: A new visit starts with the business details — visit shell, conflict dialog, business page — src/app/pages/visit/
-- [ ] T3: The ten questions collect problems and the owner picks what to check — hunt, choose — src/app/pages/visit/hunt/, src/app/pages/visit/choose/
-- [ ] T4: The two screen checks are written as short browser tests — e2e/start.spec.ts
+- [x] T1: Dan signs in and sees his visits — login, list, delete with a question first — src/app/pages/login/, src/app/pages/visits/
+- [x] T2: A new visit starts with the business details — visit shell, conflict dialog, business page — src/app/pages/visit/
+- [x] T3: The ten questions collect problems and the owner picks what to check — hunt, choose — src/app/pages/visit/hunt/, src/app/pages/visit/choose/
+- [x] T4: The two screen checks are written as short browser tests — e2e/start.spec.ts
 
 ## Build details
 
@@ -112,3 +114,8 @@ Everything the other parts of the visit app own (`plans/001-visit-app.plan.md`, 
 
 - Planner 2026-12-28: the wrong-passcode check moved from a browser card to a component spec, because the run asks for a test account in `.env` and this app has none.
 - Human 2026-12-28: screens approved (`designs ok`). After the full plan and its seven packages were listed for approval, Dan asked to orchestrate and execute it overnight. The Planner split it into plans 001 to 009 so each part is checked and merged on its own.
+- Builder: the login spec was run before the page and failed to compile (`./login.component` not found). `ng test --include` over the pages, shared, app and visit-service specs: exit 0, 45 SUCCESS. `node --test server/test/visits.test.js`: exit 0.
+- Builder: `pnpm run build`: exit 0. `override-check.mjs`: ok. The `[ui]` tests are in `e2e/start.spec.ts`: written, not run (no running app).
+- Builder: ESCALATE, scope. `kit-checks.mjs`: exit 1, three `reuse-registry-missing-piece` findings and nothing else. Offer: `approved: docs/brain/component-families.md`. The change: (1) a heading `visit-pages` (selector `app-visit`) naming login, visits, visit, business, hunt, choose; (2) under `confirm-dialog` a line naming conflict-dialog, which shares its stylesheet; (3) a heading `screen-styles` (selector `.nav`) naming screen, progress-dots, field. Then `node scripts/inventory.mjs`.
+- Builder (resume): question 005-1 answered `approved: docs/brain/component-families.md` by the advisor. Added the headings `visit-pages` and `screen-styles` and the conflict-dialog line, ran `node scripts/inventory.mjs`. `kit-checks.mjs`: exit 0, `KIT_CHECKS: ok (9 checks)`.
+- Builder (resume): `pnpm run build`: exit 0. `node scripts/scope-check.mjs --diff=origin/orch/visit-app` (this worktree's copy): exit 0, `SCOPE: ok`; the main folder's copy reads the main folder, not this branch. `override-check.mjs`: exit 0. `ng test --include` (pages, shared, app, visit service): 45 SUCCESS. `node --test server/test/visits.test.js`: pass 12, fail 0. e2e: written, not run.

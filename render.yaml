@@ -1,0 +1,25 @@
+# Hosting on Render: one service delivers the app and its data. Nothing is deployed from here by itself;
+# the steps are in docs/project/tech-stack.md, "Setting up the hosting".
+services:
+  - type: web
+    name: market-researcher
+    runtime: node
+    plan: starter
+    # --prod=false: NODE_ENV=production must not leave out the tools that build the app.
+    buildCommand: corepack enable && pnpm install --frozen-lockfile --prod=false && pnpm --dir server install --frozen-lockfile && pnpm run build
+    startCommand: pnpm --dir server start
+    healthCheckPath: /api/v1/health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: NODE_VERSION
+        value: '24'
+      # Secrets: `sync: false` keeps the value out of this file; Render asks for it.
+      - key: MONGODB_URI
+        sync: false
+      - key: SESSION_SECRET
+        sync: false
+      - key: PASSCODE_HASH
+        sync: false
+      - key: CLAUDE_KEY_MAIN
+        sync: false

@@ -1,0 +1,21 @@
+:host {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  align-items: center;
+  gap: var(--space-s);
+
+  color: var(--color-mute);
+
+  padding-block: var(--space-l);
+  padding-inline: var(--space-xl);
+}
+
+strong {
+  color: var(--color-ink);
+  font-weight: var(--fw-bold);
+  overflow-wrap: anywhere;
+}
+
+.saved {
+  text-align: end;
+}

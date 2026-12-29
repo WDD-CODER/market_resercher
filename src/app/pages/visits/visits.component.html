@@ -1,0 +1,82 @@
+<header>
+  <h1>{{ 'visits.title' | t }}</h1>
+  <div class="nav">
+    <button type="button" class="c-button" data-action="settings" (click)="openSettings()">
+      {{ 'visits.settings' | t }}
+    </button>
+    <button type="button" class="c-button" data-action="sign-out" (click)="signOut()">
+      {{ 'visits.signOut' | t }}
+    </button>
+    <button
+      type="button"
+      class="c-button c-button--primary"
+      data-action="new"
+      [disabled]="!online() || creating()"
+      (click)="create()"
+    >
+      {{ 'visits.new' | t }}
+    </button>
+  </div>
+</header>
+
+@if (!online()) {
+  <p class="notice">{{ 'visits.needsConnection' | t }}</p>
+} @else if (notice(); as key) {
+  <p class="notice" role="alert">{{ key | t }}</p>
+}
+
+@switch (state()) {
+  @case ('loading') {
+    <p class="status" role="status">{{ 'visits.loading' | t }}</p>
+  }
+  @case ('error') {
+    <div class="status">
+      <p role="alert">{{ 'visits.error' | t }}</p>
+      <button type="button" class="c-button" data-action="retry" (click)="load()">
+        {{ 'visits.retry' | t }}
+      </button>
+    </div>
+  }
+  @default {
+    @if (rows().length) {
+      <ul>
+        @for (row of rows(); track row.id) {
+          <li>
+            <div class="who">
+              <h2>{{ row.name }}</h2>
+              <p>{{ row.kind }}</p>
+            </div>
+            <p class="date">{{ row.date }}</p>
+            <div class="progress">
+              <span
+                class="dots"
+                role="img"
+                [attr.aria-label]="'header.progress' | t: { n: row.done }"
+              >
+                @for (stage of stages; track stage) {
+                  <i [class.done]="stage <= row.done"></i>
+                }
+              </span>
+              <p>{{ row.stageKey | t }}</p>
+            </div>
+            <button type="button" class="c-button" data-action="open" (click)="open(row)">
+              {{ (row.ready ? 'visits.openReport' : 'visits.continue') | t }}
+            </button>
+            <button
+              type="button"
+              class="c-button delete"
+              data-action="delete"
+              (click)="remove(row)"
+            >
+              {{ 'visits.delete' | t }}
+            </button>
+          </li>
+        }
+      </ul>
+    } @else {
+      <p class="status">{{ 'visits.empty' | t }}</p>
+    }
+  }
+}
+
+<app-confirm-dialog />

@@ -1,0 +1,53 @@
+import { Router } from 'express'
+import { adaptPrompts } from '../services/adapt-prompts.js'
+import { writeFinding } from '../services/write-finding.js'
+
+const MAX_TEXT = 2000
+const TOOLS = ['whatsapp', 'phone', 'email', 'paper', 'excel', 'system']
+
+const isKind = value => typeof value === 'string' && value.trim() !== '' && value.length <= MAX_TEXT
+const isObject = value => value !== null && typeof value === 'object' && !Array.isArray(value)
+const listOf = (value, max) => Array.isArray(value) && value.length <= max && value.every(isObject)
+
+const isPromptsRequest = ({ kind, people, tools }) =>
+  isKind(kind) &&
+  (people === null || Number.isFinite(people)) &&
+  Array.isArray(tools) &&
+  tools.every(tool => TOOLS.includes(tool))
+
+const isFindingRequest = ({ kind, problems, hunt }) =>
+  isKind(kind) &&
+  listOf(problems, 3) &&
+  problems.length > 0 &&
+  problems.every(problem => listOf(problem.steps, 20)) &&
+  listOf(hunt, 10)
+
+export function createAiRouter({ gate, log }) {
+  const router = Router()
+
+  // Only the route, the time and the reason are logged, never what was sent or answered.
+  const route = (path, isValid, run) => {
+    router.post(path, async (req, res) => {
+      const body = req.body ?? {}
+      if (!isValid(body)) return res.status(400).json({ error: 'bad_request' })
+
+      const started = Date.now()
+      try {
+        res.json(await run(body))
+      } catch (error) {
+        const reason = error.reason ?? 'failed'
+        log({ event: 'ai', route: `/api/v1/ai${path}`, ms: Date.now() - started, reason })
+        res.status(503).json({ reason })
+      }
+    })
+  }
+
+  route('/prompts', isPromptsRequest, async ({ kind, people, tools }) => ({
+    prompts: await adaptPrompts({ ask: gate.ask, kind, people, tools })
+  }))
+  route('/finding', isFindingRequest, ({ kind, problems, hunt }) =>
+    writeFinding({ ask: gate.ask, kind, problems, hunt })
+  )
+
+  return router
+}

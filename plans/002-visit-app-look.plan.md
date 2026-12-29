@@ -59,12 +59,14 @@ A file outside the scope: STOP, name the file, the change and why, offer `approv
 - An unknown picture id draws the "anything else" picture, never an empty space
 
 ## Reuse Check
-- Answer tiles — family: none — rung: 4 — why: no shared piece exists yet — uses: .c-tile, --color-ink, --radius-l
-- Process path — family: none — rung: 4 — why: the drawn process is the core of this product — uses: .c-band, --color-sky, --color-wait
-- Visit header with progress and save state — family: none — rung: 4 — why: shared by every stage — uses: --color-done, --space-m
-- Number stepper — family: none — rung: 4 — why: tapping a count without the keyboard — uses: .c-round-button
-- Confirm dialog — family: none — rung: 4 — why: deletion asks first; built on the native dialog element — uses: .c-button
-- Drawings — family: none — rung: 4 — why: one component holds all inline drawings from the mock-ups — uses: none (inline svg)
+- Answer tiles (answer-tiles, .c-tile, .small) — family: none — rung: 4 — why: no shared piece exists yet — uses: .c-tile, --color-ink, --radius-l
+- Process path (process-path, .c-band, .scroller, .highlight, .big, .next) — family: none — rung: 4 — why: the drawn process is the core of this product — uses: .c-band, --color-sky, --color-wait
+- Visit header with progress and save state (visit-header, .dots, .done, .saved) — family: none — rung: 4 — why: shared by every stage — uses: --color-done, --space-m
+- Number stepper (number-stepper, .c-round-button) — family: none — rung: 4 — why: tapping a count without the keyboard — uses: .c-round-button
+- Confirm dialog (confirm-dialog, .actions) — family: none — rung: 4 — why: deletion asks first; built on the native dialog element — uses: .c-button
+- Drawings (drawing) — family: none — rung: 4 — why: one component holds all inline drawings from the mock-ups — uses: none (inline svg)
+- Text lookup and pipe (translation, translate) — family: none — rung: 4 — why: all interface text comes from one file — uses: none (no styling)
+- Look tokens and buttons (.c-button, .c-button--primary, --color-bg, --color-ink, --color-mute, --color-soft, --color-sky, --color-line, --color-done, --color-wait, --color-warning-text, --font-family, --fs-s, --fs-m, --fs-l, --fs-xl, --fs-title, --fw-medium, --fw-bold, --space-xs, --space-s, --space-m, --space-l, --space-xl, --radius-s, --radius-l, --radius-xl, --radius-pill, --size-touch, --size-button, --shadow-tile, --ease-smooth) — family: none — rung: 4 — why: the look is set in one place — uses: .c-button, --color-ink
 
 ## Adopt Check
 - Hebrew font served by the app — candidate: @fontsource-variable/rubik — verdict: adopt — license: OFL-1.1 — why: works offline, no request to an outside font service
@@ -82,10 +84,10 @@ A file outside the scope: STOP, name the file, the change and why, offer `approv
 
 ## Atomic Sub-tasks
 
-- [ ] T1: Colours, font and direction are set in one place so every screen matches — tokens, Rubik, Hebrew page — src/styles.scss, src/index.html, angular.json
-- [ ] T2: All wording and the ten questions live in one checked file — types, texts, translate pipe — src/app/core/
-- [ ] T3: One fixed set of 30 pictures serves every question — drawings by meaning — src/app/shared/drawing/
-- [ ] T4: Tiles, process path, header, stepper and dialog are ready to reuse — shared components, family entries — src/app/shared/, docs/brain/component-families.md
+- [x] T1: Colours, font and direction are set in one place so every screen matches — tokens, Rubik, Hebrew page — src/styles.scss, src/index.html, angular.json
+- [x] T2: All wording and the ten questions live in one checked file — types, texts, translate pipe — src/app/core/
+- [x] T3: One fixed set of 30 pictures serves every question — drawings by meaning — src/app/shared/drawing/
+- [x] T4: Tiles, process path, header, stepper and dialog are ready to reuse — shared components, family entries — src/app/shared/, docs/brain/component-families.md
 
 ## Build details
 
@@ -141,3 +143,6 @@ Everything the other parts of the visit app own (`plans/001-visit-app.plan.md`, 
 ## Execution Notes
 
 - Human 2026-12-28: screens approved (`designs ok`). After the full plan and its seven packages were listed for approval, Dan asked to orchestrate and execute it overnight. The Planner split it into plans 001 to 009 so each part is checked and merged on its own.
+- Build 002: the named specs were written first; the pipe spec run failed with "Cannot find module" before the code existed. After the code: `pnpm exec ng test --include=<the 8 focused specs>` -> 16 of 16 SUCCESS; `pnpm run build` -> exit 0, initial total 197.50 kB.
+- Build 002: `pnpm add` fails when the folder is typed as `.../ag/...`; run it from `.../AG/...` (the real letter case).
+- Build 002: the path words its own waits (`wait.*` in `he.ts`). Plan 003's `formatWait` can replace `waitLabel` in `process-path.component.ts` once both are merged.

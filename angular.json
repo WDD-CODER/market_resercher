@@ -41,6 +41,7 @@
               }
             ],
             "styles": [
+              "node_modules/@fontsource-variable/rubik/wght.css",
               "src/styles.scss"
             ]
           },
@@ -58,7 +59,16 @@
                   "maximumError": "8kB"
                 }
               ],
-              "outputHashing": "all"
+              "outputHashing": "all",
+              "serviceWorker": "ngsw-config.json",
+              "optimization": {
+                "scripts": true,
+                "styles": {
+                  "minify": true,
+                  "inlineCritical": false
+                },
+                "fonts": true
+              }
             },
             "development": {
               "optimization": false,

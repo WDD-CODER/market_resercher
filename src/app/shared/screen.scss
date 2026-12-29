@@ -1,0 +1,26 @@
+/* The button row under a screen and the look of a button that cannot be pressed; add to a component's `styleUrls`. */
+.nav {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: var(--space-s);
+}
+
+/* a chosen button of a row */
+.nav button[aria-pressed='true'] {
+  background: var(--color-bg);
+  font-weight: var(--fw-bold);
+
+  box-shadow: inset 0 0 0 3px var(--color-ink);
+}
+
+/* a quiet word beside the text */
+.mute {
+  color: var(--color-mute);
+}
+
+button:disabled {
+  opacity: 0.5;
+  cursor: default;
+}

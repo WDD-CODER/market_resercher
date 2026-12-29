@@ -1,0 +1,47 @@
+@if (items().length || open()) {
+  <div class="c-band scroller" role="region" tabindex="0" [attr.aria-label]="'path.label' | t">
+    <ol>
+      @for (item of items(); track item.id) {
+        <li
+          class="step"
+          [class.highlight]="item.id === highlightId()"
+          [attr.aria-current]="item.id === highlightId() ? 'step' : null"
+        >
+          @if (selectable()) {
+            <button
+              type="button"
+              class="pick"
+              [attr.data-step]="item.id"
+              [attr.aria-label]="item.text"
+              (click)="picked.emit(item.id)"
+            ></button>
+          }
+          <app-drawing [id]="item.drawing" [size]="92" />
+          <h2>{{ item.text }}</h2>
+          @if (item.minutes !== null) {
+            <p>{{ 'path.minutes' | t: { n: item.minutes } }}</p>
+          }
+        </li>
+        @if (item.wait; as wait) {
+          <li class="wait" [class.big]="wait.isLargest">
+            <app-drawing id="wait" [size]="wait.isLargest ? 142 : 92" />
+            <h2>{{ 'path.waiting' | t: { wait: wait.label } }}</h2>
+            @if (wait.customerWaiting) {
+              <p>{{ 'path.customerWaiting' | t }}</p>
+            }
+          </li>
+        }
+      }
+      @if (open()) {
+        <li class="next">
+          <svg viewBox="0 0 80 80" width="92" height="92" aria-hidden="true">
+            <circle cx="40" cy="40" r="32" stroke-width="4" stroke-dasharray="7 9" />
+            <path d="M40 28v24M28 40h24" stroke-width="5" />
+          </svg>
+          <h2>{{ 'path.next' | t }}</h2>
+          <p>{{ 'path.nextStep' | t }}</p>
+        </li>
+      }
+    </ol>
+  </div>
+}

@@ -1,0 +1,76 @@
+<section class="ask">
+  <h1>{{ prompt().question }}</h1>
+  <app-answer-tiles
+    [options]="prompt().choices"
+    [small]="true"
+    [label]="prompt().question"
+    [value]="answer().choice || null"
+    (valueChange)="pick($event)"
+  />
+
+  @if (answer().isProblem) {
+    <div class="more">
+      <div>
+        <p>{{ 'hunt.times' | t }}</p>
+        <app-number-stepper
+          [label]="'hunt.times' | t"
+          [value]="answer().timesLastMonth ?? 1"
+          (valueChange)="setTimes($event)"
+        />
+      </div>
+      <div>
+        <p>{{ 'hunt.bother' | t }}</p>
+        <div class="moods" role="group" [attr.aria-label]="'hunt.bother' | t">
+          @for (mood of moods; track mood.score) {
+            <button
+              type="button"
+              [attr.aria-label]="mood.key | t"
+              [attr.aria-pressed]="answer().bother === mood.score"
+              (click)="setBother(mood.score)"
+            >
+              <app-drawing [id]="'mood-' + mood.score" [size]="52" />
+            </button>
+          }
+        </div>
+      </div>
+    </div>
+  }
+
+  @if (noteOpened() || answer().note) {
+    <textarea
+      rows="2"
+      [attr.aria-label]="'hunt.note' | t"
+      [value]="answer().note"
+      (input)="setNote($event)"
+    ></textarea>
+  }
+
+  <div class="nav">
+    <button type="button" class="c-button" data-action="back" (click)="previous()">
+      {{ 'nav.back' | t }}
+    </button>
+    <button type="button" class="c-button" data-action="note" (click)="noteOpened.set(true)">
+      {{ 'hunt.addNote' | t }}
+    </button>
+    @if (general()) {
+      <button type="button" class="c-button" data-action="general" (click)="useGeneral()">
+        {{ 'hunt.general' | t }}
+      </button>
+    }
+    <button type="button" class="c-button" data-action="none" (click)="notAProblem()">
+      {{ 'hunt.notProblem' | t }}
+    </button>
+    <button type="button" class="c-button c-button--primary" data-action="next" (click)="next()">
+      {{ 'nav.next' | t }}
+    </button>
+  </div>
+</section>
+
+@if (found().length) {
+  <section class="c-band found">
+    <h2>{{ 'hunt.found' | t }}</h2>
+    @for (item of found(); track item.id) {
+      <article>{{ item.title }}</article>
+    }
+  </section>
+}

@@ -1,0 +1,139 @@
+/** One id per picture of the fixed set (`e-adapt`), named by meaning. */
+export const DRAWING_IDS = [
+  'now',
+  'hours',
+  'day',
+  'two-days',
+  'week',
+  'wait',
+  'typing',
+  'search',
+  'message',
+  'reminder',
+  'decision',
+  'talk',
+  'me',
+  'worker',
+  'customer',
+  'supplier',
+  'accountant',
+  'phone',
+  'email',
+  'document',
+  'money',
+  'goods',
+  'place',
+  'repair',
+  'yes',
+  'no',
+  'other',
+  'mood-1',
+  'mood-2',
+  'mood-3',
+] as const
+
+export type DrawingId = (typeof DRAWING_IDS)[number]
+
+export type Stage = 'business' | 'hunt' | 'choose' | 'dig' | 'review' | 'finding' | 'report'
+export type StepKind = 'retype' | 'chase' | 'message' | 'schedule' | 'lookup' | 'decide' | 'human'
+export type ToolId = 'whatsapp' | 'phone' | 'email' | 'paper' | 'excel' | 'system'
+export type HuntId =
+  | 'slow-reply'
+  | 'lost-quote'
+  | 'repeat-question'
+  | 'double-typing'
+  | 'waiting'
+  | 'in-your-head'
+  | 'rework'
+  | 'unpaid'
+  | 'no-show'
+  | 'evening'
+export type Score = 1 | 2 | 3
+export interface Business {
+  name: string
+  contact: string
+  phone: string
+  kind: string
+  people: number | null
+  tools: ToolId[]
+  averageSale: number | null
+  hourlyCost: number | null
+  aiConsent: boolean
+}
+export interface HuntAnswer {
+  promptId: string
+  isProblem: boolean
+  choice: string
+  note: string
+  timesLastMonth: number | null
+  bother: Score
+}
+/** `waitMinutes` is the wait after the step (a day is 1,440). `group` is Dan's own choice; `null` means the rule decides. */
+export interface ProcessStep {
+  id: string
+  text: string
+  who: string
+  tool: ToolId | null
+  kind: StepKind
+  activeMinutes: number | null
+  waitMinutes: number
+  customerWaiting: boolean
+  lookedFor: string
+  typedTwice: boolean
+  decision: string
+  group: TaskGroup | null
+}
+export interface Problem {
+  id: string
+  promptId: string
+  title: string
+  trigger: string
+  steps: ProcessStep[]
+  exception: string
+  exceptionsLastMonth: number | null
+  lossesLastMonth: number | null
+  casesPerMonth: number | null
+  ease: Score
+  info: Score
+  safety: Score
+}
+export type TaskGroup = 'now' | 'prepare' | 'people'
+export interface HuntPrompt {
+  id: HuntId
+  title: string
+  question: string
+  choices: { id: string; label: string; drawing: DrawingId; isProblem: boolean }[]
+}
+export interface Finding {
+  problemId: string
+  stepId: string
+  headline: string
+  before: string
+  after: string
+  sources: string[]
+  edited: boolean
+  nextMeeting: string | null
+  /** A mark of the facts the AI wording was written from; fixed wording has none. */
+  basis?: string
+}
+export interface Cursor {
+  stage: Stage
+  prompt: number
+  problem: number
+  step: number
+  question: string
+}
+/** `prompts` holds the questions this visit really used, so an old visit keeps its own wording. */
+export interface Visit {
+  id: string
+  revision: number
+  createdAt: string
+  updatedAt: string
+  lang: 'he' | 'en'
+  cursor: Cursor
+  business: Business
+  prompts: HuntPrompt[]
+  hunt: HuntAnswer[]
+  problems: Problem[]
+  finding: Finding | null
+}

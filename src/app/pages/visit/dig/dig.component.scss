@@ -1,0 +1,76 @@
+/* The question in the middle of the screen, the process band at its end. Elements only: no class of its own. */
+:host {
+  display: grid;
+  flex: 1;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: 1fr auto;
+}
+
+section {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-content: center;
+  justify-items: center;
+  gap: var(--space-m);
+
+  text-align: center;
+
+  padding-block-end: var(--space-l);
+  padding-inline: var(--space-m);
+}
+
+p {
+  color: var(--color-mute);
+}
+
+h1 {
+  max-inline-size: 60rem;
+}
+
+h2 {
+  font-size: var(--fs-l);
+  overflow-wrap: anywhere;
+}
+
+app-answer-tiles {
+  justify-self: stretch;
+}
+
+input,
+textarea {
+  max-inline-size: 45rem;
+}
+
+input[inputmode] {
+  max-inline-size: 14rem;
+
+  text-align: center;
+}
+
+label {
+  display: grid;
+  justify-items: center;
+  gap: var(--space-xs);
+
+  font-weight: var(--fw-medium);
+}
+
+ol {
+  display: grid;
+  gap: var(--space-l);
+
+  list-style: none;
+
+  inline-size: 100%;
+  max-inline-size: 45rem;
+
+  margin: 0;
+  padding: 0;
+}
+
+li {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  justify-items: center;
+  gap: var(--space-s);
+}

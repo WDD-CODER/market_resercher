@@ -1,0 +1,16 @@
+<dialog #dialog aria-labelledby="conflict-title" (cancel)="$event.preventDefault()">
+  <h2 id="conflict-title">{{ 'visit.conflictTitle' | t }}</h2>
+  <div class="actions">
+    <button type="button" class="c-button" data-choice="theirs" (click)="takeTheirs.emit()">
+      {{ 'visit.takeTheirs' | t }}
+    </button>
+    <button
+      type="button"
+      class="c-button c-button--primary"
+      data-choice="mine"
+      (click)="keepMine.emit()"
+    >
+      {{ 'visit.keepMine' | t }}
+    </button>
+  </div>
+</dialog>

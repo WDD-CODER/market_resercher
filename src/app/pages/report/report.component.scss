@@ -1,0 +1,81 @@
+/* A page of paper on a soft desk; printing keeps the page and drops the buttons. */
+@page {
+  size: A4;
+  margin: 14mm;
+}
+
+:host {
+  display: block;
+  flex: 1;
+
+  background: var(--color-soft);
+
+  padding-block-end: var(--space-xl);
+
+  print-color-adjust: exact;
+}
+
+.bar {
+  padding: var(--space-m);
+}
+
+textarea {
+  inline-size: 100%;
+  max-inline-size: 51rem;
+
+  background: var(--color-bg);
+
+  padding: var(--space-m);
+  border: 0;
+  border-radius: var(--radius-s);
+}
+
+main {
+  max-inline-size: 51rem;
+
+  background: var(--color-bg);
+  overflow-wrap: anywhere;
+
+  margin-inline: auto;
+  padding: var(--space-l);
+}
+
+h1 {
+  font-size: var(--fs-xl);
+
+  margin-block: var(--space-xs) var(--space-m);
+}
+
+h2 {
+  font-size: var(--fs-l);
+
+  margin-block: var(--space-l) var(--space-xs);
+
+  break-after: avoid;
+}
+
+strong {
+  font-weight: var(--fw-bold);
+}
+
+.note {
+  margin-block-start: var(--space-s);
+}
+
+@media print {
+  :host {
+    background: var(--color-bg);
+
+    padding: 0;
+  }
+
+  .bar {
+    display: none;
+  }
+
+  main {
+    max-inline-size: none;
+
+    padding: 0;
+  }
+}

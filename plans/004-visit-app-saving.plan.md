@@ -61,7 +61,9 @@ A file outside the scope: STOP, name the file, the change and why, offer `approv
 - The same visit open in two tabs: the older tab never silently overwrites the newer one
 
 ## Reuse Check
-- none — services only — uses: none (no styling)
+- auth — family: none — rung: 4 — why: the tablet needs one place that signs in and holds the access token — uses: none (no styling)
+- visit-api — family: none — rung: 4 — why: the only client of the visit routes — uses: none (no styling)
+- visit — family: none — rung: 4 — why: answers are kept on the tablet until the server has them — uses: none (no styling)
 
 ## Adopt Check
 - none — why: browser storage and the framework's own HTTP client are enough
@@ -73,8 +75,8 @@ A file outside the scope: STOP, name the file, the change and why, offer `approv
 
 ## Atomic Sub-tasks
 
-- [ ] T1: The tablet stays signed in without storing a secret it could leak — sign-in service, guard, interceptor — src/app/core/
-- [ ] T2: Every answer is kept on the tablet until the server has it — visit service, retry, conflicts — src/app/core/services/
+- [x] T1: The tablet stays signed in without storing a secret it could leak — sign-in service, guard, interceptor — src/app/core/
+- [x] T2: Every answer is kept on the tablet until the server has it — visit service, retry, conflicts — src/app/core/services/
 
 ## Build details
 
@@ -116,3 +118,6 @@ Everything the other parts of the visit app own (`plans/001-visit-app.plan.md`, 
 ## Execution Notes
 
 - Human 2026-12-28: screens approved (`designs ok`). After the full plan and its seven packages were listed for approval, Dan asked to orchestrate and execute it overnight. The Planner split it into plans 001 to 009 so each part is checked and merged on its own.
+- Builder: the specs were run before their code and failed (`ng test --include=.../visit.service.spec.ts` → exit 1). After the code, the four spec files → exit 0, 21 SUCCESS; `pnpm run build` → exit 0; `scripts/scope-check.mjs --diff` → exit 0, `SCOPE: ok`.
+- Builder: ESCALATE, scope. `kit-checks.mjs` needs a family heading for each of `auth`, `visit-api`, `visit` in `docs/brain/component-families.md`, which the scope does not list. Offer: `approved: docs/brain/component-families.md, docs/brain/inventory.md`, then add the three headings and run `node scripts/inventory.mjs`.
+- Builder (resume, answer 004-1 approved by the advisor): added the `auth`, `visit-api` and `visit` headings; `node scripts/inventory.mjs` → exit 0, inventory written (24 lines).
