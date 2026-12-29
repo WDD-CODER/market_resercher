@@ -80,9 +80,9 @@ A file outside the scope: STOP, name the file, the change and why, offer `approv
 
 ## Atomic Sub-tasks
 
-- [ ] T1: One help button opens a short text and works by touch and keyboard — src/app/shared/help/
-- [ ] T2: Every screen and figure has its explanation, checked so that none is missing — src/app/core/content/help.ts, src/app/pages/
-- [ ] T3: A short guide appears once in each part and can be opened again — src/app/shared/guide/
+- [x] T1: One help button opens a short text and works by touch and keyboard — src/app/shared/help/
+- [x] T2: Every screen and figure has its explanation, checked so that none is missing — src/app/core/content/help.ts, src/app/pages/
+- [x] T3: A short guide appears once in each part and can be opened again — src/app/shared/guide/
 
 ## Build details
 
