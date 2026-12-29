@@ -14,11 +14,20 @@ export async function openApp(page: Page, { guide = false } = {}): Promise<void>
   await expect(page.getByRole('heading', { name: 'הביקורים שלי' })).toBeVisible()
 }
 
-/** From the business's details to the first subject: the privacy screen, with or without AI. */
+/**
+ * From the business's details to the first subject: the privacy screen, with or without AI. With AI a new visit
+ * begins as a conversation; here the AI is switched off, so the telling fails twice and the subjects are offered.
+ */
 export async function toFirstSubject(page: Page, { ai = false } = {}): Promise<void> {
   await page.getByRole('button', { name: 'הבא' }).click()
   await page.getByRole('button', { name: ai ? 'קראתי, ואפשר לנתח' : 'להמשיך בלי AI' }).click()
   await page.getByRole('button', { name: 'מתחילים' }).click()
+  if (ai) {
+    await page.getByRole('textbox', { name: 'ספרו לי על העסק' }).fill('עסק קטן')
+    await page.getByRole('button', { name: 'הבא' }).click()
+    await page.getByRole('button', { name: 'לנסות שוב' }).click()
+    await page.getByRole('button', { name: 'להמשיך עם שאלות כלליות' }).click()
+  }
   await expect(page.getByText('היכרות 1 מתוך 6')).toBeVisible()
 }
 

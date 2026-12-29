@@ -251,3 +251,21 @@ One heading per family, then bullet fields:
 - classes: .c-button
 - files: src/app/shared/guide/guide.component.ts
 - also: it is drawn with the stylesheet of the confirm dialog: src/app/shared/confirm-dialog/confirm-dialog.component.scss
+
+### talk — The conversation that grows from the answers
+
+- selector: app-talk
+- when: asking about a business with AI: the free telling, a question, or a thought to confirm
+- files: src/app/pages/visit/talk/talk.component.ts
+
+### result — What the conversation found
+
+- selector: app-result
+- when: showing the leaks of a conversation with their sums and a text to use today
+- files: src/app/pages/visit/result/result.component.ts
+
+### bookmark — A question with its bookmark beside it
+
+- selector: .bookmark
+- when: a question the AI wrote can be saved for later visits; add bookmark.scss to `styleUrls`
+- files: src/app/shared/bookmark.scss

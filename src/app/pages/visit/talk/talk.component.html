@@ -1,0 +1,208 @@
+@if (waiting(); as wait) {
+  <section class="ask" data-middle>
+    <app-drawing id="search" [size]="120" />
+    <h1 role="status">
+      {{ (wait === 'listening' ? 'talk.listening' : 'talk.connecting') | t }}
+    </h1>
+    <p class="mute">{{ 'talk.waitNote' | t }}</p>
+  </section>
+} @else if (failed()) {
+  <section class="ask" data-middle>
+    <h1 role="alert">{{ 'talk.failed' | t }}</h1>
+    <p class="mute">{{ 'talk.failedNote' | t }}</p>
+    <div class="nav">
+      <button type="button" class="c-button" data-action="back" (click)="leaveFailure()">
+        {{ 'nav.back' | t }}
+      </button>
+      @if (failed() === 'round') {
+        <button type="button" class="c-button" data-action="finish" (click)="finished.emit()">
+          {{ 'talk.finishNow' | t }}
+        </button>
+      } @else if (failures() > 1) {
+        <button type="button" class="c-button" data-action="general" (click)="general.emit()">
+          {{ 'talk.general' | t }}
+        </button>
+      }
+      <button
+        type="button"
+        class="c-button c-button--primary"
+        data-action="retry"
+        (click)="retry()"
+      >
+        {{ 'visits.retry' | t }}
+      </button>
+    </div>
+  </section>
+} @else if (telling()) {
+  <section class="ask">
+    <app-help key="talk.tell"
+      ><h1>{{ 'talk.tell' | t }}</h1></app-help
+    >
+    <p class="mute">{{ 'talk.tellNote' | t }}</p>
+    <div data-wide>
+      <textarea
+        rows="5"
+        maxlength="4000"
+        [attr.aria-label]="'talk.tell' | t"
+        [placeholder]="'talk.example' | t"
+        [value]="told()"
+        (input)="setTold($event)"
+      ></textarea>
+      <label>
+        {{ 'talk.area' | t }}
+        <input name="area" type="text" maxlength="200" [value]="area()" (input)="setArea($event)" />
+      </label>
+    </div>
+    <article data-wide>
+      <h2>{{ 'know.tip' | t }}</h2>
+      <ul class="mute">
+        <li>{{ 'talk.tip1' | t }}</li>
+        <li>{{ 'talk.tip2' | t }}</li>
+        <li>{{ 'talk.tip3' | t }}</li>
+        <li>{{ 'talk.tip4' | t }}</li>
+      </ul>
+    </article>
+    <div class="nav">
+      <button type="button" class="c-button" data-action="back" (click)="back.emit()">
+        {{ 'nav.back' | t }}
+      </button>
+      <button
+        type="button"
+        class="c-button c-button--primary"
+        data-action="next"
+        [disabled]="!told().trim()"
+        (click)="tell()"
+      >
+        {{ 'nav.next' | t }}
+      </button>
+    </div>
+  </section>
+} @else if (entry(); as open) {
+  @if (open.part === 'check') {
+    <section class="ask">
+      <app-drawing id="talk" [size]="96" />
+      <app-help key="talk.check"
+        ><p class="mute">{{ 'talk.beginToSee' | t }}</p></app-help
+      >
+      <h1 class="thought">{{ open.question }}</h1>
+      @if (correcting()) {
+        <div data-wide>
+          <textarea
+            rows="3"
+            maxlength="1500"
+            [attr.aria-label]="'talk.notExactly' | t"
+            [value]="correction()"
+            (input)="setNote($event)"
+          ></textarea>
+        </div>
+      }
+      <div class="nav">
+        <button type="button" class="c-button" data-action="back" (click)="previous()">
+          {{ 'nav.back' | t }}
+        </button>
+        @if (correcting()) {
+          <button
+            type="button"
+            class="c-button c-button--primary"
+            data-action="next"
+            (click)="corrected()"
+          >
+            {{ 'nav.next' | t }}
+          </button>
+        } @else {
+          <button type="button" class="c-button" data-action="not-exactly" (click)="notExactly()">
+            {{ 'talk.notExactly' | t }}
+          </button>
+          <button
+            type="button"
+            class="c-button c-button--primary"
+            data-action="exactly"
+            (click)="exactly()"
+          >
+            {{ 'talk.exactly' | t }}
+          </button>
+        }
+      </div>
+    </section>
+  } @else {
+    <section class="ask">
+      <div class="heading">
+        <h1>{{ open.question }}</h1>
+        @if (keepable()) {
+          <button
+            type="button"
+            class="c-button bookmark"
+            [class.c-button--primary]="saved()"
+            data-action="bookmark"
+            [attr.aria-pressed]="!!saved()"
+            [attr.aria-label]="(saved() ? 'hunt.saved' : 'hunt.save') | t"
+            [disabled]="!online() || saving()"
+            (click)="toggleSaved()"
+          >
+            <svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true">
+              <path d="M5 3h10v14l-5-4-5 4z" />
+            </svg>
+          </button>
+        }
+        <app-help
+          [key]="open.kind === 'choice' ? 'question.ai' : 'question.open'"
+          [also]="keepable() ? 'hunt.bookmark' : null"
+        />
+      </div>
+
+      @if (open.kind === 'number') {
+        <div data-number>
+          <input
+            type="text"
+            maxlength="200"
+            [attr.aria-label]="open.question"
+            [value]="open.note"
+            (input)="setNote($event)"
+          />
+          <span>{{ open.unit }}</span>
+        </div>
+        <p class="mute">{{ 'talk.about' | t }}</p>
+      } @else {
+        @if (open.choices.length) {
+          <app-answer-tiles
+            [options]="open.choices"
+            [small]="true"
+            [label]="open.question"
+            [value]="open.choice || null"
+            (valueChange)="pick($event)"
+          />
+        }
+        <div data-wide>
+          <textarea
+            [rows]="open.kind === 'story' ? 4 : 2"
+            maxlength="1500"
+            [attr.aria-label]="(open.kind === 'story' ? 'talk.freely' : 'talk.add') | t"
+            [placeholder]="open.kind === 'story' ? '' : ('talk.add' | t)"
+            [value]="open.note"
+            (input)="setNote($event)"
+          ></textarea>
+        </div>
+        @if (open.kind === 'story') {
+          <p class="mute">{{ 'talk.freely' | t }}</p>
+        }
+      }
+
+      <div class="nav">
+        <button type="button" class="c-button" data-action="back" (click)="previous()">
+          {{ 'nav.back' | t }}
+        </button>
+        <button type="button" class="c-button" data-action="unknown" (click)="unknown()">
+          {{ 'know.unknown' | t }}
+        </button>
+        <button
+          type="button"
+          class="c-button c-button--primary"
+          data-action="next"
+          (click)="next()"
+        >
+          {{ 'nav.next' | t }}
+        </button>
+      </div>
+    </section>
+  }
+}

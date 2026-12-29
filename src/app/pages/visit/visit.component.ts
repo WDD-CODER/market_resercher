@@ -13,6 +13,7 @@ import { ActivatedRoute, Router } from '@angular/router'
 import { TextKey } from '@content/he'
 import { earlyTemplate } from '@domain/early-finding'
 import { openedFinding } from '@domain/finding'
+import { LAST_CHECK, canStopTalk, isAnswered, talkProgress } from '@domain/interview'
 import { progressOf } from '@domain/progress'
 import { Stage, Visit } from '@models/visit.model'
 import { TranslationService } from '@services/translation.service'
@@ -29,8 +30,10 @@ import { EarlyFindingComponent } from './finding/early-finding.component'
 import { FindingComponent } from './finding/finding.component'
 import { HuntComponent } from './hunt/hunt.component'
 import { KnowComponent } from './know/know.component'
+import { ResultComponent } from './result/result.component'
 import { ReviewComponent } from './review/review.component'
 import { STAGE_PROGRESS } from './stage-progress'
+import { TalkComponent } from './talk/talk.component'
 import { TasksComponent } from './tasks/tasks.component'
 
 /**
@@ -77,7 +80,9 @@ const QUESTION_STAGES = ['know', 'hunt', 'choose', 'dig']
     HuntComponent,
     KnowComponent,
     ReportComponent,
+    ResultComponent,
     ReviewComponent,
+    TalkComponent,
     TasksComponent,
     TranslatePipe,
     VisitHeaderComponent,
@@ -124,10 +129,15 @@ export class VisitComponent {
     return visit.problems[Math.min(visit.cursor.problem, visit.problems.length - 1)]?.title ?? ''
   })
 
-  /** From the first confirmed summary on, which is when the questions are set. */
-  readonly canStop = computed(
-    () => QUESTION_STAGES.includes(this.stage()) && !!this.visit()?.prompts.length,
-  )
+  /** From the first confirmed summary on, which is when the questions are set; a conversation after two answers. */
+  readonly canStop = computed(() => {
+    const visit = this.visit()
+    if (this.stage() === 'talk') {
+      const interview = visit?.interview
+      return !!interview && visit.cursor.question !== 'tell' && canStopTalk(interview)
+    }
+    return QUESTION_STAGES.includes(this.stage()) && !!visit?.prompts.length
+  })
 
   private readonly visitId = computed(() => this.visit()?.id)
 
@@ -156,9 +166,28 @@ export class VisitComponent {
       const unworded = (stage === 'tasks' || stage === 'report') && !visit.finding
       // A preliminary finding needs no checked problem.
       const stopped = !!visit.stoppedAt && (stage === 'finding' || stage === 'report')
-      if (known && !early && (stopped || (!unchosen && !unworded))) return
+      // The conversation is only with consent; its result needs the questions, unless it was made already.
+      const { aiConsent } = visit.business
+      const talkless = stage === 'talk' && !aiConsent
+      const made = !!visit.interview?.result
+      const resultless =
+        stage === 'result' && !made && !(aiConsent && visit.interview?.entries.length)
+      const shut = early || talkless || resultless
+      if (known && !shut && (stopped || (!unchosen && !unworded))) return
       const start = visit.profile ? 'know' : 'business'
-      const to = early ? start : unchosen ? 'choose' : unworded ? 'finding' : visit.cursor.stage
+      const to = early
+        ? start
+        : talkless
+          ? 'business'
+          : resultless
+            ? aiConsent
+              ? 'talk'
+              : 'business'
+            : unchosen
+              ? 'choose'
+              : unworded
+                ? 'finding'
+                : visit.cursor.stage
       untracked(() => void this.router.navigate(['/visit', visit.id, to], { replaceUrl: true }))
     })
     inject(DestroyRef).onDestroy(() => {
@@ -172,7 +201,52 @@ export class VisitComponent {
     void this.router.navigate(['/visit', this.id(), stage])
   }
 
+  /** Past the business's details: with AI a new visit is a conversation, otherwise the six subjects. */
+  start() {
+    const visit = this.visits.visit()
+    if (!visit) return
+    if (visit.prompts.length) return this.go('hunt')
+    if (!visit.business.aiConsent || visit.profile) return this.go('know')
+    this.visits.update((now) => ({
+      ...now,
+      cursor: { ...now.cursor, prompt: 0, question: 'tell' },
+    }))
+    this.go('talk')
+  }
+
+  /** The conversation could not begin: the six subjects, from the first. */
+  general() {
+    this.visits.update((visit) => ({ ...visit, cursor: { ...visit.cursor, question: '0' } }))
+    this.go('know')
+  }
+
+  /** Back to the open question; when all rounds were asked, to the first one left without an answer. */
+  moreTalk() {
+    this.visits.update((visit) => {
+      const { interview, cursor } = visit
+      if (!interview || interview.round < LAST_CHECK) return visit
+      const open = interview.entries.findIndex((entry) => !isAnswered(entry))
+      return open < 0 ? visit : { ...visit, cursor: { ...cursor, prompt: open, question: '' } }
+    })
+    this.go('talk')
+  }
+
+  /** Ends the conversation with a result from what was answered. */
+  private async stopTalk() {
+    const interview = this.visit()?.interview
+    if (!interview) return
+    const { total } = talkProgress(interview, interview.entries.length - 1)
+    const n = interview.entries.filter((entry) => entry.part === 'ask' && isAnswered(entry)).length
+    const yes = await this.confirm()?.ask(
+      'stop.title',
+      { n, total },
+      { yes: 'stop.yes', no: 'stop.no', lines: ['stop.answered', 'talk.stopFrom', 'stop.return'] },
+    )
+    if (yes && this.stage() === 'talk') this.go('result')
+  }
+
   async stop() {
+    if (this.stage() === 'talk') return this.stopTalk()
     const open = this.visit()
     const progress = this.progress()
     if (!open || !progress) return

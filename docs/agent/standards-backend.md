@@ -37,6 +37,10 @@ stopped), `early` (its preliminary finding, never hours or money), `finding.part
 `probes` (two questions with their answers), `owner` and `access`. Plan 013 adds `solution` on a step (the kind of
 solution Dan chose). No stored visit is rewritten.
 
+Plan 015 reads and writes one more optional field of a `VISIT`: `interview`, the conversation that grows from the answers
+(the telling, what was asked and answered, the notes and the result). Its shape is `Interview` in
+`src/app/core/models/interview.model.ts`, checked by `server/utils/validate-visit.js`.
+
 | `entityType` key | Domain | Purpose |
 |---|---|---|
 | `VISIT` | Visits | One whole visit per document, with `revision` and `lastMutationId` for safe saving |
