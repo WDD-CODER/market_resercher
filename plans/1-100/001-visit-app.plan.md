@@ -1,6 +1,6 @@
 # Plan 001 — Visit app: guided business audit with a live process map
 
-Status: draft
+Status: done
 Depends-on: none
 Snapshot: c41ebf29cefc5d42ce25cdea5c5b9dff6c776c22
 Source: `Master plan first AI client.md` (Dan, Dec 27) plus the conversation of Dec 28. Dan approved the design on Dec 28 and chose look E.

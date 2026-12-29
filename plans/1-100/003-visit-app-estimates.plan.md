@@ -1,6 +1,6 @@
 # Plan 003 — Estimates, ranking and sorting of tasks as tested rules
 
-Status: draft
+Status: done
 Depends-on: 002
 Snapshot: c41ebf29cefc5d42ce25cdea5c5b9dff6c776c22
 Source: `plans/001-visit-app.plan.md`, the approved design of the visit app, split into nine parts
