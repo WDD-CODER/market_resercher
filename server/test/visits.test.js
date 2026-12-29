@@ -276,8 +276,8 @@ test('lists longer than their limit are refused', () => {
 
   problem.steps.length = 20
   visit.problems = times(4, problem)
-  visit.hunt = times(11, visit.hunt[0])
-  visit.prompts = times(11, visit.prompts[0])
+  visit.hunt = times(13, visit.hunt[0])
+  visit.prompts = times(13, visit.prompts[0])
   assert.deepEqual(validateVisit(visit), ['prompts', 'hunt', 'problems'])
 })
 

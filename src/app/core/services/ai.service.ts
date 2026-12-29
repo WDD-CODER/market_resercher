@@ -1,8 +1,8 @@
-import { HttpClient } from '@angular/common/http'
+import { HttpClient, HttpErrorResponse } from '@angular/common/http'
 import { Injectable, inject } from '@angular/core'
-import { describeBusiness, ownWords, profileOf } from '@domain/profile'
+import { describeBusiness, factText, ownWords, profileOf } from '@domain/profile'
 import { rank } from '@domain/rank'
-import { Business, FactId, Gap, HuntPrompt, Score, Visit } from '@models/visit.model'
+import { FactId, Gap, HuntPrompt, Score, Visit } from '@models/visit.model'
 import { firstValueFrom } from 'rxjs'
 import { environment } from '../../../environments/environment'
 
@@ -40,14 +40,22 @@ const AI_URL = `${environment.apiUrl}/api/v1/ai`
 const SETTINGS_URL = `${environment.apiUrl}/api/v1/settings`
 // A little longer than the server's own limits, so that its answer arrives.
 const UNDERSTANDING_MS = 70000
-const QUESTIONS_MS = 50000
+const QUESTIONS_MS = 100000
+const MORE_MS = 55000
 const FINDING_MS = 25000
 const SETTINGS_MS = 20000
+
+/** The six cards as the owner saw and confirmed them. */
+function summaryOf(visit: Visit) {
+  const { facts, gaps } = profileOf(visit)
+  return facts.map((fact) => ({ id: fact.id, answer: factText(fact, gaps), unknown: fact.unknown }))
+}
 
 /** The AI routes of the server. Without consent nothing is sent; `null` means: use the fixed wording. */
 @Injectable({ providedIn: 'root' })
 export class AiService {
   private readonly http = inject(HttpClient)
+  private made: { key: string; prompts: Promise<HuntPrompt[] | null> } | null = null
 
   /** The six subjects summed up; only what the owner said or corrected about them is sent. */
   async know(visit: Visit): Promise<AiUnderstanding | null> {
@@ -71,20 +79,50 @@ export class AiService {
     }
   }
 
-  /** The ten questions worded for this business. */
-  async prompts(business: Business): Promise<HuntPrompt[] | null> {
-    if (!business.aiConsent) return null
-    const { kind, people, tools } = business
+  /**
+   * The ten questions written for this business. The same summary is asked about once: a second call gets the
+   * answer of the first, ready or on its way.
+   */
+  questions(visit: Visit): Promise<HuntPrompt[] | null> {
+    const { aiConsent, people } = visit.business
+    const facts = summaryOf(visit)
+    if (!aiConsent || !facts.some((fact) => fact.answer.trim())) return Promise.resolve(null)
+    const key = JSON.stringify([visit.id, people, facts])
+    if (this.made?.key !== key) {
+      this.made = { key, prompts: this.ask(key, { facts, people }) }
+    }
+    return this.made.prompts
+  }
+
+  /** Up to two more questions about what the answers left unclear. */
+  async more(visit: Visit): Promise<HuntPrompt[] | null> {
+    if (!visit.business.aiConsent) return null
+    const { prompts, hunt } = visit
     try {
       const reply = await firstValueFrom(
         this.http.post<{ prompts: HuntPrompt[] }>(
-          `${AI_URL}/prompts`,
-          { kind, people, tools },
-          { timeout: QUESTIONS_MS },
+          `${AI_URL}/more`,
+          { facts: summaryOf(visit), prompts, hunt },
+          { timeout: MORE_MS },
         ),
       )
       return reply.prompts
     } catch {
+      return null
+    }
+  }
+
+  private async ask(key: string, body: object): Promise<HuntPrompt[] | null> {
+    try {
+      const reply = await firstValueFrom(
+        this.http.post<{ prompts: HuntPrompt[] }>(`${AI_URL}/questions`, body, {
+          timeout: QUESTIONS_MS,
+        }),
+      )
+      return reply.prompts
+    } catch (error) {
+      // A request that never reached the server is made again next time.
+      if ((error as HttpErrorResponse).status === 0 && this.made?.key === key) this.made = null
       return null
     }
   }

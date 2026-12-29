@@ -1,3 +1,4 @@
+import { HUNT_PROMPTS } from '@content/hunt-prompts'
 import { signal } from '@angular/core'
 import { TestBed } from '@angular/core/testing'
 import { templateFinding } from '@domain/finding'
@@ -12,6 +13,7 @@ describe('FindingComponent', () => {
     const base = aVisit({
       business: aBusiness(business),
       problems: [theWorkedExample(problem)],
+      prompts: HUNT_PROMPTS,
       hunt: [anAnswer({ promptId: 'slow-reply' })],
     })
     const current = signal<Visit>({

@@ -32,7 +32,7 @@ function read(message) {
 }
 
 export function createAskClaude(createClient = apiKey => new Anthropic({ apiKey })) {
-  return async function askClaude({ apiKey, model, system, input, schema, timeoutMs, effort = 'low' }) {
+  return async function askClaude({ apiKey, model, system, input, schema, timeoutMs, effort = 'low', maxTokens }) {
     const limit = new AbortController()
     let timer
     // The limit covers the retry and the wait before it too.
@@ -48,7 +48,7 @@ export function createAskClaude(createClient = apiKey => new Anthropic({ apiKey 
       const deep = effort === 'high'
       const params = {
         model,
-        max_tokens: deep ? 32000 : 8000,
+        max_tokens: maxTokens ?? (deep ? 32000 : 8000),
         system,
         messages: [{ role: 'user', content: input }],
         output_config: { effort, format: { type: 'json_schema', schema } }

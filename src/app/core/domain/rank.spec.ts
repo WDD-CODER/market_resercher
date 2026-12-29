@@ -112,7 +112,10 @@ describe('runnersUp', () => {
   ]
 
   it('lists the other dug problems, then unchecked hunt problems, two in all', () => {
-    expect(runnersUp(rank(problems, aBusiness()), hunt)).toEqual([
+    // The titles come from the visit's own questions.
+    const prompts = [{ id: 'double-typing', title: 'הקלדה כפולה', question: '', choices: [] }]
+
+    expect(runnersUp(rank(problems, aBusiness()), hunt, prompts)).toEqual([
       { title: 'שנייה', checked: true },
       { title: 'הקלדה כפולה', checked: false },
     ])

@@ -38,6 +38,7 @@ The code-level list is `server/utils/entity-types.js`; each key is also the coll
 | `AUTH_SESSION` | Sign-in | Signed-in devices: the SHA-256 hash of the refresh token and its expiry |
 | `SETTINGS` | AI | One document: the chosen key name and model, never a key |
 | `AI_USAGE` | AI | One document per day (UTC): how many AI calls were made |
+| `QUESTION` | Question bank | One saved question: its answers, topic, kind of business, purpose and times used; nothing about a customer |
 
 ---
 
@@ -84,7 +85,12 @@ State for every route whether it requires auth, allows optional auth, or is publ
 | `PUT` | `/api/v1/visits/:id` | required | `{ visit, baseRevision, mutationId }`: create (`baseRevision` 0) or replace; `409` with the current visit when out of date |
 | `DELETE` | `/api/v1/visits/:id` | required | Remove one, also when already gone |
 | `POST` | `/api/v1/ai/know` | required | `{ facts, people }` (the six subjects) → `{ summaries, gaps }` with up to two questions about what is missing, or `503 { reason }` |
-| `POST` | `/api/v1/ai/prompts` | required | `{ kind, people, tools }` → the ten questions for this business, or `503 { reason }` |
+| `POST` | `/api/v1/ai/questions` | required | `{ facts, people }` (the six subjects) → `{ prompts }`, ten questions for this business, or `503 { reason }` |
+| `POST` | `/api/v1/ai/more` | required | `{ facts, prompts, hunt }` → `{ prompts }` with up to two more questions (never past 12), or `503 { reason }` |
+| `GET` | `/api/v1/questions` | required | The saved questions, newest first |
+| `POST` | `/api/v1/questions` | required | `{ prompt, offer }` → the saved question; the same text is stored once, `offer` is never stored |
+| `PUT` | `/api/v1/questions/:id` | required | `{ question, title, choices, topic, purpose, businessKind }`; `404` unknown, `409` when the text is already saved |
+| `DELETE` | `/api/v1/questions/:id` | required | Remove one, also when already gone |
 | `POST` | `/api/v1/ai/finding` | required | `{ problems, hunt, kind }` → the wording and proposed scores of the finding, or `503 { reason }` |
 | `GET` | `/api/v1/settings` | required | Key names, active key, model, today's calls and the daily limit; never a key |
 | `PUT` | `/api/v1/settings` | required | `{ activeKey, model }`; `activeKey: null` switches the AI off; `400` for an unknown name |

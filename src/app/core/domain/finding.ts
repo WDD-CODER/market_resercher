@@ -109,7 +109,7 @@ export function findingParts(visit: Visit) {
   return {
     problem: main.problem,
     figures: main.estimate,
-    later: runnersUp(ranked, visit.hunt),
+    later: runnersUp(ranked, visit.hunt, visit.prompts),
   }
 }
 

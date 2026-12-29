@@ -1,0 +1,90 @@
+:host {
+  display: block;
+
+  inline-size: 100%;
+  max-inline-size: 56rem;
+
+  margin-inline: auto;
+  padding-block: var(--space-xl);
+  padding-inline: var(--space-m);
+}
+
+header,
+.top {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: start;
+  gap: var(--space-s);
+}
+
+:host > p {
+  margin-block-start: var(--space-s);
+}
+
+.filters {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr));
+  gap: var(--space-s);
+
+  margin-block-start: var(--space-m);
+}
+
+article {
+  background: var(--color-bg);
+  overflow-wrap: anywhere;
+
+  margin-block-start: var(--space-s);
+  padding-block: var(--space-m);
+  padding-inline: var(--space-l);
+  border-radius: var(--radius-l);
+}
+
+h2 {
+  flex: 1 1 14rem;
+
+  font-size: var(--fs-l);
+}
+
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-xs);
+
+  font-weight: var(--fw-medium);
+
+  margin-block: var(--space-s);
+
+  span {
+    padding-inline: var(--space-s);
+    border-radius: var(--radius-pill);
+  }
+}
+
+.topic {
+  background: var(--color-sky);
+}
+
+.kind {
+  background: var(--color-soft);
+}
+
+/* on a white card the fields and buttons are grey */
+article input,
+article textarea,
+article .c-button:not(.c-button--primary) {
+  background: var(--color-soft);
+}
+
+form {
+  display: grid;
+  gap: var(--space-s);
+}
+
+label span {
+  display: block;
+
+  font-weight: var(--fw-medium);
+
+  margin-block-end: var(--space-xs);
+}

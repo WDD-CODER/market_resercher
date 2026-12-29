@@ -1,6 +1,9 @@
 <header>
   <h1>{{ 'visits.title' | t }}</h1>
   <div class="nav">
+    <button type="button" class="c-button" data-action="bank" (click)="openBank()">
+      {{ 'bank.title' | t }}
+    </button>
     <button type="button" class="c-button" data-action="settings" (click)="openSettings()">
       {{ 'visits.settings' | t }}
     </button>

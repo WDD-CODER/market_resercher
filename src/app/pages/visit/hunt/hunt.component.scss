@@ -2,6 +2,40 @@ h1 {
   max-inline-size: 60rem;
 }
 
+.heading {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: var(--space-s);
+}
+
+/* a round button with a drawing in it */
+.bookmark {
+  display: grid;
+  flex: none;
+  place-items: center;
+
+  inline-size: var(--size-button);
+
+  padding: 0;
+
+  svg {
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2;
+    stroke-linejoin: round;
+  }
+
+  &[aria-pressed='true'] svg {
+    fill: currentColor;
+  }
+}
+
+.extra {
+  align-content: center;
+  flex: 1;
+}
+
 app-answer-tiles {
   justify-self: stretch;
 }
