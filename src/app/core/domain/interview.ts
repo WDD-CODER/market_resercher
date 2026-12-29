@@ -1,4 +1,5 @@
-import { Interview, Leak, TalkEntry } from '@models/interview.model'
+import { HE } from '@content/he'
+import { Interview, TalkEntry } from '@models/interview.model'
 import { Visit } from '@models/visit.model'
 
 /** How many questions the three rounds ask; the last check may add up to two. */
@@ -23,6 +24,11 @@ export function emptyInterview(): Interview {
     insights: [],
     result: null,
   }
+}
+
+/** With AI a visit that has no profile and no questions yet is a conversation; every other one has the six subjects. */
+export function isConversation({ business, profile, prompts }: Visit): boolean {
+  return business.aiConsent && !profile && !prompts.length
 }
 
 /** What was answered, in words: the tapped answer and what was added to it. */
@@ -63,11 +69,8 @@ export function hasMore(interview: Interview): boolean {
   return interview.round < LAST_CHECK || interview.entries.some((entry) => !isAnswered(entry))
 }
 
-/**
- * What the AI gets: the answers in order, never the name, the contact or the phone. With `unknownToo` also the
- * questions that were passed without an answer, so that they are not asked again.
- */
-export function talkRequest(interview: Interview, unknownToo = false) {
+/** What the AI gets: the answers in order, never the name, the contact or the phone. */
+export function talkRequest(interview: Interview) {
   const { telling, area, kind, brief, entries, clues, theories, insights } = interview
   return {
     telling,
@@ -77,22 +80,26 @@ export function talkRequest(interview: Interview, unknownToo = false) {
     clues,
     theories,
     insights,
-    said: entries
-      .filter((entry) => isAnswered(entry) || (unknownToo && entry.part !== 'check'))
-      .map((entry) => ({
-        question:
-          entry.part === 'check' ? `(shown to the owner) ${entry.question}` : entry.question,
-        answer: answerText(entry) || '(they do not know)',
-        lens: entry.lens,
-      })),
+    said: entries.filter(isAnswered).map((entry) => ({
+      question: entry.part === 'check' ? `(shown to the owner) ${entry.question}` : entry.question,
+      answer: answerText(entry),
+      lens: entry.lens,
+    })),
   }
 }
 
+/** What a round gets: also the questions the owner could not answer, so that they are not asked again. */
+export function roundRequest(interview: Interview) {
+  const entries = interview.entries.map((entry) =>
+    isAnswered(entry) || entry.part === 'check'
+      ? entry
+      : { ...entry, note: HE['know.unknown'], unit: '' },
+  )
+  return talkRequest({ ...interview, entries })
+}
+
 /** Plain text for building the solution. The business name, contact name and phone are never part of it. */
-export function talkHandOff(
-  visit: Visit,
-  label: (key: 'told' | 'yes' | 'sum' | 'first' | 'leave') => string,
-): string {
+export function talkHandOff(visit: Visit, label: (key: 'told' | 'yes' | 'sum') => string): string {
   const { interview } = visit
   if (!interview?.result) return ''
   const { leaks, notNoticed, move, readyNow, compare, leaveAlone, checkFirst } = interview.result
@@ -101,27 +108,20 @@ export function talkHandOff(
       .filter(Boolean)
       .map((value) => `- ${value}`)
       .join('\n')
-  const about = ({ proof, how, worth, sum, firstStep }: Leak) =>
-    lines([
-      ...proof.map((words) => `"${words}"`),
-      how,
-      worth,
-      sum && `${label('sum')} ${sum}`,
-      firstStep && `${label('first')} ${firstStep}`,
-    ])
-  const [main, ...others] = leaks
+  const [biggest, ...others] = leaks.map(({ title, proof, how, worth, sum, firstStep }) => {
+    const about = lines([...proof, how, worth, sum && `${label('sum')} ${sum}`, firstStep])
+    return `# ${title}\n${about}`
+  })
   return [
-    `# ${main.title}`,
     `${interview.kind}${interview.area ? `, ${interview.area}` : ''}`,
-    `## ${label('told')}\n${interview.telling}`,
-    about(main),
+    `${label('told')}\n${interview.telling}`,
+    biggest,
     notNoticed,
     lines([...move.what, move.build, move.stays]),
     `## ${readyNow.title}\n${readyNow.content}`,
-    ...others.map((leak) => `## ${leak.title}\n${about(leak)}`),
-    compare ? `${compare.text}\n${compare.url}` : '',
-    leaveAlone && `${label('leave')}: ${leaveAlone}`,
-    lines([checkFirst]),
+    ...others,
+    compare ? `${compare.text} ${compare.url}` : '',
+    lines([checkFirst, leaveAlone]),
     interview.entries
       .filter(isAnswered)
       .map((entry) => `${entry.question}\n${label('yes')} ${answerText(entry)}`)

@@ -157,16 +157,18 @@ for (const store of stores) {
     assert.equal((await api.call('GET', `/${first.id}`)).status, 404)
   })
 
-  test(`${store.name}: a conversation's kind of business is in the list`, async t => {
+  test(`${store.name}: the list names the kind of a business that was told in a conversation`, async t => {
     const api = await start(t, await store.open(t))
     const visit = makeVisit()
     visit.business.kind = ''
-    const lists = { searchTopics: [], entries: [], clues: [], theories: [], insights: [] }
-    const words = { telling: 'נגרות', area: '', kind: 'נגרות', understood: '', brief: '' }
-    visit.interview = { ...words, ...lists, round: 0, result: null }
+    visit.interview = {
+      telling: 'נגרות', area: '', kind: 'נגרות מטבחים', understood: '', searchTopics: [], brief: '',
+      entries: [], round: 0, clues: [], theories: [], insights: [], result: null
+    }
     assert.equal((await api.put(visit, 0)).status, 200)
-    const [summary] = await (await api.call('GET', '')).json()
-    assert.equal(summary.businessKind, 'נגרות')
+
+    const [row] = await (await api.call('GET', '')).json()
+    assert.equal(row.businessKind, 'נגרות מטבחים')
   })
 
   test(`${store.name}: an update raises the revision`, async t => {

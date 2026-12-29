@@ -12,7 +12,7 @@ import {
   signal,
   untracked,
 } from '@angular/core'
-import { LAST_CHECK, answerText, emptyInterview } from '@domain/interview'
+import { LAST_CHECK, emptyInterview } from '@domain/interview'
 import { Interview, TalkEntry } from '@models/interview.model'
 import { Cursor, HuntPrompt, Visit } from '@models/visit.model'
 import { InterviewService, blankEntry } from '@services/interview.service'
@@ -169,14 +169,14 @@ export class TalkComponent implements OnInit {
     const { telling: before, area: where, entries } = this.interview()
     if (entries.length && telling === before && area === where) return this.show(0)
 
-    // The old questions and answers stay until the new ones are here, so that a failure loses nothing.
-    const fresh = { ...emptyInterview(), telling, area }
-    if (!entries.length) this.save(fresh)
+    // Another telling is another business: nothing of the old questions stays, but only once there are new ones.
+    const interview = { ...emptyInterview(), telling, area }
+    if (!entries.length) this.save(interview)
     this.move({ prompt: 0, question: 'tell' })
     this.failed_.set(null)
     this.waiting_.set('listening')
     const attempt = ++this.attempt
-    const reply = await this.interviews.start({ ...this.current(), interview: fresh })
+    const reply = await this.interviews.start({ ...this.current(), interview })
     if (attempt !== this.attempt) return
     this.waiting_.set(null)
     if (!reply) {
@@ -184,9 +184,9 @@ export class TalkComponent implements OnInit {
       return this.failed_.set('tell')
     }
     const { kind, understood, searchTopics, questions } = reply
-    // Another telling is another business: nothing of the old questions stays.
     this.save({
-      ...fresh,
+      ...emptyInterview(),
+      telling,
       area: reply.area,
       kind,
       understood,
@@ -287,13 +287,8 @@ export class TalkComponent implements OnInit {
 
     const before = asked.interview!.entries.length
     const added = next.entries.length > before
-    this.save({
-      ...next,
-      brief: this.current().interview?.brief || next.brief,
-      result: added ? null : next.result,
-    })
-    // New questions drop the result, so the visit is in the conversation again.
-    this.move(added ? { stage: 'talk', prompt: before, question: '' } : { question: '' })
+    this.save({ ...next, brief: this.current().interview?.brief || next.brief })
+    this.move(added ? { prompt: before, question: '' } : { question: '' })
     if (!added) this.finished.emit()
   }
 
@@ -322,17 +317,19 @@ export class TalkComponent implements OnInit {
   private answer(part: Partial<Pick<TalkEntry, 'choice' | 'note'>>) {
     const id = this.entry()?.id
     const interview = this.current().interview
-    if (!interview) return
-    const entries = interview.entries.map((entry) =>
-      entry.id === id ? { ...entry, ...part } : entry,
-    )
-    const changed = entries.some(
-      (entry, at) => answerText(entry) !== answerText(interview.entries[at]),
-    )
-    // A result made from other answers is not the result any more.
-    this.save({ ...interview, entries, result: changed ? null : interview.result })
-    // The browser's back button leaves the result in the cursor; without it the visit is not ready.
-    if (changed) this.move({ stage: 'talk' })
+    const before = interview?.entries.find((entry) => entry.id === id)
+    if (!interview || !before) return
+    const after = { ...before, ...part }
+    // The same answer given again changes nothing.
+    if (after.choice === before.choice && after.note === before.note) return
+    this.save({
+      ...interview,
+      entries: interview.entries.map((entry) => (entry.id === id ? after : entry)),
+      // A result made from other answers is not the result any more.
+      result: null,
+    })
+    // After the browser's back button the visit still stood at the result.
+    if (this.current().cursor.stage !== 'talk') this.move({ stage: 'talk' })
   }
 
   private save(interview: Interview) {

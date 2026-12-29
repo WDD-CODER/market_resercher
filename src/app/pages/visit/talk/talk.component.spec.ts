@@ -148,54 +148,61 @@ describe('TalkComponent', () => {
 
     type('עסק אחר')
     await press('next')
-    request('/start').flush({
-      kind: 'כלבים',
-      area: '',
-      searchTopics: [],
-      understood: '',
-      questions: [anEntry({ part: 'map', question: 'חדשה' })],
-    })
+    const questions = [anEntry({ part: 'map', question: 'שאלה על העסק האחר' })]
+    request('/start').flush({ kind: 'אחר', area: '', searchTopics: [], understood: '', questions })
     await settle()
 
     expect(interview().telling).toBe('עסק אחר')
-    expect(interview().entries.map((entry) => entry.question)).toEqual(['חדשה'])
+    expect(interview().entries.length).toBe(1)
+    expect(interview().entries[0].question).toBe('שאלה על העסק האחר')
     request('/research')
   })
 
-  it('a changed telling that cannot be read keeps the old answers', async () => {
-    const entries = map()
-    setup(aTalkVisit(aTalk({ entries, round: 1 }), { cursor: at(0, 'tell') }))
+  it('a changed telling that fails keeps the answers and the result', async () => {
+    const before = aTalk({ entries: map(), round: 1, result: aResult() })
+    setup(aTalkVisit(before, { cursor: at(0, 'tell') }))
 
     type('עסק אחר')
     await press('next')
-    const made = request('/start')
-    expect(made.request.body.telling).toBe('עסק אחר')
-    made.flush('', down)
+    const start = request('/start')
+    expect(start.request.body.telling).toBe('עסק אחר')
+    start.flush('', down)
     await settle()
 
-    expect(interview().telling).toBe('נגרות')
-    expect(interview().entries).toEqual(entries)
+    expect(interview()).toEqual(before)
   })
 
-  it('an answer that did not change keeps the result', async () => {
-    const thought = anEntry({ part: 'check', note: 'בדיוק ככה' })
-    const entries = [...map(), anEntry(), thought, anEntry({ note: 'א' })]
+  it('"do not know" on a question that had no answer keeps the result', async () => {
+    const entries = [...map(), anEntry(), anEntry()]
     setup(aTalkVisit(aTalk({ entries, round: 4, result: aResult() }), { cursor: at(3) }))
 
     await press('unknown')
-    await press('exactly')
 
+    expect(store.visit().cursor.prompt).toBe(4)
     expect(interview().result).toEqual(aResult())
   })
 
-  it('a dropped result takes the visit back to the conversation', () => {
+  it('after a changed answer the visit is in the conversation again', () => {
     const entries = [...map(), anEntry({ note: 'א' })]
+    // The browser's back button leaves the result as the stage of the visit.
     const cursor = { ...at(3), stage: 'result' as const }
     setup(aTalkVisit(aTalk({ entries, round: 1, result: aResult() }), { cursor }))
 
     type('ב')
 
     expect(store.visit().cursor.stage).toBe('talk')
+  })
+
+  it('the next round is told what is not known', async () => {
+    const entries = [...map(), anEntry({ question: 'כמה לקוחות לא חזרו?' })]
+    setup(aTalkVisit(aTalk({ entries, round: 1 }), { cursor: at(3) }))
+
+    await press('unknown')
+
+    const { said } = request('/round').request.body.visit
+    expect(said.length).toBe(4)
+    expect(said[3].question).toBe('כמה לקוחות לא חזרו?')
+    expect(said[3].answer).toBe('לא יודעים')
   })
 
   it('the last check adds two and the total becomes 12', async () => {

@@ -1,6 +1,6 @@
 import { HttpClient } from '@angular/common/http'
 import { Injectable, inject } from '@angular/core'
-import { LAST_CHECK, talkRequest } from '@domain/interview'
+import { LAST_CHECK, roundRequest, talkRequest } from '@domain/interview'
 import { Interview, TalkEntry, TalkResult } from '@models/interview.model'
 import { Visit } from '@models/visit.model'
 import { firstValueFrom } from 'rxjs'
@@ -92,7 +92,7 @@ export class InterviewService {
     const { interview } = visit
     if (!interview) return null
     const round = interview.round + 1
-    const body = { visit: talkRequest(interview, true), round }
+    const body = { visit: roundRequest(interview), round }
     const reply = await this.post<TalkRound>(visit, '/round', body, SHORT_MS)
     if (!reply) return null
     const { insight, clues, theories, questions } = reply
@@ -110,38 +110,39 @@ export class InterviewService {
     }
   }
 
-  /**
-   * Works the result out ahead, while the last questions are answered. Says whether a new draft was asked for; the
-   * one held from the same answers is kept.
-   */
-  prepare(visit: Visit): boolean {
-    if (!visit.interview) return false
+  /** Works the result out ahead, while the last questions are answered. */
+  prepare(visit: Visit) {
+    if (!visit.interview) return
     const request = talkRequest(visit.interview)
     const said = request.said.map((entry) => JSON.stringify(entry))
     const held = this.drafts.get(visit.id)
-    if (held?.telling === request.telling && held.said.join() === said.join()) return false
+    if (held?.telling === request.telling && held.said.join() === said.join()) return
     const draft = this.post<TalkResult>(visit, '/draft', { visit: request }, LONG_MS)
     this.drafts.set(visit.id, { telling: request.telling, said, draft })
-    return true
   }
 
   /** The checked result. A draft made before the last answers is used; the check sees those answers. */
   async result(visit: Visit): Promise<TalkResult | null> {
     const { interview, id } = visit
     if (!interview) return null
-    const needed = interview.round < LAST_CHECK || !this.grewFrom(visit)
-    const fresh = needed && this.prepare(visit)
-    let draft = await this.drafts.get(id)?.draft
-    this.drafts.delete(id)
-    // A draft made ahead that failed gets one fresh try now that the result is asked for.
-    if (!draft && !fresh) {
+    const ahead = this.drafts.get(id)
+    if (interview.round < LAST_CHECK || !this.grewFrom(visit)) this.prepare(visit)
+    const isAhead = this.drafts.get(id) === ahead
+    let draft = await this.takeDraft(id)
+    // One made ahead may have failed in a moment without a connection; now that it is needed it is asked for again.
+    if (!draft && isAhead) {
       this.prepare(visit)
-      draft = await this.drafts.get(id)?.draft
-      this.drafts.delete(id)
+      draft = await this.takeDraft(id)
     }
     if (!draft) return null
     const body = { visit: talkRequest(interview), draft }
     return this.post<TalkResult>(visit, '/result', body, SHORT_MS)
+  }
+
+  private async takeDraft(id: string): Promise<TalkResult | null> {
+    const draft = await this.drafts.get(id)?.draft
+    this.drafts.delete(id)
+    return draft ?? null
   }
 
   /** Whether the draft that is held was made from these answers, with at most more of them after it. */

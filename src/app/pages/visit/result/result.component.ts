@@ -116,17 +116,9 @@ export class ResultComponent {
   }
 
   async copyAll() {
-    const keys = {
-      told: 'result.told',
-      yes: 'result.answer',
-      sum: 'result.sum',
-      first: 'result.first',
-      leave: 'result.leave',
-    } as const
-    await this.copy(
-      talkHandOff(this.visit(), (key) => this.translation.t(keys[key])),
-      'all',
-    )
+    const labels = { told: 'talk.tell', yes: 'result.answer', sum: 'result.sum' } as const
+    const text = talkHandOff(this.visit(), (key) => this.translation.t(labels[key]))
+    await this.copy(text, 'all')
   }
 
   print() {
@@ -154,7 +146,12 @@ export class ResultComponent {
     if (!result) return this.failed_.set(true)
     this.visits.update((visit) =>
       visit.id === asked.id && visit.interview
-        ? { ...visit, interview: { ...visit.interview, result } }
+        ? {
+            ...visit,
+            interview: { ...visit.interview, result },
+            // Reached with the browser's forward button, the visit still stood in the conversation.
+            cursor: { ...visit.cursor, stage: 'result' },
+          }
         : visit,
     )
   }

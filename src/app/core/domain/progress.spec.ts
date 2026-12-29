@@ -13,6 +13,14 @@ const at = (stage: Stage, over: Partial<Cursor> = {}): Cursor => ({
 })
 
 describe('progressOf', () => {
+  it('with AI agreed the business page counts as the telling does', () => {
+    const business = aBusiness({ aiConsent: true })
+    const on = (stage: Stage) => progressOf(aVisit({ business, cursor: at(stage) }))
+
+    expect(on('business')).toEqual({ part: 'know', now: 1, total: 4 })
+    expect(on('business')).toEqual(on('talk'))
+  })
+
   it('progress is right on each of the parts', () => {
     const visit = (cursor: Cursor) =>
       aVisit({ cursor, prompts: HUNT_PROMPTS, problems: [aProblem()] })
@@ -55,12 +63,5 @@ describe('progressOf', () => {
     })
 
     expect(progressOf(visit)).toEqual({ part: 'ask', now: 4, total: 10 })
-  })
-
-  it('with AI the business page counts like the conversation', () => {
-    const visit = aVisit({ business: aBusiness({ aiConsent: true }), profile: null, prompts: [] })
-    const cursor = { ...visit.cursor, stage: 'business' as const }
-
-    expect(progressOf({ ...visit, cursor })).toEqual({ part: 'know', now: 1, total: 4 })
   })
 })
