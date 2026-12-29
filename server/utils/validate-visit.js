@@ -44,10 +44,8 @@ const object = shape => (value, path, errors) => {
   }
 }
 
-const huntId = oneOf(
-  'slow-reply', 'lost-quote', 'repeat-question', 'double-typing', 'waiting',
-  'in-your-head', 'rework', 'unpaid', 'no-show', 'evening'
-)
+/* A question's own id: the ten general ones have names, the others are q1 to q12. */
+const huntId = rule(value => typeof value === 'string' && /^[a-z0-9-]{1,40}$/.test(value))
 const tool = oneOf('whatsapp', 'phone', 'email', 'paper', 'excel', 'system')
 const score = oneOf(1, 2, 3)
 const factId = oneOf('offer', 'arrival', 'journey', 'people', 'records', 'risk')
@@ -68,8 +66,18 @@ const prompt = object({
   id: huntId,
   title: text,
   question: text,
-  choices: list(object({ id: text, label: text, drawing: text, isProblem: flag }))
+  choices: list(object({ id: text, label: text, drawing: text, isProblem: flag })),
+  topic: optional(text),
+  purpose: optional(text),
+  bankId: optional(nullable(text))
 })
+
+/* Ten questions and up to two more, each with its own id. */
+const prompts = (value, path, errors) => {
+  list(prompt, 12)(value, path, errors)
+  if (!Array.isArray(value) || value.length > 12) return
+  if (new Set(value.map(entry => entry?.id)).size !== value.length) errors.push(path)
+}
 
 const huntAnswer = object({
   promptId: huntId,
@@ -151,8 +159,9 @@ const visit = object({
   }),
   business,
   profile: optional(nullable(profile)),
-  prompts: list(prompt, 10),
-  hunt: list(huntAnswer, 10),
+  prompts,
+  hunt: list(huntAnswer, 12),
+  moreAsked: optional(flag),
   problems: list(problem, 3),
   finding: nullable(finding)
 })
