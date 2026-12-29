@@ -1,0 +1,58 @@
+h1 {
+  max-inline-size: 60rem;
+
+  overflow-wrap: anywhere;
+}
+
+.wait {
+  flex: 1;
+  align-content: center;
+}
+
+/* the fields and the tips, as wide as each other */
+.wide {
+  display: grid;
+  gap: var(--space-m);
+
+  inline-size: min(56rem, 100%);
+
+  text-align: start;
+}
+
+label {
+  display: grid;
+  gap: var(--space-xs);
+}
+
+ul {
+  columns: 2 18rem;
+
+  margin: 0;
+  padding-inline-start: var(--space-m);
+}
+
+.thought {
+  background: var(--color-bg);
+
+  padding: var(--space-l);
+  border-radius: var(--radius-l);
+}
+
+app-answer-tiles {
+  justify-self: stretch;
+}
+
+.number {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: var(--space-s);
+
+  font-size: var(--fs-l);
+
+  input {
+    inline-size: min(14rem, 60vw);
+
+    text-align: center;
+  }
+}

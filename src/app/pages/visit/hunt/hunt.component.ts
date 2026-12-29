@@ -54,6 +54,7 @@ const wordingOf = ({ question, choices }: HuntPrompt) =>
     '../../../shared/field.scss',
     '../../../shared/question.scss',
     '../../../shared/screen.scss',
+    '../../../shared/bookmark.scss',
     './hunt.component.scss',
   ],
   host: {
