@@ -199,9 +199,24 @@ export function collect(root) {
       const p = posix.normalize(posix.join(dirname(n.path), m[1]))
       if (byId[`script:${p}`]) relTargets.set(m[1], `script:${p}`)
     }
+    // a folder a script reads at run time (join(dirname(…), 'lib', 'checks') + readdirSync), and files named from it
+    const loaded = new Map()
+    if (n.kind === 'script' && /\breaddirSync\(/.test(n.scan)) for (const m of n.scan.matchAll(/join\(\s*dirname\([^\n]*?\)((?:\s*,\s*'[\w.-]+')+)\s*\)/g)) {
+      const folder = posix.join(dirname(n.path), ...[...m[1].matchAll(/'([^']+)'/g)].map((s) => s[1]))
+      for (const s of nodes) if (s.kind === 'script' && dirname(s.path) === folder) loaded.set(s.id, m[0])
+      for (const rel of n.scan.matchAll(/['"](\.\.\/[\w./-]+)['"]/g)) {
+        const id = `script:${posix.join(folder, rel[1])}`
+        if (byId[id]) loaded.set(id, rel[0])
+      }
+    }
     lines.forEach((line, i) => {
       if (line.length > 4000) return
       for (const [spec, id] of relTargets) if (line.includes(spec) && id !== n.id && !seen.has(id)) seen.set(id, { line, i })
+      for (const [id, spec] of loaded) if (line.includes(spec) && id !== n.id && !seen.has(id)) seen.set(id, { line, i })
+      // docs/agent/<folder>/<role>.md names every document of that folder; docs/agent/<name>.md names none
+      for (const m of line.matchAll(/((?:[\w.-]+\/){3,})(?:<[\w -]+>|\$\{[\w.]+\}|\*)\.md/g)) {
+        for (const d of nodes) if (d.kind === 'doc' && d.id !== n.id && `${dirname(d.path)}/` === m[1] && !seen.has(d.id)) seen.set(d.id, { line, i })
+      }
       for (const m of matchers) {
         if (m.id === n.id || seen.has(m.id)) continue
         if (m.pats.some((r) => r.test(line))) seen.set(m.id, { line, i })

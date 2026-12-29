@@ -412,7 +412,8 @@ async function cmdTags(args) {
   const problems = doneWhenTagProblems(text)
   // An [auto] check the run may not run is refused here, at save time, by the run's own rule (run-plans.mjs
   // checkProblem), not first at the dry run: an npx check maps to the package.json script that runs it.
-  const { autoCommands, checkProblem } = await import('./run-plans.mjs')
+  const { autoCommands, checkProblem, suiteSettings } = await import('./run-plans.mjs')
+  const { isWholeSuite } = await import('./lib/builder-tests.mjs')
   let scripts = {}
   try { scripts = JSON.parse(readFileSync(join(repoRoot, 'package.json'), 'utf8')).scripts ?? {} } catch { /* no package.json: no npm scripts */ }
   const flat = (s) => String(s ?? '').trim().replace(/\s+/g, ' ')
@@ -425,6 +426,7 @@ async function cmdTags(args) {
     }
     const why = checkProblem(cmd, Object.keys(scripts))
     if (why) problems.push(`[auto] check the run cannot run: ${why}`)
+    else if (isWholeSuite(cmd, suiteSettings(scripts))) console.log(`DONE_WHEN_TAGS: note — ${cmd} is a whole suite; the gate runs it anyway, name a focused check`)
   }
   if (problems.length) {
     console.log('DONE_WHEN_TAGS: bad')

@@ -145,9 +145,3 @@ export function bySlowest(files, timing, unknown = 60) {
   const s = (f) => Number(timing?.[f]?.seconds ?? unknown)
   return [...files].sort((a, b) => s(b) - s(a) || a.localeCompare(b))
 }
-
-/** The `top` slowest files of a timing map, as lines `<seconds>s  <file>`. */
-export function slowestLines(timing, top = 15) {
-  return Object.entries(timing).sort(([, a], [, b]) => b.seconds - a.seconds).slice(0, top)
-    .map(([file, t]) => `${String(t.seconds).padStart(7)}s  ${file}${t.exit === 0 ? '' : '  (failed)'}`)
-}
