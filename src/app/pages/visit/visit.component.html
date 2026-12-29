@@ -29,21 +29,32 @@
       }
     }
     @case ('choose') {
-      <app-choose [visit]="open" (back)="go('hunt')" (chosen)="go('dig')" />
+      <app-choose
+        [visit]="open"
+        (back)="go(open.finding ? 'finding' : 'hunt')"
+        (chosen)="go('dig')"
+      />
     }
     @case ('dig') {
       @if (open.problems.length) {
-        <app-dig [visit]="open" (back)="go('choose')" (finished)="go('review')" />
+        <app-dig [visit]="open" (back)="go('choose')" (finished)="go('finding')" />
       }
     }
     @case ('review') {
       @if (open.problems.length) {
-        <app-review [visit]="open" (back)="go('dig')" (shown)="go('finding')" />
+        <app-review [visit]="open" (back)="go('finding')" (shown)="go('finding')" />
       }
     }
     @case ('finding') {
-      @if (open.finding) {
-        <app-finding [visit]="open" (tasks)="toTasks()" />
+      @if (open.problems.length) {
+        <app-finding
+          [visit]="open"
+          (tasks)="toTasks()"
+          (another)="go('choose')"
+          (edit)="go('review')"
+          (report)="go('report')"
+          (list)="toList()"
+        />
       }
     }
     @case ('tasks') {

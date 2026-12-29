@@ -1,32 +1,39 @@
 import {
   ChangeDetectionStrategy,
   Component,
+  DestroyRef,
   ElementRef,
+  OnInit,
   computed,
   inject,
   input,
   output,
+  signal,
   viewChild,
 } from '@angular/core'
-import { findingParts } from '@domain/finding'
+import { MAX_PROBLEMS, isChecked } from '@domain/dig-flow'
+import { findingParts, openedFinding, wordedVisit } from '@domain/finding'
 import { formatHours, formatMeeting, formatMoney } from '@domain/format'
-import { Visit } from '@models/visit.model'
+import { Finding, Visit } from '@models/visit.model'
+import { AiService } from '@services/ai.service'
 import { TranslationService } from '@services/translation.service'
 import { VisitService } from '@services/visit.service'
 import { ProcessPathComponent } from '@shared/process-path/process-path.component'
 import { TranslatePipe } from '../../../core/pipes/translate.pipe'
 import { CalculationTableComponent } from '../../report/calculation-table/calculation-table.component'
+import { AiWaitComponent } from '../ai-wait/ai-wait.component'
 
 /** The one finding, for the customer. A number that is not known is left out, never shown as 0. */
 @Component({
   selector: 'app-finding',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [CalculationTableComponent, ProcessPathComponent, TranslatePipe],
+  imports: [AiWaitComponent, CalculationTableComponent, ProcessPathComponent, TranslatePipe],
   templateUrl: './finding.component.html',
   styleUrls: ['../../../shared/screen.scss', './finding.component.scss'],
 })
-export class FindingComponent {
+export class FindingComponent implements OnInit {
   private readonly visits = inject(VisitService)
+  private readonly ai = inject(AiService)
   private readonly translation = inject(TranslationService)
 
   private readonly dialog = viewChild<ElementRef<HTMLDialogElement>>('dialog')
@@ -34,6 +41,58 @@ export class FindingComponent {
   visit = input.required<Visit>()
 
   tasks = output()
+  another = output()
+  edit = output()
+  report = output()
+  list = output()
+
+  private readonly waiting_ = signal(false)
+  readonly waiting = this.waiting_.asReadonly()
+  private attempt = 0
+
+  /** A visit checks three problems at most. */
+  readonly canCheckMore = computed(() => {
+    const { problems, finding } = this.visit()
+    return problems.filter((problem) => isChecked(problem, finding)).length < MAX_PROBLEMS
+  })
+
+  constructor() {
+    // An answer that arrives after the page was left changes nothing.
+    inject(DestroyRef).onDestroy(() => this.attempt++)
+  }
+
+  /** The wording is made here after the deep check; facts that changed since are worded again. */
+  ngOnInit() {
+    const old = this.visit().finding
+    const made = openedFinding(this.visit())
+    if (JSON.stringify(made) === JSON.stringify(old)) return
+    if (made && !made.edited && this.visit().business.aiConsent) void this.word()
+    else this.setFinding(made)
+  }
+
+  continueWithoutWaiting() {
+    this.attempt++
+    this.waiting_.set(false)
+    this.setFinding(openedFinding(this.visit()))
+  }
+
+  private async word() {
+    const attempt = ++this.attempt
+    this.waiting_.set(true)
+    const wording = await this.ai.finding(this.visit())
+    if (attempt !== this.attempt) return
+    this.waiting_.set(false)
+    if (!wording) return this.setFinding(openedFinding(this.visit()))
+    this.visits.update((visit) => {
+      const next = wordedVisit(visit, wording, true)
+      const partial = visit.finding?.partial
+      return partial && next.finding ? { ...next, finding: { ...next.finding, partial } } : next
+    })
+  }
+
+  private setFinding(finding: Finding | null) {
+    this.visits.update((visit) => ({ ...visit, finding }))
+  }
 
   readonly parts = computed(() => findingParts(this.visit()))
 

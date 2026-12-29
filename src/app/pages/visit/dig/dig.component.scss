@@ -1,15 +1,13 @@
-/* The question in the middle of the screen, the process band at its end. Elements only: no class of its own. */
+/* One screen of the deep check in the middle of the page. Elements and attributes only. */
 :host {
-  display: grid;
+  display: flex;
   flex: 1;
-  grid-template-columns: minmax(0, 1fr);
-  grid-template-rows: 1fr auto;
+  flex-direction: column;
 }
 
 section {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
-  align-content: center;
   justify-items: center;
   gap: var(--space-m);
 
@@ -25,11 +23,11 @@ p {
 
 h1 {
   max-inline-size: 60rem;
+  overflow-wrap: anywhere;
 }
 
 h2 {
   font-size: var(--fs-l);
-  overflow-wrap: anywhere;
 }
 
 app-answer-tiles {
@@ -42,27 +40,19 @@ textarea {
 }
 
 input[inputmode] {
-  max-inline-size: 14rem;
+  max-inline-size: 10rem;
 
   text-align: center;
 }
 
-label {
-  display: grid;
-  justify-items: center;
-  gap: var(--space-xs);
-
-  font-weight: var(--fw-medium);
-}
-
 ol {
   display: grid;
-  gap: var(--space-l);
+  gap: var(--space-xs);
 
   list-style: none;
 
   inline-size: 100%;
-  max-inline-size: 45rem;
+  max-inline-size: 60rem;
 
   margin: 0;
   padding: 0;
@@ -70,7 +60,49 @@ ol {
 
 li {
   display: grid;
+  grid-template-columns: minmax(0, 2fr) repeat(3, minmax(0, 1fr)) var(--size-button);
+  align-items: center;
+  gap: var(--space-xs);
+}
+
+li button {
+  overflow-wrap: anywhere;
+
+  padding-inline: var(--space-s);
+}
+
+li[data-head] {
+  color: var(--color-mute);
+  font-size: var(--fs-s);
+}
+
+[data-choices] {
+  display: grid;
+  grid-column: 1 / -1;
   grid-template-columns: minmax(0, 1fr);
   justify-items: center;
   gap: var(--space-s);
+}
+
+@media (max-width: 40rem) {
+  li {
+    grid-template-columns: repeat(3, minmax(0, 1fr)) var(--size-button);
+  }
+
+  li [data-cell='text'] {
+    grid-column: 1 / -1;
+  }
+
+  li[data-head] {
+    display: none;
+  }
+}
+
+/* a low sideways tablet keeps the whole question on the screen */
+@media (orientation: landscape) and (max-height: 850px) {
+  section {
+    gap: var(--space-s);
+
+    padding-block-end: var(--space-s);
+  }
 }

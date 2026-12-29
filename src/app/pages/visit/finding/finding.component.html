@@ -1,79 +1,128 @@
-@if (visit().finding; as finding) {
-  @if (parts(); as about) {
-    <h1>{{ finding.headline }}</h1>
+@if (waiting()) {
+  <app-ai-wait
+    text="ai.preparingFinding"
+    skipText="ai.skipContinue"
+    (skip)="continueWithoutWaiting()"
+  />
+} @else if (visit().finding && parts()) {
+  @if (visit().finding; as finding) {
+    @if (parts(); as about) {
+      <h1>{{ finding.headline }}</h1>
 
-    <app-process-path [steps]="about.problem.steps" [highlightId]="finding.stepId" />
+      <app-process-path [steps]="about.problem.steps" [highlightId]="finding.stepId" />
 
-    <div class="figures">
-      @if (saving(); as figures) {
-        <article>
-          <h2>{{ 'finding.savingTitle' | t }}</h2>
-          <strong>{{ 'finding.hoursRange' | t: figures.hours }}</strong>
-          @if (figures.money; as money) {
-            <p>{{ 'finding.moneyRange' | t: money }}</p>
-          }
-          <button type="button" class="how" data-action="how" (click)="openCalculation()">
-            {{ 'finding.how' | t }}
-          </button>
-        </article>
-      }
-      @if (atStake(); as stake) {
-        <article>
-          <h2>{{ 'finding.atStake' | t }}</h2>
-          <strong>{{ stake.amount }}</strong>
-          <p>{{ stake.line }}</p>
-        </article>
-      }
-      @if (finding.after) {
-        <article>
-          <h2>{{ 'finding.afterTitle' | t }}</h2>
-          <p class="after">{{ finding.after }}</p>
-        </article>
-      }
-    </div>
-
-    <footer>
-      <p>
-        @if (later()) {
-          <span class="mute">{{ 'finding.later' | t }}</span> {{ later() }}
+      <div class="figures">
+        @if (saving(); as figures) {
+          <article>
+            <h2>{{ 'finding.savingTitle' | t }}</h2>
+            <strong>{{ 'finding.hoursRange' | t: figures.hours }}</strong>
+            @if (figures.money; as money) {
+              <p>{{ 'finding.moneyRange' | t: money }}</p>
+            }
+            <button type="button" class="how" data-action="how" (click)="openCalculation()">
+              {{ 'finding.how' | t }}
+            </button>
+          </article>
+        } @else if (finding.partial) {
+          <article>
+            <h2>{{ 'finding.savingTitle' | t }}</h2>
+            <p>{{ 'dig.notSaid' | t }}</p>
+          </article>
         }
-      </p>
-      <div class="nav">
-        <p>{{ 'finding.meeting' | t }}</p>
-        <span class="meeting">
-          <button type="button" class="c-button" data-action="date" (click)="openPicker(field)">
-            {{ meeting() ?? ('finding.pickDate' | t) }}
-          </button>
-          <input
-            #field
-            type="datetime-local"
-            name="meeting"
-            tabindex="-1"
-            [attr.aria-label]="'finding.dateLabel' | t"
-            [value]="finding.nextMeeting ?? ''"
-            (change)="setMeeting($event)"
-          />
-        </span>
-        <button
-          type="button"
-          class="c-button c-button--primary"
-          data-action="tasks"
-          (click)="tasks.emit()"
-        >
-          {{ 'finding.allTasks' | t }}
-        </button>
+        @if (atStake(); as stake) {
+          <article>
+            <h2>{{ 'finding.atStake' | t }}</h2>
+            <strong>{{ stake.amount }}</strong>
+            <p>{{ stake.line }}</p>
+          </article>
+        } @else if (finding.partial && about.figures.losses === null) {
+          <article>
+            <h2>{{ 'finding.atStake' | t }}</h2>
+            <p>{{ 'dig.notSaid' | t }}</p>
+          </article>
+        }
+        @if (finding.after) {
+          <article>
+            <h2>{{ 'finding.afterTitle' | t }}</h2>
+            <p class="after">{{ finding.after }}</p>
+          </article>
+        }
       </div>
-    </footer>
 
-    @if (saving()) {
-      <dialog #dialog [attr.aria-label]="'finding.how' | t">
-        <app-calculation-table [problem]="about.problem" [figures]="about.figures" />
+      <footer>
+        <p>
+          @if (later()) {
+            <span class="mute">{{ 'finding.later' | t }}</span> {{ later() }}
+          }
+        </p>
         <div class="nav">
-          <button type="button" class="c-button" data-action="close" (click)="closeCalculation()">
-            {{ 'dialog.close' | t }}
+          <p>{{ 'finding.meeting' | t }}</p>
+          <span class="meeting">
+            <button type="button" class="c-button" data-action="date" (click)="openPicker(field)">
+              {{ meeting() ?? ('finding.pickDate' | t) }}
+            </button>
+            <input
+              #field
+              type="datetime-local"
+              name="meeting"
+              tabindex="-1"
+              [attr.aria-label]="'finding.dateLabel' | t"
+              [value]="finding.nextMeeting ?? ''"
+              (change)="setMeeting($event)"
+            />
+          </span>
+        </div>
+        <div class="nav">
+          <button type="button" class="c-button" data-action="list" (click)="list.emit()">
+            {{ 'finding.list' | t }}
+          </button>
+          <button type="button" class="c-button" data-action="edit" (click)="edit.emit()">
+            {{ 'finding.edit' | t }}
+          </button>
+          @if (canCheckMore()) {
+            <button type="button" class="c-button" data-action="another" (click)="another.emit()">
+              {{ 'finding.another' | t }}
+            </button>
+          }
+          <button type="button" class="c-button" data-action="report" (click)="report.emit()">
+            {{ 'tasks.report' | t }}
+          </button>
+          <button
+            type="button"
+            class="c-button c-button--primary"
+            data-action="tasks"
+            (click)="tasks.emit()"
+          >
+            {{ 'finding.allTasks' | t }}
           </button>
         </div>
-      </dialog>
+      </footer>
+
+      @if (saving()) {
+        <dialog #dialog [attr.aria-label]="'finding.how' | t">
+          <app-calculation-table [problem]="about.problem" [figures]="about.figures" />
+          <div class="nav">
+            <button type="button" class="c-button" data-action="close" (click)="closeCalculation()">
+              {{ 'dialog.close' | t }}
+            </button>
+          </div>
+        </dialog>
+      }
     }
   }
+} @else {
+  <h1>{{ 'review.noFinding' | t }}</h1>
+  <div class="nav">
+    <button type="button" class="c-button" data-action="list" (click)="list.emit()">
+      {{ 'finding.list' | t }}
+    </button>
+    <button
+      type="button"
+      class="c-button c-button--primary"
+      data-action="another"
+      (click)="another.emit()"
+    >
+      {{ 'finding.another' | t }}
+    </button>
+  </div>
 }

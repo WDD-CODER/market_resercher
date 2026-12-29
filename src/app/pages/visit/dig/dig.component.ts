@@ -1,6 +1,7 @@
 import {
   ChangeDetectionStrategy,
   Component,
+  DestroyRef,
   computed,
   inject,
   input,
@@ -8,26 +9,35 @@ import {
   output,
   signal,
   untracked,
+  viewChild,
 } from '@angular/core'
+import { DigScreen, MAX_STEPS, digScreen, nextScreen, previousScreen } from '@domain/dig-flow'
+import { formatWait } from '@domain/format'
+import { probesOf } from '@domain/probes'
+import { StepDraft, newStep, stepsFromTold } from '@domain/told'
 import {
-  DigQuestion,
-  MAX_STEPS,
-  digQuestion,
-  endOfSteps,
-  nextQuestion,
-  previousQuestion,
-  withoutStep,
-} from '@domain/dig-flow'
-import { Cursor, Problem, ProcessStep, StepKind, ToolId, Visit } from '@models/visit.model'
+  Cursor,
+  Helper,
+  Probe,
+  Problem,
+  ProcessStep,
+  StepKind,
+  ToolId,
+  Visit,
+} from '@models/visit.model'
 import { TranslationService } from '@services/translation.service'
 import { VisitService } from '@services/visit.service'
 import { AnswerTilesComponent, TileOption } from '@shared/answer-tiles/answer-tiles.component'
-import { ProcessPathComponent } from '@shared/process-path/process-path.component'
+import { ConfirmDialogComponent } from '@shared/confirm-dialog/confirm-dialog.component'
 import { TranslatePipe } from '../../../core/pipes/translate.pipe'
+import { AiWaitComponent } from '../ai-wait/ai-wait.component'
 import {
+  ACCESS_OPTIONS,
+  COUNT_FIELDS,
   DigOption,
   KIND_OPTIONS,
   MINUTE_OPTIONS,
+  OWNER_OPTIONS,
   TOOL_OPTIONS,
   WAIT_OPTIONS,
   WHO_OPTIONS,
@@ -38,38 +48,8 @@ const DAY_MINUTES = 1440
 
 type WaitUnit = 'hours' | 'days'
 type Count = 'exceptionsLastMonth' | 'lossesLastMonth' | 'casesPerMonth'
-type Mark = 'lookedFor' | 'typedTwice' | 'decision'
-
-function newStep(): ProcessStep {
-  return {
-    id: crypto.randomUUID(),
-    text: '',
-    who: '',
-    tool: null,
-    kind: 'human',
-    activeMinutes: null,
-    waitMinutes: 0,
-    customerWaiting: false,
-    lookedFor: '',
-    typedTwice: false,
-    decision: '',
-    group: null,
-  }
-}
-
-/** A step nothing was said about; at most its kind was tapped. */
-function isBlank(step: ProcessStep): boolean {
-  return (
-    !step.text.trim() &&
-    !step.who &&
-    step.tool === null &&
-    step.activeMinutes === null &&
-    step.waitMinutes === 0 &&
-    !step.lookedFor &&
-    !step.typedTwice &&
-    !step.decision
-  )
-}
+/** The part of a step whose choices are open. */
+type Cell = 'text' | 'who' | 'minutes' | 'wait'
 
 const valueOf = (event: Event) => (event.target as HTMLInputElement).value
 
@@ -79,17 +59,20 @@ function toNumber(raw: string): number | null {
   return raw.trim() && Number.isFinite(amount) && amount >= 0 ? amount : null
 }
 
-/** The deep check of one real case: one question per screen, the process drawn below. */
+/** The deep check of one problem: six screens. */
 @Component({
   selector: 'app-dig',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [AnswerTilesComponent, ProcessPathComponent, TranslatePipe],
+  imports: [AiWaitComponent, AnswerTilesComponent, ConfirmDialogComponent, TranslatePipe],
   templateUrl: './dig.component.html',
   styleUrls: ['../../../shared/field.scss', '../../../shared/screen.scss', './dig.component.scss'],
+  host: { class: 'quiet' },
 })
 export class DigComponent {
   private readonly visits = inject(VisitService)
   private readonly translation = inject(TranslationService)
+
+  private readonly confirm = viewChild.required(ConfirmDialogComponent)
 
   visit = input.required<Visit>()
 
@@ -97,57 +80,53 @@ export class DigComponent {
   finished = output()
 
   readonly minuteOptions = MINUTE_OPTIONS
+  readonly countFields = COUNT_FIELDS
   readonly kindOptions = this.tiles(KIND_OPTIONS)
   readonly toolOptions = this.tiles(TOOL_OPTIONS)
   readonly waitOptions = this.tiles(WAIT_OPTIONS)
+  readonly ownerOptions = this.tiles(OWNER_OPTIONS)
+  readonly accessOptions = this.tiles(ACCESS_OPTIONS)
   /** `who` is stored as the word itself, which the hand-off text prints. */
   readonly whoOptions = this.tiles(WHO_OPTIONS).map((option) => ({ ...option, id: option.label }))
+
+  private readonly waiting_ = signal(false)
+  readonly waiting = this.waiting_.asReadonly()
+  private attempt = 0
 
   private readonly index = computed(() =>
     Math.min(this.visit().cursor.problem, this.visit().problems.length - 1),
   )
   readonly problem = computed(() => this.visit().problems[this.index()])
 
-  /** The stored place, moved back to what the process really holds. */
-  private readonly cursor = computed<Cursor>(() => {
-    const cursor = this.visit().cursor
-    const count = this.problem().steps.length
-    const step = Math.min(cursor.step, count)
-    let question = digQuestion(cursor)
-    const needsStep = question === 'step-work' || question === 'step-wait'
-    if ((needsStep && step >= count) || (question === 'marks' && !count)) question = 'step-what'
-    return { ...cursor, problem: this.index(), step, question }
-  })
+  private readonly cursor = computed<Cursor>(() => ({
+    ...this.visit().cursor,
+    problem: this.index(),
+    question: digScreen(this.problem(), this.visit().cursor),
+  }))
+  readonly screen = computed(() => this.cursor().question as DigScreen)
 
-  readonly question = computed(() => this.cursor().question as DigQuestion)
-  readonly stepIndex = computed(() => this.cursor().step)
-  readonly step = computed<ProcessStep | null>(() => this.problem().steps[this.stepIndex()] ?? null)
-  /** The process holds no more steps. */
-  readonly full = computed(() => !this.step() && this.stepIndex() >= MAX_STEPS)
-  /** A described step, or one that can be dropped unnoticed, may be the last. */
-  readonly canEnd = computed(() => {
-    const step = this.step()
-    return !step || !!step.text.trim() || isBlank(step)
+  readonly told = computed(() => this.problem().told ?? this.problem().trigger)
+  readonly canSplit = computed(() => !!this.told().trim() || this.problem().steps.length > 0)
+
+  private readonly place = computed(() => `${this.problem().id}/${this.screen()}`)
+  readonly open = linkedSignal<string, { id: string; cell: Cell } | null>({
+    source: this.place,
+    computation: () => null,
   })
-  readonly canGoOn = computed(() => this.question() !== 'step-what' || !!this.step()?.text.trim())
-  /** The process is still being told. */
-  readonly telling = computed(
-    () => this.question() === 'trigger' || this.question().startsWith('step-'),
+  readonly step = computed<ProcessStep | null>(
+    () => this.problem().steps.find((step) => step.id === this.open()?.id) ?? null,
   )
-
-  private readonly screen = computed(
-    () => `${this.problem().id}/${this.stepIndex()}/${this.question()}`,
-  )
-
-  private readonly otherOpened = linkedSignal({ source: this.screen, computation: () => false })
-  /** The number for another wait is shown: asked for, or the stored wait has no tile. */
-  readonly otherWait = computed(() => {
-    const minutes = this.step()?.waitMinutes ?? 0
-    return this.otherOpened() || !this.waitOptions.some((option) => option.id === `${minutes}`)
+  readonly full = computed(() => this.problem().steps.length >= MAX_STEPS)
+  /** Every step says what was done; a step nothing was typed into is dropped on the way on. */
+  readonly stepsTold = computed(() => {
+    const steps = this.problem().steps
+    return steps.some((step) => step.text.trim()) && steps.every((step) => step.text.trim())
   })
+
+  private readonly openedStep = computed(() => `${this.open()?.id}/${this.open()?.cell}`)
   readonly unit = linkedSignal<string, WaitUnit>({
-    source: this.screen,
-    // Read untracked: the unit is set once per screen, not again while a number is typed.
+    source: this.openedStep,
+    // Read untracked: the unit is set once per opening, not again while a number is typed.
     computation: () => {
       const minutes = untracked(this.step)?.waitMinutes
       return minutes && minutes % DAY_MINUTES === 0 ? 'days' : 'hours'
@@ -160,12 +139,43 @@ export class DigComponent {
   })
   readonly asksCustomer = computed(() => (this.step()?.waitMinutes ?? 0) >= HOUR_MINUTES)
 
-  /** Switches turned on here; one with a text stays on by itself. */
-  private readonly switched = signal<string[]>([])
+  readonly probeIndex = computed(() => (this.screen() === 'probe-2' ? 1 : 0))
+  readonly probe = computed<Probe>(() => probesOf(this.problem())[this.probeIndex()])
 
-  setTrigger(event: Event) {
-    const trigger = valueOf(event)
-    this.updateProblem((problem) => ({ ...problem, trigger }))
+  constructor() {
+    // An answer that arrives after the page was left changes nothing.
+    inject(DestroyRef).onDestroy(() => this.attempt++)
+  }
+
+  wait(minutes: number): string {
+    return minutes < HOUR_MINUTES ? this.translation.t('dig.noWait') : formatWait(minutes)
+  }
+
+  setTold(event: Event) {
+    const told = valueOf(event)
+    this.updateProblem((problem) => ({ ...problem, told }))
+  }
+
+  toggle(id: string, cell: Cell) {
+    const open = this.open()
+    this.open.set(open?.id === id && open.cell === cell ? null : { id, cell })
+  }
+
+  addStep() {
+    if (this.full()) return
+    const step = newStep()
+    this.updateProblem((problem) => ({ ...problem, steps: [...problem.steps, step] }))
+    this.open.set({ id: step.id, cell: 'text' })
+  }
+
+  async deleteStep(step: ProcessStep) {
+    const name = step.text.trim() || this.translation.t('dig.newStep')
+    if (!(await this.confirm().ask('dig.confirmDelete', { step: name }))) return
+    this.open.set(null)
+    this.updateProblem((problem) => ({
+      ...problem,
+      steps: problem.steps.filter((entry) => entry.id !== step.id),
+    }))
   }
 
   setText(event: Event) {
@@ -193,16 +203,10 @@ export class DigComponent {
   }
 
   pickWait(id: string | null) {
-    this.otherOpened.set(false)
     this.setWait(Number(id))
   }
 
-  openOther() {
-    this.otherOpened.set(true)
-  }
-
   typeWait(event: Event) {
-    this.otherOpened.set(true)
     const size = this.unit() === 'days' ? DAY_MINUTES : HOUR_MINUTES
     this.setWait(Math.round((toNumber(valueOf(event)) ?? 0) * size))
   }
@@ -210,7 +214,6 @@ export class DigComponent {
   /** The typed number stays; the unit changes what it counts. */
   setUnit(unit: WaitUnit) {
     const amount = toNumber(this.waitAmount())
-    this.otherOpened.set(true)
     this.unit.set(unit)
     if (amount !== null) {
       this.setWait(Math.round(amount * (unit === 'days' ? DAY_MINUTES : HOUR_MINUTES)))
@@ -221,31 +224,16 @@ export class DigComponent {
     this.updateStep({ customerWaiting })
   }
 
-  isOn(step: ProcessStep, mark: Mark): boolean {
-    return !!step[mark] || this.switched().includes(`${step.id}/${mark}`)
+  pickProbe(choice: string | null) {
+    this.updateProbe({ choice: choice ?? '' })
   }
 
-  toggleMark(step: ProcessStep, mark: Mark) {
-    const on = !this.isOn(step, mark)
-    if (mark === 'typedTwice') {
-      this.updateStepAt(step.id, { typedTwice: on })
-      return
-    }
-    const key = `${step.id}/${mark}`
-    this.switched.update((keys) => (on ? [...keys, key] : keys.filter((entry) => entry !== key)))
-    if (!on) this.updateStepAt(step.id, { [mark]: '' })
+  setNote(event: Event) {
+    this.updateProbe({ note: valueOf(event) })
   }
 
-  setMarkText(step: ProcessStep, mark: 'lookedFor' | 'decision', event: Event) {
-    // The switch stays on while the text is erased and typed again.
-    const key = `${step.id}/${mark}`
-    if (!this.switched().includes(key)) this.switched.update((keys) => [...keys, key])
-    this.updateStepAt(step.id, { [mark]: valueOf(event) })
-  }
-
-  setException(event: Event) {
-    const exception = valueOf(event)
-    this.updateProblem((problem) => ({ ...problem, exception }))
+  countOf(field: Count): number | null {
+    return this.problem()[field]
   }
 
   typeCount(field: Count, event: Event) {
@@ -256,30 +244,75 @@ export class DigComponent {
     this.updateProblem((problem) => ({ ...problem, [field]: count }))
   }
 
-  next() {
-    this.show(nextQuestion(this.problem(), this.cursor()))
+  setOwner(owner: string | null) {
+    this.updateProblem((problem) => ({ ...problem, owner: owner as Helper }))
   }
 
-  end() {
-    const cursor = endOfSteps(this.cursor())
-    this.leaveBlankStep()
-    this.show(cursor)
+  setAccess(access: string | null) {
+    this.updateProblem((problem) => ({ ...problem, access: access as Helper }))
+  }
+
+  next() {
+    if (this.screen() === 'tell') {
+      void this.split()
+      return
+    }
+    if (this.screen() === 'steps') this.dropBlankSteps()
+    const cursor = nextScreen(this.problem(), this.cursor())
+    if (cursor) this.show(cursor)
+    else this.finish()
   }
 
   previous() {
-    const cursor = previousQuestion(this.problem(), this.cursor())
-    if (this.question() === 'step-what') this.leaveBlankStep()
+    if (this.screen() === 'steps') this.dropBlankSteps()
+    const cursor = previousScreen(this.problem(), this.cursor())
     if (cursor.stage === 'choose') this.back.emit()
     else this.show(cursor)
   }
 
-  deleteStep() {
-    const { problem, cursor } = withoutStep(this.problem(), this.cursor())
-    this.visits.update((visit) => ({
-      ...visit,
-      cursor,
-      problems: visit.problems.map((entry) => (entry.id === problem.id ? problem : entry)),
+  /** Stops waiting for the steps; a late answer changes nothing. */
+  skip() {
+    this.attempt++
+    this.waiting_.set(false)
+    this.useSteps(stepsFromTold(this.told()))
+  }
+
+  /** The same telling keeps the steps and what was corrected in them. */
+  private async split() {
+    const told = this.told().trim()
+    const { steps, trigger } = this.problem()
+    if (steps.length && (!told || told === trigger.trim())) {
+      this.show({ ...this.cursor(), question: 'steps' })
+      return
+    }
+    if (!told) return
+    this.useSteps(stepsFromTold(told))
+  }
+
+  private useSteps(drafts: StepDraft[]) {
+    const told = this.told().trim()
+    this.updateProblem((problem) => ({
+      ...problem,
+      told,
+      trigger: told,
+      steps: drafts.map((draft) => newStep(draft)),
     }))
+    this.show({ ...this.cursor(), question: 'steps' })
+  }
+
+  private finish() {
+    this.updateProblem((problem) => ({
+      ...problem,
+      owner: problem.owner ?? 'unknown',
+      access: problem.access ?? 'unknown',
+    }))
+    this.visits.update((visit) => {
+      if (!visit.finding?.partial) return visit
+      const finding = { ...visit.finding }
+      delete finding.partial
+      return { ...visit, finding }
+    })
+    this.finished.emit()
   }
 
   private tiles(options: DigOption[]): TileOption[] {
@@ -290,20 +323,15 @@ export class DigComponent {
     }))
   }
 
-  private leaveBlankStep() {
-    const step = this.step()
-    if (!step || !isBlank(step)) return
+  private dropBlankSteps() {
+    if (this.problem().steps.every((step) => step.text.trim())) return
     this.updateProblem((problem) => ({
       ...problem,
-      steps: problem.steps.filter((entry) => entry.id !== step.id),
+      steps: problem.steps.filter((step) => step.text.trim()),
     }))
   }
 
   private show(cursor: Cursor) {
-    if (cursor.problem >= this.visit().problems.length) {
-      this.finished.emit()
-      return
-    }
     this.visits.update((visit) => ({ ...visit, cursor }))
   }
 
@@ -313,24 +341,27 @@ export class DigComponent {
     )
   }
 
-  /** Changes the step of this screen; the first answer of a new one creates it. */
   private updateStep(part: Partial<ProcessStep>) {
-    const step = this.step()
-    if (step) {
-      this.updateStepAt(step.id, part)
-      return
-    }
-    this.updateProblem((problem) => ({
-      ...problem,
-      steps: [...problem.steps, { ...newStep(), ...part }],
-    }))
-  }
-
-  private updateStepAt(id: string, part: Partial<ProcessStep>) {
+    const id = this.open()?.id
     this.updateProblem((problem) => ({
       ...problem,
       steps: problem.steps.map((step) => (step.id === id ? { ...step, ...part } : step)),
     }))
+  }
+
+  private updateProbe(part: Partial<Probe>) {
+    const at = this.probeIndex()
+    this.updateProblem((problem) => {
+      const probes = probesOf(problem).map((probe, index) =>
+        index === at ? { ...probe, ...part } : probe,
+      )
+      // The answer about exceptions also goes where the hand-off reads it.
+      const exception =
+        probes[0].question === this.translation.t('dig.exception')
+          ? probes[0].note
+          : problem.exception
+      return { ...problem, probes, exception }
+    })
   }
 
   private updateProblem(change: (problem: Problem) => Problem) {

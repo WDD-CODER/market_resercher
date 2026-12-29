@@ -1,7 +1,8 @@
 import { HttpClient, HttpErrorResponse } from '@angular/common/http'
 import { Injectable, inject } from '@angular/core'
 import { describeBusiness, factText, ownWords, profileOf } from '@domain/profile'
-import { rank } from '@domain/rank'
+import { rankTold } from '@domain/finding'
+import { probeAnswer } from '@domain/probes'
 import { FactId, Gap, HuntPrompt, Score, Visit } from '@models/visit.model'
 import { firstValueFrom } from 'rxjs'
 import { environment } from '../../../environments/environment'
@@ -132,7 +133,14 @@ export class AiService {
     if (!visit.business.aiConsent) return null
     const body = {
       kind: describeBusiness(visit),
-      problems: rank(visit.problems, visit.business).map((entry) => entry.problem),
+      // The answers of the two questions go as their words.
+      problems: rankTold(visit).map(({ problem }) => ({
+        ...problem,
+        probes: problem.probes?.map((probe) => ({
+          question: probe.question,
+          answer: probeAnswer(probe),
+        })),
+      })),
       // The words of the chosen answer, not its id.
       hunt: visit.hunt.map((answer) => ({
         ...answer,

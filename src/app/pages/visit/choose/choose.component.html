@@ -7,9 +7,8 @@
         type="button"
         class="c-tile"
         [attr.data-card]="card.id"
-        [attr.aria-pressed]="picked().includes(card.id)"
-        [disabled]="full() && !picked().includes(card.id)"
-        (click)="toggle(card.id)"
+        [attr.aria-pressed]="picked() === card.id"
+        (click)="pick(card.id)"
       >
         <app-drawing [id]="card.drawing" [size]="72" />
         <h2>{{ card.title }}</h2>
@@ -23,17 +22,17 @@
       type="button"
       class="c-button c-button--primary"
       data-action="confirm"
-      [disabled]="!picked().length"
+      [disabled]="!picked()"
       (click)="confirm()"
     >
-      {{ 'choose.check' | t: { n: picked().length } }}
+      {{ 'choose.check' | t }}
     </button>
   </div>
 } @else {
-  <h1>{{ 'choose.none' | t }}</h1>
+  <h1>{{ (anyChecked() ? 'choose.allChecked' : 'choose.none') | t }}</h1>
   <div class="nav">
     <button type="button" class="c-button c-button--primary" (click)="back.emit()">
-      {{ 'choose.backToQuestions' | t }}
+      {{ (anyChecked() ? 'choose.toFinding' : 'choose.backToQuestions') | t }}
     </button>
   </div>
 }

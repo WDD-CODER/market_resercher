@@ -73,6 +73,15 @@ export interface ProcessStep {
   decision: string
   group: TaskGroup | null
 }
+/** One of the two questions about a problem; `choice` is empty until an answer is tapped. */
+export interface Probe {
+  question: string
+  choices: HuntPrompt['choices']
+  choice: string
+  note: string
+}
+/** Who will own a solution, or who can give access. */
+export type Helper = 'me' | 'team' | 'outside' | 'nobody' | 'unknown'
 export interface Problem {
   id: string
   promptId: string
@@ -86,6 +95,11 @@ export interface Problem {
   ease: Score
   info: Score
   safety: Score
+  /** The last case as the owner told it; a problem of an older visit has none of these four. */
+  told?: string
+  probes?: Probe[]
+  owner?: Helper
+  access?: Helper
 }
 export type TaskGroup = 'now' | 'prepare' | 'people'
 /**
@@ -110,6 +124,8 @@ export interface Finding {
   sources: string[]
   edited: boolean
   nextMeeting: string | null
+  /** Made when the deep check was stopped: what is missing is said, not left out. */
+  partial?: boolean
   /** A mark of the facts the AI wording was written from; fixed wording has none. */
   basis?: string
 }

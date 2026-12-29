@@ -102,11 +102,11 @@ export class VisitComponent {
       // The deep check and everything after it need the chosen problems.
       const shows = stage === 'finding' || stage === 'tasks' || stage === 'report'
       const unchosen = (stage === 'dig' || stage === 'review' || shows) && !visit.problems.length
-      // What the customer sees is worded on the review.
-      const unworded = shows && !visit.finding
+      // The finding words itself; the pages after it need it.
+      const unworded = (stage === 'tasks' || stage === 'report') && !visit.finding
       if (known && !early && !unchosen && !unworded) return
       const start = visit.profile ? 'know' : 'business'
-      const to = early ? start : unchosen ? 'choose' : unworded ? 'review' : visit.cursor.stage
+      const to = early ? start : unchosen ? 'choose' : unworded ? 'finding' : visit.cursor.stage
       untracked(() => void this.router.navigate(['/visit', visit.id, to], { replaceUrl: true }))
     })
     inject(DestroyRef).onDestroy(() => {
