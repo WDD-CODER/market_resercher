@@ -16,6 +16,7 @@ import { TranslationService } from '@services/translation.service'
 import type { VisitSummary } from '@services/visit-api.service'
 import { VisitService } from '@services/visit.service'
 import { ConfirmDialogComponent } from '@shared/confirm-dialog/confirm-dialog.component'
+import { HelpComponent } from '@shared/help/help.component'
 import { TranslatePipe } from '../../core/pipes/translate.pipe'
 import { STAGE_PROGRESS } from '../visit/stage-progress'
 
@@ -33,7 +34,7 @@ interface Row {
 @Component({
   selector: 'app-visits',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [ConfirmDialogComponent, TranslatePipe],
+  imports: [HelpComponent, ConfirmDialogComponent, TranslatePipe],
   templateUrl: './visits.component.html',
   styleUrls: [
     '../../shared/screen.scss',

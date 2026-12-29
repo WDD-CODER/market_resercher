@@ -11,6 +11,7 @@ import {
 import { Visit } from '@models/visit.model'
 import { AiService } from '@services/ai.service'
 import { VisitService } from '@services/visit.service'
+import { HelpComponent } from '@shared/help/help.component'
 import { TranslatePipe } from '../../../core/pipes/translate.pipe'
 import { AiWaitComponent } from '../ai-wait/ai-wait.component'
 
@@ -18,7 +19,7 @@ import { AiWaitComponent } from '../ai-wait/ai-wait.component'
 @Component({
   selector: 'app-early-finding',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [AiWaitComponent, TranslatePipe],
+  imports: [HelpComponent, AiWaitComponent, TranslatePipe],
   templateUrl: './early-finding.component.html',
   styleUrls: [
     '../../../shared/card.scss',

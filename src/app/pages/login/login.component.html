@@ -1,5 +1,7 @@
 <app-drawing id="wait" [size]="110" />
-<h1>{{ 'app.title' | t }}?</h1>
+<app-help key="login.title"
+  ><h1>{{ 'app.title' | t }}?</h1></app-help
+>
 <form (submit)="signIn($event)">
   <label for="passcode">{{ 'login.passcode' | t }}</label>
   <input

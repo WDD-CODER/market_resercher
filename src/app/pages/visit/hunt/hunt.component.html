@@ -3,7 +3,9 @@
 } @else if (added()) {
   <section class="ask extra">
     <app-drawing id="search" [size]="96" />
-    <h1>{{ (added() === 1 ? 'extra.titleOne' : 'extra.title') | t }}</h1>
+    <app-help key="hunt.extra"
+      ><h1>{{ (added() === 1 ? 'extra.titleOne' : 'extra.title') | t }}</h1></app-help
+    >
     <p class="mute">{{ (added() === 1 ? 'extra.whyOne' : 'extra.why') | t }}</p>
     <div class="nav">
       <button type="button" class="c-button" data-action="drop" (click)="dropAdded()">
@@ -20,6 +22,7 @@
     </div>
   </section>
 } @else {
+  <app-guide #guide part="ask" />
   <section class="ask">
     <div class="heading">
       <h1>{{ prompt().question }}</h1>
@@ -39,6 +42,12 @@
           </svg>
         </button>
       }
+      <app-help
+        key="question.ai"
+        [also]="prompt().purpose ? 'hunt.bookmark' : null"
+        [replay]="index() === 0"
+        (again)="guide.show()"
+      />
     </div>
     <app-answer-tiles
       [options]="prompt().choices"
@@ -51,7 +60,9 @@
     @if (answer().isProblem) {
       <div class="more">
         <div>
-          <p>{{ 'hunt.times' | t }}</p>
+          <app-help key="hunt.times"
+            ><p>{{ 'hunt.times' | t }}</p></app-help
+          >
           <app-number-stepper
             [label]="'hunt.times' | t"
             [value]="answer().timesLastMonth ?? 1"
@@ -59,7 +70,9 @@
           />
         </div>
         <div>
-          <p>{{ 'hunt.bother' | t }}</p>
+          <app-help key="hunt.bother"
+            ><p>{{ 'hunt.bother' | t }}</p></app-help
+          >
           <div class="moods" role="group" [attr.aria-label]="'hunt.bother' | t">
             @for (mood of moods; track mood.score) {
               <button
@@ -108,7 +121,9 @@
 
   @if (found().length) {
     <section class="c-band found">
-      <h2>{{ 'hunt.found' | t }}</h2>
+      <app-help key="hunt.found" data-start
+        ><h2>{{ 'hunt.found' | t }}</h2></app-help
+      >
       @for (item of found(); track item.id) {
         <article>{{ item.title }}</article>
       }

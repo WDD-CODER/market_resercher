@@ -3,9 +3,12 @@
 } @else if (waiting() === 'questions') {
   <app-ai-wait text="ai.preparingQuestions" skipText="ai.skipStart" (skip)="skip()" />
 } @else {
+  <app-guide #guide part="know" />
   <section class="ask">
     @if (fact(); as fact) {
-      <h1>{{ questionKey(fact.id) | t }}</h1>
+      <app-help [key]="helpKey(fact.id)" [replay]="fact.id === 'offer'" (again)="guide.show()">
+        <h1>{{ questionKey(fact.id) | t }}</h1>
+      </app-help>
       <p class="mute">{{ 'know.why' | t }}</p>
 
       @if (fact.id === 'records') {
@@ -38,11 +41,15 @@
       </div>
 
       <div class="tip">
-        <h2>{{ 'know.tip' | t }}</h2>
+        <app-help key="know.tip" data-start
+          ><h2>{{ 'know.tip' | t }}</h2></app-help
+        >
         <p class="mute">{{ tipKey(fact.id) | t }}</p>
       </div>
     } @else if (gap(); as gap) {
-      <h1>{{ gap.question }}</h1>
+      <app-help key="question.ai"
+        ><h1>{{ gap.question }}</h1></app-help
+      >
       <p class="mute">{{ 'know.gapWhy' | t }}</p>
       <p class="mute added">
         @if (profile().gaps.length === 1) {
@@ -59,7 +66,9 @@
         (valueChange)="pick($event)"
       />
     } @else {
-      <h1>{{ 'know.summaryTitle' | t }}</h1>
+      <app-help key="know.summary"
+        ><h1>{{ 'know.summaryTitle' | t }}</h1></app-help
+      >
       <p class="mute">{{ 'know.summaryWhy' | t }}</p>
       <div class="summary-grid quiet">
         @for (card of cards(); track card.id) {
@@ -121,7 +130,9 @@
 
   @if (screen().kind !== 'summary') {
     <section class="c-band subjects">
-      <h2>{{ 'know.subjects' | t }}</h2>
+      <app-help key="know.subjects" data-start
+        ><h2>{{ 'know.subjects' | t }}</h2></app-help
+      >
       <ul>
         @for (chip of chips(); track chip.id) {
           <li [class.known]="chip.done">{{ factKey(chip.id) | t }}</li>

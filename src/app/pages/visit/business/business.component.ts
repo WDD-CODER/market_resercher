@@ -9,6 +9,7 @@ import {
 } from '@angular/core'
 import { Business, Visit } from '@models/visit.model'
 import { VisitService } from '@services/visit.service'
+import { HelpComponent } from '@shared/help/help.component'
 import { TranslatePipe } from '../../../core/pipes/translate.pipe'
 
 export type NumberField = 'people' | 'averageSale' | 'hourlyCost'
@@ -23,7 +24,7 @@ const toNumber = (text: string): number | null => {
 @Component({
   selector: 'app-business',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [TranslatePipe],
+  imports: [HelpComponent, TranslatePipe],
   templateUrl: './business.component.html',
   styleUrls: [
     '../../../shared/field.scss',

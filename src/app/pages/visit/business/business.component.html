@@ -1,6 +1,8 @@
 @if (privacy()) {
   <section class="privacy">
-    <h1>{{ 'privacy.title' | t }}</h1>
+    <app-help key="privacy.title"
+      ><h1>{{ 'privacy.title' | t }}</h1></app-help
+    >
 
     <div class="terms">
       <p>
@@ -56,7 +58,9 @@
   </section>
 } @else {
   <form (submit)="next($event)">
-    <h1>{{ 'business.title' | t }}</h1>
+    <app-help key="business.title" data-start
+      ><h1>{{ 'business.title' | t }}</h1></app-help
+    >
 
     <label class="third">
       {{ 'business.name' | t }}

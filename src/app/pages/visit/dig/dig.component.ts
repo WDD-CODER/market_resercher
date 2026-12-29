@@ -31,6 +31,8 @@ import { TranslationService } from '@services/translation.service'
 import { VisitService } from '@services/visit.service'
 import { AnswerTilesComponent, TileOption } from '@shared/answer-tiles/answer-tiles.component'
 import { ConfirmDialogComponent } from '@shared/confirm-dialog/confirm-dialog.component'
+import { GuideComponent } from '@shared/guide/guide.component'
+import { HelpComponent } from '@shared/help/help.component'
 import { TranslatePipe } from '../../../core/pipes/translate.pipe'
 import { AiWaitComponent } from '../ai-wait/ai-wait.component'
 import {
@@ -65,7 +67,14 @@ function toNumber(raw: string): number | null {
 @Component({
   selector: 'app-dig',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [AiWaitComponent, AnswerTilesComponent, ConfirmDialogComponent, TranslatePipe],
+  imports: [
+    AiWaitComponent,
+    AnswerTilesComponent,
+    ConfirmDialogComponent,
+    GuideComponent,
+    HelpComponent,
+    TranslatePipe,
+  ],
   templateUrl: './dig.component.html',
   styleUrls: [
     '../../../shared/field.scss',

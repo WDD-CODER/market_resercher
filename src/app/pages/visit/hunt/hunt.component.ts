@@ -20,7 +20,9 @@ import { QuestionBankService, SavedQuestion } from '@services/question-bank.serv
 import { VisitService } from '@services/visit.service'
 import { AnswerTilesComponent } from '@shared/answer-tiles/answer-tiles.component'
 import { DrawingComponent } from '@shared/drawing/drawing.component'
+import { GuideComponent } from '@shared/guide/guide.component'
 import { NumberStepperComponent } from '@shared/number-stepper/number-stepper.component'
+import { HelpComponent } from '@shared/help/help.component'
 import { TranslatePipe } from '../../../core/pipes/translate.pipe'
 import { AiWaitComponent } from '../ai-wait/ai-wait.component'
 
@@ -39,9 +41,11 @@ const wordingOf = ({ question, choices }: HuntPrompt) =>
   selector: 'app-hunt',
   changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [
+    HelpComponent,
     AiWaitComponent,
     AnswerTilesComponent,
     DrawingComponent,
+    GuideComponent,
     NumberStepperComponent,
     TranslatePipe,
   ],

@@ -6,21 +6,22 @@ import { SOLUTION_KEYS, solutionOf, withApproval } from '@domain/solution'
 import { Visit } from '@models/visit.model'
 import { TranslationService } from '@services/translation.service'
 import { DrawingComponent } from '@shared/drawing/drawing.component'
+import { HelpComponent } from '@shared/help/help.component'
 import { TranslatePipe } from '../../../core/pipes/translate.pipe'
 
 const SHOWN = 5
 
 const GROUPS = [
-  { id: 'now', label: 'group.now', drawing: 'yes' },
-  { id: 'prepare', label: 'group.prepare', drawing: 'repair' },
-  { id: 'people', label: 'group.people', drawing: 'talk' },
+  { id: 'now', label: 'group.now', drawing: 'yes', help: 'tasks.now' },
+  { id: 'prepare', label: 'group.prepare', drawing: 'repair', help: 'tasks.prepare' },
+  { id: 'people', label: 'group.people', drawing: 'talk', help: 'tasks.people' },
 ] as const
 
 /** Every task that was checked, sorted: possible now, prepare first, stays with people. */
 @Component({
   selector: 'app-tasks',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [DrawingComponent, TranslatePipe],
+  imports: [HelpComponent, DrawingComponent, TranslatePipe],
   templateUrl: './tasks.component.html',
   styleUrls: ['../../../shared/screen.scss', '../../../shared/tag.scss', './tasks.component.scss'],
   host: { class: 'quiet' },
@@ -39,10 +40,11 @@ export class TasksComponent {
   readonly groups = computed(() => {
     const visit = this.visit()
     const sorted = sortedTasks(visit)
-    return GROUPS.map(({ id, label, drawing }) => ({
+    return GROUPS.map(({ id, label, drawing, help }) => ({
       id,
       label,
       drawing,
+      help,
       more: Math.max(0, sorted[id].length - SHOWN),
       tasks: sorted[id].slice(0, SHOWN).map((task) => {
         const { step, problem, saving, reasonKey } = task

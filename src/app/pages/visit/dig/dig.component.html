@@ -5,10 +5,13 @@
     (skip)="skip()"
   />
 } @else {
+  <app-guide #guide part="check" />
   <section class="ask">
     @switch (screen()) {
       @case ('tell') {
-        <h1>{{ 'dig.tell' | t }}</h1>
+        <app-help key="dig.tell" [replay]="true" (again)="guide.show()"
+          ><h1>{{ 'dig.tell' | t }}</h1></app-help
+        >
         <p>{{ 'dig.tellHint' | t }}</p>
         <textarea
           name="told"
@@ -21,7 +24,9 @@
         <p>{{ 'business.noNames' | t }}</p>
       }
       @case ('steps') {
-        <h1>{{ 'dig.steps' | t }}</h1>
+        <app-help key="dig.steps"
+          ><h1>{{ 'dig.steps' | t }}</h1></app-help
+        >
         <p>{{ 'dig.stepsHint' | t }}</p>
         <ol>
           <li data-head aria-hidden="true">
@@ -217,10 +222,14 @@
         }
       }
       @case ('numbers') {
-        <h1>{{ 'dig.numbers' | t }}</h1>
+        <app-help key="dig.numbers"
+          ><h1>{{ 'dig.numbers' | t }}</h1></app-help
+        >
         @for (count of countFields; track count.field) {
           <div class="nav" role="group" [attr.data-count]="count.name">
-            <h2>{{ count.key | t }}</h2>
+            <app-help [key]="count.help"
+              ><h2>{{ count.key | t }}</h2></app-help
+            >
             @for (option of count.options; track option) {
               <button
                 type="button"
@@ -253,7 +262,9 @@
         }
       }
       @case ('ready') {
-        <h1>{{ 'dig.owner' | t }}</h1>
+        <app-help key="dig.owner"
+          ><h1>{{ 'dig.owner' | t }}</h1></app-help
+        >
         <app-answer-tiles
           data-group="owner"
           [options]="ownerOptions"
@@ -262,7 +273,9 @@
           [value]="problem().owner ?? null"
           (valueChange)="setOwner($event)"
         />
-        <h2>{{ 'dig.access' | t }}</h2>
+        <app-help key="dig.access"
+          ><h2>{{ 'dig.access' | t }}</h2></app-help
+        >
         <app-answer-tiles
           data-group="access"
           [options]="accessOptions"
@@ -273,7 +286,9 @@
         />
       }
       @default {
-        <h1>{{ probe().question }}</h1>
+        <app-help key="question.ai"
+          ><h1>{{ probe().question }}</h1></app-help
+        >
         @if (probe().choices.length) {
           <app-answer-tiles
             [options]="probe().choices"

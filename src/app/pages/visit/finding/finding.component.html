@@ -7,44 +7,58 @@
 } @else if (visit().finding && parts()) {
   @if (visit().finding; as finding) {
     @if (parts(); as about) {
-      <h1>{{ finding.headline }}</h1>
+      <app-help key="finding.title"
+        ><h1>{{ finding.headline }}</h1></app-help
+      >
 
       <app-process-path [steps]="about.problem.steps" [highlightId]="finding.stepId" />
 
       <div class="figures">
         @if (saving(); as figures) {
           <article>
-            <h2>{{ 'finding.savingTitle' | t }}</h2>
+            <app-help key="finding.saving" data-start
+              ><h2>{{ 'finding.savingTitle' | t }}</h2></app-help
+            >
             <strong>{{ figures.hours }}</strong>
             @if (figures.money; as money) {
               <p>{{ money }}</p>
               <p class="mute">{{ 'finding.moneyNote' | t }}</p>
             }
-            <button type="button" class="how" data-action="how" (click)="openCalculation()">
-              {{ 'finding.how' | t }}
-            </button>
+            <app-help key="finding.how" data-start>
+              <button type="button" class="how" data-action="how" (click)="openCalculation()">
+                {{ 'finding.how' | t }}
+              </button>
+            </app-help>
           </article>
         } @else if (finding.partial) {
           <article>
-            <h2>{{ 'finding.savingTitle' | t }}</h2>
+            <app-help key="finding.saving" data-start
+              ><h2>{{ 'finding.savingTitle' | t }}</h2></app-help
+            >
             <p>{{ 'dig.notSaid' | t }}</p>
           </article>
         }
         @if (atStake(); as stake) {
           <article>
-            <h2>{{ 'finding.atStake' | t }}</h2>
+            <app-help key="finding.atStake" data-start
+              ><h2>{{ 'finding.atStake' | t }}</h2></app-help
+            >
             <strong>{{ stake.amount }}</strong>
             <p>{{ stake.line }}</p>
           </article>
         } @else if (finding.partial && about.figures.losses === null) {
           <article>
-            <h2>{{ 'finding.atStake' | t }}</h2>
+            <app-help key="finding.atStake" data-start
+              ><h2>{{ 'finding.atStake' | t }}</h2></app-help
+            >
             <p>{{ 'dig.notSaid' | t }}</p>
           </article>
         }
         @if (solution(); as fits) {
           <article data-card="solution">
-            <h2>{{ 'finding.solutionTitle' | t }}</h2>
+            <app-help key="finding.solution" data-start
+              ><h2>{{ 'finding.solutionTitle' | t }}</h2></app-help
+            >
             @if (fits.kind) {
               <span class="tag" [attr.data-solution]="fits.kind">
                 {{ solutionKeys[fits.kind] | t }}
@@ -61,7 +75,9 @@
           </article>
         }
         <article data-card="readiness">
-          <h2>{{ 'finding.readyTitle' | t }}</h2>
+          <app-help key="finding.readiness" data-start
+            ><h2>{{ 'finding.readyTitle' | t }}</h2></app-help
+          >
           @for (line of readiness(); track line) {
             <p>{{ line }}</p>
           }
@@ -130,7 +146,9 @@
     }
   }
 } @else {
-  <h1>{{ 'review.noFinding' | t }}</h1>
+  <app-help key="finding.none"
+    ><h1>{{ 'review.noFinding' | t }}</h1></app-help
+  >
   <div class="nav">
     <button type="button" class="c-button" data-action="list" (click)="list.emit()">
       {{ 'finding.list' | t }}

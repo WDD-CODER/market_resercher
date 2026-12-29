@@ -1,5 +1,7 @@
 <header>
-  <h1>{{ 'visits.title' | t }}</h1>
+  <app-help key="visits.title" data-start
+    ><h1>{{ 'visits.title' | t }}</h1></app-help
+  >
   <div class="nav">
     <button type="button" class="c-button" data-action="bank" (click)="openBank()">
       {{ 'bank.title' | t }}

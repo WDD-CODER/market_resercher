@@ -1,0 +1,72 @@
+:host {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: var(--space-s);
+
+  min-inline-size: 0;
+}
+
+:host([data-start]) {
+  justify-content: flex-start;
+}
+
+button[data-help] {
+  flex: none;
+
+  inline-size: var(--size-touch);
+  min-block-size: var(--size-touch);
+
+  color: var(--color-ink);
+  /* a grey that no card, band or page has */
+  background: var(--color-line);
+  font-size: var(--fs-l);
+  font-weight: var(--fw-bold);
+
+  padding: 0;
+}
+
+[popover] {
+  position: fixed;
+  inset: auto;
+
+  overflow-y: auto;
+
+  inline-size: min(29rem, 100vw - 2 * var(--space-m));
+
+  color: var(--color-bg);
+  background: var(--color-ink);
+  font-size: var(--fs-m);
+  font-weight: 400;
+  line-height: 1.4;
+  text-align: start;
+
+  margin: 0;
+  padding: var(--space-m);
+  border: 0;
+  border-radius: var(--radius-s);
+
+  box-shadow: var(--shadow-tile);
+
+  p {
+    margin: 0;
+  }
+
+  p + p {
+    margin-block-start: var(--space-xs);
+  }
+
+  button {
+    margin-block-start: var(--space-s);
+  }
+}
+
+@media print {
+  :host {
+    break-after: avoid;
+  }
+
+  button[data-help] {
+    display: none;
+  }
+}

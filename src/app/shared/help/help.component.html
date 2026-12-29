@@ -1,0 +1,25 @@
+<ng-content />
+<button
+  #button
+  type="button"
+  class="c-button"
+  data-help
+  [attr.popovertarget]="id"
+  [attr.aria-controls]="id"
+  [attr.aria-expanded]="open()"
+  [attr.aria-label]="'help.button' | t"
+>
+  ?
+</button>
+<div #text popover role="note" [id]="id" (beforetoggle)="onBeforeToggle($event)" (toggle)="place()">
+  @if (open()) {
+    @for (line of lines(); track line) {
+      <p>{{ line }}</p>
+    }
+    @if (replay()) {
+      <button type="button" class="c-button" data-action="replay" (click)="showGuide()">
+        {{ 'guide.again' | t }}
+      </button>
+    }
+  }
+</div>

@@ -7,7 +7,9 @@
 } @else {
   <div class="sheets">
     <section class="card">
-      <h1>{{ 'review.title' | t }}</h1>
+      <app-help key="review.title" data-start
+        ><h1>{{ 'review.title' | t }}</h1></app-help
+      >
       @if (visit().finding; as finding) {
         @for (field of textFields; track field) {
           <label>
@@ -46,7 +48,9 @@
     </section>
 
     <section class="card">
-      <h2>{{ 'review.order' | t }}</h2>
+      <app-help key="review.order" data-start
+        ><h2>{{ 'review.order' | t }}</h2></app-help
+      >
       @for (entry of ranked(); track entry.problem.id; let index = $index) {
         <article [class.first]="index === 0" [attr.data-problem]="entry.problem.id">
           <h3>
