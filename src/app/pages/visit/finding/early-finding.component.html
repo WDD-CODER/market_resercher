@@ -1,0 +1,43 @@
+@if (waiting()) {
+  <app-ai-wait text="ai.preparingFinding" skipText="ai.skipContinue" (skip)="skip()" />
+} @else {
+  <section>
+    @if (visit().early; as early) {
+      <strong>{{ 'early.tag' | t }}</strong>
+      <h1>{{ early.headline }}</h1>
+      <p class="mute">{{ 'early.basis' | t: { n: early.answers } }}</p>
+      <div data-cards>
+        <article>
+          <h2>{{ 'early.told' | t }}</h2>
+          <p>{{ early.told }}</p>
+        </article>
+        <article>
+          <h2>{{ 'early.solutionTitle' | t }}</h2>
+          <p>{{ early.solution }}</p>
+        </article>
+        <article>
+          <h2>{{ 'early.unknownTitle' | t }}</h2>
+          <p>{{ early.unknown }}</p>
+        </article>
+      </div>
+    } @else {
+      <h1>{{ 'early.none' | t }}</h1>
+      <p class="mute">{{ 'early.noneWhy' | t }}</p>
+    }
+    <div class="nav">
+      @if (visit().early) {
+        <button type="button" class="c-button" data-action="report" (click)="report.emit()">
+          {{ 'early.report' | t }}
+        </button>
+      }
+      <button
+        type="button"
+        class="c-button c-button--primary"
+        data-action="more"
+        (click)="more.emit()"
+      >
+        {{ 'early.more' | t }}
+      </button>
+    </div>
+  </section>
+}

@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, computed, input } from '@angular/core'
+import { ChangeDetectionStrategy, Component, computed, input, output } from '@angular/core'
 import { TextKey } from '@content/he'
 import { Progress } from '@domain/progress'
 import { TranslatePipe } from '../../core/pipes/translate.pipe'
@@ -31,6 +31,10 @@ export class VisitHeaderComponent {
   /** A short line under the bar. */
   note = input('')
   saveState = input<SaveState>('saved')
+  /** The visit can be ended here with a result. */
+  canStop = input(false)
+
+  stop = output()
 
   readonly labels = PART_LABELS
 

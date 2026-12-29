@@ -129,6 +129,16 @@ export interface Finding {
   /** A mark of the facts the AI wording was written from; fixed wording has none. */
   basis?: string
 }
+/** The preliminary finding; `answers` counts the questions it is based on. */
+export interface EarlyFinding {
+  headline: string
+  told: string
+  solution: string
+  unknown: string
+  answers: number
+  /** Set once the AI worded it. */
+  worded?: boolean
+}
 export interface Cursor {
   stage: Stage
   prompt: number
@@ -166,6 +176,7 @@ export interface Visit {
   cursor: Cursor
   /** Where the owner stopped early to see a preliminary finding; absent otherwise. */
   stoppedAt?: Cursor | null
+  early?: EarlyFinding | null
   business: Business
   /** A visit made before the subjects existed has none. */
   profile: Profile | null

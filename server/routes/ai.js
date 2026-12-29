@@ -4,7 +4,7 @@ import { makeQuestions } from '../services/make-questions.js'
 import { moreQuestions } from '../services/more-questions.js'
 import { probeProblem } from '../services/probe-problem.js'
 import { splitSteps } from '../services/split-steps.js'
-import { writeFinding } from '../services/write-finding.js'
+import { writeEarlyFinding, writeFinding } from '../services/write-finding.js'
 
 /* A card of a subject: a whole answer, the tapped tools and two extra answers. */
 const MAX_CARD = 2500
@@ -35,6 +35,9 @@ const isProbeRequest = ({ facts, problem }) =>
   typeof problem.told === 'string' &&
   problem.told.length <= MAX_TOLD &&
   listOf(problem.steps, 20)
+
+const isEarlyRequest = ({ kind, answer }) =>
+  isKind(kind) && isObject(answer) && typeof answer.title === 'string'
 
 /* One entry for each of the six subjects, each once. */
 const isKnowRequest = ({ facts, people }) =>
@@ -88,8 +91,14 @@ export function createAiRouter({ gate, questions, log }) {
   }))
   route('/steps', isStepsRequest, ({ told }) => splitSteps({ ask: gate.ask, told }))
   route('/probe', isProbeRequest, ({ facts, problem }) => probeProblem({ ask: gate.ask, facts, problem }))
-  route('/finding', isFindingRequest, ({ kind, problems, hunt }) =>
-    writeFinding({ ask: gate.ask, kind, problems, hunt })
+  // The same route words both findings; `preliminary` marks the one of a visit that stopped early.
+  route(
+    '/finding',
+    body => (body.preliminary === true ? isEarlyRequest(body) : isFindingRequest(body)),
+    ({ preliminary, kind, problems, hunt, answer }) =>
+      preliminary === true
+        ? writeEarlyFinding({ ask: gate.ask, kind, answer })
+        : writeFinding({ ask: gate.ask, kind, problems, hunt })
   )
 
   return router

@@ -140,7 +140,7 @@ const finding = object({
 })
 
 /* The preliminary finding of a visit that stopped early. */
-const early = object({ headline: text, told: text, solution: text, unknown: text, answers: number })
+const early = object({ headline: text, told: text, solution: text, unknown: text, answers: number, worded: optional(flag) })
 
 /* What the owner told about the business: one fact per subject, and up to two more questions. */
 const profile = object({

@@ -1,0 +1,47 @@
+:host {
+  display: block;
+}
+
+section {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  justify-items: center;
+  gap: var(--space-m);
+
+  text-align: center;
+
+  padding-block-end: var(--space-l);
+  padding-inline: var(--space-m);
+}
+
+h1 {
+  max-inline-size: 20em;
+  overflow-wrap: anywhere;
+}
+
+h2 {
+  color: var(--color-mute);
+  font-size: var(--fs-m);
+  font-weight: var(--fw-medium);
+}
+
+[data-cards] {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr));
+  gap: var(--space-m);
+
+  inline-size: 100%;
+}
+
+article {
+  display: grid;
+  align-content: start;
+  gap: var(--space-xs);
+
+  background: var(--color-bg);
+  text-align: start;
+  overflow-wrap: anywhere;
+
+  padding: var(--space-l);
+  border-radius: var(--radius-l);
+}

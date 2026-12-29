@@ -10,6 +10,18 @@ import {
 import { TextKey, TextValues } from '@content/he'
 import { TranslatePipe } from '../../core/pipes/translate.pipe'
 
+interface Question {
+  key: TextKey
+  values?: TextValues
+}
+
+/** Other words for the buttons, and lines under the question. */
+export interface ConfirmTexts {
+  yes?: TextKey
+  no?: TextKey
+  lines?: TextKey[]
+}
+
 @Component({
   selector: 'app-confirm-dialog',
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -18,9 +30,13 @@ import { TranslatePipe } from '../../core/pipes/translate.pipe'
   styleUrl: './confirm-dialog.component.scss',
 })
 export class ConfirmDialogComponent {
+  private static count = 0
+  /** Two dialogs can be on one page; each names its own question. */
+  readonly titleId = `confirm-question-${++ConfirmDialogComponent.count}`
+
   private readonly dialog = viewChild.required<ElementRef<HTMLDialogElement>>('dialog')
 
-  private readonly question_ = signal<{ key: TextKey; values?: TextValues } | null>(null)
+  private readonly question_ = signal<(ConfirmTexts & Question) | null>(null)
   readonly question = this.question_.asReadonly()
 
   private resolve: ((answer: boolean) => void) | null = null
@@ -30,9 +46,9 @@ export class ConfirmDialogComponent {
   }
 
   /** Opens the dialog; resolves `true` only on the yes button. A question still open counts as no. */
-  ask(key: TextKey, values?: TextValues): Promise<boolean> {
+  ask(key: TextKey, values?: TextValues, texts: ConfirmTexts = {}): Promise<boolean> {
     this.resolve?.(false)
-    this.question_.set({ key, values })
+    this.question_.set({ ...texts, key, values })
     const element = this.dialog().nativeElement
     if (!element.open) element.showModal()
     return new Promise((resolve) => (this.resolve = resolve))

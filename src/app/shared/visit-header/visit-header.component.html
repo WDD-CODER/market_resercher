@@ -19,3 +19,8 @@
     }
   </span>
 }
+@if (canStop()) {
+  <button type="button" class="c-button" data-action="stop" (click)="stop.emit()">
+    {{ 'stop.button' | t }}
+  </button>
+}

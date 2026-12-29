@@ -2,9 +2,19 @@ import { HttpClient, HttpErrorResponse } from '@angular/common/http'
 import { Injectable, inject } from '@angular/core'
 import { describeBusiness, factText, ownWords, profileOf } from '@domain/profile'
 import { rankTold } from '@domain/finding'
+import { strongestAnswer } from '@domain/early-finding'
 import { probeAnswer } from '@domain/probes'
 import { StepDraft } from '@domain/told'
-import { FactId, Gap, HuntPrompt, Probe, Problem, Score, Visit } from '@models/visit.model'
+import {
+  EarlyFinding,
+  FactId,
+  Gap,
+  HuntPrompt,
+  Probe,
+  Problem,
+  Score,
+  Visit,
+} from '@models/visit.model'
 import { firstValueFrom } from 'rxjs'
 import { environment } from '../../../environments/environment'
 
@@ -174,6 +184,24 @@ export class AiService {
     } catch {
       // A failed call is made again the next time it is asked for.
       if (this.probed?.key === key) this.probed = null
+      return null
+    }
+  }
+
+  /** The preliminary finding about the problem that was found. */
+  async earlyFinding(
+    visit: Visit,
+  ): Promise<Pick<EarlyFinding, 'headline' | 'told' | 'solution' | 'unknown'> | null> {
+    const found = strongestAnswer(visit)
+    if (!visit.business.aiConsent || !found) return null
+    const { note, timesLastMonth, bother } = found.answer
+    const answer = { title: found.prompt.title, choice: found.label, note, timesLastMonth, bother }
+    const body = { preliminary: true, kind: describeBusiness(visit), answer }
+    try {
+      return await firstValueFrom(
+        this.http.post<EarlyFinding>(`${AI_URL}/finding`, body, { timeout: FINDING_MS }),
+      )
+    } catch {
       return null
     }
   }

@@ -146,3 +146,29 @@ test('the server keeps the new fields of a visit and of a problem', () => {
     'problems[0].owner'
   ])
 })
+
+const early = {
+  preliminary: true,
+  kind: 'מוסך',
+  answer: { title: 'הצעות מחיר', choice: 'יומיים', note: '', timesLastMonth: 6, bother: 3 }
+}
+const wording = change => ({
+  headline: 'המחיר מעכב אתכם. שם כדאי להתחיל.',
+  told: 'יומיים המתנה, 6 פעמים בחודש.',
+  solution: 'הבקשה יוצאת לספק לבד.',
+  unknown: 'כמה זמן עבודה זה לוקח.',
+  ...change
+})
+
+test('a preliminary finding holds no hours', async t => {
+  for (const change of [{ solution: 'אפשר לחסוך 6 שעות בחודש.' }, { solution: 'חוסכים מאות שקלים.' }]) {
+    const { send } = await start(t, () => wording(change))
+    assert.equal((await send('/finding', early)).status, 503)
+  }
+  const { send } = await start(t, () => ({ ...wording(), hours: 12 }))
+
+  const { status, body } = await send('/finding', early)
+
+  assert.equal(status, 200)
+  assert.deepEqual(body, wording())
+})

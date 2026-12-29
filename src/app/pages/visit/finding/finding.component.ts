@@ -65,9 +65,12 @@ export class FindingComponent implements OnInit {
   ngOnInit() {
     const old = this.visit().finding
     const made = openedFinding(this.visit())
-    if (JSON.stringify(made) === JSON.stringify(old)) return
-    if (made && !made.edited && this.visit().business.aiConsent) void this.word()
-    else this.setFinding(made)
+    const changed = JSON.stringify(made) !== JSON.stringify(old)
+    // A finding made by stopping still has the fixed wording.
+    const unworded = !!made?.partial && made.basis === undefined
+    const { aiConsent } = this.visit().business
+    if (made && !made.edited && aiConsent && (changed || unworded)) void this.word()
+    else if (changed) this.setFinding(made)
   }
 
   continueWithoutWaiting() {

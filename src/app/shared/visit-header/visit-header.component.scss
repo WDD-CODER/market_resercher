@@ -20,6 +20,27 @@ strong {
   display: grid;
 }
 
+[data-action='stop'] {
+  justify-self: end;
+  grid-column: 3;
+}
+
+@media (max-width: 40rem) {
+  :host {
+    grid-template-columns: minmax(0, 1fr) auto;
+    padding-inline: var(--space-m);
+  }
+
+  [data-action='stop'] {
+    grid-column: 2;
+    grid-row: 1;
+  }
+
+  .count {
+    grid-column: 1 / -1;
+  }
+}
+
 .note {
   color: var(--color-mute);
   font-size: var(--fs-s);

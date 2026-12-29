@@ -1,10 +1,13 @@
-<dialog #dialog aria-labelledby="confirm-question" (cancel)="onCancel($event)">
+<dialog #dialog [attr.aria-labelledby]="titleId" (cancel)="onCancel($event)">
   @if (question(); as asked) {
-    <h2 id="confirm-question">{{ asked.key | t: asked.values }}</h2>
+    <h2 [id]="titleId">{{ asked.key | t: asked.values }}</h2>
+    @for (line of asked.lines; track line) {
+      <p>{{ line | t: asked.values }}</p>
+    }
   }
   <div class="actions">
     <button type="button" class="c-button" data-answer="no" (click)="answer(false)">
-      {{ 'confirm.no' | t }}
+      {{ question()?.no ?? 'confirm.no' | t }}
     </button>
     <button
       type="button"
@@ -12,7 +15,7 @@
       data-answer="yes"
       (click)="answer(true)"
     >
-      {{ 'confirm.yes' | t }}
+      {{ question()?.yes ?? 'confirm.yes' | t }}
     </button>
   </div>
 </dialog>
