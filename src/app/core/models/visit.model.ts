@@ -38,17 +38,6 @@ export type Stage =
   'business' | 'know' | 'hunt' | 'choose' | 'dig' | 'review' | 'finding' | 'report'
 export type StepKind = 'retype' | 'chase' | 'message' | 'schedule' | 'lookup' | 'decide' | 'human'
 export type ToolId = 'whatsapp' | 'phone' | 'email' | 'paper' | 'excel' | 'system'
-export type HuntId =
-  | 'slow-reply'
-  | 'lost-quote'
-  | 'repeat-question'
-  | 'double-typing'
-  | 'waiting'
-  | 'in-your-head'
-  | 'rework'
-  | 'unpaid'
-  | 'no-show'
-  | 'evening'
 export type Score = 1 | 2 | 3
 export interface Business {
   name: string
@@ -99,11 +88,18 @@ export interface Problem {
   safety: Score
 }
 export type TaskGroup = 'now' | 'prepare' | 'people'
+/**
+ * `id` is unique in its visit: `q1` to `q12`, or the name of a general question. `purpose` says what a question
+ * the AI wrote helps to find; general questions and older visits have none of the last three.
+ */
 export interface HuntPrompt {
-  id: HuntId
+  id: string
   title: string
   question: string
   choices: { id: string; label: string; drawing: DrawingId; isProblem: boolean }[]
+  topic?: string
+  purpose?: string
+  bankId?: string | null
 }
 export interface Finding {
   problemId: string
@@ -157,6 +153,8 @@ export interface Visit {
   profile: Profile | null
   prompts: HuntPrompt[]
   hunt: HuntAnswer[]
+  /** Set once the AI was asked whether it needs more questions. */
+  moreAsked?: boolean
   problems: Problem[]
   finding: Finding | null
 }

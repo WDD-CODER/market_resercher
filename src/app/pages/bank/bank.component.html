@@ -1,0 +1,138 @@
+<header>
+  <h1>{{ 'bank.title' | t }}</h1>
+  <button type="button" class="c-button" data-action="back" (click)="back()">
+    {{ 'bank.back' | t }}
+  </button>
+</header>
+<p class="mute">{{ 'bank.why' | t }}</p>
+
+@if (notice(); as key) {
+  <p class="error" role="alert">{{ key | t }}</p>
+}
+
+@switch (state()) {
+  @case ('loading') {
+    <p class="status" role="status">{{ 'bank.loading' | t }}</p>
+  }
+  @case ('error') {
+    <div class="status">
+      <p role="alert">{{ 'bank.error' | t }}</p>
+      <button type="button" class="c-button" data-action="retry" (click)="load()">
+        {{ 'bank.retry' | t }}
+      </button>
+    </div>
+  }
+  @default {
+    <div class="filters">
+      <input
+        name="search"
+        [attr.aria-label]="'bank.search' | t"
+        [placeholder]="'bank.search' | t"
+        (input)="setSearch($event)"
+      />
+      <input
+        name="kind"
+        [attr.aria-label]="'bank.kindFilter' | t"
+        [placeholder]="'bank.kinds' | t"
+        (input)="setKind($event)"
+      />
+    </div>
+
+    @for (entry of shown(); track entry._id) {
+      <article>
+        @if (editing()?._id === entry._id) {
+          <form (submit)="save($event)">
+            <label>
+              <span>{{ 'bank.question' | t }}</span>
+              <textarea
+                name="question"
+                rows="2"
+                maxlength="120"
+                [value]="editing()!.question"
+                (input)="type('question', $event)"
+              ></textarea>
+            </label>
+            @for (choice of editing()!.choices; track $index) {
+              <label>
+                <span>{{ 'bank.answer' | t: { n: $index + 1 } }}</span>
+                <input
+                  name="answer"
+                  maxlength="28"
+                  [value]="choice.label"
+                  (input)="typeAnswer($index, $event)"
+                />
+              </label>
+            }
+            <label>
+              <span>{{ 'bank.topic' | t }}</span>
+              <input
+                name="topic"
+                maxlength="40"
+                [value]="editing()!.topic"
+                (input)="type('topic', $event)"
+              />
+            </label>
+            <label>
+              <span>{{ 'bank.kind' | t }}</span>
+              <input
+                name="businessKind"
+                maxlength="40"
+                [value]="editing()!.businessKind"
+                (input)="type('businessKind', $event)"
+              />
+            </label>
+            <label>
+              <span>{{ 'bank.purpose' | t }}</span>
+              <input
+                name="purpose"
+                maxlength="200"
+                [value]="editing()!.purpose"
+                (input)="type('purpose', $event)"
+              />
+            </label>
+            <div class="nav">
+              <button type="button" class="c-button" data-action="cancel" (click)="cancel()">
+                {{ 'bank.cancel' | t }}
+              </button>
+              <button type="submit" class="c-button c-button--primary">
+                {{ 'bank.save' | t }}
+              </button>
+            </div>
+          </form>
+        } @else {
+          <div class="top">
+            <h2>{{ entry.question }}</h2>
+            <div class="nav">
+              <button type="button" class="c-button" data-action="edit" (click)="edit(entry)">
+                {{ 'bank.edit' | t }}
+              </button>
+              <button type="button" class="c-button" data-action="delete" (click)="remove(entry)">
+                {{ 'bank.delete' | t }}
+              </button>
+            </div>
+          </div>
+          <p class="tags">
+            <span class="topic">{{ entry.topic }}</span>
+            @if (entry.businessKind) {
+              <span class="kind">{{ entry.businessKind }}</span>
+            }
+          </p>
+          <p class="mute">
+            {{ entry.purpose }}
+            @if (entry.timesUsed === 0) {
+              {{ 'bank.unused' | t }}
+            } @else if (entry.timesUsed === 1) {
+              {{ 'bank.usedOne' | t }}
+            } @else {
+              {{ 'bank.used' | t: { n: entry.timesUsed } }}
+            }
+          </p>
+        }
+      </article>
+    } @empty {
+      <p class="status">{{ (total() ? 'bank.none' : 'bank.empty') | t }}</p>
+    }
+  }
+}
+
+<app-confirm-dialog />

@@ -29,17 +29,6 @@ header {
   margin-block-end: var(--space-m);
 }
 
-.status {
-  display: grid;
-  justify-items: center;
-  gap: var(--space-m);
-
-  color: var(--color-mute);
-  text-align: center;
-
-  padding-block: var(--space-xl);
-}
-
 ul {
   display: grid;
   gap: var(--space-s);

@@ -68,6 +68,13 @@ A file outside the scope: STOP, name the file, the change and why, offer `approv
 
 ## Reuse Check
 - question bank page — family: none — rung: 4 — why: no list-with-edit page exists; it uses the existing card, field and dialog pieces — uses: .c-button, .c-tile
+- question-bank (service; .top .filters .tags .topic .kind .c-button .c-button--primary) — family: question-bank — rung: 3 — why: the calls and the layout of the question bank page; the white cards need grey buttons — uses: .c-button, --color-soft, --color-sky
+- make-questions — family: none — rung: 4 — why: replaces adapt-prompts: questions are written for one business, not reworded from ten fixed subjects — uses: none (server only)
+- more-questions — family: make-questions — rung: 3 — why: up to two more questions, checked the same way — uses: none (server only)
+- question-store — family: none — rung: 4 — why: a new collection, stored like visits, in memory or Mongo — uses: none (server only)
+- business-kind — family: question-store — rung: 3 — why: names the kind of business of a saved question, so that the offer is never stored — uses: none (server only)
+- .status — family: screen-styles — rung: 3 — why: moved out of the visits list so that the question bank uses it too — uses: --color-mute, --space-xl
+- hunt-bookmark (.heading .bookmark .extra) — family: visit-pages — rung: 3 — why: the bookmark beside a question and the screen that announces more questions — uses: .c-button, .c-button--primary, --size-button
 
 ## Adopt Check
 - question bank page — verdict: skip — why: a page of this product built from its own pieces, no package to look for
@@ -79,11 +86,11 @@ A file outside the scope: STOP, name the file, the change and why, offer `approv
 
 ## Atomic Sub-tasks
 
-- [ ] T1: Questions no longer belong to ten fixed subjects, and old visits still open — free ids, up to 12 — server/utils/validate-visit.js, src/app/core/models/visit.model.ts, src/app/core/domain/
-- [ ] T2: Dan's saved questions are kept without anything about a customer — store and routes — server/services/question-store.js, server/routes/questions.js
-- [ ] T3: The ten questions are written for this business and use saved ones only when they fit — server/services/make-questions.js, server/services/claude.js, server/routes/ai.js
-- [ ] T4: The AI may ask one or two more questions, once, when something is unclear — server/services/more-questions.js, src/app/pages/visit/hunt/
-- [ ] T5: One tap saves a question, and a page shows, edits and deletes the saved ones — src/app/pages/visit/hunt/, src/app/pages/bank/, src/app/pages/visits/
+- [x] T1: Questions no longer belong to ten fixed subjects, and old visits still open — free ids, up to 12 — server/utils/validate-visit.js, src/app/core/models/visit.model.ts, src/app/core/domain/
+- [x] T2: Dan's saved questions are kept without anything about a customer — store and routes — server/services/question-store.js, server/routes/questions.js
+- [x] T3: The ten questions are written for this business and use saved ones only when they fit — server/services/make-questions.js, server/services/claude.js, server/routes/ai.js
+- [x] T4: The AI may ask one or two more questions, once, when something is unclear — server/services/more-questions.js, src/app/pages/visit/hunt/
+- [x] T5: One tap saves a question, and a page shows, edits and deletes the saved ones — src/app/pages/visit/hunt/, src/app/pages/bank/, src/app/pages/visits/
 
 ## Build details
 
@@ -122,3 +129,9 @@ What the other parts own (`plans/010-know-the-business.plan.md`, `## Parts`), an
 ## Execution Notes
 
 - Human 2026-12-29: the 17 screens of plan 010 approved (`designs ok`).
+- Builder 011: `pnpm run build` -> exit 0. Server tests of this change (questions, ai, visits, profile, know, settings) -> 60 pass, 0 fail, 1 Mongo test skipped. The server questions test was run before the code existed and failed.
+- Builder 011: one bare `node --test` in `server/` (the whole server suite, meant for the gate) was run by mistake -> 81 pass, 0 fail, 1 skipped.
+- Builder 011: client spec files of this change, one at a time -> all pass (hunt 11, know 12, bank 3, ai 7, visits 8 and the others the focused list names).
+- Builder 011: `kit-checks` -> ok (9 checks); the `## Reuse Check` rows for the new pieces were added by the builder.
+- Builder 011: `/api/v1/ai/prompts` and `adapt-prompts.js` are gone; `/api/v1/ai/questions` takes their place.
+- Builder 011: the two `[ui]` tests are in `e2e/011-tailored-questions.spec.ts`, written, not run (no running app).

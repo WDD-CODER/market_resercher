@@ -129,6 +129,10 @@ export class VisitsComponent {
     else this.notice_.set('visits.needsConnection')
   }
 
+  openBank() {
+    void this.router.navigateByUrl('/bank')
+  }
+
   openSettings() {
     void this.router.navigateByUrl('/settings')
   }

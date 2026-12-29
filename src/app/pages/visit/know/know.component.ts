@@ -3,10 +3,12 @@ import {
   Component,
   DestroyRef,
   computed,
+  effect,
   inject,
   input,
   output,
   signal,
+  untracked,
 } from '@angular/core'
 import { HUNT_PROMPTS } from '@content/hunt-prompts'
 import {
@@ -66,12 +68,17 @@ export class KnowComponent {
   private attempt = 0
 
   constructor() {
+    // The questions are written while the owner reads the summary.
+    effect(() => {
+      if (this.onSummary()) untracked(() => this.prepare())
+    })
     // An answer that arrives after the page was left changes nothing.
     inject(DestroyRef).onDestroy(() => this.attempt++)
   }
 
   readonly profile = computed(() => profileOf(this.visit()))
   readonly screen = computed(() => knowScreen(this.visit()))
+  private readonly onSummary = computed(() => this.screen().kind === 'summary')
 
   /** The subject of the screen, or none on the other screens. */
   readonly fact = computed(() => {
@@ -228,8 +235,16 @@ export class KnowComponent {
 
     this.waiting_.set('questions')
     const attempt = ++this.attempt
-    const adapted = await this.ai.prompts({ ...business, kind: described })
-    if (attempt === this.attempt) this.startWith(adapted ?? HUNT_PROMPTS)
+    const made = await this.ai.questions({ ...this.visit(), profile })
+    if (attempt === this.attempt) this.startWith(made ?? HUNT_PROMPTS)
+  }
+
+  /** Asks ahead for the questions, unless the visit already has the ones it will use. */
+  private prepare() {
+    const visit = this.visit()
+    const unchanged = profileOf(visit).facts.every((fact) => fact.confirmed)
+    if (visit.hunt.length || (visit.prompts.length && unchanged)) return
+    void this.ai.questions(visit)
   }
 
   /** Goes on with what there is; the answer that is still on its way is ignored. */

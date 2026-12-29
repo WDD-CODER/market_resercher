@@ -33,5 +33,10 @@ export const routes: Routes = [
     loadComponent: () =>
       import('./pages/settings/settings.component').then((m) => m.SettingsComponent),
   },
+  {
+    path: 'bank',
+    canActivate: [authGuard],
+    loadComponent: () => import('./pages/bank/bank.component').then((m) => m.BankComponent),
+  },
   { path: '**', redirectTo: '' },
 ]

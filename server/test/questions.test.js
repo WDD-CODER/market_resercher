@@ -90,7 +90,8 @@ test('ten questions with ten topics', async t => {
 })
 
 test('a broken question and a topic used twice become general ones on other subjects', async t => {
-  const answer = ten({ 2: { question: 'בלי סימן' }, 3: { topic: 'slow-reply' }, 4: { topic: 'slow-reply' } })
+  const first = general[0].title
+  const answer = ten({ 2: { question: 'בלי סימן' }, 3: { topic: first }, 4: { topic: first } })
   const { send } = await start(t, () => answer)
 
   const { body: reply } = await send('POST', '/ai/questions', body())
@@ -101,8 +102,8 @@ test('a broken question and a topic used twice become general ones on other subj
   assert.equal(reply.prompts[1].question, general[1].question)
   assert.equal(reply.prompts[1].id, 'q2')
   assert.equal(reply.prompts[1].purpose, '')
-  assert.equal(reply.prompts[2].topic, 'slow-reply')
-  assert.notEqual(reply.prompts[3].topic, 'slow-reply')
+  assert.equal(reply.prompts[2].topic, first)
+  assert.notEqual(reply.prompts[3].topic, first)
 })
 
 test('an unknown bank id is rejected and replaced', async t => {

@@ -16,11 +16,19 @@ describe('AiService', () => {
   }
 
   const consented = aBusiness({ aiConsent: true })
+  /** A confirmed summary of one subject. */
+  const summed = {
+    facts: [
+      { id: 'offer' as const, answer: '', unknown: false, summary: 'מזגנים', confirmed: true },
+    ],
+    gaps: [],
+  }
 
   it('without consent no call is made', async () => {
     const { ai, http } = setup()
 
-    expect(await ai.prompts(aBusiness())).toBeNull()
+    expect(await ai.questions(aVisit())).toBeNull()
+    expect(await ai.more(aVisit({ prompts: HUNT_PROMPTS }))).toBeNull()
     expect(await ai.finding(aVisit({ problems: [theWorkedExample()] }))).toBeNull()
 
     http.verify()
@@ -29,12 +37,27 @@ describe('AiService', () => {
   it('sends no name, contact or phone', async () => {
     const { ai, http } = setup()
 
-    const reply = ai.prompts(consented)
-    const request = http.expectOne((r) => r.url.endsWith('/api/v1/ai/prompts'))
-    expect(request.request.body).toEqual({ kind: 'התקנת מזגנים', people: 4, tools: [] })
+    const reply = ai.questions(aVisit({ business: consented, profile: summed }))
+    const request = http.expectOne((r) => r.url.endsWith('/api/v1/ai/questions'))
+    const { facts, people } = request.request.body
+    expect(people).toBe(4)
+    expect(facts[0]).toEqual({ id: 'offer', answer: 'מזגנים', unknown: false })
+    expect(JSON.stringify(request.request.body)).not.toContain('מזגני הצפון')
     request.flush({ prompts: HUNT_PROMPTS })
 
     expect((await reply)?.length).toBe(10)
+  })
+
+  it('asks about the same summary once', async () => {
+    const { ai, http } = setup()
+    const visit = aVisit({ business: consented, profile: summed })
+
+    const first = ai.questions(visit)
+    const second = ai.questions(visit)
+    http.expectOne((r) => r.url.endsWith('/api/v1/ai/questions')).flush({ prompts: HUNT_PROMPTS })
+
+    expect(await first).toEqual(await second)
+    http.verify()
   })
 
   it('sends the words of an answer with the finding', () => {
@@ -56,9 +79,9 @@ describe('AiService', () => {
   it('gives null when the server answers 503', async () => {
     const { ai, http } = setup()
 
-    const reply = ai.prompts(consented)
+    const reply = ai.questions(aVisit({ business: consented, profile: summed }))
     http
-      .expectOne((r) => r.url.endsWith('/api/v1/ai/prompts'))
+      .expectOne((r) => r.url.endsWith('/api/v1/ai/questions'))
       .flush({ reason: 'off' }, { status: 503, statusText: 'off' })
 
     expect(await reply).toBeNull()

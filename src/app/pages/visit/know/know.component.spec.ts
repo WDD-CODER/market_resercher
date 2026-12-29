@@ -117,13 +117,15 @@ describe('KnowComponent', () => {
     request('know').flush({ summaries: summaries(), gaps: [] })
     await show()
 
+    // The questions are asked for as soon as the summary shows, and again because it was edited.
+    const early = request('questions')
+    expect(early.request.body.facts[0].answer).toBe('סיכום offer')
     await press('[data-fact="offer"]')
     await type('textarea[data-fact="offer"]', 'רק תיקוני מזגנים')
     await press('[data-action="confirm"]')
 
-    const prompts = request('prompts')
-    expect(prompts.request.body.kind).toContain('רק תיקוני מזגנים')
-    expect(prompts.request.body.kind).not.toContain('סיכום offer')
+    const prompts = request('questions')
+    expect(prompts.request.body.facts[0].answer).toBe('רק תיקוני מזגנים')
     expect(page.textContent).toContain('מכינים שאלות לעסק שלכם')
     prompts.flush({ prompts: HUNT_PROMPTS })
     await show()
@@ -162,7 +164,8 @@ describe('KnowComponent', () => {
     await show()
     await press('[data-action="confirm"]')
 
-    const prompts = request('prompts')
+    // Unedited, so the call made for the summary is the only one.
+    const prompts = request('questions')
     await press('[data-action="skip"]')
     prompts.flush({ prompts: [] })
     await show()
@@ -196,8 +199,8 @@ describe('KnowComponent', () => {
     await show()
     await press('[data-action="confirm"]')
 
-    const { kind } = request('prompts').request.body
-    for (const id of IDS) expect(kind).toContain(`סוף-${id}`)
+    const { facts } = request('questions').request.body
+    IDS.forEach((id, index) => expect(facts[index].answer).toContain(`סוף-${id}`))
     expect(current().business.kind).toBe(long('offer'))
   })
 
@@ -259,6 +262,7 @@ describe('KnowComponent', () => {
     await answerAll()
     request('know').flush({ summaries: summaries(), gaps: [] })
     await show()
+    request('questions')
     // Questions made earlier, none of them answered yet.
     current.update((visit) => ({ ...visit, prompts: HUNT_PROMPTS }))
     await show()
@@ -269,6 +273,6 @@ describe('KnowComponent', () => {
     // Stored with the correction, so a reload before confirming makes them again.
     expect(current().prompts).toEqual([])
     await press('[data-action="confirm"]')
-    expect(request('prompts').request.body.kind).toContain('רק דוודים')
+    expect(request('questions').request.body.facts[0].answer).toBe('רק דוודים')
   })
 })

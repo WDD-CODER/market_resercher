@@ -144,6 +144,7 @@ One heading per family, then bullet fields:
 - also: calculation-table (app-calculation-table), the calculation of the report and the finding's dialog: src/app/pages/report/calculation-table/calculation-table.component.ts
 - also: settings (app-settings, .test .ok), Dan's page of keys and models beside the visits list: src/app/pages/settings/settings.component.ts
 - also: ai-wait (app-ai-wait), the waiting screen of two stages of a visit: src/app/pages/visit/ai-wait/ai-wait.component.ts
+- also: hunt-bookmark (.heading .bookmark .extra), the bookmark beside a question and the screen before the extra ones: src/app/pages/visit/hunt/hunt.component.scss
 
 ### screen-styles — screen, progress-dots, field
 
@@ -155,6 +156,7 @@ One heading per family, then bullet fields:
 - also: error (.error), the warning line of sign-in and settings; add to a component's `styleUrls`: src/app/shared/error.scss
 - also: .row, one choice of a list across the whole width (settings, privacy): src/app/shared/screen.scss
 - also: question-screen (.ask), one question in the middle of a screen (hunt, know): src/app/shared/question.scss
+- also: .status, a list that is loading, empty or could not be read (visits, question bank): src/app/shared/screen.scss
 
 ### backdrop — The quiet work background
 
@@ -180,11 +182,25 @@ One heading per family, then bullet fields:
 - when: a server route that calls the AI: which key and model are active and whether a call is left today
 - files: `server/services/ai-gate.js`
 
-### adapt-prompts — Questions fitted to a business
+### make-questions — Questions written for a business
 
-- selector: adaptPrompts
-- when: rewording the ten questions for a kind of business and checking them, with the general version per subject
-- files: `server/services/adapt-prompts.js`
+- selector: makeQuestions
+- when: writing the ten questions for a business from its summary and the saved ones; `checkQuestion` checks any question the AI or Dan wrote, and `moreQuestions` adds up to two
+- files: `server/services/make-questions.js`, `server/services/more-questions.js`
+
+### question-store — Saved questions storage
+
+- selector: createMemoryQuestionStore
+- when: listing, saving, editing, deleting or counting the use of a saved question on the server, in memory or Mongo
+- files: `server/services/question-store.js`, `server/routes/questions.js`, `server/services/business-kind.js`
+
+### question-bank — question bank page
+
+- selector: app-bank
+- when: the page where saved questions are searched, edited and deleted; the app calls the saved-question routes through `QuestionBankService` only
+- classes: .c-button
+- files: src/app/pages/bank/bank.component.ts, src/app/core/services/question-bank.service.ts
+- also: the card of a saved question (.top .filters .tags .topic .kind): src/app/pages/bank/bank.component.scss
 
 ### write-finding — AI wording of the finding
 

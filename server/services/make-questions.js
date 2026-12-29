@@ -44,8 +44,8 @@ export const QUESTION_RULES = `For each question write, in Hebrew:
 - purpose: one short sentence about what it helps to find, up to ${MAX_PURPOSE} characters
 - choices: 3 to 5 different answers, each up to ${MAX_LABEL} characters, with the picture that fits its meaning best
   (use "other" when none fits) and isProblem true when the answer shows a problem; at least one is a problem
-- topic (not in Hebrew): a short id of lower-case letters and hyphens. When the question is about one of these general
-  subjects, use that id: ${general.map(prompt => `${prompt.id} (${prompt.title})`).join(', ')}
+- topic: the subject of the question in up to ${MAX_TOPIC} characters. When it is one of these general subjects, use
+  exactly these words: ${general.map(prompt => prompt.title).join('; ')}
 Rules: every question rests on a fact of the summary. Use the words of this trade. Ask about the last real event, not
 about a typical week. Each question looks for a task that repeats, waits, is typed twice, is forgotten or depends on
 one person. Address the owner in the plural. Do not suggest a solution and do not mention AI.`
@@ -142,11 +142,11 @@ export async function makeQuestions({ ask, facts, people, saved }) {
   })
   if (checked.filter(Boolean).length < FEWEST) throw new AiError('bad_answer')
 
-  const spare = general.filter(prompt => !topics.has(prompt.id))
+  const spare = general.filter(prompt => !topics.has(prompt.title))
   return checked.map((question, index) => {
     const id = `q${index + 1}`
     if (question) return { id, ...question }
-    const { id: topic, title, question: words, choices } = spare.shift()
-    return { id, title, question: words, choices, topic, purpose: '', bankId: null }
+    const { title, question: words, choices } = spare.shift()
+    return { id, title, question: words, choices, topic: title, purpose: '', bankId: null }
   })
 }
