@@ -1,5 +1,6 @@
 import { Router } from 'express'
 import { adaptPrompts } from '../services/adapt-prompts.js'
+import { knowBusiness, SUBJECTS } from '../services/know-business.js'
 import { writeFinding } from '../services/write-finding.js'
 
 const MAX_TEXT = 2000
@@ -22,6 +23,20 @@ const isFindingRequest = ({ kind, problems, hunt }) =>
   problems.every(problem => listOf(problem.steps, 20)) &&
   listOf(hunt, 10)
 
+/* One entry for each of the six subjects, each once. */
+const isKnowRequest = ({ facts, people }) =>
+  (people === null || Number.isFinite(people)) &&
+  listOf(facts, 6) &&
+  facts.length === 6 &&
+  new Set(facts.map(fact => fact.id)).size === 6 &&
+  facts.every(
+    ({ id, answer, unknown }) =>
+      Object.hasOwn(SUBJECTS, id) &&
+      typeof answer === 'string' &&
+      answer.length <= MAX_TEXT &&
+      typeof unknown === 'boolean'
+  )
+
 export function createAiRouter({ gate, log }) {
   const router = Router()
 
@@ -42,7 +57,8 @@ export function createAiRouter({ gate, log }) {
     })
   }
 
-  route('/prompts', isPromptsRequest, async ({ kind, people, tools }) => ({
+  route('/know', isKnowRequest, ({ facts, people }) => knowBusiness({ ask: gate.ask, facts, people }))
+  route('/prompts',isPromptsRequest, async ({ kind, people, tools }) => ({
     prompts: await adaptPrompts({ ask: gate.ask, kind, people, tools })
   }))
   route('/finding', isFindingRequest, ({ kind, problems, hunt }) =>
