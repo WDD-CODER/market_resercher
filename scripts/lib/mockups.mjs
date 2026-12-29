@@ -87,7 +87,7 @@ export function parseMockups(planText) {
 }
 
 /** The stylesheets a mockup loads from the repository, @import included. */
-function stylesOf(root, file, seen = new Set()) {
+export function stylesOf(root, file, seen = new Set()) {
   const text = existsSync(join(root, file)) ? readFileSync(join(root, file), 'utf8') : ''
   const links = [...text.matchAll(/<link\b[^>]*\bhref\s*=\s*["']([^"']+\.css)["']|@import\s+(?:url\(\s*)?["']?([^"')\s;]+\.css)/gi)].map((m) => m[1] ?? m[2])
   for (const link of links) {

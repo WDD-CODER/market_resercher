@@ -21,12 +21,14 @@ was shown: never read an older one as permission for later work.
   picture files (draw inline svg), so the approval covers all of it.
 - An existing piece looks as it does in the app. A difference by accident is not a request to change it.
 - Name every control in `does:`: what a click does, where a link goes, what is not clickable. Pictures hide this.
-- For a new look, show three looks of one page before you draw the rest.
+- For a new look, show three looks of one page before you draw the rest, and open them for the Human:
+  `node scripts/mockups.mjs open <page.html>`. It opens only plain pages of this project: no scripts, no frames.
 
 ## Show and approve
 
-1. `node scripts/mockups.mjs show --plan <path>` writes one sheet with every mockup at every width of `styleqa.widths` and
-   prints its address and the reply line. Give the Human both and wait. No browser run is needed.
+1. `node scripts/mockups.mjs show --plan <path>` writes one sheet with every mockup at every width of `styleqa.widths`,
+   opens it in Chrome (the default browser when Chrome is missing) and prints its address and the reply line. Give the
+   Human both and wait. A run's builder and CI open nothing; `--no-open` and `MOCKUPS_NO_OPEN=1` switch it off.
 2. The Human replies `designs ok`, `design ok: <plan number>` or `change: <id> <what>`. The message hook writes
    `Mockups-approved:` into the plan. An agent without message hooks pipes the Human's message, word for word, into
    `node scripts/mockups.mjs hear`. Nobody else writes that line.

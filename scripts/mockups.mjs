@@ -1,7 +1,9 @@
 /**
  * The mockups of a plan: show them, and record the Human's yes (docs/agent/mockups.md).
  *
- *   node scripts/mockups.mjs show --plan <plan file>[,<plan file>]   one sheet with every mockup at every width of the project
+ *   node scripts/mockups.mjs show --plan <plan file>[,<plan file>]   one sheet with every mockup at every width of the project,
+ *                                                                    opened in Chrome (--no-open: only written)
+ *   node scripts/mockups.mjs open <page.html> [<page.html>]          opens pages that are in no plan yet, such as three looks to choose from
  *   node scripts/mockups.mjs check --plan <plan file>                the same line save-plan prints; exit 1 when it blocks a save
  *   node scripts/mockups.mjs hear                                    the Human's message on stdin (the message hook runs it)
  *
@@ -10,11 +12,12 @@
  * only for a plan whose mockups are still what the sheet showed. An agent without message hooks pipes the Human's own
  * message into `hear` word for word; it never makes one up.
  */
-import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs'
-import { basename, dirname, join, relative, resolve } from 'node:path'
+import { existsSync, mkdirSync, readFileSync, realpathSync, writeFileSync } from 'node:fs'
+import { basename, dirname, isAbsolute, join, relative, resolve } from 'node:path'
 import { fileURLToPath, pathToFileURL } from 'node:url'
 import { builderMarker } from './lib/db-write.mjs'
-import { mockupState, setPass, withApproval, SETTINGS, SHOWN } from './lib/mockups.mjs'
+import { contentProblems, mockupState, setPass, stylesOf, withApproval, SETTINGS, SHOWN } from './lib/mockups.mjs'
+import { openPage } from './workflow-map/build.mjs'
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..')
 const WIDTHS = [].concat(["375x812","620x900","768x1024","1024x768","1366x768"]).filter(Boolean)
@@ -61,6 +64,30 @@ export function show(root, plans, { settings = SETTINGS, widths } = {}) {
   return { lines, waiting: waiting.length }
 }
 
+/**
+ * Why `open` refuses a page, or null. The path is judged before the disk is touched: asking for a network path is already a
+ * call to that machine. Then the page must be the plain picture a planned mockup must be.
+ */
+export function pageProblem(root, file) {
+  const inside = (base, f) => { const r = relative(base, f); return r !== '' && !isAbsolute(r) && !/^\.\.(?:[\\/]|$)/.test(r) }
+  const path = resolve(root, file)
+  if (!inside(root, path)) return 'it is outside this project'
+  if (!/\.html?$/i.test(path) || !existsSync(path)) return 'there is no such page'
+  if (!inside(realpathSync(root), realpathSync(path))) return 'it leads outside this project'
+  const rel = relative(root, path).replace(/\\/g, '/')
+  const styles = [...stylesOf(root, rel)].filter((f) => f.startsWith('plans/') && existsSync(join(root, f)))
+  return [rel, ...styles].flatMap((f) => contentProblems(readFileSync(join(root, f), 'utf8')))[0] ?? null
+}
+
+/** Opens pages in the Human's browser, one tab each, and says so. A run's builder, CI and MOCKUPS_NO_OPEN=1 open nothing. */
+export function openPages(root, files, { env = process.env, open = openPage } = {}) {
+  const quiet = env.MOCKUPS_NO_OPEN === '1' || Boolean(env.CI) || Boolean(builderMarker(root))
+  return files.map((file) => {
+    const by = quiet ? null : open(file)
+    return by ? `MOCKUPS_OPENED: ${basename(file)} in ${by}` : `MOCKUPS_OPENED: no — open ${pathToFileURL(file).href}`
+  })
+}
+
 /** The Human's message. Returns what to tell the session, '' when it says nothing about mockups. */
 export function hear(root, message, { settings = SETTINGS, today = new Date() } = {}) {
   // The prompt of a run's builder and a notice of the harness are not the Human.
@@ -99,11 +126,20 @@ if (isMain) {
   if (command === 'hear') {
     const text = hear(ROOT, readFileSync(0, 'utf8'))
     if (text) console.log(text)
+  } else if (command === 'open') {
+    const wrong = rest.map((f) => [f, pageProblem(ROOT, f)]).find(([, why]) => why)
+    if (!rest.length || wrong) {
+      console.error(wrong ? `MOCKUPS: not opened, ${wrong[0]}: ${wrong[1]}` : 'usage: node scripts/mockups.mjs open <page.html> [<page.html>]')
+      process.exitCode = 2
+    } else for (const line of openPages(ROOT, rest.map((f) => resolve(ROOT, f)))) console.log(line)
   } else if (!['show', 'check'].includes(command) || !plans.length || missing) {
-    console.error(missing ? `MOCKUPS: no plan file ${missing}` : 'usage: node scripts/mockups.mjs show|check --plan <plan file> | hear')
+    console.error(missing ? `MOCKUPS: no plan file ${missing}` : 'usage: node scripts/mockups.mjs show|check --plan <plan file> | open <page.html> | hear')
     process.exitCode = 2
-  } else if (command === 'show') for (const line of show(ROOT, plans).lines) console.log(line)
-  else for (const plan of plans) {
+  } else if (command === 'show') {
+    const { lines, waiting } = show(ROOT, plans)
+    if (waiting && !rest.includes('--no-open')) lines.push(...openPages(ROOT, [join(ROOT, SHEET)]))
+    for (const line of lines) console.log(line)
+  } else for (const plan of plans) {
     const r = checkLine(ROOT, plan)
     console.log(r.line)
     if (['missing', 'bad'].includes(r.state)) process.exitCode = 1
