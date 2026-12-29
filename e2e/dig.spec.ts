@@ -1,14 +1,12 @@
 import { Page, expect, test } from '@playwright/test'
-import { openApp } from './open-app'
+import { openApp, toQuestions } from './open-app'
 
 /** A new visit with one problem, standing at the first question of the deep check. */
 async function openDig(page: Page, name: string): Promise<void> {
   await openApp(page)
   await page.getByRole('button', { name: 'ביקור חדש' }).click()
   await page.locator('[name="name"]').fill(name)
-  await page.locator('[name="kind"]').fill('מאפייה')
-  await page.getByRole('button', { name: 'מתחילים' }).click()
-  await expect(page).toHaveURL(/\/visit\/[^/]+\/hunt$/)
+  await toQuestions(page, { about: 'מאפייה' })
 
   await page.getByRole('radio', { name: 'יום', exact: true }).click()
   await page.getByRole('button', { name: 'הבא' }).click()

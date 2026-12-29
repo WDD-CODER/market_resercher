@@ -5,8 +5,16 @@
   grid-template-columns: minmax(0, 1fr);
   align-content: start;
   gap: var(--space-m);
+}
 
+/* a card is white, so its fields and unchosen buttons are grey; on a grey problem they stay white */
+.card textarea,
+.card button:not([aria-pressed='true'], [data-action='show']) {
   background: var(--color-soft);
+}
+
+.card article:not(.first) button:not([aria-pressed='true']) {
+  background: var(--color-bg);
 }
 
 .sheets {

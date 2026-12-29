@@ -81,6 +81,7 @@ One heading per family, then bullet fields:
 - selector: app-visit-header
 - when: the top of every stage of a visit
 - files: src/app/shared/visit-header/visit-header.component.ts
+- also: part-count (.count .track), "N of M" with a bar in place of the five stages: src/app/shared/visit-header/visit-header.component.scss
 
 ### number-stepper — Tapping a count without the keyboard
 
@@ -108,6 +109,7 @@ One heading per family, then bullet fields:
 - selector: .c-button
 - when: any button with words, and every colour, space, radius and shadow (tokens)
 - classes: .c-button, .c-button--primary
+- also: page-colours (--color-page --color-outline), the page behind white cards and the drawings on it: src/styles.scss
 - files: src/styles.scss
 
 ### auth — Sign-in and the access token
@@ -133,22 +135,38 @@ One heading per family, then bullet fields:
 - selector: app-visit
 - when: signing in, the list of visits and the first half of a visit; a later stage is a new page inside the visit shell
 - files: src/app/pages/visit/visit.component.ts, src/app/pages/login/login.component.ts, src/app/pages/visits/visits.component.ts, src/app/pages/visit/business/business.component.ts, src/app/pages/visit/hunt/hunt.component.ts, src/app/pages/visit/choose/choose.component.ts, src/app/pages/visit/dig/dig.component.ts
+- also: know (app-know, know-styles: .summary-grid .summary-card .answer .tip .tools .subjects .known), getting to know the business before the questions: src/app/pages/visit/know/know.component.ts
+- also: privacy-screen (.privacy .terms), the page before the first question, inside app-business: src/app/pages/visit/business/business.component.ts
 - also: review (app-review), Dan's correction of wording, scores and order: src/app/pages/visit/review/review.component.ts
 - also: finding (app-finding), the one finding the customer sees: src/app/pages/visit/finding/finding.component.ts
 - also: tasks (app-tasks), the sorted task list: src/app/pages/visit/tasks/tasks.component.ts
 - also: report (app-report), the printable page: src/app/pages/report/report.component.ts
 - also: calculation-table (app-calculation-table), the calculation of the report and the finding's dialog: src/app/pages/report/calculation-table/calculation-table.component.ts
-- also: settings (app-settings, .row .test .ok), Dan's page of keys and models beside the visits list: src/app/pages/settings/settings.component.ts
+- also: settings (app-settings, .test .ok), Dan's page of keys and models beside the visits list: src/app/pages/settings/settings.component.ts
 - also: ai-wait (app-ai-wait), the waiting screen of two stages of a visit: src/app/pages/visit/ai-wait/ai-wait.component.ts
 
 ### screen-styles — screen, progress-dots, field
 
 - selector: .nav
 - when: the bottom buttons of a screen, its progress dots and a labelled field, shared by two or more screens
-- classes: .nav, .dots, .done
+- classes: .nav, .dots, .done, .row, .ask
 - files: src/app/shared/screen.scss, src/app/shared/progress-dots.scss, src/app/shared/field.scss
 - also: .mute, the quiet word beside the text (finding, report): src/app/shared/screen.scss
 - also: error (.error), the warning line of sign-in and settings; add to a component's `styleUrls`: src/app/shared/error.scss
+- also: .row, one choice of a list across the whole width (settings, privacy): src/app/shared/screen.scss
+- also: question-screen (.ask), one question in the middle of a screen (hunt, know): src/app/shared/question.scss
+
+### backdrop — The quiet work background
+
+- selector: app-backdrop
+- when: already behind every page from the app's root; a page with much text takes the class `quiet` to halve it, and never draws a background of its own over it
+- files: src/app/shared/backdrop/backdrop.component.ts
+
+### know-business — Understanding the business
+
+- selector: knowBusiness
+- when: summing up what the owner said about the six subjects and asking what is missing, on the server
+- files: `server/services/know-business.js`
 
 ### claude — Calls to the AI service
 

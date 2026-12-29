@@ -1,0 +1,18 @@
+/* A screen with one question in the middle; add to a component's `styleUrls`. */
+:host {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+}
+
+.ask {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  justify-items: center;
+  gap: var(--space-l);
+
+  text-align: center;
+
+  padding-block-end: var(--space-l);
+  padding-inline: var(--space-m);
+}

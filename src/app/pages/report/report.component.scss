@@ -8,7 +8,7 @@
   display: block;
   flex: 1;
 
-  background: var(--color-soft);
+  background: var(--color-bg);
 
   padding-block-end: var(--space-xl);
 
@@ -23,7 +23,7 @@ textarea {
   inline-size: 100%;
   max-inline-size: 51rem;
 
-  background: var(--color-bg);
+  background: var(--color-soft);
 
   padding: var(--space-m);
   border: 0;
@@ -78,4 +78,9 @@ strong {
 
     padding: 0;
   }
+}
+
+/* the desk is white like the page, so its buttons stand out by their grey */
+.bar button:not([data-action='print']) {
+  background: var(--color-soft);
 }

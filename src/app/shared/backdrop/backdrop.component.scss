@@ -1,0 +1,44 @@
+$break-narrow: 1100px;
+/* a centred page of 760px and the drawings beside it need more than this */
+$break-no-room: 1000px;
+
+:host {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+
+  pointer-events: none;
+
+  /* upright or narrow there is no empty side: the drawings would lie behind the words */
+  @media (max-width: $break-no-room), (orientation: portrait) {
+    display: none;
+  }
+}
+
+svg {
+  position: absolute;
+  inset-block-start: 0;
+
+  fill: none;
+  stroke: var(--color-outline);
+  stroke-width: 3;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+
+  &:first-of-type {
+    inset-inline-start: 0;
+
+    @media (max-width: $break-narrow) {
+      inset-inline-start: -90px;
+    }
+  }
+
+  &:last-of-type {
+    inset-inline-end: 0;
+
+    @media (max-width: $break-narrow) {
+      inset-inline-end: -90px;
+    }
+  }
+}

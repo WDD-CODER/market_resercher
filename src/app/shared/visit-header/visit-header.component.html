@@ -1,7 +1,18 @@
 <strong>{{ name() }}</strong>
-<span class="dots" role="img" [attr.aria-label]="'header.progress' | t: { n: done() }">
-  @for (stage of stages; track stage) {
-    <i [class.done]="stage <= done()"></i>
-  }
-</span>
+@if (progress(); as part) {
+  <span class="count">
+    <span>{{
+      'header.count' | t: { label: (part.label | t), n: part.now, total: part.total }
+    }}</span>
+    <span class="track" aria-hidden="true">
+      <span [style.inline-size.%]="(part.now / part.total) * 100"></span>
+    </span>
+  </span>
+} @else {
+  <span class="dots" role="img" [attr.aria-label]="'header.progress' | t: { n: done() }">
+    @for (stage of stages; track stage) {
+      <i [class.done]="stage <= done()"></i>
+    }
+  </span>
+}
 <span class="saved" role="status">{{ saveText() | t }}</span>

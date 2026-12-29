@@ -34,7 +34,8 @@ export const DRAWING_IDS = [
 
 export type DrawingId = (typeof DRAWING_IDS)[number]
 
-export type Stage = 'business' | 'hunt' | 'choose' | 'dig' | 'review' | 'finding' | 'report'
+export type Stage =
+  'business' | 'know' | 'hunt' | 'choose' | 'dig' | 'review' | 'finding' | 'report'
 export type StepKind = 'retype' | 'chase' | 'message' | 'schedule' | 'lookup' | 'decide' | 'human'
 export type ToolId = 'whatsapp' | 'phone' | 'email' | 'paper' | 'excel' | 'system'
 export type HuntId =
@@ -123,6 +124,26 @@ export interface Cursor {
   step: number
   question: string
 }
+export type FactId = 'offer' | 'arrival' | 'journey' | 'people' | 'records' | 'risk'
+/** `answer` is the owner's own words; `summary` is how they were understood, or the owner's correction. */
+export interface Fact {
+  id: FactId
+  answer: string
+  unknown: boolean
+  summary: string
+  confirmed: boolean
+}
+/** A question about a missing detail; `choice` is empty until it is answered. */
+export interface Gap {
+  question: string
+  choices: HuntPrompt['choices']
+  choice: string
+  factId: FactId
+}
+export interface Profile {
+  facts: Fact[]
+  gaps: Gap[]
+}
 /** `prompts` holds the questions this visit really used, so an old visit keeps its own wording. */
 export interface Visit {
   id: string
@@ -132,6 +153,8 @@ export interface Visit {
   lang: 'he' | 'en'
   cursor: Cursor
   business: Business
+  /** A visit made before the subjects existed has none. */
+  profile: Profile | null
   prompts: HuntPrompt[]
   hunt: HuntAnswer[]
   problems: Problem[]

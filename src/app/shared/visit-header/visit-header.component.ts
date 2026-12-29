@@ -21,6 +21,8 @@ export class VisitHeaderComponent {
   name = input.required<string>()
   /** How many of the five stages are reached. */
   done = input(0)
+  /** "N of M" of the current part, shown in place of the five stages. */
+  progress = input<{ label: TextKey; now: number; total: number } | null>(null)
   saveState = input<SaveState>('saved')
 
   readonly stages = [1, 2, 3, 4, 5]

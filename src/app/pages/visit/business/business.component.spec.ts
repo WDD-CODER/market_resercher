@@ -1,5 +1,3 @@
-import { provideHttpClient } from '@angular/common/http'
-import { HttpTestingController, provideHttpClientTesting } from '@angular/common/http/testing'
 import { signal } from '@angular/core'
 import { TestBed } from '@angular/core/testing'
 import { HUNT_PROMPTS } from '@content/hunt-prompts'
@@ -13,8 +11,6 @@ describe('BusinessComponent', () => {
     const current = signal(visit)
     TestBed.configureTestingModule({
       providers: [
-        provideHttpClient(),
-        provideHttpClientTesting(),
         {
           provide: VisitService,
           useValue: { update: (change: (v: Visit) => Visit) => current.update(change) },
@@ -35,32 +31,21 @@ describe('BusinessComponent', () => {
       await show()
       return input
     }
-    const start = () => page.querySelector('[type="submit"]') as HTMLButtonElement
-    const http = TestBed.inject(HttpTestingController)
+    const button = (selector: string) => page.querySelector(selector) as HTMLButtonElement
+    const press = async (selector: string) => {
+      button(selector).click()
+      await show()
+    }
     let starts = 0
     fixture.componentInstance.start.subscribe(() => starts++)
-    /** Starts a visit with consent and gives the request for the adapted questions. */
-    const ask = async () => {
-      start().click()
-      await show()
-      return http.expectOne((r) => r.url.endsWith('/api/v1/ai/prompts'))
-    }
-    return { current, type, start, page, show, ask, starts: () => starts }
+    return { current, type, page, button, press, starts: () => starts }
   }
 
-  const consented = () => aVisit({ business: aBusiness({ aiConsent: true }) })
-  const adapted = HUNT_PROMPTS.map((prompt) => ({ ...prompt, title: 'של המאפייה' }))
-  const later = () => new Promise((resolve) => setTimeout(resolve))
-
-  it('starts only with a description, and takes the general questions', async () => {
-    const { current, type, start } = await render(aVisit({ business: aBusiness({ kind: '' }) }))
-    expect(start().disabled).toBeTrue()
-
-    await type('kind', 'מאפייה')
-    start().click()
-
-    expect(current().prompts.length).toBe(10)
-  })
+  const fresh = () =>
+    aVisit({
+      cursor: { stage: 'business', prompt: 0, problem: 0, step: 0, question: '' },
+      business: aBusiness({ aiConsent: false }),
+    })
 
   it('takes digits and commas, and stores null for an empty number', async () => {
     const { current, type } = await render(aVisit())
@@ -73,39 +58,68 @@ describe('BusinessComponent', () => {
     expect(current().business.averageSale).toBeNull()
   })
 
-  it('waits for the adapted questions and uses them', async () => {
-    const { current, page, ask, starts } = await render(consented())
+  it('shows who keeps the answers before the first question', async () => {
+    const { page, button, press, starts } = await render(fresh())
 
-    const request = await ask()
-    expect(page.textContent).toContain('מכינים שאלות לעסק שלכם')
-    request.flush({ prompts: adapted })
-    await later()
+    await press('[type="submit"]')
 
-    expect(current().prompts[0].title).toBe('של המאפייה')
-    expect(starts()).toBe(1)
+    expect(page.textContent).toContain('מי שומר את התשובות')
+    expect(button('[data-action="start"]').disabled).toBeTrue()
+    expect(starts()).toBe(0)
   })
 
-  it('starting without waiting ignores the late answer', async () => {
-    const { current, page, show, ask, starts } = await render(consented())
+  it('starts with or without AI, as the owner chooses', async () => {
+    for (const [choice, consent] of [
+      ['agree', true],
+      ['no-ai', false],
+    ] as const) {
+      TestBed.resetTestingModule()
+      const { current, press, starts } = await render(fresh())
 
-    const request = await ask()
-    page.querySelector<HTMLButtonElement>('[data-action="skip"]')!.click()
-    await show()
-    request.flush({ prompts: adapted })
-    await later()
+      await press('[type="submit"]')
+      await press(`[data-action="${choice}"]`)
+      await press('[data-action="start"]')
 
-    expect(current().prompts).toEqual(HUNT_PROMPTS)
-    expect(starts()).toBe(1)
+      expect(current().business.aiConsent).toBe(consent)
+      expect(current().cursor.question).toBe('0')
+      expect(starts()).toBe(1)
+    }
   })
 
-  it('503 shows the general questions', async () => {
-    const { current, ask, starts } = await render(consented())
+  it('a visit that already has its questions can still turn the AI off or on', async () => {
+    for (const consent of [true, false]) {
+      TestBed.resetTestingModule()
+      const visit = aVisit({
+        prompts: HUNT_PROMPTS,
+        business: aBusiness({ aiConsent: consent }),
+      })
+      const { current, button, press, starts } = await render(visit)
 
-    const request = await ask()
-    request.flush({ reason: 'off' }, { status: 503, statusText: 'off' })
-    await later()
+      await press('[type="submit"]')
+      // What was chosen before is still chosen.
+      expect(button('[data-action="start"]').disabled).toBeFalse()
+      await press(`[data-action="${consent ? 'no-ai' : 'agree'}"]`)
+      await press('[data-action="start"]')
 
-    expect(current().prompts).toEqual(HUNT_PROMPTS)
-    expect(starts()).toBe(1)
+      expect(current().business.aiConsent).toBe(!consent)
+      expect(current().cursor.question).toBe('')
+      expect(starts()).toBe(1)
+    }
+  })
+
+  it('the check mark stays beside the text of the chosen row', async () => {
+    const { button, press } = await render(fresh())
+
+    await press('[type="submit"]')
+    await press('[data-action="agree"]')
+
+    const agree = button('[data-action="agree"]')
+    const text = document.createRange()
+    text.selectNodeContents(agree.lastChild!)
+    const mark = agree.querySelector('span')!.getBoundingClientRect()
+    const words = text.getBoundingClientRect()
+    // Side by side, whichever way the line runs.
+    const apart = Math.max(words.left - mark.right, mark.left - words.right)
+    expect(apart).toBeLessThan(40)
   })
 })

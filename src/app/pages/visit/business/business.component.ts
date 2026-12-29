@@ -1,34 +1,29 @@
 import {
   ChangeDetectionStrategy,
   Component,
-  DestroyRef,
   computed,
   inject,
   input,
   output,
   signal,
 } from '@angular/core'
-import { HUNT_PROMPTS } from '@content/hunt-prompts'
-import { Business, HuntPrompt, ToolId, Visit } from '@models/visit.model'
-import { AiService } from '@services/ai.service'
+import { Business, Visit } from '@models/visit.model'
 import { VisitService } from '@services/visit.service'
-import { DrawingComponent } from '@shared/drawing/drawing.component'
-import { TOOL_DRAWINGS } from '@shared/process-path/process-path.component'
 import { TranslatePipe } from '../../../core/pipes/translate.pipe'
-import { AiWaitComponent } from '../ai-wait/ai-wait.component'
 
 export type NumberField = 'people' | 'averageSale' | 'hourlyCost'
-export type TextField = 'name' | 'contact' | 'phone' | 'kind'
+export type TextField = 'name' | 'contact' | 'phone'
 
 const toNumber = (text: string): number | null => {
   const digits = text.replace(/\D/g, '')
   return digits ? Number(digits) : null
 }
 
+/** The business's details, and before the first question: who keeps the answers. */
 @Component({
   selector: 'app-business',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [AiWaitComponent, DrawingComponent, TranslatePipe],
+  imports: [TranslatePipe],
   templateUrl: './business.component.html',
   styleUrls: [
     '../../../shared/field.scss',
@@ -38,33 +33,27 @@ const toNumber = (text: string): number | null => {
 })
 export class BusinessComponent {
   private readonly visits = inject(VisitService)
-  private readonly ai = inject(AiService)
 
   visit = input.required<Visit>()
 
   back = output()
   start = output()
 
-  private readonly waiting_ = signal(false)
-  readonly waiting = this.waiting_.asReadonly()
-  private attempt = 0
-
-  constructor() {
-    // An answer that arrives after the page was left changes nothing.
-    inject(DestroyRef).onDestroy(() => this.attempt++)
-  }
-
   /** What was typed in a number field, kept so that commas do not move while typing. */
   private readonly typed_ = signal<Partial<Record<NumberField, string>>>({})
 
-  readonly tools = Object.entries(TOOL_DRAWINGS).map(([id, drawing]) => ({
-    id: id as ToolId,
-    key: `tool.${id as ToolId}` as const,
-    drawing,
-  }))
-
   readonly business = computed(() => this.visit().business)
-  readonly ready = computed(() => this.business().kind.trim() !== '')
+  readonly privacy = computed(() => this.visit().cursor.question === 'privacy')
+  private readonly chosen_ = signal<boolean | null>(null)
+  /**
+   * With or without AI; nothing is chosen for the owner, and an earlier yes is kept. A visit that
+   * already has its questions was answered before, so its no is kept too.
+   */
+  readonly choice = computed(() => {
+    const { aiConsent } = this.business()
+    return this.chosen_() ?? (aiConsent || (this.visit().prompts.length ? false : null))
+  })
+
   readonly numbers = computed<Record<NumberField, string>>(() => {
     const show = (field: NumberField) => {
       const stored = this.business()[field]
@@ -91,38 +80,30 @@ export class BusinessComponent {
     this.change({ [field]: toNumber(text) })
   }
 
-  toggleTool(id: ToolId) {
-    const { tools } = this.business()
-    this.change({
-      tools: tools.includes(id) ? tools.filter((tool) => tool !== id) : [...tools, id],
-    })
-  }
-
-  setConsent(event: Event) {
-    this.change({ aiConsent: (event.target as HTMLInputElement).checked })
-  }
-
-  async begin(event: Event) {
+  /** Every visit passes the privacy screen, so that the choice about the AI can be changed. */
+  next(event: Event) {
     event.preventDefault()
-    if (!this.ready()) return
-    if (this.visit().prompts.length) return this.start.emit()
-    if (!this.business().aiConsent) return this.startWith(HUNT_PROMPTS)
-
-    this.waiting_.set(true)
-    const attempt = ++this.attempt
-    const prompts = await this.ai.prompts(this.business())
-    if (attempt === this.attempt) this.startWith(prompts ?? HUNT_PROMPTS)
+    this.show('privacy')
   }
 
-  /** The general questions now; the answer that is still on its way is ignored. */
-  startWithoutWaiting() {
-    this.attempt++
-    this.startWith(HUNT_PROMPTS)
+  choose(aiConsent: boolean) {
+    this.chosen_.set(aiConsent)
+    this.change({ aiConsent })
   }
 
-  private startWith(prompts: HuntPrompt[]) {
-    this.visits.update((visit) => ({ ...visit, prompts }))
+  leavePrivacy() {
+    this.show('')
+  }
+
+  begin() {
+    if (this.choice() === null) return
+    // A visit that already has its questions is past the first subject.
+    this.show(this.visit().prompts.length ? '' : '0')
     this.start.emit()
+  }
+
+  private show(question: string) {
+    this.visits.update((visit) => ({ ...visit, cursor: { ...visit.cursor, question } }))
   }
 
   private change(part: Partial<Business>) {

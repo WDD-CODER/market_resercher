@@ -58,6 +58,7 @@ const GROUP_LABELS: Record<TaskGroup, TextKey> = {
     '../../../shared/screen.scss',
     './review.component.scss',
   ],
+  host: { class: 'quiet' },
 })
 export class ReviewComponent implements OnInit {
   private readonly visits = inject(VisitService)

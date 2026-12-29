@@ -32,7 +32,7 @@ function read(message) {
 }
 
 export function createAskClaude(createClient = apiKey => new Anthropic({ apiKey })) {
-  return async function askClaude({ apiKey, model, system, input, schema, timeoutMs }) {
+  return async function askClaude({ apiKey, model, system, input, schema, timeoutMs, effort = 'low' }) {
     const limit = new AbortController()
     let timer
     // The limit covers the retry and the wait before it too.
@@ -43,16 +43,18 @@ export function createAskClaude(createClient = apiKey => new Anthropic({ apiKey 
       }, timeoutMs)
     })
     try {
-      const request = createClient(apiKey).messages.create(
-        {
-          model,
-          max_tokens: 8000,
-          system,
-          messages: [{ role: 'user', content: input }],
-          output_config: { effort: 'low', format: { type: 'json_schema', schema } }
-        },
-        { maxRetries: 1, timeout: timeoutMs, signal: limit.signal }
-      )
+      const { messages } = createClient(apiKey)
+      // Deep thinking needs room, and an answer that long is only allowed as a stream.
+      const deep = effort === 'high'
+      const params = {
+        model,
+        max_tokens: deep ? 32000 : 8000,
+        system,
+        messages: [{ role: 'user', content: input }],
+        output_config: { effort, format: { type: 'json_schema', schema } }
+      }
+      const options = { maxRetries: 1, timeout: timeoutMs, signal: limit.signal }
+      const request = deep ? messages.stream(params, options).finalMessage() : messages.create(params, options)
       return read(await Promise.race([request, expired]))
     } catch (error) {
       throw new AiError(reasonOf(error))

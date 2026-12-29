@@ -1,11 +1,61 @@
-@if (waiting()) {
-  <app-ai-wait
-    text="ai.preparingQuestions"
-    skipText="ai.skipStart"
-    (skip)="startWithoutWaiting()"
-  />
+@if (privacy()) {
+  <section class="privacy">
+    <h1>{{ 'privacy.title' | t }}</h1>
+
+    <div class="terms">
+      <p>
+        <b>{{ 'privacy.keeper' | t }}</b> {{ 'privacy.keeperText' | t }}
+      </p>
+      <p>
+        <b>{{ 'privacy.others' | t }}</b> {{ 'privacy.othersText' | t }}
+      </p>
+      <p>
+        <b>{{ 'privacy.choice' | t }}</b> {{ 'privacy.choiceText' | t }}
+      </p>
+    </div>
+
+    <div class="nav">
+      <button
+        type="button"
+        class="c-button row"
+        data-action="agree"
+        [attr.aria-pressed]="choice() === true"
+        (click)="choose(true)"
+      >
+        @if (choice() === true) {
+          <span aria-hidden="true">✓</span>
+        }
+        {{ 'privacy.agree' | t }}
+      </button>
+      <button
+        type="button"
+        class="c-button row"
+        data-action="no-ai"
+        [attr.aria-pressed]="choice() === false"
+        (click)="choose(false)"
+      >
+        {{ 'privacy.noAi' | t }}
+        <span class="mute">{{ 'privacy.noAiNote' | t }}</span>
+      </button>
+    </div>
+
+    <div class="nav">
+      <button type="button" class="c-button" data-action="back" (click)="leavePrivacy()">
+        {{ 'nav.back' | t }}
+      </button>
+      <button
+        type="button"
+        class="c-button c-button--primary"
+        data-action="start"
+        [disabled]="choice() === null"
+        (click)="begin()"
+      >
+        {{ 'business.start' | t }}
+      </button>
+    </div>
+  </section>
 } @else {
-  <form (submit)="begin($event)">
+  <form (submit)="next($event)">
     <h1>{{ 'business.title' | t }}</h1>
 
     <label class="third">
@@ -31,32 +81,6 @@
         (input)="setText('phone', $event)"
       />
     </label>
-
-    <div class="wide">
-      <label>
-        {{ 'business.kind' | t }}
-        <input name="kind" [value]="business().kind" (input)="setText('kind', $event)" />
-      </label>
-      <p class="hint">{{ 'business.noNames' | t }}</p>
-    </div>
-
-    <fieldset class="wide">
-      <legend>{{ 'business.tools' | t }}</legend>
-      <div class="tools">
-        @for (tool of tools; track tool.id) {
-          <button
-            type="button"
-            class="c-tile"
-            [attr.data-tool]="tool.id"
-            [attr.aria-pressed]="business().tools.includes(tool.id)"
-            (click)="toggleTool(tool.id)"
-          >
-            <app-drawing [id]="tool.drawing" [size]="54" />
-            <span>{{ tool.key | t }}</span>
-          </button>
-        }
-      </div>
-    </fieldset>
 
     <label class="third">
       {{ 'business.people' | t }}
@@ -86,16 +110,9 @@
       />
     </label>
 
-    <label class="wide agree">
-      <input type="checkbox" [checked]="business().aiConsent" (change)="setConsent($event)" />
-      <span>{{ 'business.consent' | t }}</span>
-    </label>
-
     <div class="wide nav">
       <button type="button" class="c-button" (click)="back.emit()">{{ 'nav.back' | t }}</button>
-      <button type="submit" class="c-button c-button--primary" [disabled]="!ready()">
-        {{ 'business.start' | t }}
-      </button>
+      <button type="submit" class="c-button c-button--primary">{{ 'nav.next' | t }}</button>
     </div>
   </form>
 }

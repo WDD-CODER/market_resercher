@@ -203,6 +203,25 @@ describe('ReviewComponent', () => {
     expect(current().finding?.edited).toBeFalse()
   })
 
+  it('no field or unchosen button has the colour it lies on', async () => {
+    const { page } = await render()
+    const clear = 'rgba(0, 0, 0, 0)'
+    const colour = (element: Element) => getComputedStyle(element).backgroundColor
+    const behind = (element: Element) => {
+      let up = element.parentElement
+      while (up && colour(up) === clear) up = up.parentElement
+      return up ? colour(up) : clear
+    }
+    const controls = Array.from(
+      page.querySelectorAll('.card textarea, .card button:not(.c-button--primary)'),
+    )
+
+    expect(controls.length).toBeGreaterThan(5)
+    for (const control of controls) {
+      expect(colour(control)).withContext(control.textContent!.trim()).not.toBe(behind(control))
+    }
+  })
+
   it('takes a tapped step as the problem step, and moves it to another group', async () => {
     const { current, page, press } = await render()
 

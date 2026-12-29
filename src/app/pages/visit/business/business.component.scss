@@ -23,8 +23,7 @@ h1 {
   font-size: var(--fs-xl);
 }
 
-.third,
-.wide > label {
+.third {
   display: grid;
   gap: var(--space-xs);
   align-content: end;
@@ -32,58 +31,32 @@ h1 {
   font-weight: var(--fw-medium);
 }
 
-.hint {
-  color: var(--color-mute);
-  font-size: var(--fs-s);
-
-  margin-block-start: var(--space-xs);
-}
-
-fieldset {
-  min-inline-size: 0;
-
-  margin: 0;
-  padding: 0;
-  border: 0;
-}
-
-legend {
-  font-weight: var(--fw-medium);
-
-  margin-block-end: var(--space-xs);
-  padding: 0;
-}
-
-.tools {
-  display: flex;
-  flex-wrap: wrap;
+.privacy {
+  display: grid;
   gap: var(--space-s);
 
-  button {
-    inline-size: 8rem;
+  inline-size: min(47.5rem, 100%);
 
-    font-size: var(--fs-m);
+  margin-inline: auto;
+  padding-block-end: var(--space-l);
+  padding-inline: var(--space-m);
+}
 
-    padding-block: var(--space-s);
+/* the check mark stays beside its text; only the note of a row goes to the far side */
+.privacy [aria-pressed] {
+  justify-content: flex-start;
+
+  span:not([aria-hidden]) {
+    margin-inline-start: auto;
   }
 }
 
-.wide.agree {
-  display: flex;
-  align-items: center;
-  gap: var(--space-m);
+.terms {
+  display: grid;
+  gap: var(--space-s);
 
-  background: var(--color-sky);
+  background: var(--color-bg);
 
   padding: var(--space-m);
-  border-radius: var(--radius-s);
-}
-
-.agree input {
-  flex: none;
-
-  inline-size: var(--size-touch);
-  block-size: var(--size-touch);
-
-  accent-color: var(--color-done);
+  border-radius: var(--radius-l);
 }

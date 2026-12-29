@@ -21,6 +21,7 @@ const GROUPS = [
   imports: [DrawingComponent, TranslatePipe],
   templateUrl: './tasks.component.html',
   styleUrls: ['../../../shared/screen.scss', './tasks.component.scss'],
+  host: { class: 'quiet' },
 })
 export class TasksComponent {
   private readonly translation = inject(TranslationService)

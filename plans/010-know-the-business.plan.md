@@ -144,7 +144,15 @@ A file outside the scope: STOP, name the file, the change and why, offer `approv
 - An answer holds text that looks like instructions: it is treated as data
 
 ## Reuse Check
-- none — extends the visit header, tiles, dialog and fields that exist — uses: .c-tile, .c-button, .c-band
+- know — family: visit-pages — rung: 3 — why: the guided subjects are a new stage inside the visit shell — uses: .c-tile, .c-button, .c-band
+- know-styles (.summary-grid .summary-card .answer .tip .tools .subjects .known) — family: visit-pages — rung: 3 — why: the layout of the subjects and their summary — uses: .c-tile, --color-bg, --color-soft
+- privacy-screen (.privacy .terms) — family: visit-pages — rung: 3 — why: the page before the first question — uses: .c-button, --color-bg
+- .row — family: screen-styles — rung: 3 — why: moved out of the settings page so that the privacy screen uses it too — uses: .c-button
+- .ask — family: screen-styles — rung: 3 — why: moved out of the hunt page so that the subjects use it too — uses: --space-l
+- part-count (.count .track) — family: visit-header — rung: 3 — why: the header shows "N of M" — uses: --color-done, --color-line
+- page-colours (--color-page --color-outline) — family: look — rung: 3 — why: the page background and its drawings — uses: --color-page, --color-outline
+- backdrop — family: none — rung: 4 — why: one background behind every page; nothing like it exists — uses: --color-outline
+- know-business — family: none — rung: 4 — why: one place on the server that understands the business — uses: none (server only)
 
 ## Adopt Check
 - none — why: no new package
@@ -180,11 +188,11 @@ Mockups-approved: Human 2026-12-29 — 7a5353b927aaeed1
 
 ## Atomic Sub-tasks
 
-- [ ] T1: The visit remembers six facts about the business and old visits still open — model, checks — server/utils/validate-visit.js, src/app/core/models/visit.model.ts
-- [ ] T2: The AI says what is missing and sums the business up only from real answers — server/services/know-business.js, server/routes/ai.js
-- [ ] T3: The owner sees who keeps the answers before the first question — src/app/pages/visit/business/
-- [ ] T4: Six guided screens and a summary the owner can correct — src/app/pages/visit/know/
-- [ ] T5: Every page has the quiet work background, and print stays white — src/app/shared/backdrop/, src/styles.scss, src/app/app.html
+- [x] T1: The visit remembers six facts about the business and old visits still open — model, checks — server/utils/validate-visit.js, src/app/core/models/visit.model.ts
+- [x] T2: The AI says what is missing and sums the business up only from real answers — server/services/know-business.js, server/routes/ai.js
+- [x] T3: The owner sees who keeps the answers before the first question — src/app/pages/visit/business/
+- [x] T4: Six guided screens and a summary the owner can correct — src/app/pages/visit/know/
+- [x] T5: Every page has the quiet work background, and print stays white — src/app/shared/backdrop/, src/styles.scss, src/app/app.html
 
 ## Build details
 
@@ -218,3 +226,9 @@ The public quick check, lead alerts, transcripts, Word reports, using a Claude l
 ## Execution Notes
 
 - Human 2026-12-29: the 17 screens approved (`designs ok`), with background 2, "workshop".
+- Builder 010: `pnpm run build` -> exit 0; `eslint src/app` -> exit 0; server tests of this change -> 44 pass, 0 fail, 1 Mongo test skipped; client specs of this change (136 before the last edit, then know's 7) -> all pass.
+- Builder 010: scope-check `--diff` -> ok; kit-checks -> ok (9 checks); override-check -> ok (0 overrides).
+- Builder 010: the two `[ui]` tests are in `e2e/010-know-the-business.spec.ts`, written, not run (no running app). The older e2e tests go through the new start by `toQuestions` in `e2e/open-app.ts`; not run.
+- Builder 010: whole suites (`pnpm run lint`, `test`, `test:server`) are left to the gate.
+- Builder 010, fix round 1 (9 findings): `pnpm run build` -> exit 0; server tests know 10, profile 3, visits 13 -> 0 fail; client specs: the first run of 7 files had 2 failures in the new tests, the 2 files fixed and rerun -> 17 of 17; the 9 fault scripts, read from standard input with the server import path adjusted (`.run-tester/` is outside the scope) -> 9 times OK. The new backdrop e2e test is written, not run.
+- Builder 010, gate fix (kit checks): the new `.mute` and `:not(.c-button--primary)` selectors are replaced by attribute selectors; kit-checks -> exit 0, ok (9 checks); business spec 5 of 5, review spec 10 of 10.

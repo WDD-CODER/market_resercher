@@ -5,6 +5,8 @@
 
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i
 const MAX_TEXT = 2000
+/* A card of a subject: a whole answer, the tapped tools and two extra answers. */
+const MAX_CARD = 2500
 
 export const isUuid = value => typeof value === 'string' && UUID.test(value)
 
@@ -13,7 +15,8 @@ const rule = test => (value, path, errors) => {
 }
 
 const uuid = rule(isUuid)
-const text = rule(value => typeof value === 'string' && value.length <= MAX_TEXT)
+const textUpTo = max => rule(value => typeof value === 'string' && value.length <= max)
+const text = textUpTo(MAX_TEXT)
 const number = rule(value => Number.isFinite(value) && value >= 0)
 const flag = rule(value => typeof value === 'boolean')
 const oneOf = (...allowed) => rule(value => allowed.includes(value))
@@ -47,6 +50,7 @@ const huntId = oneOf(
 )
 const tool = oneOf('whatsapp', 'phone', 'email', 'paper', 'excel', 'system')
 const score = oneOf(1, 2, 3)
+const factId = oneOf('offer', 'arrival', 'journey', 'people', 'records', 'risk')
 
 const business = object({
   name: text,
@@ -118,6 +122,20 @@ const finding = object({
   basis: optional(text)
 })
 
+/* What the owner told about the business: one fact per subject, and up to two more questions. */
+const profile = object({
+  facts: list(object({ id: factId, answer: text, unknown: flag, summary: textUpTo(MAX_CARD), confirmed: flag }), 6),
+  gaps: list(
+    object({
+      question: text,
+      choices: list(object({ id: text, label: text, drawing: text, isProblem: flag }), 5),
+      choice: text,
+      factId
+    }),
+    2
+  )
+})
+
 const visit = object({
   id: uuid,
   revision: number,
@@ -125,13 +143,14 @@ const visit = object({
   updatedAt: text,
   lang: oneOf('he', 'en'),
   cursor: object({
-    stage: oneOf('business', 'hunt', 'choose', 'dig', 'review', 'finding', 'report'),
+    stage: oneOf('business', 'know', 'hunt','choose', 'dig', 'review', 'finding', 'report'),
     prompt: number,
     problem: number,
     step: number,
     question: text
   }),
   business,
+  profile: optional(nullable(profile)),
   prompts: list(prompt, 10),
   hunt: list(huntAnswer, 10),
   problems: list(problem, 3),

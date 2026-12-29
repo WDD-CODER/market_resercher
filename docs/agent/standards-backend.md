@@ -83,6 +83,7 @@ State for every route whether it requires auth, allows optional auth, or is publ
 | `GET` | `/api/v1/visits/:id` | required | One visit |
 | `PUT` | `/api/v1/visits/:id` | required | `{ visit, baseRevision, mutationId }`: create (`baseRevision` 0) or replace; `409` with the current visit when out of date |
 | `DELETE` | `/api/v1/visits/:id` | required | Remove one, also when already gone |
+| `POST` | `/api/v1/ai/know` | required | `{ facts, people }` (the six subjects) → `{ summaries, gaps }` with up to two questions about what is missing, or `503 { reason }` |
 | `POST` | `/api/v1/ai/prompts` | required | `{ kind, people, tools }` → the ten questions for this business, or `503 { reason }` |
 | `POST` | `/api/v1/ai/finding` | required | `{ problems, hunt, kind }` → the wording and proposed scores of the finding, or `503 { reason }` |
 | `GET` | `/api/v1/settings` | required | Key names, active key, model, today's calls and the daily limit; never a key |

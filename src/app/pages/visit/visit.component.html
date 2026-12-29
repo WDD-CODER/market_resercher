@@ -4,16 +4,28 @@
     <app-visit-header
       [name]="open.business.name || ('visits.new' | t)"
       [done]="done()"
+      [progress]="progress()"
       [saveState]="visits.saveState()"
     />
   }
   @switch (stage()) {
     @case ('business') {
-      <app-business [visit]="open" (back)="toList()" (start)="go('hunt')" />
+      <app-business
+        [visit]="open"
+        (back)="toList()"
+        (start)="go(open.prompts.length ? 'hunt' : 'know')"
+      />
+    }
+    @case ('know') {
+      <app-know [visit]="open" (back)="go('business')" (finished)="go('hunt')" />
     }
     @case ('hunt') {
       @if (open.prompts.length) {
-        <app-hunt [visit]="open" (back)="go('business')" (finished)="go('choose')" />
+        <app-hunt
+          [visit]="open"
+          (back)="go(open.profile ? 'know' : 'business')"
+          (finished)="go('choose')"
+        />
       }
     }
     @case ('choose') {

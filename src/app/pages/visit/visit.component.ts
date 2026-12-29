@@ -10,6 +10,7 @@ import {
 import { toSignal } from '@angular/core/rxjs-interop'
 import { ActivatedRoute, Router } from '@angular/router'
 import { TextKey } from '@content/he'
+import { FACT_IDS, knowProgress } from '@domain/profile'
 import { Stage } from '@models/visit.model'
 import { VisitService } from '@services/visit.service'
 import { VisitHeaderComponent } from '@shared/visit-header/visit-header.component'
@@ -21,6 +22,7 @@ import { ConflictDialogComponent } from './conflict-dialog/conflict-dialog.compo
 import { DigComponent } from './dig/dig.component'
 import { FindingComponent } from './finding/finding.component'
 import { HuntComponent } from './hunt/hunt.component'
+import { KnowComponent } from './know/know.component'
 import { ReviewComponent } from './review/review.component'
 import { STAGE_PROGRESS } from './stage-progress'
 import { TasksComponent } from './tasks/tasks.component'
@@ -36,6 +38,7 @@ import { TasksComponent } from './tasks/tasks.component'
     DigComponent,
     FindingComponent,
     HuntComponent,
+    KnowComponent,
     ReportComponent,
     ReviewComponent,
     TasksComponent,
@@ -69,6 +72,19 @@ export class VisitComponent {
     return STAGE_PROGRESS[stage === 'tasks' ? 'report' : (stage as Stage)] ?? 0
   })
 
+  /** Getting to know the business counts its own screens; the privacy screen is its first. */
+  readonly progress = computed(() => {
+    const visit = this.visit()
+    if (!visit) return null
+    const label = 'know.progress' as const
+    if (this.stage() === 'know') return { label, ...knowProgress(visit) }
+    const first = this.stage() === 'business' && !visit.prompts.length
+    if (first && visit.cursor.question === 'privacy') {
+      return { label, now: 1, total: FACT_IDS.length }
+    }
+    return null
+  })
+
   constructor() {
     effect(() => {
       const id = this.id()
@@ -79,7 +95,7 @@ export class VisitComponent {
       const stage = this.stage()
       if (!visit) return
       const known = stage === 'tasks' || Object.hasOwn(STAGE_PROGRESS, stage)
-      // The questions are set when the business page is left; before that there is nothing to ask.
+      // The questions are set when the summary is confirmed; before that there is nothing to ask.
       const early = (stage === 'hunt' || stage === 'choose') && !visit.prompts.length
       // The deep check and everything after it need the chosen problems.
       const shows = stage === 'finding' || stage === 'tasks' || stage === 'report'
@@ -87,7 +103,8 @@ export class VisitComponent {
       // What the customer sees is worded on the review.
       const unworded = shows && !visit.finding
       if (known && !early && !unchosen && !unworded) return
-      const to = early ? 'business' : unchosen ? 'choose' : unworded ? 'review' : visit.cursor.stage
+      const start = visit.profile ? 'know' : 'business'
+      const to = early ? start : unchosen ? 'choose' : unworded ? 'review' : visit.cursor.stage
       untracked(() => void this.router.navigate(['/visit', visit.id, to], { replaceUrl: true }))
     })
     inject(DestroyRef).onDestroy(() => {

@@ -161,3 +161,49 @@ svg {
 
   cursor: pointer;
 }
+
+/* The quiet work background (plan 010): a light blue page, white cards, tiles and buttons on it. */
+:root {
+  --color-page: #f1f7fd;
+  --color-outline: #c9dff3;
+  --color-sky: #dcebfa;
+}
+
+body {
+  background: var(--color-page);
+}
+
+.c-tile,
+.c-button,
+.c-round-button {
+  background: var(--color-bg);
+}
+
+/* a window is white itself */
+dialog .c-button {
+  background: var(--color-soft);
+}
+
+/* half as strong behind much text */
+body:has(.quiet) app-backdrop {
+  opacity: 0.5;
+}
+
+/* the report and every print stay white */
+body:has(app-report) {
+  background: var(--color-bg);
+
+  app-backdrop {
+    display: none;
+  }
+}
+
+@media print {
+  body {
+    background: var(--color-bg);
+  }
+
+  app-backdrop {
+    display: none;
+  }
+}
