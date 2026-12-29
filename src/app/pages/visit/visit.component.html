@@ -3,8 +3,8 @@
   @if (stage() !== 'report') {
     <app-visit-header
       [name]="open.business.name || ('visits.new' | t)"
-      [done]="done()"
       [progress]="progress()"
+      [note]="note()"
       [saveState]="visits.saveState()"
     />
   }

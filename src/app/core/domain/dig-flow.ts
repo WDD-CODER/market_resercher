@@ -1,5 +1,17 @@
 import { Cursor, Problem } from '@models/visit.model'
 
+/** The six screens of the deep check of one problem. */
+export const DIG_SCREENS = ['tell', 'steps', 'probe-1', 'probe-2', 'numbers', 'ready'] as const
+
+export type DigScreen = (typeof DIG_SCREENS)[number]
+
+/** An old visit stands on the steps when it has any, and otherwise on the telling. */
+export function digScreen(problem: Problem | undefined, cursor: Cursor): DigScreen {
+  const known = DIG_SCREENS.find((screen) => screen === cursor.question)
+  if (known) return known
+  return cursor.question && problem?.steps.length ? 'steps' : 'tell'
+}
+
 /** The most steps one process can hold; the server refuses more. */
 export const MAX_STEPS = 20
 

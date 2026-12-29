@@ -148,6 +148,8 @@ export interface Visit {
   updatedAt: string
   lang: 'he' | 'en'
   cursor: Cursor
+  /** Where the owner stopped early to see a preliminary finding; absent otherwise. */
+  stoppedAt?: Cursor | null
   business: Business
   /** A visit made before the subjects existed has none. */
   profile: Profile | null

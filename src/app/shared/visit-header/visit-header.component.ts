@@ -1,5 +1,6 @@
 import { ChangeDetectionStrategy, Component, computed, input } from '@angular/core'
 import { TextKey } from '@content/he'
+import { Progress } from '@domain/progress'
 import { TranslatePipe } from '../../core/pipes/translate.pipe'
 
 export type SaveState = 'saved' | 'saving' | 'offline'
@@ -10,22 +11,28 @@ const SAVE_TEXTS: Record<SaveState, TextKey> = {
   offline: 'header.offline',
 }
 
+const PART_LABELS: Record<Exclude<Progress['part'], 'done'>, TextKey> = {
+  know: 'know.progress',
+  ask: 'progress.ask',
+  check: 'progress.check',
+}
+
 @Component({
   selector: 'app-visit-header',
   changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [TranslatePipe],
   templateUrl: './visit-header.component.html',
-  styleUrls: ['../progress-dots.scss', './visit-header.component.scss'],
+  styleUrl: './visit-header.component.scss',
 })
 export class VisitHeaderComponent {
   name = input.required<string>()
-  /** How many of the five stages are reached. */
-  done = input(0)
-  /** "N of M" of the current part, shown in place of the five stages. */
-  progress = input<{ label: TextKey; now: number; total: number } | null>(null)
+  /** "N of M" of the current part. */
+  progress = input<Progress | null>(null)
+  /** A short line under the bar. */
+  note = input('')
   saveState = input<SaveState>('saved')
 
-  readonly stages = [1, 2, 3, 4, 5]
+  readonly labels = PART_LABELS
 
   readonly saveText = computed(() => SAVE_TEXTS[this.saveState()])
 }

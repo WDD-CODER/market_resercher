@@ -16,8 +16,23 @@ strong {
   overflow-wrap: anywhere;
 }
 
-.saved {
-  text-align: end;
+.who {
+  display: grid;
+}
+
+.note {
+  color: var(--color-mute);
+  font-size: var(--fs-s);
+  font-weight: 400;
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+
+/* a low sideways tablet keeps the whole question on the screen */
+@media (orientation: landscape) and (max-height: 850px) {
+  :host {
+    padding-block: var(--space-s);
+  }
 }
 
 .count {

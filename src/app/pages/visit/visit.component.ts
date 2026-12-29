@@ -10,8 +10,9 @@ import {
 import { toSignal } from '@angular/core/rxjs-interop'
 import { ActivatedRoute, Router } from '@angular/router'
 import { TextKey } from '@content/he'
-import { FACT_IDS, knowProgress } from '@domain/profile'
+import { progressOf } from '@domain/progress'
 import { Stage } from '@models/visit.model'
+import { TranslationService } from '@services/translation.service'
 import { VisitService } from '@services/visit.service'
 import { VisitHeaderComponent } from '@shared/visit-header/visit-header.component'
 import { TranslatePipe } from '../../core/pipes/translate.pipe'
@@ -52,6 +53,7 @@ export class VisitComponent {
   protected readonly visits = inject(VisitService)
   private readonly route = inject(ActivatedRoute)
   private readonly router = inject(Router)
+  private readonly translation = inject(TranslationService)
 
   private readonly params = toSignal(this.route.paramMap, { requireSync: true })
   private destroyed = false
@@ -67,22 +69,22 @@ export class VisitComponent {
     return visit?.id === this.id() ? visit : null
   })
 
-  readonly done = computed(() => {
-    const stage = this.stage()
-    return STAGE_PROGRESS[stage === 'tasks' ? 'report' : (stage as Stage)] ?? 0
-  })
-
-  /** Getting to know the business counts its own screens; the privacy screen is its first. */
   readonly progress = computed(() => {
     const visit = this.visit()
     if (!visit) return null
-    const label = 'know.progress' as const
-    if (this.stage() === 'know') return { label, ...knowProgress(visit) }
-    const first = this.stage() === 'business' && !visit.prompts.length
-    if (first && visit.cursor.question === 'privacy') {
-      return { label, now: 1, total: FACT_IDS.length }
-    }
-    return null
+    const stage = this.stage() === 'tasks' ? 'report' : (this.stage() as Stage)
+    return progressOf({ ...visit, cursor: { ...visit.cursor, stage } })
+  })
+
+  readonly note = computed(() => {
+    const visit = this.visit()
+    const progress = this.progress()
+    if (!visit || !progress) return ''
+    if (visit.stoppedAt) return this.translation.t('progress.stoppedNote')
+    if (progress.part === 'ask') return this.translation.t('progress.askNote')
+    if (progress.part !== 'check') return ''
+    if (progress.now === progress.total) return this.translation.t('progress.lastNote')
+    return visit.problems[Math.min(visit.cursor.problem, visit.problems.length - 1)]?.title ?? ''
   })
 
   constructor() {
