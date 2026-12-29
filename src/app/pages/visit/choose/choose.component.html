@@ -1,5 +1,7 @@
 @if (cards().length) {
-  <h1>{{ 'choose.title' | t }}</h1>
+  <app-help key="choose.title"
+    ><h1>{{ 'choose.title' | t }}</h1></app-help
+  >
   <p class="context">{{ 'choose.context' | t }}</p>
   <div class="cards">
     @for (card of cards(); track card.id) {
@@ -29,7 +31,9 @@
     </button>
   </div>
 } @else {
-  <h1>{{ (anyChecked() ? 'choose.allChecked' : 'choose.none') | t }}</h1>
+  <app-help key="choose.empty"
+    ><h1>{{ (anyChecked() ? 'choose.allChecked' : 'choose.none') | t }}</h1></app-help
+  >
   <div class="nav">
     <button type="button" class="c-button c-button--primary" (click)="back.emit()">
       {{ (anyChecked() ? 'choose.toFinding' : 'choose.backToQuestions') | t }}

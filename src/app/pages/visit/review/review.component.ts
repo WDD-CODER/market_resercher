@@ -27,6 +27,7 @@ import { AiService } from '@services/ai.service'
 import { VisitService } from '@services/visit.service'
 import { ConfirmDialogComponent } from '@shared/confirm-dialog/confirm-dialog.component'
 import { ProcessPathComponent } from '@shared/process-path/process-path.component'
+import { HelpComponent } from '@shared/help/help.component'
 import { TranslatePipe } from '../../../core/pipes/translate.pipe'
 import { AiWaitComponent } from '../ai-wait/ai-wait.component'
 
@@ -52,7 +53,13 @@ const GROUP_LABELS: Record<TaskGroup, TextKey> = {
 @Component({
   selector: 'app-review',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [AiWaitComponent, ConfirmDialogComponent, ProcessPathComponent, TranslatePipe],
+  imports: [
+    HelpComponent,
+    AiWaitComponent,
+    ConfirmDialogComponent,
+    ProcessPathComponent,
+    TranslatePipe,
+  ],
   templateUrl: './review.component.html',
   styleUrls: [
     '../../../shared/field.scss',

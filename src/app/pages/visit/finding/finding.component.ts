@@ -21,6 +21,7 @@ import { AiService } from '@services/ai.service'
 import { TranslationService } from '@services/translation.service'
 import { VisitService } from '@services/visit.service'
 import { ProcessPathComponent } from '@shared/process-path/process-path.component'
+import { HelpComponent } from '@shared/help/help.component'
 import { TranslatePipe } from '../../../core/pipes/translate.pipe'
 import { CalculationTableComponent } from '../../report/calculation-table/calculation-table.component'
 import { AiWaitComponent } from '../ai-wait/ai-wait.component'
@@ -29,7 +30,13 @@ import { AiWaitComponent } from '../ai-wait/ai-wait.component'
 @Component({
   selector: 'app-finding',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [AiWaitComponent, CalculationTableComponent, ProcessPathComponent, TranslatePipe],
+  imports: [
+    HelpComponent,
+    AiWaitComponent,
+    CalculationTableComponent,
+    ProcessPathComponent,
+    TranslatePipe,
+  ],
   templateUrl: './finding.component.html',
   styleUrls: [
     '../../../shared/card.scss',

@@ -14,6 +14,7 @@ import { DrawingId, HuntPrompt, Problem, Visit } from '@models/visit.model'
 import { TranslationService } from '@services/translation.service'
 import { VisitService } from '@services/visit.service'
 import { DrawingComponent } from '@shared/drawing/drawing.component'
+import { HelpComponent } from '@shared/help/help.component'
 import { TranslatePipe } from '../../../core/pipes/translate.pipe'
 
 interface Card {
@@ -44,7 +45,7 @@ function newProblem(prompt: HuntPrompt): Problem {
 @Component({
   selector: 'app-choose',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [DrawingComponent, TranslatePipe],
+  imports: [HelpComponent, DrawingComponent, TranslatePipe],
   templateUrl: './choose.component.html',
   styleUrls: ['../../../shared/screen.scss', './choose.component.scss'],
 })

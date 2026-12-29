@@ -3,9 +3,11 @@
     {{ 'report.pdf' | t }}
   </button>
   @if (!visit().stoppedAt) {
-    <button type="button" class="c-button" data-action="copy" (click)="copyHandOff()">
-      {{ 'report.copy' | t }}
-    </button>
+    <app-help key="report.copy">
+      <button type="button" class="c-button" data-action="copy" (click)="copyHandOff()">
+        {{ 'report.copy' | t }}
+      </button>
+    </app-help>
   }
   <button type="button" class="c-button" data-action="back" (click)="back.emit()">
     {{ 'nav.back' | t }}
@@ -36,21 +38,33 @@
     <main>
       <p class="mute">{{ heading() }}</p>
       <p>
-        <strong>{{ 'early.tag' | t }}</strong>
+        <app-help key="early.tag" data-start
+          ><strong>{{ 'early.tag' | t }}</strong></app-help
+        >
       </p>
-      <h1>{{ early.headline }}</h1>
+      <app-help key="report.title" data-start
+        ><h1>{{ early.headline }}</h1></app-help
+      >
       <p class="mute">{{ 'early.basis' | t: { n: early.answers } }}</p>
-      <h2>{{ 'early.told' | t }}</h2>
+      <app-help key="early.told" data-start
+        ><h2>{{ 'early.told' | t }}</h2></app-help
+      >
       <p>{{ early.told }}</p>
-      <h2>{{ 'early.solutionTitle' | t }}</h2>
+      <app-help key="early.solution" data-start
+        ><h2>{{ 'early.solutionTitle' | t }}</h2></app-help
+      >
       <p>{{ early.solution }}</p>
-      <h2>{{ 'early.unknownTitle' | t }}</h2>
+      <app-help key="early.unknown" data-start
+        ><h2>{{ 'early.unknownTitle' | t }}</h2></app-help
+      >
       <p>{{ early.unknown }}</p>
     </main>
   } @else {
     <main>
       <p class="mute">{{ heading() }}</p>
-      <h1>{{ 'early.none' | t }}</h1>
+      <app-help key="report.title" data-start
+        ><h1>{{ 'early.none' | t }}</h1></app-help
+      >
       <p>{{ 'early.noneWhy' | t }}</p>
     </main>
   }
@@ -58,32 +72,44 @@
   @if (parts(); as about) {
     <main>
       <p class="mute">{{ heading() }}</p>
-      <h1>{{ finding.headline }}</h1>
+      <app-help key="report.title" data-start
+        ><h1>{{ finding.headline }}</h1></app-help
+      >
 
       <app-process-path [steps]="about.problem.steps" [highlightId]="finding.stepId" />
 
       @if (finding.before) {
-        <h2>{{ 'review.before' | t }}</h2>
+        <app-help key="report.before" data-start
+          ><h2>{{ 'review.before' | t }}</h2></app-help
+        >
         <p>{{ finding.before }}</p>
       }
       @if (finding.after) {
-        <h2>{{ 'review.after' | t }}</h2>
+        <app-help key="report.after" data-start
+          ><h2>{{ 'review.after' | t }}</h2></app-help
+        >
         <p>{{ finding.after }}</p>
       }
 
       @if (saving(); as saved) {
-        <h2>{{ 'finding.savingTitle' | t }}</h2>
+        <app-help key="finding.saving" data-start
+          ><h2>{{ 'finding.savingTitle' | t }}</h2></app-help
+        >
         <p>{{ saved.line }}</p>
         @if (saved.money) {
           <p class="mute">{{ 'finding.moneyNote' | t }}</p>
         }
       }
       @if (about.figures.saved) {
-        <h2>{{ 'report.how' | t }}</h2>
+        <app-help key="finding.how" data-start
+          ><h2>{{ 'report.how' | t }}</h2></app-help
+        >
         <app-calculation-table [problem]="about.problem" [figures]="about.figures" />
       }
 
-      <h2>{{ 'roadmap.title' | t }}</h2>
+      <app-help key="report.roadmap" data-start
+        ><h2>{{ 'roadmap.title' | t }}</h2></app-help
+      >
       <div class="stages">
         @for (stage of roadmap().stages; track stage.title) {
           <section class="stage">
@@ -109,12 +135,16 @@
       }
       <p class="mute">{{ 'roadmap.note' | t }}</p>
 
-      <h2>{{ 'finding.readyTitle' | t }}</h2>
+      <app-help key="finding.readiness" data-start
+        ><h2>{{ 'finding.readyTitle' | t }}</h2></app-help
+      >
       @for (line of readiness(); track line) {
         <p>{{ line }}</p>
       }
 
-      <h2>{{ 'report.sorted' | t }}</h2>
+      <app-help key="report.sorted" data-start
+        ><h2>{{ 'report.sorted' | t }}</h2></app-help
+      >
       @for (group of groups(); track group.id) {
         <p>
           <strong>{{ group.label | t }}:</strong>
@@ -122,16 +152,22 @@
         </p>
       }
 
-      <h2>{{ 'report.next' | t }}</h2>
+      <app-help key="report.next" data-start
+        ><h2>{{ 'report.next' | t }}</h2></app-help
+      >
       <p>{{ meeting() }}</p>
 
       @if (later()) {
-        <h2>{{ 'report.later' | t }}</h2>
+        <app-help key="report.later" data-start
+          ><h2>{{ 'report.later' | t }}</h2></app-help
+        >
         <p>{{ later() }}</p>
       }
 
       @if (about.figures.saved) {
-        <h2>{{ 'report.numbers' | t }}</h2>
+        <app-help key="report.numbers" data-start
+          ><h2>{{ 'report.numbers' | t }}</h2></app-help
+        >
         <p class="mute">{{ 'report.note' | t }}</p>
       }
     </main>

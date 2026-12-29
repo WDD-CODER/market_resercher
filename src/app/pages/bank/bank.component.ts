@@ -11,6 +11,7 @@ import { Router } from '@angular/router'
 import { TextKey } from '@content/he'
 import { QuestionBankService, SavedQuestion } from '@services/question-bank.service'
 import { ConfirmDialogComponent } from '@shared/confirm-dialog/confirm-dialog.component'
+import { HelpComponent } from '@shared/help/help.component'
 import { TranslatePipe } from '../../core/pipes/translate.pipe'
 
 export type EditField = 'question' | 'topic' | 'businessKind' | 'purpose'
@@ -19,7 +20,7 @@ export type EditField = 'question' | 'topic' | 'businessKind' | 'purpose'
 @Component({
   selector: 'app-bank',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [ConfirmDialogComponent, TranslatePipe],
+  imports: [HelpComponent, ConfirmDialogComponent, TranslatePipe],
   templateUrl: './bank.component.html',
   styleUrls: [
     '../../shared/field.scss',

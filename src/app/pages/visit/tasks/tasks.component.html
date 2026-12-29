@@ -1,11 +1,15 @@
-<h1>{{ 'tasks.title' | t }}</h1>
+<app-help key="tasks.title"
+  ><h1>{{ 'tasks.title' | t }}</h1></app-help
+>
 
 <div class="columns">
   @for (group of groups(); track group.id) {
     <section [attr.data-group]="group.id" [attr.aria-label]="group.label | t">
       <header>
         <app-drawing [id]="group.drawing" [size]="48" />
-        <h2>{{ group.label | t }}</h2>
+        <app-help [key]="group.help" data-start
+          ><h2>{{ group.label | t }}</h2></app-help
+        >
       </header>
       @for (task of group.tasks; track task.id) {
         <article>

@@ -20,6 +20,7 @@ import { withApproval } from '@domain/solution'
 import { TaskGroup, Visit } from '@models/visit.model'
 import { TranslationService } from '@services/translation.service'
 import { ProcessPathComponent } from '@shared/process-path/process-path.component'
+import { HelpComponent } from '@shared/help/help.component'
 import { TranslatePipe } from '../../core/pipes/translate.pipe'
 import { CalculationTableComponent } from './calculation-table/calculation-table.component'
 
@@ -29,7 +30,7 @@ const GROUPS: TaskGroup[] = ['now', 'prepare', 'people']
 @Component({
   selector: 'app-report',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [CalculationTableComponent, ProcessPathComponent, TranslatePipe],
+  imports: [HelpComponent, CalculationTableComponent, ProcessPathComponent, TranslatePipe],
   templateUrl: './report.component.html',
   styleUrls: ['../../shared/screen.scss', './report.component.scss'],
 })

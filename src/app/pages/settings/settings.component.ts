@@ -2,6 +2,7 @@ import { ChangeDetectionStrategy, Component, inject, signal } from '@angular/cor
 import { RouterLink } from '@angular/router'
 import { TextKey } from '@content/he'
 import { AiService, AiSettings } from '@services/ai.service'
+import { HelpComponent } from '@shared/help/help.component'
 import { TranslatePipe } from '../../core/pipes/translate.pipe'
 
 const MODEL_TEXTS: Record<string, { name: TextKey; note: TextKey }> = {
@@ -19,7 +20,7 @@ const REASONS: Record<string, TextKey> = {
 @Component({
   selector: 'app-settings',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [RouterLink, TranslatePipe],
+  imports: [HelpComponent, RouterLink, TranslatePipe],
   templateUrl: './settings.component.html',
   styleUrls: ['../../shared/screen.scss', '../../shared/error.scss', './settings.component.scss'],
 })

@@ -1,4 +1,6 @@
-<h1>{{ 'settings.title' | t }}</h1>
+<app-help key="settings.title" data-start
+  ><h1>{{ 'settings.title' | t }}</h1></app-help
+>
 
 @if (failed()) {
   <p class="error" role="alert">{{ 'settings.error' | t }}</p>
@@ -13,7 +15,9 @@
   }
 
   <section>
-    <h2>{{ 'settings.key' | t }}</h2>
+    <app-help key="settings.key" data-start
+      ><h2>{{ 'settings.key' | t }}</h2></app-help
+    >
     <div class="nav">
       @for (name of current.keyNames; track name) {
         <button
@@ -43,7 +47,9 @@
   </section>
 
   <section>
-    <h2>{{ 'settings.model' | t }}</h2>
+    <app-help key="settings.model" data-start
+      ><h2>{{ 'settings.model' | t }}</h2></app-help
+    >
     <div class="nav">
       @for (model of current.models; track model) {
         <button

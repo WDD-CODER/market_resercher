@@ -3,6 +3,7 @@ import { Router } from '@angular/router'
 import { TextKey } from '@content/he'
 import { AuthService, LoginResult } from '@services/auth.service'
 import { DrawingComponent } from '@shared/drawing/drawing.component'
+import { HelpComponent } from '@shared/help/help.component'
 import { TranslatePipe } from '../../core/pipes/translate.pipe'
 
 const ERRORS: Record<Exclude<LoginResult, 'ok'>, TextKey> = {
@@ -14,7 +15,7 @@ const ERRORS: Record<Exclude<LoginResult, 'ok'>, TextKey> = {
 @Component({
   selector: 'app-login',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [DrawingComponent, TranslatePipe],
+  imports: [HelpComponent, DrawingComponent, TranslatePipe],
   templateUrl: './login.component.html',
   styleUrls: ['../../shared/field.scss', '../../shared/error.scss', './login.component.scss'],
 })

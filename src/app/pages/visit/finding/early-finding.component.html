@@ -3,25 +3,37 @@
 } @else {
   <section class="ask">
     @if (visit().early; as early) {
-      <strong>{{ 'early.tag' | t }}</strong>
-      <h1>{{ early.headline }}</h1>
+      <app-help key="early.tag"
+        ><strong>{{ 'early.tag' | t }}</strong></app-help
+      >
+      <app-help key="early.title"
+        ><h1>{{ early.headline }}</h1></app-help
+      >
       <p class="mute">{{ 'early.basis' | t: { n: early.answers } }}</p>
       <div data-cards>
         <article>
-          <h2>{{ 'early.told' | t }}</h2>
+          <app-help key="early.told" data-start
+            ><h2>{{ 'early.told' | t }}</h2></app-help
+          >
           <p>{{ early.told }}</p>
         </article>
         <article>
-          <h2>{{ 'early.solutionTitle' | t }}</h2>
+          <app-help key="early.solution" data-start
+            ><h2>{{ 'early.solutionTitle' | t }}</h2></app-help
+          >
           <p>{{ early.solution }}</p>
         </article>
         <article>
-          <h2>{{ 'early.unknownTitle' | t }}</h2>
+          <app-help key="early.unknown" data-start
+            ><h2>{{ 'early.unknownTitle' | t }}</h2></app-help
+          >
           <p>{{ early.unknown }}</p>
         </article>
       </div>
     } @else {
-      <h1>{{ 'early.none' | t }}</h1>
+      <app-help key="early.title"
+        ><h1>{{ 'early.none' | t }}</h1></app-help
+      >
       <p class="mute">{{ 'early.noneWhy' | t }}</p>
     }
     <div class="nav">
