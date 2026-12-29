@@ -40,6 +40,12 @@ describe('handOff', () => {
     expect(text).not.toContain(visit.business.phone)
   })
 
+  it('says that a step stays with people instead of no solution', () => {
+    const text = handOff(aVisit({ problems: [aProblem({ safety: 1 })] }))
+
+    expect(text).toContain('## סוג הפתרון\n- נשאר אצל אנשים')
+  })
+
   it('describes the problem of the finding', () => {
     const chosen = aProblem({ id: 'chosen', title: 'הנבחרת', steps: [aStep()] })
     const visit = aVisit({

@@ -10,8 +10,8 @@ import {
   signal,
   viewChild,
 } from '@angular/core'
-import { findingParts } from '@domain/finding'
-import { formatMeeting, formatMoney, hoursRange } from '@domain/format'
+import { findingParts, openedFinding } from '@domain/finding'
+import { formatMeeting, formatMoney, hoursRange, moneyRange } from '@domain/format'
 import { handOff } from '@domain/hand-off'
 import { sortedTasks } from '@domain/rank'
 import { readinessLines, readinessOf } from '@domain/readiness'
@@ -46,8 +46,15 @@ export class ReportComponent {
   private readonly copy_ = signal<'idle' | 'copied' | 'refused'>('idle')
   readonly copyState = this.copy_.asReadonly()
 
-  readonly parts = computed(() => findingParts(this.visit()))
-  readonly handOffText = computed(() => handOff(this.visit()))
+  /** An older visit opens straight here: its wording is brought up to date, as the finding does. */
+  readonly current = computed(() => {
+    const visit = this.visit()
+    if (!visit.finding || visit.stoppedAt) return visit
+    return { ...visit, finding: openedFinding(visit) }
+  })
+
+  readonly parts = computed(() => findingParts(this.current()))
+  readonly handOffText = computed(() => handOff(this.current()))
 
   readonly heading = computed(() => {
     const { business, createdAt } = this.visit()
@@ -62,7 +69,7 @@ export class ReportComponent {
   })
 
   readonly groups = computed(() => {
-    const visit = this.visit()
+    const visit = this.current()
     const sorted = sortedTasks(visit)
     return GROUPS.map((id) => ({
       id,
@@ -82,18 +89,12 @@ export class ReportComponent {
     const figures = this.parts()?.figures
     if (!figures?.saved || !figures.saved.expected) return null
     const { saved, money } = figures
-    const sum =
-      money && formatMoney(money.expected) !== '0'
-        ? this.translation.t('finding.moneyRange', {
-            from: formatMoney(money.cautious),
-            to: formatMoney(money.expected),
-          })
-        : null
+    const sum = money && formatMoney(money.expected) !== '0' ? moneyRange(money) : null
     return { line: [hoursRange(saved), sum].filter(Boolean).join(', '), money: !!sum }
   })
 
   readonly roadmap = computed(() => {
-    const { stages, later } = roadmapOf(this.visit())
+    const { stages, later } = roadmapOf(this.current())
     return {
       stages: stages.map((tasks, index) => ({
         title: `roadmap.stage${(index + 1) as 1 | 2 | 3}` as const,
@@ -109,7 +110,7 @@ export class ReportComponent {
   })
 
   readonly readiness = computed(() => {
-    const ready = readinessOf(this.visit())
+    const ready = readinessOf(this.current())
     return ready ? readinessLines(ready) : []
   })
 
@@ -121,7 +122,7 @@ export class ReportComponent {
   }
 
   readonly meeting = computed(() => {
-    const value = this.visit().finding?.nextMeeting
+    const value = this.current().finding?.nextMeeting
     return value
       ? this.translation.t('report.meeting', { date: formatMeeting(value) })
       : this.translation.t('report.meetingOpen')

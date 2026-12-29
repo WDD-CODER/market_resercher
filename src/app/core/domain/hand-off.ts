@@ -66,7 +66,7 @@ export function handOff(visit: Visit): string {
     ...(hours === null ? [] : [text.t('handOff.hours', { n: formatHours(hours) })]),
   ]
   const main = steps.find((step) => step.id === visit.finding?.stepId) ?? problemStep(problem)
-  const solution = main && solutionOf(main, problem)
+  const solution = main ? solutionOf(main, problem) : null
 
   return [
     [
@@ -74,7 +74,10 @@ export function handOff(visit: Visit): string {
       text.t('handOff.business', { kind: visit.business.kind || text.t('handOff.none') }),
     ].join('\n'),
     section('handOff.volume', volume),
-    section('handOff.solution', solution ? [text.t(`solution.${solution}`)] : []),
+    section(
+      'handOff.solution',
+      main ? [text.t(solution ? `solution.${solution}` : 'group.people')] : [],
+    ),
     section('handOff.readiness', ready ? readinessLines(ready) : []),
     section(
       'handOff.process',

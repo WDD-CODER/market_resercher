@@ -48,6 +48,20 @@ describe('ReportComponent', () => {
     expect(text()).not.toContain('איך חישבנו')
   })
 
+  it('brings the wording of an older visit up to date', async () => {
+    const base = aVisit({ problems: [theWorkedExample()] })
+    const made = templateFinding(rank(base.problems, base.business))!
+    const old = { ...made, headline: 'כותרת ישנה', before: 'ישן', after: 'טקסט ישן' }
+    const fixture = TestBed.createComponent(ReportComponent)
+    fixture.componentRef.setInput('visit', { ...base, finding: old })
+    await fixture.whenStable()
+    const text = (fixture.nativeElement as HTMLElement).textContent!
+
+    expect(text).toContain(made.headline)
+    expect(text).toContain(made.before)
+    expect(text).not.toContain('טקסט ישן')
+  })
+
   it('copies the hand-off text and says so', async () => {
     const write = spyOn(navigator.clipboard, 'writeText').and.resolveTo()
     const { visit, copy, text } = await render()

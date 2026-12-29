@@ -21,7 +21,9 @@ export function formatHours(n: number): string {
 export function bareRange({ cautious, expected }: { cautious: number; expected: number }): string {
   if (underHalfHour(expected)) return formatHours(expected)
   if (underHalfHour(cautious)) return text.t('hours.upToBare', { to: formatHours(expected) })
-  return text.t('report.range', { from: formatHours(cautious), to: formatHours(expected) })
+  const from = formatHours(cautious)
+  const to = formatHours(expected)
+  return from === to ? to : text.t('report.range', { from, to })
 }
 
 export function hoursRange(
@@ -32,6 +34,7 @@ export function hoursRange(
   let words: string
   if (underHalfHour(expected)) words = to
   else if (underHalfHour(cautious)) words = text.t('hours.upTo', { to })
+  else if (formatHours(cautious) === to) words = text.t('wait.hours', { n: to })
   else words = text.t('finding.hoursRange', { from: formatHours(cautious), to })
   return monthly ? text.t('hours.monthly', { hours: words }) : words
 }
@@ -39,6 +42,15 @@ export function hoursRange(
 /** Always rounded down, to 10 shekels. */
 export function formatMoney(n: number): string {
   return (Math.floor(n / 10 + EPSILON) * 10).toLocaleString('en-US')
+}
+
+/** A range of money; two ends that round to the same figure are said once. */
+export function moneyRange({ cautious, expected }: { cautious: number; expected: number }): string {
+  const from = formatMoney(cautious)
+  const to = formatMoney(expected)
+  return from === to
+    ? text.t('finding.money', { n: to })
+    : text.t('finding.moneyRange', { from, to })
 }
 
 /** The agreed date of the next meeting, from a date and time field: the day and the hour. */

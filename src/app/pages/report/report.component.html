@@ -54,7 +54,7 @@
       <p>{{ 'early.noneWhy' | t }}</p>
     </main>
   }
-} @else if (visit().finding; as finding) {
+} @else if (current().finding; as finding) {
   @if (parts(); as about) {
     <main>
       <p class="mute">{{ heading() }}</p>

@@ -40,5 +40,8 @@ describe('solutionOf', () => {
     expect(approves('message', 'בקשת מחיר מהספק')).toBeFalse()
     expect(approves('message', 'שליחת מחיר הספק ללקוח')).toBeTrue()
     expect(approves('retype', 'כתיבה')).toBeFalse()
+    expect(approves('message', 'תיאום מועד אספקה')).toBeTrue()
+    expect(approves('chase', 'שליחת עדכון על אספקה')).toBeTrue()
+    expect(approves('message', 'הזמנה מספקים')).toBeFalse()
   })
 })

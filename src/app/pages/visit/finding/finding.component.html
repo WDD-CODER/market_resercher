@@ -17,7 +17,7 @@
             <h2>{{ 'finding.savingTitle' | t }}</h2>
             <strong>{{ figures.hours }}</strong>
             @if (figures.money; as money) {
-              <p>{{ 'finding.moneyRange' | t: money }}</p>
+              <p>{{ money }}</p>
               <p class="mute">{{ 'finding.moneyNote' | t }}</p>
             }
             <button type="button" class="how" data-action="how" (click)="openCalculation()">

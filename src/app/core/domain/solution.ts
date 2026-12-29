@@ -37,10 +37,13 @@ export function solutionOf(step: ProcessStep, problem: Problem): Solution | null
   return 'prompt'
 }
 
+/* The word itself, with the letters Hebrew puts before it: the word for delivery only contains it. */
+const SUPPLIER = /(?<![א-ת])[ושמלבכה]{0,3}ספק(ים|ית|יות|י)?(?![א-ת])/
+
 /** What is sent waits for a person's yes, unless it only goes to a supplier. */
 export function needsApproval(step: ProcessStep): boolean {
   if (step.kind !== 'message' && step.kind !== 'chase') return false
-  return !step.text.includes('ספק') || step.text.includes('לקוח')
+  return !SUPPLIER.test(step.text) || step.text.includes('לקוח')
 }
 
 /** The words of a reason, with the approval where one is needed. */

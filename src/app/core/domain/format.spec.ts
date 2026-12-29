@@ -1,4 +1,4 @@
-import { formatHours, formatMoney, formatWait, hoursRange } from './format'
+import { bareRange, formatHours, formatMoney, formatWait, hoursRange, moneyRange } from './format'
 
 describe('format', () => {
   it('6.45 shows as 6 and 1297 as 1290', () => {
@@ -22,6 +22,12 @@ describe('format', () => {
     expect(hoursRange({ cautious: 0.2, expected: 0.4 })).toBe('פחות מחצי שעה')
     expect(hoursRange({ cautious: 0.2, expected: 1.2 })).toBe('עד 1 שעות')
     expect(hoursRange({ cautious: 6.45, expected: 12.9 }, true)).toBe('6 עד 12 שעות בחודש')
+  })
+
+  it('says equal ends of a range once', () => {
+    expect(hoursRange({ cautious: 0.6, expected: 0.975 }, true)).toBe('0.5 שעות בחודש')
+    expect(bareRange({ cautious: 0.6, expected: 0.975 })).toBe('0.5')
+    expect(moneyRange({ cautious: 100, expected: 105 })).toBe('100 שקלים')
   })
 
   it('words a wait in hours or days', () => {

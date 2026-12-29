@@ -13,7 +13,7 @@ import {
 } from '@angular/core'
 import { MAX_PROBLEMS, isChecked } from '@domain/dig-flow'
 import { findingParts, openedFinding, wordedVisit } from '@domain/finding'
-import { formatMeeting, formatMoney, hoursRange } from '@domain/format'
+import { formatMeeting, formatMoney, hoursRange, moneyRange } from '@domain/format'
 import { readinessLines, readinessOf } from '@domain/readiness'
 import { SOLUTION_KEYS, needsApproval, solutionOf } from '@domain/solution'
 import { Finding, Visit } from '@models/visit.model'
@@ -115,10 +115,7 @@ export class FindingComponent implements OnInit {
     const { money } = figures
     return {
       hours: hoursRange(saved),
-      money:
-        money && formatMoney(money.expected) !== '0'
-          ? { from: formatMoney(money.cautious), to: formatMoney(money.expected) }
-          : null,
+      money: money && formatMoney(money.expected) !== '0' ? moneyRange(money) : null,
     }
   })
 
@@ -127,7 +124,9 @@ export class FindingComponent implements OnInit {
     const problem = this.parts()?.problem
     const step = problem?.steps.find((entry) => entry.id === this.visit().finding?.stepId)
     if (!problem || !step) return null
-    return { kind: solutionOf(step, problem), approve: needsApproval(step) }
+    // The sentence about "after" may already say that a person approves.
+    const said = !!this.visit().finding?.after.includes('מאשרים')
+    return { kind: solutionOf(step, problem), approve: needsApproval(step) && !said }
   })
 
   readonly readiness = computed(() => {

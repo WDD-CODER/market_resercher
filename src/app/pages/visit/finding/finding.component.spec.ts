@@ -55,6 +55,13 @@ describe('FindingComponent', () => {
     expect(text()).toContain('לבדיקה בשלב האפיון')
   })
 
+  it('says the approval of a reminder once', async () => {
+    const { page } = await render()
+
+    const card = page.querySelector('[data-card="solution"]')!.textContent!
+    expect(card.split('מאשרים').length - 1).toBeLessThanOrEqual(1)
+  })
+
   it('leaves out money without an hourly cost, and shows customers without a sale', async () => {
     const { text } = await render({ hourlyCost: null, averageSale: null })
 
