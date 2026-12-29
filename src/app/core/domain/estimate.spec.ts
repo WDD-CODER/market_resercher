@@ -6,10 +6,10 @@ describe('estimate', () => {
     const result = estimate(theWorkedExample(), aBusiness())
 
     expect(result.hours).toBeCloseTo(21)
-    expect(result.saved?.cautious).toBeCloseTo(11.5)
-    expect(result.saved?.expected).toBeCloseTo(17.8)
-    expect(result.money?.cautious).toBeCloseTo(1380)
-    expect(result.money?.expected).toBeCloseTo(2136)
+    expect(result.saved?.cautious).toBeCloseTo(7.55)
+    expect(result.saved?.expected).toBeCloseTo(12.5)
+    expect(result.money?.cautious).toBeCloseTo(906)
+    expect(result.money?.expected).toBeCloseTo(1500)
     expect(result.atStake).toBe(3600)
     expect(result.losses).toBe(2)
     expect(result.customerWait).toBe(2880)
@@ -62,8 +62,8 @@ describe('stepSaving', () => {
   it('takes the share of the step hours', () => {
     const saving = stepSaving(aStep({ kind: 'retype', activeMinutes: 25 }), 30)
 
-    expect(saving?.cautious).toBeCloseTo(7.5)
-    expect(saving?.expected).toBeCloseTo(11.25)
+    expect(saving?.cautious).toBeCloseTo(5)
+    expect(saving?.expected).toBeCloseTo(8.125)
   })
 
   it('is unknown without minutes or cases', () => {
