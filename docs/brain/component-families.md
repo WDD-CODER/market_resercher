@@ -143,7 +143,7 @@ One heading per family, then bullet fields:
 - also: early-finding (app-early-finding), the preliminary finding of a stopped visit: src/app/pages/visit/finding/early-finding.component.ts
 - also: tasks (app-tasks), the sorted task list: src/app/pages/visit/tasks/tasks.component.ts
 - also: report (app-report), the printable page: src/app/pages/report/report.component.ts
-- also: report-stages (.stages .stage), the three stages of the ninety day plan in the report: src/app/pages/report/report.component.scss
+- also: report-stages (.stages .stage), the three stages of the ninety day plan in the report, an empty stage says so: src/app/pages/report/report.component.scss
 - also: calculation-table (app-calculation-table), the calculation of the report and the finding's dialog: src/app/pages/report/calculation-table/calculation-table.component.ts
 - also: settings (app-settings, .test .ok), Dan's page of keys and models beside the visits list: src/app/pages/settings/settings.component.ts
 - also: ai-wait (app-ai-wait), the waiting screen of two stages of a visit: src/app/pages/visit/ai-wait/ai-wait.component.ts
@@ -157,7 +157,7 @@ One heading per family, then bullet fields:
 - files: src/app/shared/screen.scss, src/app/shared/progress-dots.scss, src/app/shared/field.scss
 - also: card (article h2), a white card with a quiet heading (finding, preliminary finding): src/app/shared/card.scss
 - also: .mute, the quiet word beside the text (finding, report): src/app/shared/screen.scss
-- also: tag (.tag), the small label of a kind of solution (tasks, finding); add to a component's `styleUrls`: src/app/shared/tag.scss
+- also: tag (.tag), the small label of a kind of solution, coloured by `data-solution` (tasks, finding); add to a component's `styleUrls`: src/app/shared/tag.scss
 - also: error (.error), the warning line of sign-in and settings; add to a component's `styleUrls`: src/app/shared/error.scss
 - also: .row, one choice of a list across the whole width (settings, privacy): src/app/shared/screen.scss
 - also: question-screen (.ask), one question in the middle of a screen (hunt, know): src/app/shared/question.scss
