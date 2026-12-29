@@ -37,3 +37,11 @@
 - [ ] T1: One help button opens a short text and works by touch and keyboard — src/app/shared/help/
 - [ ] T2: Every screen and figure has its explanation, checked so that none is missing — src/app/core/content/help.ts, src/app/pages/
 - [ ] T3: A short guide appears once in each part and can be opened again — src/app/shared/guide/
+
+### Plan 015 — A conversation that grows from the answers and finds what the owner missed
+
+- [ ] T1: The owner tells about the business once, and the first questions come from it — src/app/pages/visit/talk/
+- [ ] T2: Ten questions come in rounds that build on each other, with a thought to confirm between them — src/app/pages/visit/talk/, src/app/core/domain/interview.ts
+- [ ] T3: The result shows what was found, why, what it costs and something to use today — src/app/pages/visit/result/
+- [ ] T4: A visit with AI uses the conversation, and every other visit stays as it is — src/app/pages/visit/visit.component.ts, src/app/pages/visits/
+- [ ] T5: The button in a help window can be read, and the engine and how it was measured are written down — src/app/shared/help/, docs/project/interview-engine.md
