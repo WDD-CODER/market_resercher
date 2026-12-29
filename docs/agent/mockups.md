@@ -22,7 +22,7 @@ was shown: never read an older one as permission for later work.
 - An existing piece looks as it does in the app. A difference by accident is not a request to change it.
 - Name every control in `does:`: what a click does, where a link goes, what is not clickable. Pictures hide this.
 - For a new look, show three looks of one page before you draw the rest, and open them for the Human:
-  `node scripts/mockups.mjs open <page.html>`.
+  `node scripts/mockups.mjs open <page.html>`. It opens only plain pages of this project: no scripts, no frames.
 
 ## Show and approve
 

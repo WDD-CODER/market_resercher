@@ -12,11 +12,11 @@
  * only for a plan whose mockups are still what the sheet showed. An agent without message hooks pipes the Human's own
  * message into `hear` word for word; it never makes one up.
  */
-import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs'
-import { basename, dirname, join, relative, resolve } from 'node:path'
+import { existsSync, mkdirSync, readFileSync, realpathSync, writeFileSync } from 'node:fs'
+import { basename, dirname, isAbsolute, join, relative, resolve } from 'node:path'
 import { fileURLToPath, pathToFileURL } from 'node:url'
 import { builderMarker } from './lib/db-write.mjs'
-import { mockupState, setPass, withApproval, SETTINGS, SHOWN } from './lib/mockups.mjs'
+import { contentProblems, mockupState, setPass, stylesOf, withApproval, SETTINGS, SHOWN } from './lib/mockups.mjs'
 import { openPage } from './workflow-map/build.mjs'
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..')
@@ -62,6 +62,21 @@ export function show(root, plans, { settings = SETTINGS, widths } = {}) {
   for (const s of waiting) for (const r of s.rows) lines.push(`${numberOf(s.plan)} ${r.id} (${r.kind}, ${r.page}): ${r.does}`)
   lines.push(`MOCKUPS_SHEET: ${pathToFileURL(join(root, SHEET)).href}`, `Reply: designs ok | ${waiting.length > 1 ? `design ok: ${numberOf(waiting[0].plan)} | ` : ''}change: <id> <what>`)
   return { lines, waiting: waiting.length }
+}
+
+/**
+ * Why `open` refuses a page, or null. The path is judged before the disk is touched: asking for a network path is already a
+ * call to that machine. Then the page must be the plain picture a planned mockup must be.
+ */
+export function pageProblem(root, file) {
+  const inside = (base, f) => { const r = relative(base, f); return r !== '' && !isAbsolute(r) && !/^\.\.(?:[\\/]|$)/.test(r) }
+  const path = resolve(root, file)
+  if (!inside(root, path)) return 'it is outside this project'
+  if (!/\.html?$/i.test(path) || !existsSync(path)) return 'there is no such page'
+  if (!inside(realpathSync(root), realpathSync(path))) return 'it leads outside this project'
+  const rel = relative(root, path).replace(/\\/g, '/')
+  const styles = [...stylesOf(root, rel)].filter((f) => f.startsWith('plans/') && existsSync(join(root, f)))
+  return [rel, ...styles].flatMap((f) => contentProblems(readFileSync(join(root, f), 'utf8')))[0] ?? null
 }
 
 /** Opens pages in the Human's browser, one tab each, and says so. A run's builder, CI and MOCKUPS_NO_OPEN=1 open nothing. */
@@ -112,12 +127,11 @@ if (isMain) {
     const text = hear(ROOT, readFileSync(0, 'utf8'))
     if (text) console.log(text)
   } else if (command === 'open') {
-    const files = rest.map((f) => resolve(ROOT, f))
-    const wrong = files.find((f) => !/\.html?$/i.test(f) || !existsSync(f))
-    if (!files.length || wrong) {
-      console.error(wrong ? `MOCKUPS: no page ${wrong}` : 'usage: node scripts/mockups.mjs open <page.html> [<page.html>]')
+    const wrong = rest.map((f) => [f, pageProblem(ROOT, f)]).find(([, why]) => why)
+    if (!rest.length || wrong) {
+      console.error(wrong ? `MOCKUPS: not opened, ${wrong[0]}: ${wrong[1]}` : 'usage: node scripts/mockups.mjs open <page.html> [<page.html>]')
       process.exitCode = 2
-    } else for (const line of openPages(ROOT, files)) console.log(line)
+    } else for (const line of openPages(ROOT, rest.map((f) => resolve(ROOT, f)))) console.log(line)
   } else if (!['show', 'check'].includes(command) || !plans.length || missing) {
     console.error(missing ? `MOCKUPS: no plan file ${missing}` : 'usage: node scripts/mockups.mjs show|check --plan <plan file> | open <page.html> | hear')
     process.exitCode = 2
