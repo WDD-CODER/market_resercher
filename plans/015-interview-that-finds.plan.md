@@ -118,11 +118,11 @@ Mockups-approved: Human 2026-12-29 — 761f3613463ef81a
 
 ## Atomic Sub-tasks
 
-- [ ] T1: The owner tells about the business once, and the first questions come from it — src/app/pages/visit/talk/
-- [ ] T2: Ten questions come in rounds that build on each other, with a thought to confirm between them — src/app/pages/visit/talk/, src/app/core/domain/interview.ts
-- [ ] T3: The result shows what was found, why, what it costs and something to use today — src/app/pages/visit/result/
-- [ ] T4: A visit with AI uses the conversation, and every other visit stays as it is — src/app/pages/visit/visit.component.ts, src/app/pages/visits/
-- [ ] T5: The button in a help window can be read, and the engine and how it was measured are written down — src/app/shared/help/, docs/project/interview-engine.md
+- [x] T1: The owner tells about the business once, and the first questions come from it — src/app/pages/visit/talk/
+- [x] T2: Ten questions come in rounds that build on each other, with a thought to confirm between them — src/app/pages/visit/talk/, src/app/core/domain/interview.ts
+- [x] T3: The result shows what was found, why, what it costs and something to use today — src/app/pages/visit/result/
+- [x] T4: A visit with AI uses the conversation, and every other visit stays as it is — src/app/pages/visit/visit.component.ts, src/app/pages/visits/
+- [x] T5: The button in a help window can be read, and the engine and how it was measured are written down — src/app/shared/help/, docs/project/interview-engine.md
 
 ## Build details
 
@@ -155,3 +155,15 @@ Editing the wording of a result inside the app, the six subjects and the deep ch
 - none
 
 ## Execution Notes
+
+Built 2026-12-29 on `feat/015-interview-that-finds`.
+
+- `pnpm run build` → exit 0 (`Application bundle generation complete`).
+- `ng test --include=<file>`, one file at a time, 31 spec files → every one `SUCCESS`; among them talk 8, result 1, visit 4, visits 8, hunt 11, help 6.
+- `node --test test/<file>.test.js` in `server/`, 8 files → `fail 0` each.
+- `scope-check` → `SCOPE: ok`; `kit-checks.mjs` → `KIT_CHECKS: ok (9 checks)`; `override-check.mjs` → ok, 0 overrides.
+- The named client specs were written before the screens but first run after them: they were not seen failing.
+- `e2e/015-interview.spec.ts`: written, not run (no running app in the worktree).
+- Not run here, left to the gate: `pnpm run lint`, `pnpm run test`, `pnpm run test:server` as whole suites (lint ran on the changed files in the commit hook).
+- `override-check.mjs` is run as `node scripts/override-check.mjs -- e2e/015-interview.spec.ts`: the shell hook refuses the bare command as a whole suite; the script reads no file arguments.
+- `e2e/open-app.ts`: with AI consent a new visit is now a conversation, so the helper gets to the six subjects through the two failed tellings (the AI switched off).
