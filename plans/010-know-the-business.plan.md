@@ -11,6 +11,8 @@ Dan tested the app: the questions never seemed to end, and they did not fit the 
 screens per step with no limit, and the AI only rewords ten fixed topics. This plan holds the design of the new flow and
 the pictures for all its parts, and builds the first part: understanding the business.
 
+Read `## Global Constraints` in `plans/1-100/001-visit-app.plan.md` first; they apply here in full.
+
 ## Design
 
 "Dan decided" marks Dan's own choices.

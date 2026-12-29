@@ -10,7 +10,7 @@ Source: `plans/010-know-the-business.plan.md`, the approved design of the new fl
 Dan and the customers have to guess what a screen wants from them. Each thing they need to understand should explain itself in simple words.
 
 **Read first in `plans/010-know-the-business.plan.md`:** `## Design`, `## UI/UX Notes` and `## Mockups`; and `## Global Constraints`
-in `plans/001-visit-app.plan.md`. They apply here in full. The approved pictures are in `plans/mockups/010/`; screens must match
+in `plans/1-100/001-visit-app.plan.md`. They apply here in full. The approved pictures are in `plans/mockups/010/`; screens must match
 them. Types, routes and names come from the earlier parts as merged; use them, never define them again.
 
 ## Goals & Success Criteria

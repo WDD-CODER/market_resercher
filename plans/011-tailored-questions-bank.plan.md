@@ -10,7 +10,7 @@ Source: `plans/010-know-the-business.plan.md`, the approved design of the new fl
 The AI only rewords ten fixed topics, so every business hears almost the same questions. The questions must come from what this business is, reuse saved ones that truly fit, and ask up to two more when something is still unclear.
 
 **Read first in `plans/010-know-the-business.plan.md`:** `## Design`, `## UI/UX Notes` and `## Mockups`; and `## Global Constraints`
-in `plans/001-visit-app.plan.md`. They apply here in full. The approved pictures are in `plans/mockups/010/`; screens must match
+in `plans/1-100/001-visit-app.plan.md`. They apply here in full. The approved pictures are in `plans/mockups/010/`; screens must match
 them. Types, routes and names come from the earlier parts as merged; use them, never define them again.
 
 ## Goals & Success Criteria
