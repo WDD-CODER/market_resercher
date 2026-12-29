@@ -1,6 +1,8 @@
 /** All interface text. A missing key fails the build (`TextKey`). `{name}` places are filled by the `t` pipe. */
 export const HE = {
   'app.title': 'איפה העסק מאבד זמן',
+  'help.button': 'הסבר',
+  'guide.again': 'להציג שוב את ההסבר',
   'path.label': 'התהליך שלכם',
   'path.minutes': '{n} דקות',
   'path.waiting': '{wait} המתנה',
