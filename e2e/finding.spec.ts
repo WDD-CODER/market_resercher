@@ -60,11 +60,12 @@ async function tellWorkedExample(page: Page, name: string): Promise<void> {
   await next(page)
   await page.getByRole('button', { name: 'לראות את הממצא' }).click()
   await expect(page).toHaveURL(/\/visit\/[^/]+\/finding$/)
+  // The report and the visits list do not say whether the answers are saved, so it is checked here.
+  await expect(page.getByText('נשמר', { exact: true })).toBeVisible()
 }
 
-/** Removes the visit this test made, once the server has its answers. */
+/** Removes the visit this test made. */
 async function removeVisit(page: Page, name: string): Promise<void> {
-  await expect(page.getByText('נשמר', { exact: true })).toBeVisible()
   await page.goto('/')
   const row = page.getByRole('listitem').filter({ hasText: name })
   await row.getByRole('button', { name: 'מחיקה' }).click()
