@@ -1,4 +1,4 @@
-import { Interview, TalkEntry } from '@models/interview.model'
+import { Interview, Leak, TalkEntry } from '@models/interview.model'
 import { Visit } from '@models/visit.model'
 
 /** How many questions the three rounds ask; the last check may add up to two. */
@@ -63,8 +63,11 @@ export function hasMore(interview: Interview): boolean {
   return interview.round < LAST_CHECK || interview.entries.some((entry) => !isAnswered(entry))
 }
 
-/** What the AI gets: the answers in order, never the name, the contact or the phone. */
-export function talkRequest(interview: Interview) {
+/**
+ * What the AI gets: the answers in order, never the name, the contact or the phone. With `unknownToo` also the
+ * questions that were passed without an answer, so that they are not asked again.
+ */
+export function talkRequest(interview: Interview, unknownToo = false) {
   const { telling, area, kind, brief, entries, clues, theories, insights } = interview
   return {
     telling,
@@ -74,29 +77,51 @@ export function talkRequest(interview: Interview) {
     clues,
     theories,
     insights,
-    said: entries.filter(isAnswered).map((entry) => ({
-      question: entry.part === 'check' ? `(shown to the owner) ${entry.question}` : entry.question,
-      answer: answerText(entry),
-      lens: entry.lens,
-    })),
+    said: entries
+      .filter((entry) => isAnswered(entry) || (unknownToo && entry.part !== 'check'))
+      .map((entry) => ({
+        question:
+          entry.part === 'check' ? `(shown to the owner) ${entry.question}` : entry.question,
+        answer: answerText(entry) || '(they do not know)',
+        lens: entry.lens,
+      })),
   }
 }
 
 /** Plain text for building the solution. The business name, contact name and phone are never part of it. */
-export function talkHandOff(visit: Visit, label: (key: 'yes' | 'sum') => string): string {
+export function talkHandOff(
+  visit: Visit,
+  label: (key: 'told' | 'yes' | 'sum' | 'first' | 'leave') => string,
+): string {
   const { interview } = visit
   if (!interview?.result) return ''
-  const { leaks, move, readyNow, checkFirst } = interview.result
-  const lines = (values: string[]) => values.filter(Boolean).map((value) => `- ${value}`)
+  const { leaks, notNoticed, move, readyNow, compare, leaveAlone, checkFirst } = interview.result
+  const lines = (values: string[]) =>
+    values
+      .filter(Boolean)
+      .map((value) => `- ${value}`)
+      .join('\n')
+  const about = ({ proof, how, worth, sum, firstStep }: Leak) =>
+    lines([
+      ...proof.map((words) => `"${words}"`),
+      how,
+      worth,
+      sum && `${label('sum')} ${sum}`,
+      firstStep && `${label('first')} ${firstStep}`,
+    ])
+  const [main, ...others] = leaks
   return [
-    `# ${leaks[0].title}`,
+    `# ${main.title}`,
     `${interview.kind}${interview.area ? `, ${interview.area}` : ''}`,
-    lines([leaks[0].how, leaks[0].worth, leaks[0].sum && `${label('sum')} ${leaks[0].sum}`]).join(
-      '\n',
-    ),
-    lines([...move.what, move.build, move.stays]).join('\n'),
+    `## ${label('told')}\n${interview.telling}`,
+    about(main),
+    notNoticed,
+    lines([...move.what, move.build, move.stays]),
     `## ${readyNow.title}\n${readyNow.content}`,
-    lines([checkFirst]).join('\n'),
+    ...others.map((leak) => `## ${leak.title}\n${about(leak)}`),
+    compare ? `${compare.text}\n${compare.url}` : '',
+    leaveAlone && `${label('leave')}: ${leaveAlone}`,
+    lines([checkFirst]),
     interview.entries
       .filter(isAnswered)
       .map((entry) => `${entry.question}\n${label('yes')} ${answerText(entry)}`)

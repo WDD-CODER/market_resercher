@@ -116,9 +116,17 @@ export class ResultComponent {
   }
 
   async copyAll() {
-    const label = (key: 'yes' | 'sum') =>
-      this.translation.t(key === 'yes' ? 'result.answer' : 'result.sum')
-    await this.copy(talkHandOff(this.visit(), label), 'all')
+    const keys = {
+      told: 'result.told',
+      yes: 'result.answer',
+      sum: 'result.sum',
+      first: 'result.first',
+      leave: 'result.leave',
+    } as const
+    await this.copy(
+      talkHandOff(this.visit(), (key) => this.translation.t(keys[key])),
+      'all',
+    )
   }
 
   print() {

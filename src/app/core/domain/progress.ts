@@ -1,7 +1,7 @@
 /** Where the visit is and how much of the current part is left. */
 import { Visit } from '@models/visit.model'
 import { DIG_SCREENS, digScreen } from './dig-flow'
-import { talkProgress } from './interview'
+import { emptyInterview, talkProgress } from './interview'
 import { knowProgress } from './profile'
 
 export interface Progress {
@@ -20,9 +20,12 @@ export function progressOf(visit: Visit): Progress {
     case 'talk':
       return visit.interview && cursor.question !== 'tell'
         ? talkProgress(visit.interview, cursor.prompt)
-        : { part: 'know', now: 1, total: 4 }
+        : talkProgress(emptyInterview(), 0)
     case 'business':
-      return { part: 'know', now: 1, total: knowProgress(visit).total }
+      // With AI a new visit goes on to the conversation, and is counted like it from here.
+      return visit.business.aiConsent && !visit.profile && !visit.prompts.length
+        ? talkProgress(emptyInterview(), 0)
+        : { part: 'know', now: 1, total: knowProgress(visit).total }
     case 'know':
       return { part: 'know', ...knowProgress({ ...visit, cursor }) }
     case 'hunt': {

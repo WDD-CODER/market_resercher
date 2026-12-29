@@ -148,11 +148,54 @@ describe('TalkComponent', () => {
 
     type('עסק אחר')
     await press('next')
-    request('/start').flush('', down)
+    request('/start').flush({
+      kind: 'כלבים',
+      area: '',
+      searchTopics: [],
+      understood: '',
+      questions: [anEntry({ part: 'map', question: 'חדשה' })],
+    })
     await settle()
 
     expect(interview().telling).toBe('עסק אחר')
-    expect(interview().entries).toEqual([])
+    expect(interview().entries.map((entry) => entry.question)).toEqual(['חדשה'])
+    request('/research')
+  })
+
+  it('a changed telling that cannot be read keeps the old answers', async () => {
+    const entries = map()
+    setup(aTalkVisit(aTalk({ entries, round: 1 }), { cursor: at(0, 'tell') }))
+
+    type('עסק אחר')
+    await press('next')
+    const made = request('/start')
+    expect(made.request.body.telling).toBe('עסק אחר')
+    made.flush('', down)
+    await settle()
+
+    expect(interview().telling).toBe('נגרות')
+    expect(interview().entries).toEqual(entries)
+  })
+
+  it('an answer that did not change keeps the result', async () => {
+    const thought = anEntry({ part: 'check', note: 'בדיוק ככה' })
+    const entries = [...map(), anEntry(), thought, anEntry({ note: 'א' })]
+    setup(aTalkVisit(aTalk({ entries, round: 4, result: aResult() }), { cursor: at(3) }))
+
+    await press('unknown')
+    await press('exactly')
+
+    expect(interview().result).toEqual(aResult())
+  })
+
+  it('a dropped result takes the visit back to the conversation', () => {
+    const entries = [...map(), anEntry({ note: 'א' })]
+    const cursor = { ...at(3), stage: 'result' as const }
+    setup(aTalkVisit(aTalk({ entries, round: 1, result: aResult() }), { cursor }))
+
+    type('ב')
+
+    expect(store.visit().cursor.stage).toBe('talk')
   })
 
   it('the last check adds two and the total becomes 12', async () => {

@@ -157,6 +157,7 @@ export const HE = {
   'result.noFigure': 'אי אפשר לומר מספר לפי מה שסיפרתם',
   'result.sum': 'החישוב:',
   'result.answer': 'תשובה:',
+  'result.told': 'מה שסיפרתם על העסק',
   'result.move': 'מה עושים אחרת',
   'result.build': 'מה צריך להקים:',
   'result.stays': 'מה נשאר אצלכם:',

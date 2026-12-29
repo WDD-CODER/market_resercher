@@ -167,3 +167,9 @@ Built 2026-12-29 on `feat/015-interview-that-finds`.
 - Not run here, left to the gate: `pnpm run lint`, `pnpm run test`, `pnpm run test:server` as whole suites (lint ran on the changed files in the commit hook).
 - `override-check.mjs` is run as `node scripts/override-check.mjs -- e2e/015-interview.spec.ts`: the shell hook refuses the bare command as a whole suite; the script reads no file arguments.
 - `e2e/open-app.ts`: with AI consent a new visit is now a conversation, so the helper gets to the six subjects through the two failed tellings (the AI switched off).
+
+Fix round 1 (2026-12-29), the tester's eight findings:
+
+- Fixed: a retelling that fails keeps the old answers; an unchanged answer keeps the result; a dropped result puts the visit back in the conversation; the copy for building has the telling and all leaks; a round is told what was not known; a draft that failed ahead is tried once more; the list shows a conversation's kind; the business page counts 4 with AI.
+- The eight fault scripts, run from a temp folder against this worktree (the scope guard refuses `.run-tester/`) → every one `OK`.
+- `ng test --include`, one file at a time: interview 2, progress 4, interview.service 1, result 1, talk 11, visit-header 2 → `SUCCESS`; `node --test test/visits.test.js test/interview.test.js` → pass 24, fail 0.

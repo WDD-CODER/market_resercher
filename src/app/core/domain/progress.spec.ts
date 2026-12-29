@@ -1,7 +1,7 @@
 import { HUNT_PROMPTS } from '@content/hunt-prompts'
 import { Cursor, Stage } from '@models/visit.model'
 import { progressOf } from './progress'
-import { aProblem, aVisit } from './test-data'
+import { aBusiness, aProblem, aVisit } from './test-data'
 
 const at = (stage: Stage, over: Partial<Cursor> = {}): Cursor => ({
   stage,
@@ -55,5 +55,12 @@ describe('progressOf', () => {
     })
 
     expect(progressOf(visit)).toEqual({ part: 'ask', now: 4, total: 10 })
+  })
+
+  it('with AI the business page counts like the conversation', () => {
+    const visit = aVisit({ business: aBusiness({ aiConsent: true }), profile: null, prompts: [] })
+    const cursor = { ...visit.cursor, stage: 'business' as const }
+
+    expect(progressOf({ ...visit, cursor })).toEqual({ part: 'know', now: 1, total: 4 })
   })
 })

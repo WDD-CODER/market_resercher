@@ -92,7 +92,7 @@ export class InterviewService {
     const { interview } = visit
     if (!interview) return null
     const round = interview.round + 1
-    const body = { visit: talkRequest(interview), round }
+    const body = { visit: talkRequest(interview, true), round }
     const reply = await this.post<TalkRound>(visit, '/round', body, SHORT_MS)
     if (!reply) return null
     const { insight, clues, theories, questions } = reply
@@ -110,24 +110,35 @@ export class InterviewService {
     }
   }
 
-  /** Works the result out ahead, while the last questions are answered. */
-  prepare(visit: Visit) {
-    if (!visit.interview) return
+  /**
+   * Works the result out ahead, while the last questions are answered. Says whether a new draft was asked for; the
+   * one held from the same answers is kept.
+   */
+  prepare(visit: Visit): boolean {
+    if (!visit.interview) return false
     const request = talkRequest(visit.interview)
     const said = request.said.map((entry) => JSON.stringify(entry))
     const held = this.drafts.get(visit.id)
-    if (held?.telling === request.telling && held.said.join() === said.join()) return
+    if (held?.telling === request.telling && held.said.join() === said.join()) return false
     const draft = this.post<TalkResult>(visit, '/draft', { visit: request }, LONG_MS)
     this.drafts.set(visit.id, { telling: request.telling, said, draft })
+    return true
   }
 
   /** The checked result. A draft made before the last answers is used; the check sees those answers. */
   async result(visit: Visit): Promise<TalkResult | null> {
     const { interview, id } = visit
     if (!interview) return null
-    if (interview.round < LAST_CHECK || !this.grewFrom(visit)) this.prepare(visit)
-    const draft = await this.drafts.get(id)?.draft
+    const needed = interview.round < LAST_CHECK || !this.grewFrom(visit)
+    const fresh = needed && this.prepare(visit)
+    let draft = await this.drafts.get(id)?.draft
     this.drafts.delete(id)
+    // A draft made ahead that failed gets one fresh try now that the result is asked for.
+    if (!draft && !fresh) {
+      this.prepare(visit)
+      draft = await this.drafts.get(id)?.draft
+      this.drafts.delete(id)
+    }
     if (!draft) return null
     const body = { visit: talkRequest(interview), draft }
     return this.post<TalkResult>(visit, '/result', body, SHORT_MS)
