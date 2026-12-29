@@ -58,8 +58,31 @@ strong {
   font-weight: var(--fw-bold);
 }
 
-.note {
-  margin-block-start: var(--space-s);
+.stages {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr));
+  gap: var(--space-s);
+
+  margin-block-end: var(--space-s);
+}
+
+.stage {
+  display: grid;
+  align-content: start;
+  gap: var(--space-xs);
+
+  background: var(--color-soft);
+
+  padding: var(--space-m);
+  border-radius: var(--radius-s);
+
+  break-inside: avoid;
+}
+
+h3 {
+  font-size: var(--fs-m);
+
+  margin: 0;
 }
 
 @media print {

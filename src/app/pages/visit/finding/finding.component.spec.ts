@@ -39,10 +39,27 @@ describe('FindingComponent', () => {
     const { text } = await render()
 
     expect(text()).toContain('הערכה')
-    expect(text()).toContain('11.5 עד 18 שעות')
-    expect(text()).toContain('1,400 עד 2,150 שקלים')
+    expect(text()).toContain('7.5 עד 12 שעות')
+    expect(text()).toContain('900 עד 1,500 שקלים')
+    expect(text()).toContain('זמן שמתפנה הוא לא תמיד כסף שנחסך')
     expect(text()).toContain('3,600 שקלים')
     expect(text()).toContain('לקוחות שמחכים לתשובה (עוד לא נבדק)')
+  })
+
+  it('says which solution fits and how ready the owner is', async () => {
+    const { text } = await render()
+
+    expect(text()).toContain('איזה פתרון מתאים')
+    expect(text()).toContain('אוטומציה מלאה')
+    expect(text()).toContain('עד כמה אפשר להתחיל')
+    expect(text()).toContain('לבדיקה בשלב האפיון')
+  })
+
+  it('says the approval of a reminder once', async () => {
+    const { page } = await render()
+
+    const card = page.querySelector('[data-card="solution"]')!.textContent!
+    expect(card.split('מאשרים').length - 1).toBeLessThanOrEqual(1)
   })
 
   it('leaves out money without an hourly cost, and shows customers without a sale', async () => {
@@ -57,7 +74,7 @@ describe('FindingComponent', () => {
 
     expect(text()).not.toContain('על הכף')
     expect(text()).not.toContain('אפשר לחסוך')
-    expect(page.querySelectorAll('.figures article').length).toBe(1)
+    expect(page.querySelectorAll('.figures article').length).toBe(2)
   })
 
   it('says what is missing after a stopped check', async () => {
@@ -77,7 +94,7 @@ describe('FindingComponent', () => {
 
     const dialog = page.querySelector('dialog')!
     expect(dialog.open).toBeTrue()
-    expect(dialog.querySelector('tfoot')!.textContent).toContain('11.5 עד 18')
+    expect(dialog.querySelector('tfoot')!.textContent).toContain('7.5 עד 12')
     dialog.close()
   })
 

@@ -15,9 +15,10 @@
         @if (saving(); as figures) {
           <article>
             <h2>{{ 'finding.savingTitle' | t }}</h2>
-            <strong>{{ 'finding.hoursRange' | t: figures.hours }}</strong>
+            <strong>{{ figures.hours }}</strong>
             @if (figures.money; as money) {
-              <p>{{ 'finding.moneyRange' | t: money }}</p>
+              <p>{{ money }}</p>
+              <p class="mute">{{ 'finding.moneyNote' | t }}</p>
             }
             <button type="button" class="how" data-action="how" (click)="openCalculation()">
               {{ 'finding.how' | t }}
@@ -41,12 +42,30 @@
             <p>{{ 'dig.notSaid' | t }}</p>
           </article>
         }
-        @if (finding.after) {
-          <article>
-            <h2>{{ 'finding.afterTitle' | t }}</h2>
-            <p class="after">{{ finding.after }}</p>
+        @if (solution(); as fits) {
+          <article data-card="solution">
+            <h2>{{ 'finding.solutionTitle' | t }}</h2>
+            @if (fits.kind) {
+              <span class="tag" [attr.data-solution]="fits.kind">
+                {{ solutionKeys[fits.kind] | t }}
+              </span>
+            } @else {
+              <span class="tag">{{ 'group.people' | t }}</span>
+            }
+            @if (finding.after) {
+              <p class="after">{{ finding.after }}</p>
+            }
+            @if (fits.kind && fits.approve) {
+              <p class="mute">{{ 'reason.approve' | t }}</p>
+            }
           </article>
         }
+        <article data-card="readiness">
+          <h2>{{ 'finding.readyTitle' | t }}</h2>
+          @for (line of readiness(); track line) {
+            <p>{{ line }}</p>
+          }
+        </article>
       </div>
 
       <footer>

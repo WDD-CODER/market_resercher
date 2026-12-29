@@ -24,7 +24,7 @@ describe('templateFinding', () => {
       problemId: 'problem',
       stepId: 'lookup',
       headline: 'הצעות מחיר: אחרי "בירור מחיר" הלקוח מחכה יומיים. את זה כדאי לפתור קודם.',
-      before: 'בירור מחיר',
+      before: 'היום מישהו בעסק מטפל בשלב "בירור מחיר", וזה לוקח 10 דקות, ואחרי זה מחכים יומיים.',
       after: 'המידע מגיע אליכם בלי לחפש ובלי לשאול.',
       sources: ['lookup'],
       edited: false,
@@ -36,7 +36,7 @@ describe('templateFinding', () => {
     const problem = aProblem({ steps: [aStep({ text: 'כתיבה', activeMinutes: 25 })] })
 
     expect(findingOf(problem)?.headline).toBe(
-      'הצעות מחיר: "כתיבה" לוקח 12.5 שעות בחודש. את זה כדאי לפתור קודם.',
+      'הצעות מחיר: "כתיבה" לוקח 12 שעות בחודש. את זה כדאי לפתור קודם.',
     )
   })
 
@@ -53,6 +53,15 @@ describe('templateFinding', () => {
 
     expect(findingOf(problem)?.headline).toContain('קודם צריך לאסוף את המידע במקום אחד.')
     expect(findingOf(problem, aProblem())?.headline).not.toContain('קודם צריך לאסוף')
+  })
+
+  it('the template for today is a sentence', () => {
+    const step = aStep({ text: 'כתיבה', who: 'אני', activeMinutes: null })
+
+    const before = findingOf(aProblem({ steps: [step] }))!.before
+
+    expect(before).toBe('היום בעל העסק מטפל בשלב "כתיבה".')
+    expect(before.split(' ').length).toBeGreaterThanOrEqual(5)
   })
 
   it('is null when the first problem has no step', () => {
@@ -73,7 +82,7 @@ describe('the finding of a visit', () => {
     const finding = rewrittenFinding(visit)!
 
     expect(finding.stepId).toBe('retype')
-    expect(finding.before).toBe('כתיבת ההצעה')
+    expect(finding.before).toContain('כתיבת ההצעה')
     expect(finding.nextMeeting).toBe('2027-01-03T11:00')
   })
 
@@ -92,7 +101,7 @@ describe('the finding of a visit', () => {
   })
 
   it('words a tapped step, or only moves the mark when the text is edited', () => {
-    expect(findingAt(visitOf(), 'chase')?.before).toBe('שליחה ומעקב')
+    expect(findingAt(visitOf(), 'chase')?.before).toContain('שליחה ומעקב')
     expect(findingAt(visitOf({ headline: 'שלי', edited: true }), 'chase')).toEqual(
       jasmine.objectContaining({ headline: 'שלי', stepId: 'chase', sources: ['chase'] }),
     )
@@ -130,6 +139,14 @@ describe('keptFinding', () => {
 
     expect(finding.headline).toBe('מחיר שמחכה יומיים קודם צריך לאסוף את המידע במקום אחד.')
     expect(keptFinding(withInfo({ ...low, finding }, 2))?.headline).toBe(wording.headline)
+  })
+
+  it('takes the AI sentence for today only when it has five words', () => {
+    const visit = aVisit({ problems: [theWorkedExample()] })
+    const long = 'אתם מחפשים מחיר אצל הספק'
+
+    expect(worded().finding?.before).toContain('היום')
+    expect(wordedVisit(visit, { ...wording, before: long }, true).finding?.before).toBe(long)
   })
 
   it('drops AI wording when the facts it was written from change', () => {

@@ -12,11 +12,7 @@
         <td>{{ row.text }}</td>
         <td>{{ row.hours ?? ('handOff.none' | t) }}</td>
         <td>
-          @if (row.saving; as saving) {
-            {{ 'report.range' | t: saving }}
-          } @else {
-            {{ 'handOff.none' | t }}
-          }
+          {{ row.saving ?? ('handOff.none' | t) }}
         </td>
       </tr>
     }
@@ -26,9 +22,7 @@
       <td>{{ 'report.total' | t: { n: problem().casesPerMonth ?? 0 } }}</td>
       <td>{{ total().hours }}</td>
       <td>
-        @if (total().saving; as saving) {
-          {{ 'report.range' | t: saving }}
-        }
+        {{ total().saving }}
       </td>
     </tr>
   </tfoot>

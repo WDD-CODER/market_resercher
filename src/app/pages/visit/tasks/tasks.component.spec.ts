@@ -19,8 +19,15 @@ describe('TasksComponent', () => {
 
     expect(group('now')).toContain('כתיבת ההצעה')
     expect(group('now')).toContain('אותם פרטים נרשמים שוב')
-    expect(group('now')).toContain('7.5 עד 11.5 שעות בחודש')
+    expect(group('now')).toContain('5 עד 8 שעות בחודש')
     expect(group('prepare')).toContain('אין כאן משימות')
+  })
+
+  it('names the kind of solution and who approves what is sent', async () => {
+    const { group } = await render([theWorkedExample()])
+
+    expect(group('now')).toContain('אוטומציה מלאה')
+    expect(group('now')).toContain('תזכורת קבועה, ואתם מאשרים')
   })
 
   it('shows five cards of a group and counts the rest', async () => {

@@ -13,7 +13,9 @@ import {
 } from '@angular/core'
 import { MAX_PROBLEMS, isChecked } from '@domain/dig-flow'
 import { findingParts, openedFinding, wordedVisit } from '@domain/finding'
-import { formatHours, formatMeeting, formatMoney } from '@domain/format'
+import { formatMeeting, formatMoney, hoursRange, moneyRange } from '@domain/format'
+import { readinessLines, readinessOf } from '@domain/readiness'
+import { SOLUTION_KEYS, needsApproval, solutionOf } from '@domain/solution'
 import { Finding, Visit } from '@models/visit.model'
 import { AiService } from '@services/ai.service'
 import { TranslationService } from '@services/translation.service'
@@ -32,6 +34,7 @@ import { AiWaitComponent } from '../ai-wait/ai-wait.component'
   styleUrls: [
     '../../../shared/card.scss',
     '../../../shared/screen.scss',
+    '../../../shared/tag.scss',
     './finding.component.scss',
   ],
 })
@@ -41,6 +44,8 @@ export class FindingComponent implements OnInit {
   private readonly translation = inject(TranslationService)
 
   private readonly dialog = viewChild<ElementRef<HTMLDialogElement>>('dialog')
+
+  readonly solutionKeys = SOLUTION_KEYS
 
   visit = input.required<Visit>()
 
@@ -106,15 +111,27 @@ export class FindingComponent implements OnInit {
   readonly saving = computed(() => {
     const figures = this.parts()?.figures
     const saved = figures?.saved
-    if (!saved || formatHours(saved.expected) === '0') return null
+    if (!figures || !saved?.expected) return null
     const { money } = figures
     return {
-      hours: { from: formatHours(saved.cautious), to: formatHours(saved.expected) },
-      money:
-        money && formatMoney(money.expected) !== '0'
-          ? { from: formatMoney(money.cautious), to: formatMoney(money.expected) }
-          : null,
+      hours: hoursRange(saved),
+      money: money && formatMoney(money.expected) !== '0' ? moneyRange(money) : null,
     }
+  })
+
+  /** The kind of solution of the marked step; `null` when it stays with people. */
+  readonly solution = computed(() => {
+    const problem = this.parts()?.problem
+    const step = problem?.steps.find((entry) => entry.id === this.visit().finding?.stepId)
+    if (!problem || !step) return null
+    // The sentence about "after" may already say that a person approves.
+    const said = !!this.visit().finding?.after.includes('מאשרים')
+    return { kind: solutionOf(step, problem), approve: needsApproval(step) && !said }
+  })
+
+  readonly readiness = computed(() => {
+    const ready = readinessOf(this.visit())
+    return ready ? readinessLines(ready) : []
   })
 
   /** What was lost last month: money when the average sale is known, else the number of customers. */

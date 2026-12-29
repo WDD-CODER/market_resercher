@@ -10,6 +10,9 @@
   <button type="button" class="c-button" data-action="back" (click)="back.emit()">
     {{ 'nav.back' | t }}
   </button>
+  <button type="button" class="c-button" data-action="list" (click)="list.emit()">
+    {{ 'finding.list' | t }}
+  </button>
   <span role="status">
     @if (copyState() === 'copied') {
       {{ 'report.copied' | t }}
@@ -51,7 +54,7 @@
       <p>{{ 'early.noneWhy' | t }}</p>
     </main>
   }
-} @else if (visit().finding; as finding) {
+} @else if (current().finding; as finding) {
   @if (parts(); as about) {
     <main>
       <p class="mute">{{ heading() }}</p>
@@ -68,10 +71,47 @@
         <p>{{ finding.after }}</p>
       }
 
+      @if (saving(); as saved) {
+        <h2>{{ 'finding.savingTitle' | t }}</h2>
+        <p>{{ saved.line }}</p>
+        @if (saved.money) {
+          <p class="mute">{{ 'finding.moneyNote' | t }}</p>
+        }
+      }
       @if (about.figures.saved) {
         <h2>{{ 'report.how' | t }}</h2>
         <app-calculation-table [problem]="about.problem" [figures]="about.figures" />
-        <p class="mute note">{{ 'report.note' | t }}</p>
+      }
+
+      <h2>{{ 'roadmap.title' | t }}</h2>
+      <div class="stages">
+        @for (stage of roadmap().stages; track stage.title) {
+          <section class="stage">
+            <h3>{{ stage.title | t }}</h3>
+            @if (stage.measure) {
+              <p>{{ 'roadmap.measure' | t }}</p>
+            }
+            @for (task of stage.tasks; track task.id) {
+              @if (task.before) {
+                <p class="mute">{{ 'roadmap.before' | t: { what: task.before } }}</p>
+              }
+              <p>{{ task.line }}</p>
+            } @empty {
+              <p>{{ 'roadmap.empty' | t }}</p>
+            }
+          </section>
+        }
+      </div>
+      @if (roadmap().later) {
+        <p>
+          <strong>{{ 'roadmap.later' | t }}:</strong> {{ roadmap().later }}
+        </p>
+      }
+      <p class="mute">{{ 'roadmap.note' | t }}</p>
+
+      <h2>{{ 'finding.readyTitle' | t }}</h2>
+      @for (line of readiness(); track line) {
+        <p>{{ line }}</p>
       }
 
       <h2>{{ 'report.sorted' | t }}</h2>
@@ -88,6 +128,11 @@
       @if (later()) {
         <h2>{{ 'report.later' | t }}</h2>
         <p>{{ later() }}</p>
+      }
+
+      @if (about.figures.saved) {
+        <h2>{{ 'report.numbers' | t }}</h2>
+        <p class="mute">{{ 'report.note' | t }}</p>
       }
     </main>
   }

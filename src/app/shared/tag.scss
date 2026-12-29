@@ -1,0 +1,21 @@
+/* The small label of a kind of solution (tasks, finding); add to a component's `styleUrls`. */
+.tag {
+  display: inline-block;
+  justify-self: start;
+
+  background: var(--color-soft);
+  font-size: var(--fs-s);
+  font-weight: var(--fw-medium);
+
+  padding-block: 0.125rem;
+  padding-inline: var(--space-s);
+  border-radius: var(--radius-l);
+
+  &[data-solution='assistant'] {
+    background: color-mix(in srgb, var(--color-done) 16%, var(--color-bg));
+  }
+
+  &[data-solution='automation'] {
+    background: var(--color-sky);
+  }
+}
