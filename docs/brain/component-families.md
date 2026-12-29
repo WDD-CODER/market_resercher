@@ -143,6 +143,7 @@ One heading per family, then bullet fields:
 - also: early-finding (app-early-finding), the preliminary finding of a stopped visit: src/app/pages/visit/finding/early-finding.component.ts
 - also: tasks (app-tasks), the sorted task list: src/app/pages/visit/tasks/tasks.component.ts
 - also: report (app-report), the printable page: src/app/pages/report/report.component.ts
+- also: report-stages (.stages .stage), the three stages of the ninety day plan in the report: src/app/pages/report/report.component.scss
 - also: calculation-table (app-calculation-table), the calculation of the report and the finding's dialog: src/app/pages/report/calculation-table/calculation-table.component.ts
 - also: settings (app-settings, .test .ok), Dan's page of keys and models beside the visits list: src/app/pages/settings/settings.component.ts
 - also: ai-wait (app-ai-wait), the waiting screen of two stages of a visit: src/app/pages/visit/ai-wait/ai-wait.component.ts
