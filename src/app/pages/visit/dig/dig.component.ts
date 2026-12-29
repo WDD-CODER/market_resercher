@@ -3,6 +3,7 @@ import {
   Component,
   DestroyRef,
   computed,
+  effect,
   inject,
   input,
   linkedSignal,
@@ -13,7 +14,7 @@ import {
 } from '@angular/core'
 import { DigScreen, MAX_STEPS, digScreen, nextScreen, previousScreen } from '@domain/dig-flow'
 import { formatWait } from '@domain/format'
-import { probesOf } from '@domain/probes'
+import { fixedProbes, isAnswered, probesOf } from '@domain/probes'
 import { StepDraft, newStep, stepsFromTold } from '@domain/told'
 import {
   Cursor,
@@ -91,7 +92,7 @@ export class DigComponent {
   /** `who` is stored as the word itself, which the hand-off text prints. */
   readonly whoOptions = this.tiles(WHO_OPTIONS).map((option) => ({ ...option, id: option.label }))
 
-  private readonly waiting_ = signal(false)
+  private readonly waiting_ = signal<'steps' | 'probes' | null>(null)
   readonly waiting = this.waiting_.asReadonly()
   private attempt = 0
 
@@ -145,6 +146,10 @@ export class DigComponent {
   readonly probe = computed<Probe>(() => probesOf(this.problem())[this.probeIndex()])
 
   constructor() {
+    // The two questions are written while the owner reads the steps.
+    effect(() => {
+      if (this.screen() === 'steps') untracked(() => this.prepare())
+    })
     // An answer that arrives after the page was left changes nothing.
     inject(DestroyRef).onDestroy(() => this.attempt++)
   }
@@ -259,7 +264,11 @@ export class DigComponent {
       void this.split()
       return
     }
-    if (this.screen() === 'steps') this.dropBlankSteps()
+    if (this.screen() === 'steps') {
+      this.dropBlankSteps()
+      void this.probeAndGo()
+      return
+    }
     const cursor = nextScreen(this.problem(), this.cursor())
     if (cursor) this.show(cursor)
     else this.finish()
@@ -272,11 +281,40 @@ export class DigComponent {
     else this.show(cursor)
   }
 
-  /** Stops waiting for the steps; a late answer changes nothing. */
+  /** Goes on without the answer that is on its way. */
   skip() {
+    const waiting = this.waiting()
     this.attempt++
-    this.waiting_.set(false)
-    this.useSteps(stepsFromTold(this.told()))
+    this.waiting_.set(null)
+    if (waiting === 'steps') this.useSteps(stepsFromTold(this.told()))
+    else this.useProbes(null)
+  }
+
+  private prepare() {
+    const problem = this.problem()
+    if (!isAnswered(problem.probes)) void this.ai.probes(this.visit(), problem)
+  }
+
+  /** Questions that were answered stay, whatever was corrected in the steps. */
+  private async probeAndGo() {
+    const problem = this.problem()
+    if (!this.visit().business.aiConsent || isAnswered(problem.probes)) {
+      return this.useProbes(problem.probes ?? null)
+    }
+    this.waiting_.set('probes')
+    const attempt = ++this.attempt
+    const probes = await this.ai.probes(this.visit(), problem)
+    if (attempt !== this.attempt) return
+    this.waiting_.set(null)
+    this.useProbes(probes)
+  }
+
+  private useProbes(made: Probe[] | null) {
+    this.updateProblem((problem) => ({
+      ...problem,
+      probes: made ?? problem.probes ?? fixedProbes(),
+    }))
+    this.show({ ...this.cursor(), question: 'probe-1' })
   }
 
   /** The same telling keeps the steps and what was corrected in them. */
@@ -290,11 +328,11 @@ export class DigComponent {
     if (!told) return
     if (!this.visit().business.aiConsent) return this.useSteps(stepsFromTold(told))
 
-    this.waiting_.set(true)
+    this.waiting_.set('steps')
     const attempt = ++this.attempt
     const drafts = await this.ai.steps(this.visit(), told)
     if (attempt !== this.attempt) return
-    this.waiting_.set(false)
+    this.waiting_.set(null)
     this.useSteps(drafts ?? stepsFromTold(told))
   }
 

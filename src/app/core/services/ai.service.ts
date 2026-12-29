@@ -4,7 +4,7 @@ import { describeBusiness, factText, ownWords, profileOf } from '@domain/profile
 import { rankTold } from '@domain/finding'
 import { probeAnswer } from '@domain/probes'
 import { StepDraft } from '@domain/told'
-import { FactId, Gap, HuntPrompt, Score, Visit } from '@models/visit.model'
+import { FactId, Gap, HuntPrompt, Probe, Problem, Score, Visit } from '@models/visit.model'
 import { firstValueFrom } from 'rxjs'
 import { environment } from '../../../environments/environment'
 
@@ -46,6 +46,7 @@ const QUESTIONS_MS = 100000
 const MORE_MS = 55000
 const FINDING_MS = 25000
 const STEPS_MS = 25000
+const PROBES_MS = 55000
 const SETTINGS_MS = 20000
 
 /** The six cards as the owner saw and confirmed them. */
@@ -59,6 +60,7 @@ function summaryOf(visit: Visit) {
 export class AiService {
   private readonly http = inject(HttpClient)
   private made: { key: string; prompts: Promise<HuntPrompt[] | null> } | null = null
+  private probed: { key: string; probes: Promise<Probe[] | null> } | null = null
 
   /** The six subjects summed up; only what the owner said or corrected about them is sent. */
   async know(visit: Visit): Promise<AiUnderstanding | null> {
@@ -139,6 +141,39 @@ export class AiService {
       )
       return reply.steps
     } catch {
+      return null
+    }
+  }
+
+  /** The two questions about one problem. The same steps are asked about once. */
+  probes(visit: Visit, problem: Problem): Promise<Probe[] | null> {
+    if (!visit.business.aiConsent) return Promise.resolve(null)
+    const steps = problem.steps.map(({ text, who, tool, kind, activeMinutes, waitMinutes }) => ({
+      text,
+      who,
+      tool,
+      kind,
+      activeMinutes,
+      waitMinutes,
+    }))
+    const sent = { title: problem.title, told: problem.told ?? problem.trigger, steps }
+    const key = JSON.stringify([visit.id, problem.id, sent])
+    if (this.probed?.key !== key) {
+      const body = { facts: summaryOf(visit), problem: sent }
+      this.probed = { key, probes: this.askProbes(key, body) }
+    }
+    return this.probed.probes
+  }
+
+  private async askProbes(key: string, body: object): Promise<Probe[] | null> {
+    try {
+      const reply = await firstValueFrom(
+        this.http.post<{ probes: Probe[] }>(`${AI_URL}/probe`, body, { timeout: PROBES_MS }),
+      )
+      return reply.probes
+    } catch {
+      // A failed call is made again the next time it is asked for.
+      if (this.probed?.key === key) this.probed = null
       return null
     }
   }

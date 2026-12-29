@@ -1,5 +1,9 @@
 @if (waiting()) {
-  <app-ai-wait text="ai.preparingSteps" skipText="ai.skipContinue" (skip)="skip()" />
+  <app-ai-wait
+    [text]="waiting() === 'steps' ? 'ai.preparingSteps' : 'ai.preparingProbes'"
+    skipText="ai.skipContinue"
+    (skip)="skip()"
+  />
 } @else {
   <section>
     @switch (screen()) {
