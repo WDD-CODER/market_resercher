@@ -66,11 +66,9 @@ export function createAiRouter({ gate, questions, log }) {
   }
 
   route('/know', isKnowRequest, ({ facts, people }) => knowBusiness({ ask: gate.ask, facts, people }))
-  route('/questions', isKnowRequest, async ({ facts, people }) => {
-    const prompts = await makeQuestions({ ask: gate.ask, facts, people, saved: await questions.list() })
-    await questions.used(prompts.flatMap(prompt => (prompt.bankId ? [prompt.bankId] : [])))
-    return { prompts }
-  })
+  route('/questions', isKnowRequest, async ({ facts, people }) => ({
+    prompts: await makeQuestions({ ask: gate.ask, facts, people, saved: await questions.list() })
+  }))
   route('/more', isMoreRequest, async ({ facts, prompts, hunt }) => ({
     prompts: await moreQuestions({ ask: gate.ask, facts, prompts, hunt })
   }))

@@ -86,7 +86,7 @@ export function createApp({
     res.json({ status: 'ok' })
   })
   app.use('/api/v1/auth', createAuthRouter({ config, sessions, now }))
-  app.use('/api/v1/visits', requireAuth(config), createVisitsRouter({ visits }))
+  app.use('/api/v1/visits', requireAuth(config), createVisitsRouter({ visits, questions }))
   const gate = createAiGate({ config, settings, askClaude, now })
   app.use('/api/v1/ai', requireAuth(config), createAiRouter({ gate, questions, log }))
   app.use('/api/v1/questions', requireAuth(config), createQuestionsRouter({ questions, gate, log }))

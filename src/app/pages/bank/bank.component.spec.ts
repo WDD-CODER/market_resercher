@@ -1,3 +1,4 @@
+import { HttpErrorResponse } from '@angular/common/http'
 import { TestBed } from '@angular/core/testing'
 import { provideRouter } from '@angular/router'
 import { QuestionBankService, SavedQuestion } from '@services/question-bank.service'
@@ -75,6 +76,17 @@ describe('BankComponent', () => {
 
     expect(bank.update).toHaveBeenCalledOnceWith({ ...SAVED, businessKind: 'טכנאים' })
     expect(page.querySelector('.kind')!.textContent).toContain('טכנאים')
+  })
+
+  it('says when the edit is a question that is already saved', async () => {
+    bank.update.and.rejectWith(new HttpErrorResponse({ status: 409 }))
+    const { page, press } = await render()
+
+    await press('[data-action="edit"]')
+    await press('[type="submit"]')
+
+    expect(page.querySelector('[role="alert"]')!.textContent).toContain('כבר שמורה במאגר')
+    expect(page.querySelector('form')).not.toBeNull()
   })
 
   it('asks before deleting', async () => {

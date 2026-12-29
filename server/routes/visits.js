@@ -11,7 +11,7 @@ function validateWrite(id, { visit, baseRevision, mutationId }) {
   return [...errors, ...visitErrors]
 }
 
-export function createVisitsRouter({ visits }) {
+export function createVisitsRouter({ visits, questions }) {
   const router = Router()
 
   router.get('/', async (_req, res) => {
@@ -32,6 +32,9 @@ export function createVisitsRouter({ visits }) {
     const { status, ...result } = await visits.save(write)
     if (status === 'missing') return res.status(404).json({ error: 'not_found' })
     if (status === 'conflict') return res.status(409).json(result)
+    // Counted from the stored visit: a set that was replaced or never used is not part of it.
+    const bankIds = write.visit.prompts.flatMap(prompt => (prompt.bankId ? [prompt.bankId] : []))
+    await questions.usedBy(write.visit.id, bankIds)
     res.json(result)
   })
 

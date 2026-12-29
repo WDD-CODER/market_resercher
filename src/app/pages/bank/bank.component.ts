@@ -1,3 +1,4 @@
+import { HttpErrorResponse } from '@angular/common/http'
 import {
   ChangeDetectionStrategy,
   Component,
@@ -120,8 +121,9 @@ export class BankComponent {
       const saved = await this.bank.update(entry)
       this.list_.update((list) => list.map((old) => (old._id === saved._id ? saved : old)))
       this.editing_.set(null)
-    } catch {
-      this.notice_.set('bank.saveFailed')
+    } catch (error) {
+      const duplicate = (error as HttpErrorResponse).status === 409
+      this.notice_.set(duplicate ? 'bank.duplicate' : 'bank.saveFailed')
     }
   }
 

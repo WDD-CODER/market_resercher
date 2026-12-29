@@ -116,16 +116,35 @@ test('an unknown bank id is rejected and replaced', async t => {
   assert.ok(general.some(prompt => prompt.question === reply.prompts[4].question))
 })
 
-test('a saved question is counted once a set is made with it', async t => {
+test('a saved question counts once for each visit that holds it', async t => {
   const questions = createMemoryQuestionStore()
   const { doc } = await questions.add(bankEntry())
   const { send, calls } = await start(t, () => ten({ 1: { bankId: doc._id } }), { questions })
+  const used = async () => (await questions.get(doc._id)).timesUsed
 
+  // A set that is made and then replaced, or never used, is not counted.
+  await send('POST', '/ai/questions', body())
   const { body: reply } = await send('POST', '/ai/questions', body())
-
   assert.equal(reply.prompts[0].bankId, doc._id)
-  assert.equal((await questions.get(doc._id)).timesUsed, 1)
   assert.ok(calls[0].input.includes(doc._id))
+  assert.equal(await used(), 0)
+
+  const save = async (id, prompts, baseRevision) => {
+    const sent = visit({ id, prompts, revision: baseRevision })
+    const mutationId = '9d0c2f4a-1b3e-4c5d-8e7f-1a2b3c4d5e6f'
+    assert.equal((await send('PUT', `/visits/${id}`, { visit: sent, baseRevision, mutationId })).status, 200)
+  }
+  const first = visit({}).id
+  await save(first, reply.prompts, 0)
+  await save(first, reply.prompts, 1)
+  assert.equal(await used(), 1)
+  await save('7a2c9e10-5b4d-4f6a-9c8b-2d1e0f3a4b5c', reply.prompts, 0)
+  assert.equal(await used(), 2)
+
+  // Questions made again without it: that visit no longer counts.
+  await save(first, [], 2)
+  assert.equal(await used(), 1)
+  assert.equal((await send('GET', '/questions')).body[0].usedIn, undefined)
 })
 
 test('an unfitting bank gives ten new questions', async t => {

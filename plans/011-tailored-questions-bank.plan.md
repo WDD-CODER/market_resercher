@@ -135,3 +135,4 @@ What the other parts own (`plans/010-know-the-business.plan.md`, `## Parts`), an
 - Builder 011: `kit-checks` -> ok (9 checks); the `## Reuse Check` rows for the new pieces were added by the builder.
 - Builder 011: `/api/v1/ai/prompts` and `adapt-prompts.js` are gone; `/api/v1/ai/questions` takes their place.
 - Builder 011: the two `[ui]` tests are in `e2e/011-tailored-questions.spec.ts`, written, not run (no running app).
+- Builder 011 fix round: `timesUsed` is counted when a visit is saved, once per visit and saved question (`usedIn` in the store, not returned by the API); a duplicate edit says so. Server test files of the fix -> 78 pass, 0 fail, 1 skipped; client specs app 2, interceptor 3, bank 4, login 3, visits 8 -> pass; both tester fault scripts -> OK.
