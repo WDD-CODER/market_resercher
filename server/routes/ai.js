@@ -1,30 +1,26 @@
 import { Router } from 'express'
-import { adaptPrompts } from '../services/adapt-prompts.js'
 import { knowBusiness, SUBJECTS } from '../services/know-business.js'
+import { makeQuestions } from '../services/make-questions.js'
+import { moreQuestions } from '../services/more-questions.js'
 import { writeFinding } from '../services/write-finding.js'
 
 /* A card of a subject: a whole answer, the tapped tools and two extra answers. */
 const MAX_CARD = 2500
 /* The business as described to the AI: six whole cards with their names. */
 const MAX_KIND = 16000
-const TOOLS = ['whatsapp', 'phone', 'email', 'paper', 'excel', 'system']
+/* Ten questions and up to two more. */
+const MAX_QUESTIONS = 12
 
 const isKind = value => typeof value === 'string' && value.trim() !== '' && value.length <= MAX_KIND
 const isObject = value => value !== null && typeof value === 'object' && !Array.isArray(value)
 const listOf = (value, max) => Array.isArray(value) && value.length <= max && value.every(isObject)
-
-const isPromptsRequest = ({ kind, people, tools }) =>
-  isKind(kind) &&
-  (people === null || Number.isFinite(people)) &&
-  Array.isArray(tools) &&
-  tools.every(tool => TOOLS.includes(tool))
 
 const isFindingRequest = ({ kind, problems, hunt }) =>
   isKind(kind) &&
   listOf(problems, 3) &&
   problems.length > 0 &&
   problems.every(problem => listOf(problem.steps, 20)) &&
-  listOf(hunt, 10)
+  listOf(hunt, MAX_QUESTIONS)
 
 /* One entry for each of the six subjects, each once. */
 const isKnowRequest = ({ facts, people }) =>
@@ -40,7 +36,16 @@ const isKnowRequest = ({ facts, people }) =>
       typeof unknown === 'boolean'
   )
 
-export function createAiRouter({ gate, log }) {
+const isMoreRequest = ({ facts, prompts, hunt }) =>
+  isKnowRequest({ facts, people: null }) &&
+  listOf(prompts, MAX_QUESTIONS) &&
+  prompts.length > 0 &&
+  prompts.every(
+    ({ id, question, choices }) => typeof id === 'string' && typeof question === 'string' && listOf(choices, 5)
+  ) &&
+  listOf(hunt, MAX_QUESTIONS)
+
+export function createAiRouter({ gate, questions, log }) {
   const router = Router()
 
   // Only the route, the time and the reason are logged, never what was sent or answered.
@@ -61,8 +66,13 @@ export function createAiRouter({ gate, log }) {
   }
 
   route('/know', isKnowRequest, ({ facts, people }) => knowBusiness({ ask: gate.ask, facts, people }))
-  route('/prompts',isPromptsRequest, async ({ kind, people, tools }) => ({
-    prompts: await adaptPrompts({ ask: gate.ask, kind, people, tools })
+  route('/questions', isKnowRequest, async ({ facts, people }) => {
+    const prompts = await makeQuestions({ ask: gate.ask, facts, people, saved: await questions.list() })
+    await questions.used(prompts.flatMap(prompt => (prompt.bankId ? [prompt.bankId] : [])))
+    return { prompts }
+  })
+  route('/more', isMoreRequest, async ({ facts, prompts, hunt }) => ({
+    prompts: await moreQuestions({ ask: gate.ask, facts, prompts, hunt })
   }))
   route('/finding', isFindingRequest, ({ kind, problems, hunt }) =>
     writeFinding({ ask: gate.ask, kind, problems, hunt })

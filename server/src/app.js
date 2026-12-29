@@ -5,10 +5,12 @@ import { readConfig } from '../config.js'
 import { requireAuth } from '../middleware/require-auth.js'
 import { createAiRouter } from '../routes/ai.js'
 import { createAuthRouter } from '../routes/auth.js'
+import { createQuestionsRouter } from '../routes/questions.js'
 import { createSettingsRouter } from '../routes/settings.js'
 import { createVisitsRouter } from '../routes/visits.js'
 import { createAiGate } from '../services/ai-gate.js'
 import { askClaude as callClaude } from '../services/claude.js'
+import { createMemoryQuestionStore } from '../services/question-store.js'
 import { createMemorySessionStore } from '../services/session-store.js'
 import { createMemorySettingsStore } from '../services/settings-store.js'
 import { createMemoryVisitStore } from '../services/visit-store.js'
@@ -67,6 +69,7 @@ export function createApp({
   visits = createMemoryVisitStore({ now }),
   sessions = createMemorySessionStore(),
   settings = createMemorySettingsStore(),
+  questions = createMemoryQuestionStore({ now }),
   askClaude = callClaude,
   log = () => {},
   appDir = config.isProduction ? BUILT_APP : null
@@ -85,7 +88,8 @@ export function createApp({
   app.use('/api/v1/auth', createAuthRouter({ config, sessions, now }))
   app.use('/api/v1/visits', requireAuth(config), createVisitsRouter({ visits }))
   const gate = createAiGate({ config, settings, askClaude, now })
-  app.use('/api/v1/ai', requireAuth(config), createAiRouter({ gate, log }))
+  app.use('/api/v1/ai', requireAuth(config), createAiRouter({ gate, questions, log }))
+  app.use('/api/v1/questions', requireAuth(config), createQuestionsRouter({ questions, gate, log }))
   app.use('/api/v1/settings', requireAuth(config), createSettingsRouter({ gate, settings, config, log }))
   app.use('/api', (_req, res) => {
     res.status(404).json({ error: 'not_found' })
