@@ -10,6 +10,7 @@ import {
   signal,
   untracked,
 } from '@angular/core'
+import { HelpKey } from '@content/help'
 import { HUNT_PROMPTS } from '@content/hunt-prompts'
 import {
   FACT_IDS,
@@ -27,6 +28,8 @@ import { AiService, AiUnderstanding } from '@services/ai.service'
 import { VisitService } from '@services/visit.service'
 import { AnswerTilesComponent } from '@shared/answer-tiles/answer-tiles.component'
 import { DrawingComponent } from '@shared/drawing/drawing.component'
+import { GuideComponent } from '@shared/guide/guide.component'
+import { HelpComponent } from '@shared/help/help.component'
 import { TOOL_DRAWINGS } from '@shared/process-path/process-path.component'
 import { TranslatePipe } from '../../../core/pipes/translate.pipe'
 import { AiWaitComponent } from '../ai-wait/ai-wait.component'
@@ -35,7 +38,14 @@ import { AiWaitComponent } from '../ai-wait/ai-wait.component'
 @Component({
   selector: 'app-know',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [AiWaitComponent, AnswerTilesComponent, DrawingComponent, TranslatePipe],
+  imports: [
+    AiWaitComponent,
+    AnswerTilesComponent,
+    DrawingComponent,
+    GuideComponent,
+    HelpComponent,
+    TranslatePipe,
+  ],
   templateUrl: './know.component.html',
   styleUrls: [
     '../../../shared/field.scss',
@@ -54,6 +64,7 @@ export class KnowComponent {
   finished = output()
 
   readonly subjects = FACT_IDS
+  readonly helpKey = (id: FactId): HelpKey => `know.${id}`
   readonly maxCard = MAX_CARD
   readonly tools = Object.entries(TOOL_DRAWINGS).map(([id, drawing]) => ({
     id: id as ToolId,

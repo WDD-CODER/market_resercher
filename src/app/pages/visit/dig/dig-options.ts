@@ -61,12 +61,25 @@ export const ACCESS_OPTIONS: DigOption<Helper>[] = [
 
 /** The three numbers of a month, each with the values that can be tapped. */
 export const COUNT_FIELDS = [
-  { field: 'casesPerMonth', name: 'cases', key: 'dig.cases', options: [5, 10, 20, 30, 60, 100] },
+  {
+    field: 'casesPerMonth',
+    name: 'cases',
+    key: 'dig.cases',
+    help: 'dig.cases',
+    options: [5, 10, 20, 30, 60, 100],
+  },
   {
     field: 'exceptionsLastMonth',
     name: 'exceptions',
     key: 'dig.exceptionCount',
+    help: 'dig.exceptions',
     options: [0, 1, 2, 3, 5, 10],
   },
-  { field: 'lossesLastMonth', name: 'losses', key: 'dig.loss', options: [0, 1, 2, 3, 5, 10] },
+  {
+    field: 'lossesLastMonth',
+    name: 'losses',
+    key: 'dig.loss',
+    help: 'dig.losses',
+    options: [0, 1, 2, 3, 5, 10],
+  },
 ] as const

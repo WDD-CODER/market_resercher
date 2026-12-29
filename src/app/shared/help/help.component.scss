@@ -18,12 +18,12 @@ button[data-help] {
   min-block-size: var(--size-touch);
 
   color: var(--color-ink);
+  /* a grey that no card, band or page has */
+  background: var(--color-line);
   font-size: var(--fs-l);
   font-weight: var(--fw-bold);
 
   padding: 0;
-
-  box-shadow: inset 0 0 0 1px var(--color-line);
 }
 
 [popover] {

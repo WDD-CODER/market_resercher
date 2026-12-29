@@ -1,0 +1,15 @@
+<dialog #dialog [attr.aria-labelledby]="titleId" (cancel)="close()">
+  @if (card(); as shown) {
+    <p role="status">{{ 'guide.count' | t: { n: index()! + 1, total: total() } }}</p>
+    <h2 [id]="titleId">{{ shown.title | t }}</h2>
+    <p>{{ shown.text | t }}</p>
+    <div class="actions">
+      <button type="button" class="c-button c-button--primary" data-guide="next" (click)="next()">
+        {{ (index()! + 1 < total() ? 'nav.next' : 'guide.done') | t }}
+      </button>
+      <button type="button" class="c-button" data-guide="skip" (click)="close()">
+        {{ 'guide.skip' | t }}
+      </button>
+    </div>
+  }
+</dialog>
