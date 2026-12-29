@@ -286,7 +286,7 @@
         />
       }
       @default {
-        <app-help key="question.ai"
+        <app-help [key]="probe().choices.length ? 'question.ai' : 'question.open'"
           ><h1>{{ probe().question }}</h1></app-help
         >
         @if (probe().choices.length) {

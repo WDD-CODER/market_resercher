@@ -91,6 +91,8 @@ export class HuntComponent {
     Math.min(this.visit().cursor.prompt, this.visit().prompts.length - 1),
   )
   readonly prompt = computed(() => this.visit().prompts[this.index()])
+  /** Only a question written for a business says what it is for. */
+  readonly tailored = computed(() => this.visit().prompts.some((prompt) => !!prompt.purpose))
   readonly answer = computed(
     () =>
       this.visit().hunt.find((answer) => answer.promptId === this.prompt().id) ??

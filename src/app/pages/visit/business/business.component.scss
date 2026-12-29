@@ -14,7 +14,8 @@ form {
   }
 }
 
-h1,
+/* the title is inside its help, which is the grid's child */
+form > app-help,
 .wide {
   grid-column: 1 / -1;
 }

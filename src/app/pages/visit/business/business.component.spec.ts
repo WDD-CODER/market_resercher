@@ -58,6 +58,14 @@ describe('BusinessComponent', () => {
     expect(current().business.averageSale).toBeNull()
   })
 
+  it('the title, inside its help, takes a whole row of the form', async () => {
+    const { page } = await render(aVisit())
+
+    const title = page.querySelector('form > app-help')!
+    expect(getComputedStyle(title).gridColumnStart).toBe('1')
+    expect(getComputedStyle(title).gridColumnEnd).toBe('-1')
+  })
+
   it('shows who keeps the answers before the first question', async () => {
     const { page, button, press, starts } = await render(fresh())
 

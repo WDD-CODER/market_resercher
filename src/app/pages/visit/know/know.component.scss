@@ -77,6 +77,11 @@ button.summary-card {
 
   h2 {
     margin-block-end: var(--space-s);
+
+    /* a low sideways tablet keeps the whole question on the screen */
+    @media (orientation: landscape) and (max-height: 850px) {
+      margin-block-end: var(--space-xs);
+    }
   }
 
   ul {

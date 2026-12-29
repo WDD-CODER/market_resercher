@@ -4,6 +4,7 @@ export const HELP_LIMIT = 140
 
 export type HelpKey =
   | 'question.ai'
+  | 'question.open'
   | 'business.title'
   | 'privacy.title'
   | 'know.offer'
@@ -69,6 +70,10 @@ export const HELP: Record<HelpKey, readonly string[]> = {
   'question.ai': [
     'חושבים על הפעם האחרונה שזה קרה באמת, לא על הממוצע.',
     'לא בטוחים? בחרו את הכי קרוב.',
+  ],
+  'question.open': [
+    'חושבים על הפעם האחרונה שזה קרה באמת, לא על הממוצע.',
+    'כותבים בכמה מילים. לא יודעים? אפשר להשאיר ריק.',
   ],
   'business.title': [
     'ממלאים כמה פרטים על העסק. שדה שלא יודעים אפשר להשאיר ריק.',
@@ -143,6 +148,6 @@ export const HELP: Record<HelpKey, readonly string[]> = {
     'כל שם הוא מפתח, והשימוש מחויב בחשבון שלו. לחיצה מפעילה אותו.',
     'בלי AI לא נשלח כלום, והשאלות כלליות.',
   ],
-  'settings.model': ['קובע איזה מודל כותב את השאלות והממצא.', 'מתחת לשם כתוב ההבדל ביניהם.'],
+  'settings.model': ['קובע איזה מודל כותב את השאלות והממצא.', 'ליד כל שם כתוב ההבדל ביניהם.'],
   'login.title': ['מקלידים את קוד הכניסה ולוחצים כניסה.'],
 }

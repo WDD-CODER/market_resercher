@@ -138,6 +138,16 @@ describe('DigComponent', () => {
     expect(problemNow().exception).toBe('מתקשרים')
   })
 
+  it('does not tell to choose in the help of a question with only a text box', async () => {
+    const { page, press } = await render('probe-1', { steps: two() })
+
+    await press('button[data-help]')
+    const help = page.querySelector('[popover]')!.textContent
+
+    expect(help).toContain('כותבים בכמה מילים')
+    expect(help).not.toContain('בחרו')
+  })
+
   it('leaves an unknown number empty', async () => {
     const { press, problemNow } = await render('numbers', { steps: two() })
 
