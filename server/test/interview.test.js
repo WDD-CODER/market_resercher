@@ -81,7 +81,7 @@ async function serve(t, answer, { search = async () => 'brief' } = {}) {
   const login = await fetch(`${base}/auth/login`, { method: 'POST', headers, body: '{"passcode":"246810"}' })
   headers.Authorization = `Bearer ${(await login.json()).accessToken}`
   const post = async (path, body) => {
-    const reply = await fetch(`${base}/interview${path}`, { method: 'POST', headers, body: JSON.stringify(body) })
+    const reply = await fetch(`${base}/interview${path}`, { method: 'POST', headers, body: JSON.stringify({ consent: true, ...body }) })
     return { status: reply.status, body: await reply.json() }
   }
   return { post, seen }
@@ -167,6 +167,7 @@ test('a broken request is refused before the AI is asked', async t => {
   assert.equal((await post('/start', { telling: ' ', area: '' })).status, 400)
   assert.equal((await post('/round', { visit: visit({ said: 'x' }), round: 1 })).status, 400)
   assert.equal((await post('/round', { visit: visit(), round: 9 })).status, 400)
+  assert.equal((await post('/round', { visit: visit(), round: 1, consent: false })).status, 400)
   assert.equal(seen.length, 0)
 })
 

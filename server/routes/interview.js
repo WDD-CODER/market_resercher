@@ -31,7 +31,8 @@ export function createInterviewRouter({ gate, questions, log }) {
   const route = (path, isValid, run) => {
     router.post(path, async (req, res) => {
       const body = req.body ?? {}
-      if (!isValid(body)) return res.status(400).json({ error: 'bad_request' })
+      // Nothing the owner said goes to the AI without a yes.
+      if (body.consent !== true || !isValid(body)) return res.status(400).json({ error: 'bad_request' })
 
       const started = Date.now()
       const done = reason => log({ event: 'ai', route: `/api/v1/interview${path}`, ms: Date.now() - started, reason })

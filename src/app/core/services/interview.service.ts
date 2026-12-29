@@ -2,6 +2,7 @@ import { HttpClient } from '@angular/common/http'
 import { Injectable, inject } from '@angular/core'
 import { LAST_CHECK, talkRequest } from '@domain/interview'
 import { Interview, TalkEntry, TalkResult } from '@models/interview.model'
+import { Visit } from '@models/visit.model'
 import { firstValueFrom } from 'rxjs'
 import { environment } from '../../../environments/environment'
 
@@ -45,7 +46,10 @@ const insightEntry = (insight: string): TalkEntry => ({
   note: '',
 })
 
-/** The AI side of the conversation. Every method gives `null` when there is no usable answer. */
+/**
+ * The AI side of the conversation. Every method gives `null` when there is no usable answer, and without the owner's
+ * consent nothing is sent.
+ */
 @Injectable({ providedIn: 'root' })
 export class InterviewService {
   private readonly http = inject(HttpClient)
@@ -55,24 +59,22 @@ export class InterviewService {
     { answers: string; draft: Promise<TalkResult | null> }
   >()
 
-  async start(telling: string, area: string): Promise<TalkStart | null> {
-    return this.post<TalkStart>('/start', { telling, area }, SHORT_MS)
+  start(visit: Visit): Promise<TalkStart | null> {
+    const { telling, area } = visit.interview ?? { telling: '', area: '' }
+    return this.post<TalkStart>(visit, '/start', { telling, area }, SHORT_MS)
   }
 
   /** Reads about the trade while the owner answers. `done` gets the brief when it arrives. */
-  research(
-    visitId: string,
-    { kind, area, searchTopics }: Interview,
-    done: (brief: string) => void,
-  ) {
-    const reading = this.post<{ brief: string }>(
-      '/research',
-      { kind, area, searchTopics },
-      LONG_MS,
-    ).then((reply) => reply?.brief ?? '')
-    this.briefs.set(visitId, reading)
+  research(visit: Visit, done: (brief: string) => void) {
+    if (!visit.interview) return
+    const { kind, area, searchTopics } = visit.interview
+    const body = { kind, area, searchTopics }
+    const reading = this.post<{ brief: string }>(visit, '/research', body, LONG_MS).then(
+      (reply) => reply?.brief ?? '',
+    )
+    this.briefs.set(visit.id, reading)
     void reading.then((brief) => {
-      this.briefs.delete(visitId)
+      this.briefs.delete(visit.id)
       if (brief) done(brief)
     })
   }
@@ -85,10 +87,12 @@ export class InterviewService {
   }
 
   /** The conversation with the next round in it. */
-  async nextRound(interview: Interview): Promise<Interview | null> {
+  async nextRound(visit: Visit): Promise<Interview | null> {
+    const { interview } = visit
+    if (!interview) return null
     const round = interview.round + 1
-    const visit = talkRequest(interview)
-    const reply = await this.post<TalkRound>('/round', { visit, round }, SHORT_MS)
+    const body = { visit: talkRequest(interview), round }
+    const reply = await this.post<TalkRound>(visit, '/round', body, SHORT_MS)
     if (!reply) return null
     const { insight, clues, theories, questions } = reply
     return {
@@ -106,28 +110,37 @@ export class InterviewService {
   }
 
   /** Works the result out ahead, while the last questions are answered. */
-  prepare(visitId: string, interview: Interview) {
-    const visit = talkRequest(interview)
-    const answers = JSON.stringify(visit.said)
-    if (this.drafts.get(visitId)?.answers === answers) return
-    this.drafts.set(visitId, {
-      answers,
-      draft: this.post<TalkResult>('/draft', { visit }, LONG_MS),
-    })
+  prepare(visit: Visit) {
+    if (!visit.interview) return
+    const request = talkRequest(visit.interview)
+    const answers = JSON.stringify(request.said)
+    if (this.drafts.get(visit.id)?.answers === answers) return
+    const draft = this.post<TalkResult>(visit, '/draft', { visit: request }, LONG_MS)
+    this.drafts.set(visit.id, { answers, draft })
   }
 
   /** The checked result. A draft made before the last answers is used; the check sees those answers. */
-  async result(visitId: string, interview: Interview): Promise<TalkResult | null> {
-    if (interview.round < LAST_CHECK || !this.drafts.has(visitId)) this.prepare(visitId, interview)
-    const draft = await this.drafts.get(visitId)?.draft
-    this.drafts.delete(visitId)
+  async result(visit: Visit): Promise<TalkResult | null> {
+    const { interview, id } = visit
+    if (!interview) return null
+    if (interview.round < LAST_CHECK || !this.drafts.has(id)) this.prepare(visit)
+    const draft = await this.drafts.get(id)?.draft
+    this.drafts.delete(id)
     if (!draft) return null
-    return this.post<TalkResult>('/result', { visit: talkRequest(interview), draft }, SHORT_MS)
+    const body = { visit: talkRequest(interview), draft }
+    return this.post<TalkResult>(visit, '/result', body, SHORT_MS)
   }
 
-  private async post<T>(path: string, body: object, timeout: number): Promise<T | null> {
+  private async post<T>(
+    { business }: Visit,
+    path: string,
+    body: object,
+    timeout: number,
+  ): Promise<T | null> {
+    if (!business.aiConsent) return null
     try {
-      return await firstValueFrom(this.http.post<T>(`${URL}${path}`, body, { timeout }))
+      const sent = { ...body, consent: true }
+      return await firstValueFrom(this.http.post<T>(`${URL}${path}`, sent, { timeout }))
     } catch {
       return null
     }

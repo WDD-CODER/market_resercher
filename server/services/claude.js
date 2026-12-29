@@ -78,6 +78,8 @@ export function createSearchClaude(createClient = apiKey => new Anthropic({ apiK
     try {
       const { messages } = createClient(apiKey)
       const turns = [{ role: 'user', content: input }]
+      // The limit is for the whole search, also when it pauses.
+      let left = MOST_SEARCHES
       for (let turn = 0; turn < MOST_TURNS; turn++) {
         const message = await messages
           .stream(
@@ -87,12 +89,13 @@ export function createSearchClaude(createClient = apiKey => new Anthropic({ apiK
               system,
               messages: turns,
               output_config: { effort: 'low' },
-              tools: [{ type: 'web_search_20250305', name: 'web_search', max_uses: MOST_SEARCHES }]
+              tools: [{ type: 'web_search_20250305', name: 'web_search', max_uses: left }]
             },
             { maxRetries: 1, timeout: timeoutMs, signal }
           )
           .finalMessage()
-        if (message.stop_reason === 'pause_turn') {
+        left -= message.usage?.server_tool_use?.web_search_requests ?? 0
+        if (message.stop_reason === 'pause_turn' && left > 0) {
           turns.push({ role: 'assistant', content: message.content })
           continue
         }
