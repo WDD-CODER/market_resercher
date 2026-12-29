@@ -64,6 +64,18 @@ describe('AiService', () => {
     expect(await reply).toBeNull()
   })
 
+  it('sends only the six subjects and the head count to be understood', () => {
+    const { ai, http } = setup()
+
+    void ai.know(aVisit({ business: aBusiness({ aiConsent: true, tools: ['excel'], kind: '' }) }))
+    const request = http.expectOne((r) => r.url.endsWith('/api/v1/ai/know'))
+
+    expect(request.request.body.people).toBe(4)
+    expect(request.request.body.facts.length).toBe(6)
+    expect(request.request.body.facts[4]).toEqual({ id: 'records', answer: 'אקסל', unknown: false })
+    expect(JSON.stringify(request.request.body)).not.toContain('מזגני הצפון')
+  })
+
   it('knows the same pictures as the server', () => {
     expect(serverDrawingIds).toEqual([...DRAWING_IDS])
   })

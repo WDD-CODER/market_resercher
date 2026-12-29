@@ -1,7 +1,8 @@
 import { HttpClient } from '@angular/common/http'
 import { Injectable, inject } from '@angular/core'
+import { describeBusiness, ownWords, profileOf } from '@domain/profile'
 import { rank } from '@domain/rank'
-import { Business, HuntPrompt, Score, Visit } from '@models/visit.model'
+import { Business, FactId, Gap, HuntPrompt, Score, Visit } from '@models/visit.model'
 import { firstValueFrom } from 'rxjs'
 import { environment } from '../../../environments/environment'
 
@@ -29,9 +30,16 @@ export interface AiWording {
   problemTitle: string
 }
 
+/** How each subject was understood, and the questions about what is missing. */
+export interface AiUnderstanding {
+  summaries: { id: FactId; text: string; understood: boolean }[]
+  gaps: Omit<Gap, 'choice'>[]
+}
+
 const AI_URL = `${environment.apiUrl}/api/v1/ai`
 const SETTINGS_URL = `${environment.apiUrl}/api/v1/settings`
 // A little longer than the server's own limits, so that its answer arrives.
+const UNDERSTANDING_MS = 70000
 const QUESTIONS_MS = 50000
 const FINDING_MS = 25000
 const SETTINGS_MS = 20000
@@ -40,6 +48,28 @@ const SETTINGS_MS = 20000
 @Injectable({ providedIn: 'root' })
 export class AiService {
   private readonly http = inject(HttpClient)
+
+  /** The six subjects summed up; only what the owner said about them is sent. */
+  async know(visit: Visit): Promise<AiUnderstanding | null> {
+    const { aiConsent, people, tools } = visit.business
+    if (!aiConsent) return null
+    const facts = profileOf(visit).facts.map((fact) => ({
+      id: fact.id,
+      answer: ownWords(fact, tools),
+      unknown: fact.unknown,
+    }))
+    try {
+      return await firstValueFrom(
+        this.http.post<AiUnderstanding>(
+          `${AI_URL}/know`,
+          { facts, people },
+          { timeout: UNDERSTANDING_MS },
+        ),
+      )
+    } catch {
+      return null
+    }
+  }
 
   /** The ten questions worded for this business. */
   async prompts(business: Business): Promise<HuntPrompt[] | null> {
@@ -63,7 +93,7 @@ export class AiService {
   async finding(visit: Visit): Promise<AiWording | null> {
     if (!visit.business.aiConsent) return null
     const body = {
-      kind: visit.business.kind,
+      kind: describeBusiness(visit),
       problems: rank(visit.problems, visit.business).map((entry) => entry.problem),
       // The words of the chosen answer, not its id.
       hunt: visit.hunt.map((answer) => ({

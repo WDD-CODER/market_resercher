@@ -1,0 +1,127 @@
+@if (waiting() === 'summary') {
+  <app-ai-wait text="ai.preparingSummary" skipText="ai.skipContinue" (skip)="skip()" />
+} @else if (waiting() === 'questions') {
+  <app-ai-wait text="ai.preparingQuestions" skipText="ai.skipStart" (skip)="skip()" />
+} @else {
+  <section class="ask">
+    @if (fact(); as fact) {
+      <h1>{{ questionKey(fact.id) | t }}</h1>
+      <p class="mute">{{ 'know.why' | t }}</p>
+
+      @if (fact.id === 'records') {
+        <div class="tools" role="group" [attr.aria-label]="'business.tools' | t">
+          @for (tool of tools; track tool.id) {
+            <button
+              type="button"
+              class="c-tile"
+              [attr.data-tool]="tool.id"
+              [attr.aria-pressed]="visit().business.tools.includes(tool.id)"
+              (click)="toggleTool(tool.id)"
+            >
+              <app-drawing [id]="tool.drawing" [size]="54" />
+              <span>{{ tool.key | t }}</span>
+            </button>
+          }
+        </div>
+      }
+
+      <div class="field">
+        <textarea
+          name="answer"
+          rows="3"
+          maxlength="2000"
+          [attr.aria-label]="questionKey(fact.id) | t"
+          [value]="fact.answer"
+          (input)="setAnswer($event)"
+        ></textarea>
+        <p class="mute">{{ 'business.noNames' | t }}</p>
+      </div>
+
+      <div class="tip">
+        <h2>{{ 'know.tip' | t }}</h2>
+        <p class="mute">{{ tipKey(fact.id) | t }}</p>
+      </div>
+    } @else if (gap(); as gap) {
+      <h1>{{ gap.question }}</h1>
+      <p class="mute">{{ 'know.gapWhy' | t }}</p>
+      <p class="mute added">
+        @if (profile().gaps.length === 1) {
+          {{ 'know.addedOne' | t }}
+        } @else {
+          {{ 'know.added' | t: { n: profile().gaps.length } }}
+        }
+      </p>
+      <app-answer-tiles
+        [options]="gap.choices"
+        [small]="true"
+        [label]="gap.question"
+        [value]="gap.choice || null"
+        (valueChange)="pick($event)"
+      />
+    } @else {
+      <h1>{{ 'know.summaryTitle' | t }}</h1>
+      <p class="mute">{{ 'know.summaryWhy' | t }}</p>
+      <div class="cards">
+        @for (card of cards(); track card.id) {
+          @if (editing() === card.id) {
+            <label class="card">
+              <strong>{{ factKey(card.id) | t }}</strong>
+              <textarea
+                rows="4"
+                maxlength="2000"
+                [attr.data-fact]="card.id"
+                [value]="card.text"
+                (input)="correct(card.id, $event)"
+              ></textarea>
+            </label>
+          } @else {
+            <button type="button" class="card" [attr.data-fact]="card.id" (click)="edit(card.id)">
+              <strong>{{ factKey(card.id) | t }}</strong>
+              <span>{{ card.text || ('know.notKnown' | t) }}</span>
+            </button>
+          }
+        }
+      </div>
+    }
+
+    <div class="nav">
+      <button type="button" class="c-button" data-action="back" (click)="previous()">
+        {{ 'nav.back' | t }}
+      </button>
+      @if (screen().kind === 'summary') {
+        <button
+          type="button"
+          class="c-button c-button--primary"
+          data-action="confirm"
+          (click)="confirm()"
+        >
+          {{ 'know.confirm' | t }}
+        </button>
+      } @else {
+        <button type="button" class="c-button" data-action="unknown" (click)="unknown()">
+          {{ 'know.unknown' | t }}
+        </button>
+        <button
+          type="button"
+          class="c-button c-button--primary"
+          data-action="next"
+          [disabled]="fact() ? !answered() : !gap()?.choice"
+          (click)="next()"
+        >
+          {{ 'nav.next' | t }}
+        </button>
+      }
+    </div>
+  </section>
+
+  @if (screen().kind !== 'summary') {
+    <section class="c-band subjects">
+      <h2>{{ 'know.subjects' | t }}</h2>
+      <ul>
+        @for (chip of chips(); track chip.id) {
+          <li [class.done]="chip.done">{{ factKey(chip.id) | t }}</li>
+        }
+      </ul>
+    </section>
+  }
+}

@@ -19,3 +19,31 @@ strong {
 .saved {
   text-align: end;
 }
+
+.count {
+  display: grid;
+  justify-items: center;
+  gap: var(--space-xs);
+
+  color: var(--color-ink);
+  font-weight: var(--fw-medium);
+  font-variant-numeric: tabular-nums;
+}
+
+.bar {
+  inline-size: clamp(7rem, 30vw, 26rem);
+  block-size: 0.625rem;
+  overflow: hidden;
+
+  background: var(--color-line);
+  border-radius: var(--radius-pill);
+
+  span {
+    display: block;
+
+    block-size: 100%;
+
+    background: var(--color-done);
+    border-radius: var(--radius-pill);
+  }
+}
