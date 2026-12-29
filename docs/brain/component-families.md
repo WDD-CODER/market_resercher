@@ -133,6 +133,7 @@ One heading per family, then bullet fields:
 - selector: app-visit
 - when: signing in, the list of visits and the first half of a visit; a later stage is a new page inside the visit shell
 - files: src/app/pages/visit/visit.component.ts, src/app/pages/login/login.component.ts, src/app/pages/visits/visits.component.ts, src/app/pages/visit/business/business.component.ts, src/app/pages/visit/hunt/hunt.component.ts, src/app/pages/visit/choose/choose.component.ts, src/app/pages/visit/dig/dig.component.ts
+- also: know (app-know), getting to know the business before the questions: src/app/pages/visit/know/know.component.ts
 - also: review (app-review), Dan's correction of wording, scores and order: src/app/pages/visit/review/review.component.ts
 - also: finding (app-finding), the one finding the customer sees: src/app/pages/visit/finding/finding.component.ts
 - also: tasks (app-tasks), the sorted task list: src/app/pages/visit/tasks/tasks.component.ts
@@ -149,6 +150,18 @@ One heading per family, then bullet fields:
 - files: src/app/shared/screen.scss, src/app/shared/progress-dots.scss, src/app/shared/field.scss
 - also: .mute, the quiet word beside the text (finding, report): src/app/shared/screen.scss
 - also: error (.error), the warning line of sign-in and settings; add to a component's `styleUrls`: src/app/shared/error.scss
+
+### backdrop — The quiet work background
+
+- selector: app-backdrop
+- when: already behind every page from the app's root; a page with much text takes the class `quiet` to halve it, and never draws a background of its own over it
+- files: src/app/shared/backdrop/backdrop.component.ts
+
+### know-business — Understanding the business
+
+- selector: knowBusiness
+- when: summing up what the owner said about the six subjects and asking what is missing, on the server
+- files: `server/services/know-business.js`
 
 ### claude — Calls to the AI service
 
