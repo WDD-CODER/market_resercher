@@ -115,3 +115,7 @@ What the other parts own (`plans/010-know-the-business.plan.md`, `## Parts`), an
 ## Execution Notes
 
 - Human 2026-12-29: the 17 screens of plan 010 approved (`designs ok`).
+- Builder 014: the client specs of this change (16 files), one at a time with `ng test --include` -> all pass; one failure on the way (review: the "?" had the colour of its card) is fixed and rerun -> 10 of 10.
+- Builder 014: `pnpm run build` -> exit 0.
+- Builder 014: the e2e tests in `e2e/014-help-and-guide.spec.ts` are written and listed by `playwright test --list` (3 tests), not run (no running app). `openApp` now marks every guide as seen, so that the older tests are not covered by it.
+- Builder 014: whole suites (`pnpm run lint`, `test`, `test:server`) are left to the gate; `server/` is unchanged.
