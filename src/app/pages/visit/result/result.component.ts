@@ -34,6 +34,7 @@ import { TranslatePipe } from '../../../core/pipes/translate.pipe'
     '../../../shared/question.scss',
     '../../../shared/screen.scss',
     '../../../shared/tag.scss',
+    '../../../shared/page.scss',
     './result.component.scss',
   ],
   // Much text, so the drawings behind it are quieter.

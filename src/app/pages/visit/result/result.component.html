@@ -1,5 +1,5 @@
 @if (result(); as found) {
-  <div class="nav bar">
+  <div class="nav" data-bar>
     <button type="button" class="c-button" data-action="list" (click)="list.emit()">
       {{ 'finding.list' | t }}
     </button>
@@ -16,7 +16,7 @@
     </button>
   </div>
   @if (refused()) {
-    <div class="bar refused">
+    <div class="refused" data-bar>
       <p role="alert">{{ 'result.refused' | t }}</p>
       <textarea
         #fallback
@@ -92,7 +92,7 @@
     </article>
 
     <article class="ready">
-      <div class="top">
+      <div data-head>
         <app-help key="result.ready" data-start
           ><h2>{{ 'result.ready' | t }}</h2></app-help
         >
@@ -148,7 +148,7 @@
     <p class="mute">{{ 'result.note' | t }}</p>
   </main>
 } @else if (failed()) {
-  <section class="ask wait">
+  <section class="ask" data-middle>
     <h1 role="alert">{{ 'result.failed' | t }}</h1>
     <p class="mute">{{ 'talk.failedNote' | t }}</p>
     <div class="nav">
@@ -171,7 +171,7 @@
     </div>
   </section>
 } @else {
-  <section class="ask wait">
+  <section class="ask" data-middle>
     <app-drawing id="search" [size]="120" />
     <h1 role="status">{{ 'result.making' | t }}</h1>
     <p class="mute">{{ 'result.makingNote' | t }}</p>

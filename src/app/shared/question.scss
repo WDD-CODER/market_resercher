@@ -16,3 +16,9 @@
   padding-block-end: var(--space-l);
   padding-inline: var(--space-m);
 }
+
+/* a screen with little on it stands in the middle of the page */
+.ask[data-middle] {
+  flex: 1;
+  align-content: center;
+}

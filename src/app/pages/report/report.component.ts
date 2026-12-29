@@ -32,7 +32,7 @@ const GROUPS: TaskGroup[] = ['now', 'prepare', 'people']
   changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [HelpComponent, CalculationTableComponent, ProcessPathComponent, TranslatePipe],
   templateUrl: './report.component.html',
-  styleUrls: ['../../shared/screen.scss', './report.component.scss'],
+  styleUrls: ['../../shared/screen.scss', '../../shared/page.scss', './report.component.scss'],
 })
 export class ReportComponent {
   private readonly translation = inject(TranslationService)

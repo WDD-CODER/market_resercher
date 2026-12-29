@@ -1,16 +1,11 @@
 h1 {
-  max-inline-size: 60rem;
+  max-inline-size: 56rem;
 
   overflow-wrap: anywhere;
 }
 
-.wait {
-  flex: 1;
-  align-content: center;
-}
-
 /* the fields and the tips, as wide as each other */
-.wide {
+[data-wide] {
   display: grid;
   gap: var(--space-m);
 
@@ -20,8 +15,7 @@ h1 {
 }
 
 label {
-  display: grid;
-  gap: var(--space-xs);
+  display: block;
 }
 
 ul {
@@ -42,7 +36,7 @@ app-answer-tiles {
   justify-self: stretch;
 }
 
-.number {
+[data-number] {
   display: flex;
   justify-content: center;
   align-items: center;

@@ -88,10 +88,14 @@ A file outside the scope: STOP, name the file, the change and why, offer `approv
 - Without consent nothing is sent, also not the search
 
 ## Reuse Check
-- none — two pages from the shared pieces that exist — uses: .c-tile, .c-button, .c-band
+- app-talk, the screens of the conversation (talk.component, .thought) — family: none — rung: 4 — why: no page asks questions that are written from the answers before them — uses: .c-tile, .c-button
+- app-result, the page of what was found (result.component, .refused .lead .pair .quote .worth .ready .content .print-only) — family: none — rung: 4 — why: the report shows one checked process, not leaks found in a conversation — uses: .c-button, --color-prepare, --color-sky
+- bookmark.scss, the question with its bookmark (.heading .bookmark), moved out of the hunt page — family: none — rung: 4 — why: a second page needs the same look — uses: .c-button
 
 ## Adopt Check
-- none — why: no new package
+- app-talk — verdict: skip — why: a page made of the shared pieces
+- app-result — verdict: skip — why: a page made of the shared pieces
+- bookmark.scss — verdict: skip — why: a few lines of a look the app already had
 
 ## Defaults
 

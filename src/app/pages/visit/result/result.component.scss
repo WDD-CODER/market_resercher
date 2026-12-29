@@ -1,19 +1,10 @@
 /* The page is white cards on the work page; printing drops the buttons and cuts no card. */
-@page {
-  size: A4;
-  margin: 14mm;
-}
 
 :host {
   print-color-adjust: exact;
 }
 
-.wait {
-  flex: 1;
-  align-content: center;
-}
-
-.bar {
+[data-bar] {
   padding: var(--space-m);
 }
 
@@ -91,7 +82,7 @@ ol {
 .ready {
   background: var(--color-prepare);
 
-  .top {
+  [data-head] {
     display: flex;
     flex-wrap: wrap;
     justify-content: space-between;
@@ -117,7 +108,7 @@ ol {
 }
 
 @media print {
-  .bar,
+  [data-bar],
   .ready button {
     display: none;
   }
