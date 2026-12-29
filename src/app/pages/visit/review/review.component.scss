@@ -9,11 +9,11 @@
 
 /* a card is white, so its fields and unchosen buttons are grey; on a grey problem they stay white */
 .card textarea,
-.card button:not(.c-button--primary) {
+.card button:not([aria-pressed='true'], [data-action='show']) {
   background: var(--color-soft);
 }
 
-.card article:not(.first) button:not(.c-button--primary) {
+.card article:not(.first) button:not([aria-pressed='true']) {
   background: var(--color-bg);
 }
 

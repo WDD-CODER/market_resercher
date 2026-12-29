@@ -43,10 +43,10 @@ h1 {
 }
 
 /* the check mark stays beside its text; only the note of a row goes to the far side */
-.privacy .row {
+.privacy [aria-pressed] {
   justify-content: flex-start;
 
-  .mute {
+  span:not([aria-hidden]) {
     margin-inline-start: auto;
   }
 }
