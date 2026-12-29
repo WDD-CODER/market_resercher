@@ -73,6 +73,7 @@ export function aVisit(over: Partial<Visit> = {}): Visit {
     lang: 'he',
     cursor: { stage: 'review', prompt: 0, problem: 0, step: 0, question: '' },
     business: aBusiness(),
+    profile: null,
     prompts: [],
     hunt: [],
     problems: [],

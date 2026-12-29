@@ -89,6 +89,7 @@ export const HE = {
   'visits.yesterday': 'אתמול',
   'auth.logoutOffline': 'אין חיבור, אי אפשר לצאת עכשיו',
   'stage.business': 'פרטי העסק',
+  'stage.know': 'מכירים את העסק',
   'stage.hunt': 'מחפשים בעיות',
   'stage.choose': 'בוחרים מה לבדוק',
   'stage.dig': 'בודקים לעומק',

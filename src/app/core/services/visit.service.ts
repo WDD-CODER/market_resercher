@@ -350,6 +350,7 @@ function emptyVisit(): Visit {
       hourlyCost: null,
       aiConsent: false,
     },
+    profile: null,
     prompts: [],
     hunt: [],
     problems: [],

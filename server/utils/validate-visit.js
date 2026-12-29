@@ -47,6 +47,7 @@ const huntId = oneOf(
 )
 const tool = oneOf('whatsapp', 'phone', 'email', 'paper', 'excel', 'system')
 const score = oneOf(1, 2, 3)
+const factId = oneOf('offer', 'arrival', 'journey', 'people', 'records', 'risk')
 
 const business = object({
   name: text,
@@ -118,6 +119,20 @@ const finding = object({
   basis: optional(text)
 })
 
+/* What the owner told about the business: one fact per subject, and up to two more questions. */
+const profile = object({
+  facts: list(object({ id: factId, answer: text, unknown: flag, summary: text, confirmed: flag }), 6),
+  gaps: list(
+    object({
+      question: text,
+      choices: list(object({ id: text, label: text, drawing: text, isProblem: flag }), 5),
+      choice: text,
+      factId
+    }),
+    2
+  )
+})
+
 const visit = object({
   id: uuid,
   revision: number,
@@ -125,13 +140,14 @@ const visit = object({
   updatedAt: text,
   lang: oneOf('he', 'en'),
   cursor: object({
-    stage: oneOf('business', 'hunt', 'choose', 'dig', 'review', 'finding', 'report'),
+    stage: oneOf('business', 'know', 'hunt','choose', 'dig', 'review', 'finding', 'report'),
     prompt: number,
     problem: number,
     step: number,
     question: text
   }),
   business,
+  profile: optional(nullable(profile)),
   prompts: list(prompt, 10),
   hunt: list(huntAnswer, 10),
   problems: list(problem, 3),
