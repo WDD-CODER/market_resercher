@@ -79,11 +79,11 @@ A file outside the scope: STOP, name the file, the change and why, offer `approv
 
 ## Atomic Sub-tasks
 
-- [ ] T1: Figures always round down and the starting shares are more careful — src/app/core/domain/format.ts, src/app/core/domain/shares.ts
-- [ ] T2: Each task gets the simplest kind of solution that works — src/app/core/domain/solution.ts, src/app/pages/visit/tasks/
-- [ ] T3: One line says whether the owner can begin, and what is missing — src/app/core/domain/readiness.ts, src/app/pages/visit/finding/
-- [ ] T4: The report holds a plan for ninety days without dates — src/app/core/domain/roadmap.ts, src/app/pages/report/
-- [ ] T5: The finding describes today's problem in a real sentence, and the hand-off is complete — server/services/write-finding.js, src/app/core/domain/finding.ts, src/app/core/domain/hand-off.ts
+- [x] T1: Figures always round down and the starting shares are more careful — src/app/core/domain/format.ts, src/app/core/domain/shares.ts
+- [x] T2: Each task gets the simplest kind of solution that works — src/app/core/domain/solution.ts, src/app/pages/visit/tasks/
+- [x] T3: One line says whether the owner can begin, and what is missing — src/app/core/domain/readiness.ts, src/app/pages/visit/finding/
+- [x] T4: The report holds a plan for ninety days without dates — src/app/core/domain/roadmap.ts, src/app/pages/report/
+- [x] T5: The finding describes today's problem in a real sentence, and the hand-off is complete — server/services/write-finding.js, src/app/core/domain/finding.ts, src/app/core/domain/hand-off.ts
 
 ## Build details
 
@@ -120,3 +120,7 @@ What the other parts own (`plans/010-know-the-business.plan.md`, `## Parts`), an
 ## Execution Notes
 
 - Human 2026-12-29: the 17 screens of plan 010 approved (`designs ok`).
+- Builder 013: drift since the snapshot is parts 010 to 012 merged; the plan has no Step 0, the merged code was read.
+- Builder 013: one commit holds all five sub-tasks, not one each: they share `he.ts`.
+- Builder 013: `pnpm run build` -> exit 0; `eslint` on the changed folders -> no output; server test files ai 13, deep-check 9, profile 3, questions 15, visits 13 -> 0 fail; the 23 client spec files of `builder-tests.mjs`, one at a time -> all pass after the last fix.
+- Builder 013: the `[ui]` tests `013-1` to `013-3` are in `e2e/finding.spec.ts`, written, not run (no running app). Whole suites are left to the gate.

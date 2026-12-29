@@ -63,12 +63,17 @@
     }
     @case ('tasks') {
       @if (open.finding) {
-        <app-tasks [visit]="open" (back)="go('finding')" (report)="go('report')" />
+        <app-tasks
+          [visit]="open"
+          (back)="go('finding')"
+          (report)="go('report')"
+          (list)="toList()"
+        />
       }
     }
     @case ('report') {
       @if (open.finding || open.stoppedAt) {
-        <app-report [visit]="open" (back)="go('finding')" />
+        <app-report [visit]="open" (back)="go('finding')" (list)="toList()" />
       }
     }
   }

@@ -1,6 +1,8 @@
 import { ChangeDetectionStrategy, Component, computed, inject, input, output } from '@angular/core'
-import { formatHours } from '@domain/format'
+import { hoursRange } from '@domain/format'
 import { sortedTasks } from '@domain/rank'
+import { taskName } from '@domain/roadmap'
+import { SOLUTION_KEYS, solutionOf, withApproval } from '@domain/solution'
 import { Visit } from '@models/visit.model'
 import { TranslationService } from '@services/translation.service'
 import { DrawingComponent } from '@shared/drawing/drawing.component'
@@ -20,38 +22,39 @@ const GROUPS = [
   changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [DrawingComponent, TranslatePipe],
   templateUrl: './tasks.component.html',
-  styleUrls: ['../../../shared/screen.scss', './tasks.component.scss'],
+  styleUrls: ['../../../shared/screen.scss', '../../../shared/tag.scss', './tasks.component.scss'],
   host: { class: 'quiet' },
 })
 export class TasksComponent {
   private readonly translation = inject(TranslationService)
 
+  readonly solutionKeys = SOLUTION_KEYS
+
   visit = input.required<Visit>()
 
   back = output()
   report = output()
+  list = output()
 
   readonly groups = computed(() => {
-    const sorted = sortedTasks(this.visit())
-    const texts = Object.values(sorted).flatMap((tasks) => tasks.map((task) => task.step.text))
+    const visit = this.visit()
+    const sorted = sortedTasks(visit)
     return GROUPS.map(({ id, label, drawing }) => ({
       id,
       label,
       drawing,
       more: Math.max(0, sorted[id].length - SHOWN),
-      tasks: sorted[id].slice(0, SHOWN).map(({ step, problem, saving, reasonKey }) => ({
-        id: `${problem.id}/${step.id}`,
-        name:
-          texts.indexOf(step.text) === texts.lastIndexOf(step.text)
-            ? step.text
-            : this.translation.t('tasks.named', { step: step.text, title: problem.title }),
-        reasonKey,
-        // What stays with people carries no hours.
-        hours:
-          id !== 'people' && saving && formatHours(saving.expected) !== '0'
-            ? { from: formatHours(saving.cautious), to: formatHours(saving.expected) }
-            : null,
-      })),
+      tasks: sorted[id].slice(0, SHOWN).map((task) => {
+        const { step, problem, saving, reasonKey } = task
+        return {
+          id: `${problem.id}/${step.id}`,
+          name: taskName(task, visit),
+          solution: solutionOf(step, problem),
+          reason: withApproval(this.translation.t(reasonKey), step),
+          // What stays with people carries no hours.
+          hours: id !== 'people' && saving?.expected ? hoursRange(saving, true) : null,
+        }
+      }),
     }))
   })
 }

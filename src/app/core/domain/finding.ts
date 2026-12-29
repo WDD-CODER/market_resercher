@@ -29,10 +29,27 @@ function headlineOf(problem: Problem, step: ProcessStep): string {
   if (step.customerWaiting && step.waitMinutes >= DAY_MINUTES) {
     return text.t('finding.waiting', { ...values, wait: formatWait(step.waitMinutes) })
   }
-  const hours = formatHours(stepHours(step, problem.casesPerMonth) ?? 0)
-  return hours === '0'
+  const hours = stepHours(step, problem.casesPerMonth) ?? 0
+  return hours < 0.5
     ? text.t('finding.start', values)
-    : text.t('finding.saving', { ...values, hours })
+    : text.t('finding.saving', { ...values, hours: formatHours(hours) })
+}
+
+const MIN_WORDS = 5
+
+const isSentence = (words: string) => words.trim().split(/\s+/).length >= MIN_WORDS
+
+/** How the step works today: who does it, for how long and what waits after it. */
+function todayOf(step: ProcessStep): string {
+  const who = step.who.trim()
+  const known = who && who !== text.t('who.me') ? who : text.t(who ? 'who.owner' : 'who.someone')
+  const time =
+    step.activeMinutes === null ? '' : text.t('finding.todayTime', { n: step.activeMinutes })
+  const wait =
+    step.waitMinutes >= 60
+      ? text.t('finding.todayWait', { wait: formatWait(step.waitMinutes) })
+      : ''
+  return `${text.t('finding.today', { who: known, step: step.text })}${time}${wait}.`
 }
 
 /** The headline, with what to collect first when no problem has its information yet. */
@@ -96,7 +113,7 @@ export function templateFinding(ranked: Ranked[], stepId: string | null = null):
     problemId: first.id,
     stepId: step.id,
     headline: withCollectFirst(headlineOf(first, step), ranked),
-    before: step.text,
+    before: todayOf(step),
     after: text.t(`finding.after.${step.kind}`),
     sources: [step.id],
     edited: false,
@@ -140,9 +157,10 @@ export function keptFinding(visit: Visit): Finding | null {
   const ranked = rankTold(visit)
   const first = ranked.at(0)?.problem
   if (old && first?.id === old.problemId && !fixedAfter().includes(old.after)) {
-    const stepStands = first.steps.some((step) => step.id === old.stepId)
-    if (stepStands && old.basis === basisOf(first, visit.hunt)) {
-      return { ...old, headline: withCollectFirst(old.headline, ranked) }
+    const step = first.steps.find((entry) => entry.id === old.stepId)
+    if (step && old.basis === basisOf(first, visit.hunt)) {
+      const before = isSentence(old.before) ? old.before : todayOf(step)
+      return { ...old, headline: withCollectFirst(old.headline, ranked), before }
     }
   }
   return rewrittenFinding(visit)
@@ -171,7 +189,8 @@ export function wordedVisit(visit: Visit, wording: AiWording, propose: boolean):
   if (ranked[0].problem.id !== base.problemId) return { ...next, finding: rewrittenFinding(next) }
 
   const headline = withCollectFirst(wording.headline, ranked)
-  const { before, after, sources } = wording
+  const { after, sources } = wording
+  const before = isSentence(wording.before) ? wording.before : base.before
   const basis = basisOf(ranked[0].problem, visit.hunt)
   return { ...next, finding: { ...base, headline, before, after, sources, basis } }
 }

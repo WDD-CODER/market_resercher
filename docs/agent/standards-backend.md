@@ -34,7 +34,8 @@ The code-level list is `server/utils/entity-types.js`; each key is also the coll
 
 Optional fields of a `VISIT` that an older document does not have (plan 012): `stoppedAt` (the place where the visit was
 stopped), `early` (its preliminary finding, never hours or money), `finding.partial`, and on a problem `told`,
-`probes` (two questions with their answers), `owner` and `access`. No stored visit is rewritten.
+`probes` (two questions with their answers), `owner` and `access`. Plan 013 adds `solution` on a step (the kind of
+solution Dan chose). No stored visit is rewritten.
 
 | `entityType` key | Domain | Purpose |
 |---|---|---|

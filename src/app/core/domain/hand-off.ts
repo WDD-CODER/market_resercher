@@ -1,19 +1,24 @@
 import { HE, TextKey } from '@content/he'
 import { Problem, ProcessStep, Visit } from '@models/visit.model'
-import { formatWait, text } from './format'
+import { estimate } from './estimate'
+import { formatHours, formatWait, text } from './format'
 import { probeAnswer } from './probes'
-import { rank } from './rank'
+import { problemStep, rank } from './rank'
+import { readinessLines, readinessOf } from './readiness'
+import { solutionOf, withApproval } from './solution'
 
 function section(heading: TextKey, lines: string[]): string {
   const body = lines.length > 0 ? lines : [text.t('handOff.none')]
   return [`## ${text.t(heading)}`, ...body.map((line) => `- ${line}`)].join('\n')
 }
 
-function stepLine(step: ProcessStep): string {
+function stepLine(step: ProcessStep, problem: Problem): string {
   const parts = [step.text]
   if (step.who) parts.push(step.who)
   if (step.tool) parts.push(text.t(`tool.${step.tool}`))
-  parts.push(text.t(`reason.${step.kind}`))
+  parts.push(withApproval(text.t(`reason.${step.kind}`), step))
+  const solution = solutionOf(step, problem)
+  if (solution) parts.push(text.t(`solution.${solution}`))
   if (step.activeMinutes !== null) parts.push(text.t('path.minutes', { n: step.activeMinutes }))
   if (step.waitMinutes >= 60) {
     parts.push(text.t('path.waiting', { wait: formatWait(step.waitMinutes) }))
@@ -53,12 +58,28 @@ export function handOff(visit: Visit): string {
     exceptions.push(text.t('handOff.exceptionCount', { n: exceptionsLastMonth }))
   }
 
+  const { casesPerMonth } = problem
+  const { hours } = estimate(problem, visit.business)
+  const ready = readinessOf(visit, problem)
+  const volume = [
+    ...(casesPerMonth === null ? [] : [text.t('handOff.cases', { n: casesPerMonth })]),
+    ...(hours === null ? [] : [text.t('handOff.hours', { n: formatHours(hours) })]),
+  ]
+  const main = steps.find((step) => step.id === visit.finding?.stepId) ?? problemStep(problem)
+  const solution = main && solutionOf(main, problem)
+
   return [
     [
       `# ${text.t('handOff.title', { title: problem.title })}`,
       text.t('handOff.business', { kind: visit.business.kind || text.t('handOff.none') }),
     ].join('\n'),
-    section('handOff.process', steps.map(stepLine)),
+    section('handOff.volume', volume),
+    section('handOff.solution', solution ? [text.t(`solution.${solution}`)] : []),
+    section('handOff.readiness', ready ? readinessLines(ready) : []),
+    section(
+      'handOff.process',
+      steps.map((step) => stepLine(step, problem)),
+    ),
     section('handOff.inputs', inputs),
     section(
       'handOff.outputs',

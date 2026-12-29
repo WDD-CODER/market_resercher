@@ -10,9 +10,14 @@
       @for (task of group.tasks; track task.id) {
         <article>
           <h3>{{ task.name }}</h3>
-          <p>{{ task.reasonKey | t }}</p>
-          @if (task.hours; as hours) {
-            <strong>{{ 'tasks.hoursRange' | t: hours }}</strong>
+          @if (task.solution) {
+            <span class="tag" [attr.data-solution]="task.solution">
+              {{ solutionKeys[task.solution] | t }}
+            </span>
+          }
+          <p>{{ task.reason }}</p>
+          @if (task.hours) {
+            <strong>{{ task.hours }}</strong>
           }
         </article>
       } @empty {
@@ -26,6 +31,9 @@
 </div>
 
 <div class="nav">
+  <button type="button" class="c-button" data-action="list" (click)="list.emit()">
+    {{ 'finding.list' | t }}
+  </button>
   <button type="button" class="c-button" data-action="back" (click)="back.emit()">
     {{ 'nav.back' | t }}
   </button>

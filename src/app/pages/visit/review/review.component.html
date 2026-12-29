@@ -110,6 +110,20 @@
             {{ groupLabels[group] | t }}
           </button>
         }
+        @if (tappedSolution()) {
+          <span>{{ 'review.solution' | t }}</span>
+          @for (solution of solutions; track solution) {
+            <button
+              type="button"
+              class="c-button"
+              [attr.data-solution]="solution"
+              [attr.aria-pressed]="tappedSolution() === solution"
+              (click)="setSolution(step.id, solution)"
+            >
+              {{ solutionKeys[solution] | t }}
+            </button>
+          }
+        }
       </div>
     }
   }

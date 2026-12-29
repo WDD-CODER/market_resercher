@@ -21,7 +21,8 @@ import {
   wordedVisit,
 } from '@domain/finding'
 import { groupOf, rank } from '@domain/rank'
-import { Finding, ProcessStep, Score, TaskGroup, Visit } from '@models/visit.model'
+import { SOLUTIONS, SOLUTION_KEYS, solutionOf } from '@domain/solution'
+import { Finding, ProcessStep, Score, Solution, TaskGroup, Visit } from '@models/visit.model'
 import { AiService } from '@services/ai.service'
 import { VisitService } from '@services/visit.service'
 import { ConfirmDialogComponent } from '@shared/confirm-dialog/confirm-dialog.component'
@@ -108,6 +109,14 @@ export class ReviewComponent implements OnInit {
     return step && problem ? groupOf(step, problem) : null
   })
 
+  readonly solutions = SOLUTIONS
+  readonly solutionKeys = SOLUTION_KEYS
+  readonly tappedSolution = computed(() => {
+    const step = this.tapped()
+    const problem = this.problem()
+    return step && problem ? solutionOf(step, problem) : null
+  })
+
   ngOnInit() {
     const finding = openedFinding(this.visit())
     const { aiConsent } = this.visit().business
@@ -174,6 +183,14 @@ export class ReviewComponent implements OnInit {
   }
 
   setGroup(stepId: string, group: TaskGroup) {
+    this.changeStep(stepId, { group })
+  }
+
+  setSolution(stepId: string, solution: Solution) {
+    this.changeStep(stepId, { solution })
+  }
+
+  private changeStep(stepId: string, change: Partial<ProcessStep>) {
     const problemId = this.problem()?.id
     this.visits.update((visit) => ({
       ...visit,
@@ -181,7 +198,9 @@ export class ReviewComponent implements OnInit {
         problem.id === problemId
           ? {
               ...problem,
-              steps: problem.steps.map((step) => (step.id === stepId ? { ...step, group } : step)),
+              steps: problem.steps.map((step) =>
+                step.id === stepId ? { ...step, ...change } : step,
+              ),
             }
           : problem,
       ),

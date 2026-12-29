@@ -27,8 +27,18 @@ describe('ReportComponent', () => {
 
     const total = page.querySelector('tfoot')!.textContent!.replace(/\s+/g, ' ')
     expect(total).toContain('21')
-    expect(total).toContain('11.5 עד 18')
-    expect(text()).toContain('המספרים מעוגלים')
+    expect(total).toContain('7.5 עד 12')
+    expect(text()).toContain('מעוגלת תמיד כלפי מטה')
+  })
+
+  it('holds the ninety days in three stages, the readiness and one mention of AI', async () => {
+    const { page, text } = await render()
+
+    expect(text()).toContain('שלושת החודשים הקרובים')
+    expect(page.querySelectorAll('.stage').length).toBe(3)
+    expect(text()).toContain('מודדים כמה זמן זה לוקח היום')
+    expect(text()).toContain('עד כמה אפשר להתחיל')
+    expect(text().match(/AI/g)?.length).toBe(1)
   })
 
   it('leaves the calculation out without numbers', async () => {

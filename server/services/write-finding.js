@@ -20,8 +20,9 @@ const SCHEMA = objectOf({
 const SYSTEM = `You word the finding of a short interview with a business owner, in Hebrew, in plural address.
 The first problem of the list is the one the finding is about. Write:
 - headline: one specific sentence that says what to fix first and why, up to ${MAX_SENTENCE} characters
-- before: how this works today, one short sentence
-- after: how it could work, one short sentence
+- before: how this works today, one full sentence of at least five words: who does what, for how long and what
+  waits after it
+- after: how it could work, one short sentence; what goes to a customer is sent only after a person approves it
 - problemTitle: a short name of the problem, up to ${MAX_TITLE} characters
 - sources: the ids of the steps (steps[].id) and hunt answers (hunt[].promptId) that your claims come from
 - scores for the first problem, each 1 to 3, 3 is best: ease (how simple the fix is to build), info (whether what the

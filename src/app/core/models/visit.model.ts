@@ -39,6 +39,7 @@ export type Stage =
 export type StepKind = 'retype' | 'chase' | 'message' | 'schedule' | 'lookup' | 'decide' | 'human'
 export type ToolId = 'whatsapp' | 'phone' | 'email' | 'paper' | 'excel' | 'system'
 export type Score = 1 | 2 | 3
+export type Solution = 'prompt' | 'assistant' | 'automation'
 export interface Business {
   name: string
   contact: string
@@ -72,6 +73,8 @@ export interface ProcessStep {
   typedTwice: boolean
   decision: string
   group: TaskGroup | null
+  /** Dan's own choice of the kind of solution; absent means the rule decides. */
+  solution?: Solution
 }
 /** One of the two questions about a problem; `choice` is empty until an answer is tapped. */
 export interface Probe {

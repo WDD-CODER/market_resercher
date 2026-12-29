@@ -76,7 +76,7 @@ test('007-1 the finding shows the hours that can be saved', async ({ page }) => 
   const name = `בדיקה ${Date.now()}`
   await tellWorkedExample(page, name)
 
-  await expect(page.getByText('11.5 עד 18 שעות', { exact: true })).toBeVisible()
+  await expect(page.getByText('7.5 עד 12 שעות', { exact: true })).toBeVisible()
   await page.screenshot({ path: 'e2e/screens/007-1.png', fullPage: true })
   await removeVisit(page, name)
 })
@@ -90,5 +90,39 @@ test('007-2 writing the quote is sorted as possible now', async ({ page }) => {
   const now = page.getByRole('region', { name: 'אפשר כבר עכשיו' })
   await expect(now).toContainText('כתיבת ההצעה')
   await page.screenshot({ path: 'e2e/screens/007-2.png', fullPage: true })
+  await removeVisit(page, name)
+})
+
+test('013-1 the finding says which solution fits and how ready the owner is', async ({ page }) => {
+  const name = `בדיקה ${Date.now()}`
+  await tellWorkedExample(page, name)
+
+  await expect(page.getByRole('heading', { name: 'איזה פתרון מתאים' })).toBeVisible()
+  await expect(page.getByRole('heading', { name: 'עד כמה אפשר להתחיל' })).toBeVisible()
+  await page.screenshot({ path: 'e2e/screens/013-1.png', fullPage: true })
+  await removeVisit(page, name)
+})
+
+test('013-2 the report holds three stages', async ({ page }) => {
+  const name = `בדיקה ${Date.now()}`
+  await tellWorkedExample(page, name)
+
+  await page.getByRole('button', { name: 'לדוח' }).click()
+
+  await expect(page.getByRole('heading', { name: 'שלושת החודשים הקרובים' })).toBeVisible()
+  await expect(page.locator('.stage')).toHaveCount(3)
+  await page.screenshot({ path: 'e2e/screens/013-2.png', fullPage: true })
+  await removeVisit(page, name)
+})
+
+test('013-3 the report goes back to the visits list', async ({ page }) => {
+  const name = `בדיקה ${Date.now()}`
+  await tellWorkedExample(page, name)
+  await page.getByRole('button', { name: 'לדוח' }).click()
+
+  await page.getByRole('button', { name: 'לרשימת הביקורים' }).click()
+
+  await expect(page.getByRole('heading', { name: 'הביקורים שלי' })).toBeVisible()
+  await page.screenshot({ path: 'e2e/screens/013-3.png', fullPage: true })
   await removeVisit(page, name)
 })

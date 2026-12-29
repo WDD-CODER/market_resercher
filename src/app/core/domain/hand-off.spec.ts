@@ -73,6 +73,24 @@ describe('handOff', () => {
     expect(text).toContain('מי מחליט? המנהלת')
   })
 
+  it('the hand-off holds hours and no name', () => {
+    const visit = aVisit({ problems: [theWorkedExample({ owner: 'me', access: 'outside' })] })
+    const text = handOff(visit)
+
+    for (const part of [
+      'מקרים בחודש: 30',
+      'שעות בחודש: 21',
+      '## סוג הפתרון\n- אוטומציה מלאה',
+      'הגישה: דרך גורם מבחוץ',
+      'אחראי: בעל העסק',
+    ]) {
+      expect(text).toContain(part)
+    }
+    for (const secret of [visit.business.name, visit.business.contact, visit.business.phone]) {
+      expect(text).not.toContain(secret)
+    }
+  })
+
   it('is empty without problems', () => {
     expect(handOff(aVisit())).toBe('')
   })

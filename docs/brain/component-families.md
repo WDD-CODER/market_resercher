@@ -156,6 +156,7 @@ One heading per family, then bullet fields:
 - files: src/app/shared/screen.scss, src/app/shared/progress-dots.scss, src/app/shared/field.scss
 - also: card (article h2), a white card with a quiet heading (finding, preliminary finding): src/app/shared/card.scss
 - also: .mute, the quiet word beside the text (finding, report): src/app/shared/screen.scss
+- also: tag (.tag), the small label of a kind of solution (tasks, finding); add to a component's `styleUrls`: src/app/shared/tag.scss
 - also: error (.error), the warning line of sign-in and settings; add to a component's `styleUrls`: src/app/shared/error.scss
 - also: .row, one choice of a list across the whole width (settings, privacy): src/app/shared/screen.scss
 - also: question-screen (.ask), one question in the middle of a screen (hunt, know): src/app/shared/question.scss

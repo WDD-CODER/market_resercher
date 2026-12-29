@@ -31,3 +31,8 @@ tr {
 tfoot {
   display: table-row-group;
 }
+
+/* a printed page never cuts a row */
+tr {
+  break-inside: avoid;
+}

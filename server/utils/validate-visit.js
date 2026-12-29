@@ -100,7 +100,8 @@ const step = object({
   lookedFor: text,
   typedTwice: flag,
   decision: text,
-  group: nullable(oneOf('now', 'prepare', 'people'))
+  group: nullable(oneOf('now', 'prepare', 'people')),
+  solution: optional(oneOf('prompt', 'assistant', 'automation'))
 })
 
 const helper = oneOf('me', 'team', 'outside', 'nobody', 'unknown')

@@ -1,6 +1,6 @@
 import { ChangeDetectionStrategy, Component, computed, input } from '@angular/core'
 import { Estimate, Range, stepHours, stepSaving } from '@domain/estimate'
-import { formatHours } from '@domain/format'
+import { bareRange, formatHours } from '@domain/format'
 import { Problem } from '@models/visit.model'
 import { TranslatePipe } from '../../../core/pipes/translate.pipe'
 
@@ -35,6 +35,6 @@ export class CalculationTableComponent {
   })
 
   private rounded(range: Range | null) {
-    return range && { from: formatHours(range.cautious), to: formatHours(range.expected) }
+    return range && bareRange(range)
   }
 }

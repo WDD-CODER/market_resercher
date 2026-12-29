@@ -11,9 +11,12 @@ import {
   viewChild,
 } from '@angular/core'
 import { findingParts } from '@domain/finding'
-import { formatMeeting } from '@domain/format'
+import { formatMeeting, formatMoney, hoursRange } from '@domain/format'
 import { handOff } from '@domain/hand-off'
 import { sortedTasks } from '@domain/rank'
+import { readinessLines, readinessOf } from '@domain/readiness'
+import { RoadmapTask, roadmapOf, taskName } from '@domain/roadmap'
+import { withApproval } from '@domain/solution'
 import { TaskGroup, Visit } from '@models/visit.model'
 import { TranslationService } from '@services/translation.service'
 import { ProcessPathComponent } from '@shared/process-path/process-path.component'
@@ -38,6 +41,7 @@ export class ReportComponent {
   visit = input.required<Visit>()
 
   back = output()
+  list = output()
 
   private readonly copy_ = signal<'idle' | 'copied' | 'refused'>('idle')
   readonly copyState = this.copy_.asReadonly()
@@ -58,22 +62,63 @@ export class ReportComponent {
   })
 
   readonly groups = computed(() => {
-    const sorted = sortedTasks(this.visit())
-    const texts = Object.values(sorted).flatMap((tasks) => tasks.map((task) => task.step.text))
+    const visit = this.visit()
+    const sorted = sortedTasks(visit)
     return GROUPS.map((id) => ({
       id,
       label: `group.${id}` as const,
       names: sorted[id]
-        .map(({ step, problem, reasonKey }) => {
-          const name =
-            texts.indexOf(step.text) === texts.lastIndexOf(step.text)
-              ? step.text
-              : this.translation.t('tasks.named', { step: step.text, title: problem.title })
-          return id === 'prepare' ? `${name} - ${this.translation.t(reasonKey)}` : name
+        .map((task) => {
+          const name = taskName(task, visit)
+          if (id !== 'prepare') return name
+          return `${name} - ${withApproval(this.translation.t(task.reasonKey), task.step)}`
         })
         .join(', '),
     }))
   })
+
+  /** The saving in one line, as the finding says it. */
+  readonly saving = computed(() => {
+    const figures = this.parts()?.figures
+    if (!figures?.saved || !figures.saved.expected) return null
+    const { saved, money } = figures
+    const sum =
+      money && formatMoney(money.expected) !== '0'
+        ? this.translation.t('finding.moneyRange', {
+            from: formatMoney(money.cautious),
+            to: formatMoney(money.expected),
+          })
+        : null
+    return { line: [hoursRange(saved), sum].filter(Boolean).join(', '), money: !!sum }
+  })
+
+  readonly roadmap = computed(() => {
+    const { stages, later } = roadmapOf(this.visit())
+    return {
+      stages: stages.map((tasks, index) => ({
+        title: `roadmap.stage${(index + 1) as 1 | 2 | 3}` as const,
+        measure: index === 0,
+        tasks: tasks.map((task) => ({
+          id: task.id,
+          line: this.taskLine(task),
+          before: task.before && this.translation.t(task.before),
+        })),
+      })),
+      later: later.map((task) => this.taskLine(task)).join(', '),
+    }
+  })
+
+  readonly readiness = computed(() => {
+    const ready = readinessOf(this.visit())
+    return ready ? readinessLines(ready) : []
+  })
+
+  private taskLine({ name, solution, approve }: RoadmapTask): string {
+    const parts = [name]
+    if (solution) parts.push(this.translation.t(`solution.${solution}`))
+    const line = parts.join(' - ')
+    return approve ? `${line}, ${this.translation.t('reason.approve')}` : line
+  }
 
   readonly meeting = computed(() => {
     const value = this.visit().finding?.nextMeeting
