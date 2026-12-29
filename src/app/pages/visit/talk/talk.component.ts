@@ -169,13 +169,14 @@ export class TalkComponent implements OnInit {
     const { telling: before, area: where, entries } = this.interview()
     if (entries.length && telling === before && area === where) return this.show(0)
 
-    // Another telling is another business: nothing of the old questions stays.
-    this.save({ ...emptyInterview(), telling, area })
+    // Another telling is another business: nothing of the old questions stays, but only once there are new ones.
+    const interview = { ...emptyInterview(), telling, area }
+    if (!entries.length) this.save(interview)
     this.move({ prompt: 0, question: 'tell' })
     this.failed_.set(null)
     this.waiting_.set('listening')
     const attempt = ++this.attempt
-    const reply = await this.interviews.start(this.current())
+    const reply = await this.interviews.start({ ...this.current(), interview })
     if (attempt !== this.attempt) return
     this.waiting_.set(null)
     if (!reply) {
@@ -193,7 +194,7 @@ export class TalkComponent implements OnInit {
       entries: questions.map(blankEntry),
     })
     this.area.set(reply.area)
-    this.move({ prompt: 0, question: '' })
+    this.move({ stage: 'talk', prompt: 0, question: '' })
     this.research(telling)
   }
 
@@ -286,11 +287,7 @@ export class TalkComponent implements OnInit {
 
     const before = asked.interview!.entries.length
     const added = next.entries.length > before
-    this.save({
-      ...next,
-      brief: this.current().interview?.brief || next.brief,
-      result: added ? null : next.result,
-    })
+    this.save({ ...next, brief: this.current().interview?.brief || next.brief })
     this.move(added ? { prompt: before, question: '' } : { question: '' })
     if (!added) this.finished.emit()
   }
@@ -320,13 +317,19 @@ export class TalkComponent implements OnInit {
   private answer(part: Partial<Pick<TalkEntry, 'choice' | 'note'>>) {
     const id = this.entry()?.id
     const interview = this.current().interview
-    if (!interview) return
+    const before = interview?.entries.find((entry) => entry.id === id)
+    if (!interview || !before) return
+    const after = { ...before, ...part }
+    // The same answer given again changes nothing.
+    if (after.choice === before.choice && after.note === before.note) return
     this.save({
       ...interview,
-      entries: interview.entries.map((entry) => (entry.id === id ? { ...entry, ...part } : entry)),
+      entries: interview.entries.map((entry) => (entry.id === id ? after : entry)),
       // A result made from other answers is not the result any more.
       result: null,
     })
+    // After the browser's back button the visit still stood at the result.
+    if (this.current().cursor.stage !== 'talk') this.move({ stage: 'talk' })
   }
 
   private save(interview: Interview) {

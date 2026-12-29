@@ -1,7 +1,7 @@
 import { HUNT_PROMPTS } from '@content/hunt-prompts'
 import { Cursor, Stage } from '@models/visit.model'
 import { progressOf } from './progress'
-import { aProblem, aVisit } from './test-data'
+import { aBusiness, aProblem, aVisit } from './test-data'
 
 const at = (stage: Stage, over: Partial<Cursor> = {}): Cursor => ({
   stage,
@@ -13,6 +13,14 @@ const at = (stage: Stage, over: Partial<Cursor> = {}): Cursor => ({
 })
 
 describe('progressOf', () => {
+  it('with AI agreed the business page counts as the telling does', () => {
+    const business = aBusiness({ aiConsent: true })
+    const on = (stage: Stage) => progressOf(aVisit({ business, cursor: at(stage) }))
+
+    expect(on('business')).toEqual({ part: 'know', now: 1, total: 4 })
+    expect(on('business')).toEqual(on('talk'))
+  })
+
   it('progress is right on each of the parts', () => {
     const visit = (cursor: Cursor) =>
       aVisit({ cursor, prompts: HUNT_PROMPTS, problems: [aProblem()] })
