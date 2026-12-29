@@ -79,11 +79,11 @@ A file outside the scope: STOP, name the file, the change and why, offer `approv
 
 ## Atomic Sub-tasks
 
-- [ ] T1: One tested rule says where the visit is and how much is left — src/app/core/domain/progress.ts, src/app/shared/visit-header/
-- [ ] T2: The deep check is six screens, forward and back — src/app/core/domain/dig-flow.ts, src/app/pages/visit/dig/
-- [ ] T3: A case told freely becomes steps the owner can correct — server/services/split-steps.js, server/routes/ai.js
-- [ ] T4: Two questions are written for this one problem — server/services/probe-problem.js
-- [ ] T5: The visit can stop at any time with a preliminary finding and go on later — src/app/pages/visit/finding/, src/app/core/domain/early-finding.ts
+- [x] T1: One tested rule says where the visit is and how much is left — src/app/core/domain/progress.ts, src/app/shared/visit-header/
+- [x] T2: The deep check is six screens, forward and back — src/app/core/domain/dig-flow.ts, src/app/pages/visit/dig/
+- [x] T3: A case told freely becomes steps the owner can correct — server/services/split-steps.js, server/routes/ai.js
+- [x] T4: Two questions are written for this one problem — server/services/probe-problem.js
+- [x] T5: The visit can stop at any time with a preliminary finding and go on later — src/app/pages/visit/finding/, src/app/core/domain/early-finding.ts
 
 ## Build details
 
@@ -122,3 +122,8 @@ What the other parts own (`plans/010-know-the-business.plan.md`, `## Parts`), an
 ## Execution Notes
 
 - Human 2026-12-29: the 17 screens of plan 010 approved (`designs ok`).
+- Builder 012: `pnpm run build` -> exit 0; server tests of this change (deep-check, ai, visits, profile, questions, know) -> 62 pass, 0 fail; client specs of this change (14 files) -> TOTAL 72 SUCCESS.
+- Builder 012: after T2 one `ng test` run with `--include='src/app/**/*.spec.ts'` (in effect the whole client suite) -> 184 SUCCESS; the gate still runs the suites whole.
+- Builder 012: tests and code were written together; the named tests were not first seen failing.
+- Builder 012: the three `[ui]` tests are in `e2e/012-progress-stop.spec.ts`, written, not run (no running app); `e2e/dig.spec.ts` and `e2e/finding.spec.ts` moved to the new screens, not run. `playwright test --list` loads all 18.
+- Builder 012: "fits 1280x800 without scrolling" has compact CSS for a low sideways screen but was not measured in a browser.

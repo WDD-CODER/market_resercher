@@ -79,9 +79,9 @@ One heading per family, then bullet fields:
 ### visit-header — Business name, progress and save state
 
 - selector: app-visit-header
-- when: the top of every stage of a visit
+- when: the top of every stage of a visit; it shows the bar of the current part (`progressOf`) and offers to stop
 - files: src/app/shared/visit-header/visit-header.component.ts
-- also: part-count (.count .track), "N of M" with a bar in place of the five stages: src/app/shared/visit-header/visit-header.component.scss
+- also: part-count (.count .track), "N of M" with a bar of the current part: src/app/shared/visit-header/visit-header.component.scss
 
 ### number-stepper — Tapping a count without the keyboard
 
@@ -93,7 +93,7 @@ One heading per family, then bullet fields:
 ### confirm-dialog — Yes or no before an action
 
 - selector: app-confirm-dialog
-- when: an action that asks first, such as deleting; call `ask(textKey)`
+- when: an action that asks first, such as deleting; call `ask(textKey)`, with other button words and lines when needed
 - classes: .c-button
 - files: src/app/shared/confirm-dialog/confirm-dialog.component.ts
 - also: conflict-dialog (app-conflict-dialog) shares its stylesheet, for a choice between two named answers
@@ -139,6 +139,7 @@ One heading per family, then bullet fields:
 - also: privacy-screen (.privacy .terms), the page before the first question, inside app-business: src/app/pages/visit/business/business.component.ts
 - also: review (app-review), Dan's correction of wording, scores and order: src/app/pages/visit/review/review.component.ts
 - also: finding (app-finding), the one finding the customer sees: src/app/pages/visit/finding/finding.component.ts
+- also: early-finding (app-early-finding), the preliminary finding of a stopped visit: src/app/pages/visit/finding/early-finding.component.ts
 - also: tasks (app-tasks), the sorted task list: src/app/pages/visit/tasks/tasks.component.ts
 - also: report (app-report), the printable page: src/app/pages/report/report.component.ts
 - also: calculation-table (app-calculation-table), the calculation of the report and the finding's dialog: src/app/pages/report/calculation-table/calculation-table.component.ts
@@ -213,6 +214,18 @@ One heading per family, then bullet fields:
 - selector: createMemorySettingsStore
 - when: reading or saving the AI choice and the daily count on the server, in memory or Mongo
 - files: `server/services/settings-store.js`
+
+### split-steps — A told case as steps
+
+- selector: splitSteps
+- when: splitting what an owner told freely into steps on the server, without inventing a number
+- files: `server/services/split-steps.js`
+
+### probe-problem — Two questions about one problem
+
+- selector: probeProblem
+- when: writing the two questions of the deep check of one problem on the server
+- files: `server/services/probe-problem.js`
 
 ### ai — AI and settings routes client
 

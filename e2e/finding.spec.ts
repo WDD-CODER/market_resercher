@@ -18,7 +18,7 @@ const STEPS: Told[] = [
 
 const next = (page: Page) => page.getByRole('button', { name: 'הבא' }).click()
 
-/** A new visit with the worked example told to the end, standing at the review. */
+/** A new visit with the worked example told to the end, standing at the finding. */
 async function tellWorkedExample(page: Page, name: string): Promise<void> {
   await openApp(page)
   await page.getByRole('button', { name: 'ביקור חדש' }).click()
@@ -35,30 +35,31 @@ async function tellWorkedExample(page: Page, name: string): Promise<void> {
       await page.getByRole('button', { name: 'לא בעיה אצלנו' }).click()
     }
   }
-  await page.getByRole('button', { name: 'בודקים 1' }).click()
+  await page.getByRole('button', { name: 'בודקים את זה' }).click()
   await expect(page).toHaveURL(/\/visit\/[^/]+\/dig$/)
 
+  await page.locator('[name="told"]').fill(STEPS.map((step) => step.text).join('\n'))
   await next(page)
-  for (const step of STEPS) {
-    await page.locator('[name="what"]').fill(step.text)
+  for (const [index, step] of STEPS.entries()) {
+    const row = page.locator('li[data-step]').nth(index)
+    await row.locator('[data-cell="text"]').click()
     await page.getByRole('radio', { name: step.kind }).click()
-    await next(page)
+    await row.locator('[data-cell="minutes"]').click()
     await page.locator('[name="minutes"]').fill(`${step.minutes}`)
-    await next(page)
     if (step.wait) {
+      await row.locator('[data-cell="wait"]').click()
       await page.getByRole('radio', { name: step.wait }).click()
       await page.getByRole('button', { name: 'כן', exact: true }).click()
     }
-    await next(page)
   }
-  await page.getByRole('button', { name: 'זה היה הסוף' }).click()
+  await page.getByRole('button', { name: 'נכון, הלאה' }).click()
   await next(page)
   await next(page)
   await page.locator('[name="losses"]').fill('2')
-  await next(page)
   await page.locator('[name="cases"]').fill('30')
   await next(page)
-  await expect(page).toHaveURL(/\/visit\/[^/]+\/review$/)
+  await page.getByRole('button', { name: 'לראות את הממצא' }).click()
+  await expect(page).toHaveURL(/\/visit\/[^/]+\/finding$/)
 }
 
 /** Removes the visit this test made, once the server has its answers. */
@@ -75,8 +76,6 @@ test('007-1 the finding shows the hours that can be saved', async ({ page }) => 
   const name = `בדיקה ${Date.now()}`
   await tellWorkedExample(page, name)
 
-  await page.getByRole('button', { name: 'מראים ללקוח' }).click()
-
   await expect(page.getByText('11.5 עד 18 שעות', { exact: true })).toBeVisible()
   await page.screenshot({ path: 'e2e/screens/007-1.png', fullPage: true })
   await removeVisit(page, name)
@@ -86,7 +85,6 @@ test('007-2 writing the quote is sorted as possible now', async ({ page }) => {
   const name = `בדיקה ${Date.now()}`
   await tellWorkedExample(page, name)
 
-  await page.getByRole('button', { name: 'מראים ללקוח' }).click()
   await page.getByRole('button', { name: 'כל המשימות' }).click()
 
   const now = page.getByRole('region', { name: 'אפשר כבר עכשיו' })

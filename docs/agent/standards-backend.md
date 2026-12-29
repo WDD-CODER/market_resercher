@@ -32,6 +32,10 @@ Keep one registry of persisted entity types in code and mirror it as a table her
 
 The code-level list is `server/utils/entity-types.js`; each key is also the collection name.
 
+Optional fields of a `VISIT` that an older document does not have (plan 012): `stoppedAt` (the place where the visit was
+stopped), `early` (its preliminary finding, never hours or money), `finding.partial`, and on a problem `told`,
+`probes` (two questions with their answers), `owner` and `access`. No stored visit is rewritten.
+
 | `entityType` key | Domain | Purpose |
 |---|---|---|
 | `VISIT` | Visits | One whole visit per document, with `revision` and `lastMutationId` for safe saving |
@@ -87,11 +91,13 @@ State for every route whether it requires auth, allows optional auth, or is publ
 | `POST` | `/api/v1/ai/know` | required | `{ facts, people }` (the six subjects) → `{ summaries, gaps }` with up to two questions about what is missing, or `503 { reason }` |
 | `POST` | `/api/v1/ai/questions` | required | `{ facts, people }` (the six subjects) → `{ prompts }`, ten questions for this business, or `503 { reason }` |
 | `POST` | `/api/v1/ai/more` | required | `{ facts, prompts, hunt }` → `{ prompts }` with up to two more questions (never past 12), or `503 { reason }` |
+| `POST` | `/api/v1/ai/steps` | required | `{ told }` → `{ steps }`, 1 to 8 steps of the told case, or `503 { reason }` |
+| `POST` | `/api/v1/ai/probe` | required | `{ facts, problem }` → `{ probes }`, exactly two questions about the problem, or `503 { reason }` |
 | `GET` | `/api/v1/questions` | required | The saved questions, newest first |
 | `POST` | `/api/v1/questions` | required | `{ prompt, offer }` → the saved question; the same text is stored once, `offer` is never stored |
 | `PUT` | `/api/v1/questions/:id` | required | `{ question, title, choices, topic, purpose, businessKind }`; `404` unknown, `409` when the text is already saved |
 | `DELETE` | `/api/v1/questions/:id` | required | Remove one, also when already gone |
-| `POST` | `/api/v1/ai/finding` | required | `{ problems, hunt, kind }` → the wording and proposed scores of the finding, or `503 { reason }` |
+| `POST` | `/api/v1/ai/finding` | required | `{ problems, hunt, kind }` → the wording and proposed scores of the finding, or `503 { reason }`; `{ preliminary: true, kind, answer }` → `{ headline, told, solution, unknown }` for a stopped visit |
 | `GET` | `/api/v1/settings` | required | Key names, active key, model, today's calls and the daily limit; never a key |
 | `PUT` | `/api/v1/settings` | required | `{ activeKey, model }`; `activeKey: null` switches the AI off; `400` for an unknown name |
 | `POST` | `/api/v1/settings/test` | required | One small counted call → `{ ok, reason }` |
