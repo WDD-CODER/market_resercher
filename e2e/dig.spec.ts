@@ -42,7 +42,8 @@ test('006-2 an answer given offline is still there after a reload', async ({ pag
   await page.locator('[name="told"]').fill('לקוחה ביקשה הצעת מחיר')
   await expect(page.getByText('נשמר בטאבלט')).toBeVisible()
   await context.setOffline(false)
-  await expect(page.getByText('נשמר', { exact: true })).toBeVisible()
+  // A first try made while the connection is only coming back is followed by one 5 seconds later.
+  await expect(page.getByText('נשמר', { exact: true })).toBeVisible({ timeout: 15_000 })
   await page.reload()
 
   await expect(page.locator('[name="told"]')).toHaveValue('לקוחה ביקשה הצעת מחיר')

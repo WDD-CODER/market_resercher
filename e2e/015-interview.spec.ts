@@ -7,6 +7,9 @@ import { openApp, removeVisit, toFirstSubject } from './open-app'
  * no key is needed.
  */
 
+// In the built app the service worker would send the requests past the routes answered here.
+test.use({ serviceWorkers: 'block' })
+
 const entry = (part: 'map' | 'ask', question: string) => ({
   id: randomUUID(),
   part,
