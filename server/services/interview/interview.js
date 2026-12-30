@@ -11,7 +11,7 @@ import { DIAGNOSE, EDIT, KINDS, LENS_IDS, RESEARCH, ROUND, START } from './promp
 const SHORT_MS = 60000
 const LONG_MS = 120000
 const ROOM = 16000
-const MAX_QUESTION = 160
+const MAX_QUESTION = 200
 const MAX_LABEL = 40
 const MAX_INSIGHT = 200
 const MAX_BRIEF = 8000
@@ -20,6 +20,8 @@ const MAX_BRIEF = 8000
 export const ROUND_SIZE = { 1: 4, 2: 3, 3: 3, 4: 2 }
 const MAX_MAP = 3
 const LEAKS = 3
+/* Work that comes back is shown after the leaks, on the same kind of card. */
+const TASKS = 5
 
 const HEBREW = /[\u0590-\u05FF]/
 const isText = (value, max) => typeof value === 'string' && value.trim() !== '' && value.trim().length <= max
@@ -145,6 +147,9 @@ export function applyChanges(value, changes) {
 const WORDS = { 'they said it': 'said', follows: 'follows', 'to check': 'check' }
 const TOOLS = { 'ready text': 'prompt', assistant: 'assistant', automation: 'automation', 'new habit': 'habit' }
 
+/** A note that slipped in from the English thinking is not shown. */
+const figure = worth => (HEBREW.test(worth) || /\d/.test(worth) ? trimmed(worth) : '')
+
 function checkResult(answer, brief) {
   const leaks = (Array.isArray(answer?.leaks) ? answer.leaks : [])
     .filter(leak => isHebrew(leak?.title, 400) && isHebrew(leak.how, 1000) && Array.isArray(leak.proof))
@@ -154,20 +159,32 @@ function checkResult(answer, brief) {
       proof: leak.proof.filter(line => isText(line, 400)).map(bareQuote).slice(0, 4),
       how: trimmed(leak.how),
       sum: trimmed(leak.sum),
-      // A note that slipped in from the English thinking is not shown.
-      worth: HEBREW.test(leak.worth) || /\d/.test(leak.worth) ? trimmed(leak.worth) : '',
+      worth: figure(leak.worth),
       sure: WORDS[leak.sure] ?? 'check',
       firstStep: trimmed(leak.firstStep),
       solution: TOOLS[leak.kindOfSolution] ?? 'habit'
     }))
   if (!leaks.length || !isHebrew(answer.readyNow?.content, 3000)) throw new AiError('bad_answer')
+  const tasks = (Array.isArray(answer.tasks) ? answer.tasks : [])
+    .filter(entry => isHebrew(entry?.task, 200) && isHebrew(entry.instead, 600))
+    .slice(0, TASKS)
+    .map(entry => ({
+      title: trimmed(entry.task),
+      proof: [],
+      how: trimmed(entry.now),
+      sum: trimmed(entry.sum),
+      worth: figure(entry.worth),
+      sure: WORDS[entry.sure] ?? 'check',
+      firstStep: trimmed(entry.instead),
+      solution: TOOLS[entry.kindOfSolution] ?? 'habit'
+    }))
 
   // A source is shown only when it came from the search.
   const { text, url } = answer.compare ?? {}
   const sourced = isHebrew(text, 600) && /^https:\/\/\S+$|^[\w.-]+\.[a-z]{2,}(?:\/\S*)?$/i.test(trimmed(url)) && brief.includes(trimmed(url))
   const lines = value => (Array.isArray(value) ? value.filter(line => isText(line, 500)).map(trimmed).slice(0, 5) : [])
   return {
-    leaks,
+    leaks: [...leaks, ...tasks],
     notNoticed: trimmed(answer.notNoticed),
     move: { what: lines(answer.move?.what), build: trimmed(answer.move?.build), stays: trimmed(answer.move?.stays) },
     readyNow: { title: trimmed(answer.readyNow.title), content: trimmed(answer.readyNow.content) },

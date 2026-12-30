@@ -172,7 +172,8 @@ const talkResult = object({
       firstStep: text,
       solution: oneOf('prompt', 'assistant', 'automation', 'habit')
     }),
-    3
+    // Three leaks and up to five pieces of work that come back.
+    8
   ),
   notNoticed: text,
   move: object({ what: list(text, 5), build: text, stays: text }),

@@ -76,7 +76,7 @@ export function createInterviewRouter({ gate, questions, log }) {
     ({ visit, draft }) =>
       isVisit(visit) &&
       isObject(draft) &&
-      listOf(draft.leaks, 3, isObject) &&
+      listOf(draft.leaks, 8, isObject) &&
       draft.leaks.length > 0 &&
       isObject(draft.readyNow) &&
       JSON.stringify(draft).length <= 30000,
