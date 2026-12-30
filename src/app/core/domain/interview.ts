@@ -1,3 +1,4 @@
+import { HE } from '@content/he'
 import { Interview, TalkEntry } from '@models/interview.model'
 import { Visit } from '@models/visit.model'
 
@@ -23,6 +24,11 @@ export function emptyInterview(): Interview {
     insights: [],
     result: null,
   }
+}
+
+/** With AI a visit that has no profile and no questions yet is a conversation; every other one has the six subjects. */
+export function isConversation({ business, profile, prompts }: Visit): boolean {
+  return business.aiConsent && !profile && !prompts.length
 }
 
 /** What was answered, in words: the tapped answer and what was added to it. */
@@ -82,21 +88,40 @@ export function talkRequest(interview: Interview) {
   }
 }
 
+/** What a round gets: also the questions the owner could not answer, so that they are not asked again. */
+export function roundRequest(interview: Interview) {
+  const entries = interview.entries.map((entry) =>
+    isAnswered(entry) || entry.part === 'check'
+      ? entry
+      : { ...entry, note: HE['know.unknown'], unit: '' },
+  )
+  return talkRequest({ ...interview, entries })
+}
+
 /** Plain text for building the solution. The business name, contact name and phone are never part of it. */
-export function talkHandOff(visit: Visit, label: (key: 'yes' | 'sum') => string): string {
+export function talkHandOff(visit: Visit, label: (key: 'told' | 'yes' | 'sum') => string): string {
   const { interview } = visit
   if (!interview?.result) return ''
-  const { leaks, move, readyNow, checkFirst } = interview.result
-  const lines = (values: string[]) => values.filter(Boolean).map((value) => `- ${value}`)
+  const { leaks, notNoticed, move, readyNow, compare, leaveAlone, checkFirst } = interview.result
+  const lines = (values: string[]) =>
+    values
+      .filter(Boolean)
+      .map((value) => `- ${value}`)
+      .join('\n')
+  const [biggest, ...others] = leaks.map(({ title, proof, how, worth, sum, firstStep }) => {
+    const about = lines([...proof, how, worth, sum && `${label('sum')} ${sum}`, firstStep])
+    return `# ${title}\n${about}`
+  })
   return [
-    `# ${leaks[0].title}`,
     `${interview.kind}${interview.area ? `, ${interview.area}` : ''}`,
-    lines([leaks[0].how, leaks[0].worth, leaks[0].sum && `${label('sum')} ${leaks[0].sum}`]).join(
-      '\n',
-    ),
-    lines([...move.what, move.build, move.stays]).join('\n'),
+    `${label('told')}\n${interview.telling}`,
+    biggest,
+    notNoticed,
+    lines([...move.what, move.build, move.stays]),
     `## ${readyNow.title}\n${readyNow.content}`,
-    lines([checkFirst]).join('\n'),
+    ...others,
+    compare ? `${compare.text} ${compare.url}` : '',
+    lines([checkFirst, leaveAlone]),
     interview.entries
       .filter(isAnswered)
       .map((entry) => `${entry.question}\n${label('yes')} ${answerText(entry)}`)

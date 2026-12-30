@@ -167,3 +167,12 @@ Built 2026-12-29 on `feat/015-interview-that-finds`.
 - Not run here, left to the gate: `pnpm run lint`, `pnpm run test`, `pnpm run test:server` as whole suites (lint ran on the changed files in the commit hook).
 - `override-check.mjs` is run as `node scripts/override-check.mjs -- e2e/015-interview.spec.ts`: the shell hook refuses the bare command as a whole suite; the script reads no file arguments.
 - `e2e/open-app.ts`: with AI consent a new visit is now a conversation, so the helper gets to the six subjects through the two failed tellings (the AI switched off).
+
+Fix round (the tester's eight faults), built again from `5ea46dc`, 2026-12-29:
+
+- Fixed: `retell-wipes-answers`, `result-dropped-unchanged`, `copy-leaves-out-telling`, `unknown-question-asked-again`, `early-draft-failure-not-retried`, `list-without-business-kind`, `list-ready-after-change`, `details-header-counts-six`.
+- Written first and seen failing: 4 new specs in `talk.component.spec.ts` and the new test in `server/test/visits.test.js`. The new specs of `interview`, `interview.service` and `progress` were first run after the fix.
+- `a changed telling starts new questions` now gives an answer to `/start`: its old form expected the old answers to be gone after a failure, which was the first fault.
+- `ng test --include=<file>`, one file at a time: talk 12, interview 1, interview.service 2, progress 4, result 1, visit 4, visits 8 → every one `SUCCESS`; `node --test server/test/visits.test.js` → 14 pass, 0 fail.
+- The tester's eight scripts → `OK`, exit 0 each; run as copies in the OS temp folder with only the project folder line changed.
+- `kit-checks.mjs --base origin/orch/insight-visit` → exit 1, three `reuse-registry-missing-piece`: it wants the family headings new in the diff, and they are on the run branch since the merge of this plan. With `--base a5a6655`, the base the advisor chose (question 015-1) → exit 0.

@@ -1,7 +1,7 @@
 /** Where the visit is and how much of the current part is left. */
 import { Visit } from '@models/visit.model'
 import { DIG_SCREENS, digScreen } from './dig-flow'
-import { talkProgress } from './interview'
+import { emptyInterview, isConversation, talkProgress } from './interview'
 import { knowProgress } from './profile'
 
 export interface Progress {
@@ -12,6 +12,8 @@ export interface Progress {
 }
 
 const QUESTIONS = 10
+/** The telling: nothing was asked yet. */
+const TELLING = talkProgress(emptyInterview(), 0)
 
 /** A visit that stopped early stays at the place where it stopped. */
 export function progressOf(visit: Visit): Progress {
@@ -20,8 +22,9 @@ export function progressOf(visit: Visit): Progress {
     case 'talk':
       return visit.interview && cursor.question !== 'tell'
         ? talkProgress(visit.interview, cursor.prompt)
-        : { part: 'know', now: 1, total: 4 }
+        : TELLING
     case 'business':
+      if (isConversation(visit)) return TELLING
       return { part: 'know', now: 1, total: knowProgress(visit).total }
     case 'know':
       return { part: 'know', ...knowProgress({ ...visit, cursor }) }

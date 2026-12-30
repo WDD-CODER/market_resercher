@@ -13,7 +13,13 @@ import { ActivatedRoute, Router } from '@angular/router'
 import { TextKey } from '@content/he'
 import { earlyTemplate } from '@domain/early-finding'
 import { openedFinding } from '@domain/finding'
-import { LAST_CHECK, canStopTalk, isAnswered, talkProgress } from '@domain/interview'
+import {
+  LAST_CHECK,
+  canStopTalk,
+  isAnswered,
+  isConversation,
+  talkProgress,
+} from '@domain/interview'
 import { progressOf } from '@domain/progress'
 import { Stage, Visit } from '@models/visit.model'
 import { TranslationService } from '@services/translation.service'
@@ -206,7 +212,7 @@ export class VisitComponent {
     const visit = this.visits.visit()
     if (!visit) return
     if (visit.prompts.length) return this.go('hunt')
-    if (!visit.business.aiConsent || visit.profile) return this.go('know')
+    if (!isConversation(visit)) return this.go('know')
     this.visits.update((now) => ({
       ...now,
       cursor: { ...now.cursor, prompt: 0, question: 'tell' },

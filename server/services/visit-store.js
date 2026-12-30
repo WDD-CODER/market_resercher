@@ -10,7 +10,8 @@ function toSummary(record) {
   return {
     id: record.id,
     businessName: record.business.name,
-    businessKind: record.business.kind,
+    // In a conversation the AI names the kind, and it is kept there.
+    businessKind: record.business.kind || record.interview?.kind || '',
     stage: record.cursor.stage,
     updatedAt: record.updatedAt
   }
@@ -83,7 +84,9 @@ export function createMongoVisitStore(db, { now = Date.now } = {}) {
 
   return createVisitStore({
     async newestFirst() {
-      const projection = { id: 1, 'business.name': 1, 'business.kind': 1, 'cursor.stage': 1, updatedAt: 1 }
+      const projection = {
+        id: 1, 'business.name': 1, 'business.kind': 1, 'interview.kind': 1, 'cursor.stage': 1, updatedAt: 1
+      }
       return visits.find({}, { projection }).sort({ updatedAt: -1 }).toArray()
     },
     async find(id) {
