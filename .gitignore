@@ -61,3 +61,6 @@ src/environments/environment.slot.ts
 /e2e/.results/
 /e2e/screens/
 /playwright-report/
+
+# Conversations and grades of the interview measurements; the scores are in docs/project/interview-evals.md.
+server/evals/runs/
