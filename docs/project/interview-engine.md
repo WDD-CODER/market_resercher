@@ -12,7 +12,7 @@ on the one before, and a result that joins the answers. Plan 015; the wording li
 | Read | `/research` | A private brief about the trade from the web; a figure is shown only with its source |
 | Ask | `/round` 1 to 3 | 4, 3 and 3 questions; rounds 2 and 3 also give one thought the owner confirms or corrects |
 | Last check | `/round` 4 | Up to 2 more questions, or none |
-| Find | `/draft` | Three leaks with their sums, the biggest one worked out, and a text to use today |
+| Find | `/draft` | Three leaks with their sums, up to five recurring tasks with a fitting help, the biggest leak worked out, and a text to use today |
 | Edit | `/result` | A strict editor compares every sentence with what was said |
 
 Every request needs `consent: true`; without the owner's yes nothing is sent, the search included. The business name,
@@ -28,6 +28,9 @@ changed telling replaces the conversation when its first questions arrive; until
 dropped when an answer changes, not when new questions are added.
 
 ## How it was measured
+
+The current test, its marks and what they prove: `docs/project/interview-evals.md`. The rest of this section is the first
+measurement, from before that test existed.
 
 Invented owners, each with a hidden cause that they do not mention. The cheap model played them, the middle model
 graded from 1 to 10. Three owners were written after the first designs, so that the engine was not fitted to them.

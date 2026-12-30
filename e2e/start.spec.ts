@@ -1,6 +1,9 @@
 import { expect, test } from '@playwright/test'
 import { openApp, toQuestions } from './open-app'
 
+// The built app's service worker asks the server itself, past the prepared list below.
+test.use({ serviceWorkers: 'block' })
+
 test('005-1 the list with no visits says so', async ({ page }) => {
   // An empty list without deleting anything that is stored.
   await page.route('**/api/v1/visits', (route) => route.fulfill({ json: [] }))

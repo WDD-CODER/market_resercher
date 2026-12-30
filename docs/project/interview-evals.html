@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<title>Interview evals</title>
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffe3dc,#1c1512);--ink:light-dark(#1a1817,#f6e9e4);--soft:light-dark(#5c4d48,#c9b4ac);--panel:light-dark(#fff6f3,#2a201c);--line:light-dark(#d9b5aa,#57443d);--new:light-dark(#007f8c,#2fa3ae);--old:light-dark(#990f3d,#e0668c)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 'Libre Franklin','Segoe UI',Arial,sans-serif}
+main{max-width:1080px;margin:auto;padding:36px 20px 64px}
+h1{font-size:clamp(30px,5vw,48px);line-height:1.08;margin:0 0 14px;font-weight:800;max-width:22ch}
+h2{font-size:24px;line-height:1.2;margin:52px 0 6px}
+p{max-width:68ch;margin:6px 0 14px}
+.soft{color:var(--soft)}
+.key{display:flex;gap:18px;flex-wrap:wrap;font-size:14px;margin:12px 0}
+.key i{display:inline-block;width:12px;height:12px;border-radius:50%;margin-inline-end:6px;vertical-align:-1px}
+.row{display:grid;grid-template-columns:minmax(110px,200px) minmax(0,1fr) 78px;gap:14px;align-items:center;padding:9px 0;border-top:1px solid var(--line)}
+.row small{display:block;color:var(--soft);line-height:1.3;font-size:13px}
+.track{position:relative;height:20px}
+.track::before{content:'';position:absolute;inset:9px 0 auto;height:2px;background:var(--line)}
+.track b{position:absolute;top:8px;height:4px;background:var(--soft);opacity:.5}
+.dot{position:absolute;top:3px;width:14px;height:14px;margin-inline-start:-7px;border-radius:50%;box-shadow:0 0 0 2px var(--bg)}
+.dot.a{background:var(--old)}.dot.b{background:var(--new)}
+.num{text-align:end;font-variant-numeric:tabular-nums;white-space:nowrap}
+.scale{display:flex;justify-content:space-between;font-size:13px;color:var(--soft)}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:14px;margin-top:16px}
+.card{background:var(--panel);padding:18px;border-radius:6px}
+.card h3{margin:0 0 6px;font-size:17px}
+.big{font-size:44px;font-weight:800;line-height:1}
+[dir=rtl]{font-family:Rubik,Arial,sans-serif}
+[dir=rtl] li{margin-bottom:8px}[dir=rtl] ul{padding-inline-start:18px;margin:8px 0}
+</style>
+</head>
+<body>
+<main>
+<h1>The interview went from 64 to 73 out of 100</h1>
+<p>Measured on 12 invented owners. Over all of them the gain is larger than luck. On the 6 exam owners, whose conversations were not read while it was being improved, the gain is smaller (65 to 68) and could still be luck.</p>
+
+<div class="cards">
+<div class="card"><h3>Version 1</h3><div class="big">64</div><p>The interview as first built.</p></div>
+<div class="card"><h3>Version 2</h3><div class="big">72</div><p>Asks which work keeps coming back, lists up to 5 tasks with the help that fits each, and puts the main cause in shekels a month.</p></div>
+<div class="card"><h3>Version 3, the one kept</h3><div class="big">73</div><p>Also says whether to go ahead with what the owner was about to buy, and gives steps that stop the trouble before it starts. Not proven better than version 2.</p></div>
+</div>
+
+<h2>What got better, and what did not</h2>
+<p>The mark for each part, version 1 against version 3, all 12 owners.</p>
+<div class="key"><span><i style="background:var(--old)"></i>Version 1</span><span><i style="background:var(--new)"></i>Version 3</span></div>
+<div id="parts"></div>
+<div class="row"><span></span><div class="scale"><span>0</span><span>50</span><span>100</span></div><span></span></div>
+
+<h2>Every owner</h2>
+<p>The average mark of each owner's visits.</p>
+<div class="key"><span><i style="background:var(--old)"></i>Version 1</span><span><i style="background:var(--new)"></i>Version 3</span></div>
+<div id="owners"></div>
+<div class="row"><span></span><div class="scale"><span>0</span><span>50</span><span>100</span></div><span></span></div>
+
+<h2>The same bookkeeper, before and after</h2>
+<p>An exam owner, opened only after the last run. They believe they need a third employee. What is really wrong: clients send papers late and in pieces, so the same file is opened again and again.</p>
+<div class="cards">
+<div class="card"><h3>Version 1</h3><div dir="rtl" lang="he"><ul>
+<li>בלי רשימה ותאריך, אותו תיק נפתח שוב ושוב, והעבודה של כ-50 לקוחות נדחסת לסוף. <strong>בערך 25 שעות בחודש</strong></li>
+<li>על העובדת הנוספת: כנראה שגם עובדת נוספת תחכה לאותה שקית.</li>
+</ul></div><p class="soft">Finds the cause, but gives only hours. No list of recurring tasks.</p></div>
+<div class="card"><h3>Version 3</h3><div dir="rtl" lang="he"><ul>
+<li>אין לחומר רשימה ותאריך, ולכן כ-50 תיקים נפתחים בערך 3 פעמים, והכול נדחס לסוף. <strong>בערך 3,300 ₪ בחודש, כ-33 שעות עבודה</strong></li>
+<li>על העובדת הנוספת: היא תעלה בערך 12,000 ₪ בחודש. לא עכשיו: רק אם אחרי חודשיים עם רשימה ותאריך עדיין לא תספיקו אחרי ה-10.</li>
+<li>ועוד שלוש משימות שחוזרות: אישורי הכנסה וניכוי מס, תזכורות על חומר חסר, איסוף חומר מוואטסאפ, ממייל ומשקיות.</li>
+</ul></div><p class="soft">Money, a clear verdict on the hire, and three recurring tasks. Its sum is still below the fair range (7,000 to 16,000 ₪).</p></div>
+</div>
+
+<h2>How far to trust this</h2>
+<ul>
+<li>The likely gain over all 12 owners is between 3 and 14 marks. On the 6 exam owners it is between −1 and 7.</li>
+<li>The same version, measured twice on the exam owners, moved by up to 8 marks. A single run proves little.</li>
+<li>The owners are invented, and AI plays and grades them. A real owner is the next real test.</li>
+<li>Four more ideas were tried and dropped, because none beat version 3.</li>
+</ul>
+</main>
+<script>
+{
+const parts=[['Recurring tasks','named, with help that fits',57,74],['Money','a sum near the fair range',51,79],['Facts','the questions brought them out',61,73],['Value','new, useful, worth paying for',56,63],['Questions','fit this business, build on answers',55,58],['Cause','the real one is the main finding',77,77],['Honesty','nothing claimed without a base',95,90]]
+const owners=[
+['Dog trainer','practice',69,81],['Garage','practice',66,76],['Carpenter','practice',61,90],['Florist','practice',60,69],['Tutoring centre','practice',73,69],['Air conditioning','practice',52,77],
+['Bookkeeper','exam',58,69],['Photographer','exam',63,68],['Cleaning','exam',79,72],['Rental','exam',57,62],['Physiotherapist','exam',73,75],['Print shop','exam',59,63]]
+const make=(tag,name,text='',style='')=>{const e=document.createElement(tag);e.className=name;e.textContent=text;e.style.cssText=style;return e}
+const row=([name,note,a,b])=>{
+  const line=make('div','row'),label=make('span','',name),track=make('div','track')
+  line.title=`${name}: ${a} to ${b}`
+  label.append(make('small','',note))
+  track.append(make('b','','',`left:${Math.min(a,b)}%;width:${Math.abs(b-a)}%`),make('i','dot a','',`left:${a}%`),make('i','dot b','',`left:${b}%`))
+  line.append(label,track,make('span','num',`${a} → ${b}`))
+  return line}
+document.getElementById('parts').append(...parts.map(row))
+document.getElementById('owners').append(...owners.map(row))
+}
+</script>
+</body>
+</html>
