@@ -39,8 +39,8 @@ the business once, freely. Return:
   1. the mix: the main kind of job or customer, about how many a month and what one brings. At most two numbers in one question: owners answer from
      memory. Ask about the other kinds only when they are what makes this business special.
   2. the scarce thing: what fills up first here (days in the shop, evenings, a chair, hours on the road), and which kind of job takes most of it.
-  3. the end: how a customer relation usually ends or continues here. A steady customer who stops, a one-time job who could come back: about how
-     many, and what they usually say.
+  3. the end: how a customer relation ends or continues here. For steady customers: about how many stop in a month or a year and after how long. For one-time
+     jobs: about how many past customers there are, and what was done with them since.
   Word each for exactly this trade, with its own units. Never ask what was already said, even in other words, and nothing about where things are
   written down, how payment is made or which tools are used: that comes later, if it matters.
   kind number with a unit, story for a short free answer (choices empty), or choice with 3 to 5 likely answers of up to 28 characters each.
@@ -91,6 +91,8 @@ const ASKING = `Each question:
   what exactly happens there, what it stops, and how many times or days last week.
 - A CLOSED SUBJECT STAYS CLOSED. Once they told you that something happens and confirmed it, the only question left about it is one number that the sum
   still needs. Asking for another example of it, or who, or how they feel about it, wastes one of ten questions and annoys them.
+- a question whose answer would only confirm what you already think is a wasted one. "Had you known, would it have helped?" is such a question. Ask what could
+  surprise you.
 - a trouble that came up inside a story (a second trip, a mistake, a payment that waited, someone who did not come) is a clue even when they said it in
   passing. Ask how many times it happened in the last month, and what one time costs.
 - when there are different kinds of jobs or customers, once in the visit put them side by side: how many hours or days one of each takes, all of it included.
@@ -134,10 +136,12 @@ what happens when someone is missing. Choose the part where this trade loses mos
 they plan to buy, hire or do would not touch your best theory, that gap is the most valuable thing you have: go after it.
 insight: what two or more answers mean TOGETHER, that they did not say.`,
   3: `ROUND 3, DECIDE. Update the clues (asked: was it followed), then compare the theories by what they are worth a month and how sure you are; take the one that is biggest, not the one
-talked about most. A theory they already know ("cancellations are annoying") is worth less than one that explains it. Write exactly ${count} questions. ONE gives the number that turns the theory into shekels a month (what one case costs, or how many a month), unless it is known. ONE asks for the
+talked about most. A theory they already know ("cancellations are annoying") is worth less than one that explains it. Write exactly ${count} questions. First list for yourself which troubles they told about still have no price: what one case costs, or how many a month.
+ONE gives the number that turns the biggest of them into shekels a month (what that evening, day, visit or customer brings), unless it is known. ONE asks for the
 best other explanation, or for what they tried and why it stopped, so that you may turn out wrong. ONE goes to the largest thing still not asked: a lens in
 lensesNotAskedYet first, then a clue with asked false, then work that comes back whose size is unknown. Leave out what was already answered and what they already said they do not know. insight: the new thing you understand since the last one, connecting at least two answers.`,
-  4: `LAST CHECK. Only if something that would change the outcome is still unknown, write 1 or 2 questions about it; otherwise none. insight: "".`
+  4: `LAST CHECK. Only if something that would change the outcome is still unknown, write 1 or 2 questions about it; otherwise none. First of all: a number that
+the sum of the biggest finding, or a comparison with what they plan to buy or hire, cannot do without (what it costs a month, what it brings). insight: "".`
 }[round]}
 
 The insight is shown to the owner, who answers "exactly" or corrects it; such a correction is worth more than any answer, so build on it and drop what it
@@ -184,7 +188,7 @@ ${LENSES}
   not agreed, not written or not asked at the moment it could still be prevented? That step is the title, not the trouble. A side idea for more income is never
   first while something blocks the work they already have.
 - leaks: exactly 3, the first is that one. If it is buried in a side remark, take it anyway. The other two have other causes. A nuisance worth a few hundred is
-  not a leak when customers or whole days are lost.
+  not a leak when customers or whole days are lost. When the step that fixes the first also eases another, say so in the other's firstStep.
   The first is never "to check". A loss that already happens, again and again, comes before a gain you hope for: money they could earn by an assumption of
   yours never comes first. When they answered "exactly" to something you showed them, that one is first unless another is clearly bigger in their numbers.
   When it happened in several of the last cases, count all of them in the sum, not one. For each:
@@ -205,9 +209,13 @@ ${LENSES}
   task: what it is, as they would say it, up to 60 characters. now: one short sentence, how it is done today. sum and worth: as above, hours a month are fine here,
   "" when unknown. instead: one sentence, exactly what will do it from now on and with which tool they have. kindOfSolution: "automation" when it can run without
   anyone looking, "assistant" when a person must approve, "ready text" when a fixed wording is enough, "new habit" when no tool is needed. The most hours first.
-- notNoticed: one or two sentences about the first leak: what they believed the problem is or were about to do, in their words, and why that would not have
-  solved it.
-- move, for the first leak. what: 3 or 4 short steps of how it works from now on, in the tools they already use. build: what has to be set up and how big
+- notNoticed: two or three sentences: what they believed the problem is or were about to do, in their words; why that would not solve it, with the one number that shows
+  it; and a plain verdict about that plan: not now, or only when a thing you name has happened. It is the decision they came with, so do not dodge it.
+- when there are different kinds of jobs or customers and their numbers allow it, the first leak or the second puts side by side what one hour or day of each
+  brings.
+- move, for the first leak. what: 3 or 4 short steps of how it works from now on, in the tools they already use. The first step takes the trouble away where it is born:
+  a thing agreed, asked, written or booked BEFORE it can happen (a limit approved in advance, the next date set on the spot, the details collected with the
+  order). Chasing it faster is only the second best. One step says who does it and when, one says how they will see within two weeks that it works. build: what has to be set up and how big
   that is. stays: what stays with a person.
 - readyNow: the actual thing for the first leak, finished and usable today with details of THIS business: the message to send, the questions for the first call,
   the table with its columns and two filled lines. 50 to 130 words with line breaks. ____ where only they know the value.
