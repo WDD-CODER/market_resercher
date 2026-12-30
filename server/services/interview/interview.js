@@ -25,6 +25,8 @@ const HEBREW = /[\u0590-\u05FF]/
 const isText = (value, max) => typeof value === 'string' && value.trim() !== '' && value.trim().length <= max
 const isHebrew = (value, max) => isText(value, max) && HEBREW.test(value)
 const trimmed = value => (typeof value === 'string' ? value.trim() : '')
+/** The owner's words without quote marks around them: the page adds its own. */
+const bareQuote = value => trimmed(value).replace(/^["״”“](.*)["״”“]$/s, '$1')
 
 /** The question as the app shows it, or null when any part of it cannot be shown. */
 export function checkQuestion(entry, part) {
@@ -149,7 +151,7 @@ function checkResult(answer, brief) {
     .slice(0, LEAKS)
     .map(leak => ({
       title: trimmed(leak.title),
-      proof: leak.proof.filter(line => isText(line, 400)).map(trimmed).slice(0, 4),
+      proof: leak.proof.filter(line => isText(line, 400)).map(bareQuote).slice(0, 4),
       how: trimmed(leak.how),
       sum: trimmed(leak.sum),
       // A note that slipped in from the English thinking is not shown.
@@ -208,7 +210,9 @@ export async function editResult({ ask, visit, draft }) {
     compare: compare && { ...compare, text: applyChanges(compare.text, changes) }
   }
   if (!edited.compare?.text) edited.compare = null
-  edited.leaks = edited.leaks.filter(leak => leak.title)
+  edited.leaks = edited.leaks
+    .filter(leak => leak.title)
+    .map(leak => ({ ...leak, proof: leak.proof.map(bareQuote) }))
   if (!edited.leaks.length || !edited.readyNow.content) throw new AiError('bad_answer')
   return edited
 }

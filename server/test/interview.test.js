@@ -141,6 +141,16 @@ test('an English note never reaches the owner as a figure', async t => {
   assert.equal(body.leaks[0].solution, 'habit')
 })
 
+test('the words of the owner come without quote marks around them', async t => {
+  const proof = ['"תמיד באיחור"', '״בד״כ לא מסכמים״', 'אמר "לא"']
+  const { post } = await serve(t, finding({ leaks: [leak('עבודות קטנות', { proof })] }))
+  const draft = (await post('/draft', { visit: visit() })).body
+  assert.deepEqual(draft.leaks[0].proof, ['תמיד באיחור', 'בד״כ לא מסכמים', 'אמר "לא"'])
+  const edit = await serve(t, { changes: [{ field: 'proof', old: 'תמיד באיחור', new: '״באיחור״', why: 'short' }] })
+  const { body } = await edit.post('/result', { visit: visit(), draft })
+  assert.equal(body.leaks[0].proof[0], 'באיחור')
+})
+
 test('the editor changes wording only', async t => {
   const { post } = await serve(t, finding())
   const draft = (await post('/draft', { visit: visit() })).body
