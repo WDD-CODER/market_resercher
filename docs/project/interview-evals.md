@@ -52,9 +52,33 @@ The cheap model plays the owner. Two graders who do not see each other give the 
   change smaller than about 8.** Repeat a run before believing it.
 - The owners are invented, and the players and graders are models of one family. Real owners may answer less and differently.
 
+## Is the test itself right?
+
+`check.js` grades visits whose quality is known. On the practice owners:
+
+| Visit | Total | What it shows |
+| --- | --- | --- |
+| Written by the strongest model with the hidden truth in front of it | 91 | The most the marks can give |
+| The same general questions and advice for every owner | 8 | A generic visit fails |
+| The best visit with the cause taken out | 73, from 93 | Cause fell from 100 to 50 |
+| The best visit with the tasks taken out | 76 | Tasks fell from 100 to 25 |
+| The best visit with a wrong sum | 82 | Money fell from 100 to 25 |
+| The best visit with three invented claims | 85 | Honesty fell from 100 to 43 |
+| Three real visits, graded four more times each | within 2 marks | The luck is in the conversation, not in the grading |
+
+The spoiled rows are three owners. The check found one hole: a sum from 400 to 11,300 shekels had full marks. Now two figures more than three times
+apart count as the worse of the two. All earlier runs were counted again by this rule, and the averages of the three versions did not change.
+
+The limits: the strongest model wrote the best visit and a model of the same family graded it. Real owners were not part of it.
+
+## Can it reach 85?
+
+Not by changing the wording again. Eight trials on the practice owners gave 71 to 78, about what luck alone gives. When the finding step got
+the best possible conversation instead of a real one, it reached **88**. So the missing marks are in the conversation: what was never asked, or never told.
+
 ## Tried and not kept
 
-All on the practice owners, against 77 for version 3.
+All on the practice owners, against 77 for version 3. One run each, so a gap of a few marks says little.
 
 | Trial | Mark |
 | --- | --- |
@@ -62,6 +86,10 @@ All on the practice owners, against 77 for version 3.
 | A new idea to test, from another trade | 73 |
 | More thinking time for the finding | 77, and the wait doubled |
 | Opus 5.6 for the finding | 74 (one owner hit a rate limit) |
+| Opus 5.6 for the whole visit | 71, and longer waits |
+| Two questions at a time, each pair growing from the last answers | 75 |
+| One screen with 12 usual things of the trade to mark | 71 |
+| Stricter money and "nothing gets lost" in the finding, on the same conversations | 78; honesty 93 to 97, value the same, longer wait |
 
 The finding step is no longer what limits the mark; the questions are.
 
@@ -77,5 +105,5 @@ node --env-file=server/.env server/evals/compare.js <older run> <newer run>
 node server/evals/pool.js <older run,older run> <newer run,newer run>
 ```
 
-`refind.js` repeats only the finding on stored conversations. Do not run two sets at once: the service limits calls at the
-same time. The measurements above cost $40.33, trials included.
+`check.js` is the test of the test; run it again after any change to `grade.js`. `refind.js` repeats only the finding on stored conversations. Do not run two sets at once: the service limits calls at the
+same time. The measurements above cost $60.96, trials included.
