@@ -6,7 +6,7 @@
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { fileURLToPath } from 'node:url'
 import { spentNow, spentSoFar } from './ai.js'
-import { WEIGHTS, grade } from './grade.js'
+import { WEIGHTS, grade, remark } from './grade.js'
 import { OWNERS } from './owners.js'
 import { loadEngine, runVisit } from './visit.js'
 
@@ -30,7 +30,7 @@ const rows = await Promise.all(
   owners.map(async owner => {
     try {
       const visit = await stored(`${owner.id}.visit.json`, () => runVisit(engine, owner, MODEL))
-      return { owner, visit, grade: await stored(`${owner.id}.grade.json`, () => grade(owner, visit)) }
+      return { owner, visit, grade: remark(owner, await stored(`${owner.id}.grade.json`, () => grade(owner, visit))) }
     } catch (error) {
       return { owner, error: String(error.stack ?? error).slice(0, 400) }
     }

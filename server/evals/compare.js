@@ -4,7 +4,7 @@
  */
 import { existsSync, readFileSync, writeFileSync } from 'node:fs'
 import { spentNow, spentSoFar } from './ai.js'
-import { prefer } from './grade.js'
+import { prefer, remark } from './grade.js'
 import { OWNERS } from './owners.js'
 
 const [older, newer] = process.argv.slice(2)
@@ -17,9 +17,9 @@ const FILE = `${older}--${newer}.json`
 const kept = read(FILE) ?? []
 const rows = (
   await Promise.all(
-    OWNERS.map(async ({ id, set, ...owner }) => {
+    OWNERS.map(async owner => {
+      const { id, set } = owner
       const known = kept.find(row => row.id === id)
-      if (known) return known
       const [a, b, gradeA, gradeB] = [
         read(`${older}/${id}.visit.json`),
         read(`${newer}/${id}.visit.json`),
@@ -27,7 +27,8 @@ const rows = (
         read(`${newer}/${id}.grade.json`)
       ]
       if (!a || !b || !gradeA || !gradeB) return null
-      return { id, set, change: gradeB.total - gradeA.total, ...(await prefer(owner, a, b)) }
+      const change = remark(owner, gradeB).total - remark(owner, gradeA).total
+      return { ...(known ?? (await prefer(owner, a, b))), id, set, change }
     })
   )
 ).filter(Boolean)

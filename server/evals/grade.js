@@ -132,9 +132,16 @@ const record = ({ telling, log, result }) =>
 const mean = values => values.reduce((sum, value) => sum + value, 0) / values.length
 const STEP = { yes: 100, partly: 50, no: 0 }
 
-/** Full marks within half of the fair range, less the further it is off; hours alone say little about money. */
+/**
+ * Full marks within half of the fair range, less the further it is off; hours alone say little about money. Two figures more than
+ * three times apart say nothing definite, so the worse of the two counts (found by check.js: 400 to 11,300 had full marks).
+ */
 export function moneyMark({ shekelsLow, shekelsHigh, onlyHours }, [low, high]) {
   if (shekelsHigh <= 0) return onlyHours ? 25 : 0
+  if (shekelsLow > 0 && shekelsHigh > 3 * shekelsLow) {
+    const one = shekels => moneyMark({ shekelsLow: shekels, shekelsHigh: shekels, onlyHours }, [low, high])
+    return Math.min(one(shekelsLow), one(shekelsHigh))
+  }
   let off = 1
   if (shekelsLow > high) off = shekelsLow / high
   if (shekelsHigh < low) off = low / shekelsHigh
@@ -174,8 +181,14 @@ export async function grade(owner, visit) {
     return { facts, eyes, marks: marksOf(owner, facts, eyes) }
   }
   const pairs = await Promise.all([one(), one()])
-  const marks = Object.fromEntries(Object.keys(WEIGHTS).map(key => [key, mean(pairs.map(pair => pair.marks[key]))]))
-  return { marks, total: totalOf(marks), pairs }
+  return remark(owner, { pairs })
+}
+
+/** A stored grade by today's rules: the graders' findings stay, only the counting is done again. */
+export function remark(owner, { pairs }) {
+  const again = pairs.map(({ facts, eyes }) => ({ facts, eyes, marks: marksOf(owner, facts, eyes) }))
+  const marks = Object.fromEntries(Object.keys(WEIGHTS).map(key => [key, mean(again.map(pair => pair.marks[key]))]))
+  return { marks, total: totalOf(marks), pairs: again }
 }
 
 const CHOOSE = {

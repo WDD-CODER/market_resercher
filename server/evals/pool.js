@@ -4,20 +4,20 @@
  * Runs of one version are averaged per owner first, so an owner counts once however often they were visited.
  */
 import { existsSync, readFileSync } from 'node:fs'
-import { WEIGHTS } from './grade.js'
+import { WEIGHTS, remark } from './grade.js'
 import { OWNERS } from './owners.js'
 
 const [older, newer] = process.argv.slice(2).map(runs => runs.split(','))
 const mean = values => values.reduce((sum, value) => sum + value, 0) / values.length
 
-function gradesOf(runs, id) {
+function gradesOf(runs, owner) {
   return runs
-    .map(run => new URL(`./runs/${run}/${id}.grade.json`, import.meta.url))
+    .map(run => new URL(`./runs/${run}/${owner.id}.grade.json`, import.meta.url))
     .filter(existsSync)
-    .map(url => JSON.parse(readFileSync(url, 'utf8')))
+    .map(url => remark(owner, JSON.parse(readFileSync(url, 'utf8'))))
 }
 
-const rows = OWNERS.map(({ id, set }) => ({ id, set, a: gradesOf(older, id), b: gradesOf(newer, id) })).filter(
+const rows = OWNERS.map(owner => ({ id: owner.id, set: owner.set, a: gradesOf(older, owner), b: gradesOf(newer, owner) })).filter(
   ({ a, b }) => a.length && b.length
 )
 
